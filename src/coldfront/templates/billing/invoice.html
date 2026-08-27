@@ -22,9 +22,9 @@
                 </c-card.fields.item>
 
                 <c-card.fields.item label="{% trans 'Status' %}">
-                    <c-ui.badge value="{{ object.get_status_display }}" :bg_color="object.get_status_color" />
+                    <c-cf.badge value="{{ object.get_status_display }}" :bg_color="object.get_status_color" />
                     {% if object.is_overdue %}
-                        <c-ui.badge value="{% trans 'Overdue' %}" bg_color="red" />
+                        <c-cf.badge value="{% trans 'Overdue' %}" bg_color="red" />
                     {% endif %}
                 </c-card.fields.item>
 

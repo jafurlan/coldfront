@@ -11,7 +11,7 @@
         <c-slot name="left">
             <c-card.fields :object="object" only>
                 <c-card.fields.item label="{% trans 'Cluster' %}">
-                    <c-ui.badge link="{{ object.cluster.get_absolute_url }}" :value="object.cluster" />
+                    <c-cf.badge link="{{ object.cluster.get_absolute_url }}" :value="object.cluster" />
                 </c-card.fields.item>
 
                 <c-card.fields.item label="{% trans 'Slug' %}">
@@ -27,7 +27,7 @@
                 </c-card.fields.item>
 
                 <c-card.fields.item label="{% trans 'Default' %}">
-                    <c-ui.checkmark :value="object.is_default" />
+                    <c-cf.checkmark :value="object.is_default" />
                 </c-card.fields.item>
 
                 <c-card.fields.item label="{% trans 'Default Time' %}">
@@ -51,7 +51,7 @@
                 </c-card.fields.item>
 
                 <c-card.fields.item label="{% trans 'Locked' %}">
-                    <c-ui.checkmark :value="object.locked" />
+                    <c-cf.checkmark :value="object.locked" />
                 </c-card.fields.item>
 
                 <c-card.fields.item label="{% trans 'Max Jobs' %}">
@@ -68,7 +68,7 @@
 
                 <c-card.fields.item label="{% trans 'Allowed Groups' %}">
                     {% for group in object.allow_groups.all %}
-                        <c-ui.badge link="{{ group.get_absolute_url }}" :value="group" />
+                        <c-cf.badge link="{{ group.get_absolute_url }}" :value="group" />
                     {% empty %}
                         {{ ""|placeholder }}
                     {% endfor %}
@@ -76,7 +76,7 @@
 
                 <c-card.fields.item label="{% trans 'Allowed Accounts' %}">
                     {% for acct in object.allow_accounts.all %}
-                        <c-ui.badge link="{{ acct.get_absolute_url }}" :value="acct" />
+                        <c-cf.badge link="{{ acct.get_absolute_url }}" :value="acct" />
                     {% empty %}
                         {{ ""|placeholder }}
                     {% endfor %}
@@ -84,7 +84,7 @@
 
                 <c-card.fields.item label="{% trans 'Allow QOS' %}">
                     {% for qos in object.allow_qos.all %}
-                        <c-ui.badge link="{{ qos.get_absolute_url }}" :value="qos" />
+                        <c-cf.badge link="{{ qos.get_absolute_url }}" :value="qos" />
                     {% empty %}
                         {{ ""|placeholder }}
                     {% endfor %}

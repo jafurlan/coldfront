@@ -12,7 +12,7 @@
 
 {% block subtitle %}
     <span class="text-secondary fs-5">
-        <c-ui.checkmark :value="plugin.is_local" />
+        <c-cf.checkmark :value="plugin.is_local" />
         {% if plugin.is_local %}
             v{{ plugin.installed_version }} {% trans "installed" %}
         {% else %}
@@ -71,7 +71,7 @@
                 </c-card.fields.item>
 
                 <c-card.fields.item label="{% trans 'Local' %}">
-                    <c-ui.checkmark :value="plugin.is_local" />
+                    <c-cf.checkmark :value="plugin.is_local" />
                 </c-card.fields.item>
             </c-card.fields>
         </c-slot>

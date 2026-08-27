@@ -30,11 +30,11 @@
                 </c-card.fields.item>
 
                 <c-card.fields.item label="{% trans 'Active' %}">
-                    <c-ui.checkmark :value="object.is_active" />
+                    <c-cf.checkmark :value="object.is_active" />
                 </c-card.fields.item>
 
                 <c-card.fields.item label="{% trans 'Superuser' %}">
-                    <c-ui.checkmark :value="object.is_superuser" />
+                    <c-cf.checkmark :value="object.is_superuser" />
                 </c-card.fields.item>
             </c-card.fields>
         </c-slot>

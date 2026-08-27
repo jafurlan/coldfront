@@ -18,29 +18,29 @@
                 </c-card.fields.item>
 
                 <c-card.fields.item label="{% trans 'Enabled' %}">
-                    <c-ui.checkmark :value="object.enabled" />
+                    <c-cf.checkmark :value="object.enabled" />
                 </c-card.fields.item>
             </c-card.fields>
 
             <c-card.fields header='{% trans "Actions" %}' only>
                 <c-card.fields.item label="{% trans 'View' %}">
-                    <c-ui.checkmark :value="object.can_view" />
+                    <c-cf.checkmark :value="object.can_view" />
                 </c-card.fields.item>
 
                 <c-card.fields.item label="{% trans 'Add' %}">
-                    <c-ui.checkmark :value="object.can_add" />
+                    <c-cf.checkmark :value="object.can_add" />
                 </c-card.fields.item>
 
                 <c-card.fields.item label="{% trans 'Change' %}">
-                    <c-ui.checkmark :value="object.can_change" />
+                    <c-cf.checkmark :value="object.can_change" />
                 </c-card.fields.item>
 
                 <c-card.fields.item label="{% trans 'Delete' %}">
-                    <c-ui.checkmark :value="object.can_delete" />
+                    <c-cf.checkmark :value="object.can_delete" />
                 </c-card.fields.item>
                 {% for a in object.additional_actions %}
                     <c-card.fields.item label="{{ a }}">
-                        <c-ui.checkmark :value="True" />
+                        <c-cf.checkmark :value="True" />
                     </c-card.fields.item>
                 {% endfor %}
             </c-card.fields>

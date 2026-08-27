@@ -17,11 +17,11 @@
                 aria-selected="true"
             >
                 {% trans "Results" %}
-                <c-ui.badge css_class="total-object-count" only>
+                <c-cf.badge css_class="total-object-count" only>
                     <c-slot
                         name="value"
                     >{% if table.page.paginator.count %}{{ table.page.paginator.count }}{% else %}0{% endif %}</c-slot>
-                </c-ui.badge>
+                </c-cf.badge>
             </a>
         </li>
         {% if filter_form %}
@@ -37,7 +37,7 @@
                     aria-selected="false"
                 >
                     {% trans "Filters" %}
-                    <c-ui.badge :value="{{ filter_form.changed_data|length }}" bg_color="primary" only />
+                    <c-cf.badge :value="{{ filter_form.changed_data|length }}" bg_color="primary" only />
                 </button>
             </li>
         {% endif %}
@@ -55,7 +55,7 @@
                 <div class="mb-3">
                     {% trans "Research Work Providers:" %}
                     {% for provider in providers %}
-                        <c-ui.badge :value="provider" bg_color="secondary" css_class="rounded-pill" only />
+                        <c-cf.badge :value="provider" bg_color="secondary" css_class="rounded-pill" only />
                     {% endfor %}
                 </div>
             {% endif %}

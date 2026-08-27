@@ -23,17 +23,17 @@
 
                 <c-card.fields.item label="{% trans 'Enabled' %}">
                     {% if object.enabled %}
-                        <c-ui.badge bg_color="success" value="{% trans 'Yes' %}" />
+                        <c-cf.badge bg_color="success" value="{% trans 'Yes' %}" />
                     {% else %}
-                        <c-ui.badge bg_color="danger" value="{% trans 'No' %}" />
+                        <c-cf.badge bg_color="danger" value="{% trans 'No' %}" />
                     {% endif %}
                 </c-card.fields.item>
 
                 <c-card.fields.item label="{% trans 'Shared' %}">
                     {% if object.shared %}
-                        <c-ui.badge bg_color="success" value="{% trans 'Yes' %}" />
+                        <c-cf.badge bg_color="success" value="{% trans 'Yes' %}" />
                     {% else %}
-                        <c-ui.badge bg_color="danger" value="{% trans 'No' %}" />
+                        <c-cf.badge bg_color="danger" value="{% trans 'No' %}" />
                     {% endif %}
                 </c-card.fields.item>
 

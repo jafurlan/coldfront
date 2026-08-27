@@ -45,7 +45,7 @@
                 </c-card.fields.item>
 
                 <c-card.fields.item label="{% trans 'Allocation' %}">
-                    {{ object.allocation|linkify }} <c-ui.badge
+                    {{ object.allocation|linkify }} <c-cf.badge
                         value="{{object.allocation.status|title}}"
                         :bg_color="object.get_status_color"
                     />

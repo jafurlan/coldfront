@@ -33,7 +33,7 @@
 
                 {% if request.user.is_superuser %}
                     <c-card.fields.item label="{% trans 'Superuser' %}">
-                        <c-ui.checkmark :value="request.user.is_superuser" />
+                        <c-cf.checkmark :value="request.user.is_superuser" />
                     </c-card.fields.item>
                 {% endif %}
             </c-card.fields>

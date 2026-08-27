@@ -29,7 +29,7 @@
         <c-slot name="left">
             <c-card.fields only>
                 <c-slot name="header">
-                    Allocation <c-ui.badge value="{{object.status|title}}" :bg_color="object.get_status_color" />
+                    Allocation <c-cf.badge value="{{object.status|title}}" :bg_color="object.get_status_color" />
                 </c-slot>
 
                 <c-card.fields.item label="{% trans 'Slug' %}">
@@ -54,7 +54,7 @@
 
                 <c-card.fields.item label="{% trans 'Resources' %}">
                     <div>
-                        <c-ui.badge
+                        <c-cf.badge
                             :value="object.resource_object"
                             link="{{ object.resource_object.get_absolute_url }}"
                         />

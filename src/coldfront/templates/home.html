@@ -24,22 +24,22 @@
                     <p class="text-muted mb-0">{% trans "Welcome to ColdFront" %}</p>
                 </div>
                 <div class="d-flex gap-2 flex-wrap">
-                    <c-ui.badge
+                    <c-cf.badge
                         value="{% blocktrans count count=projects|length %}{{ count }} Project{% plural %}{{ count }} Projects{% endblocktrans %}"
                         bg_color="primary"
                     />
-                    <c-ui.badge
+                    <c-cf.badge
                         value="{% blocktrans count count=active_allocations|length %}{{ count }} Active Allocation{% plural %}{{ count }} Active Allocations{% endblocktrans %}"
                         bg_color="success"
                     />
                     {% if pending_change_requests %}
-                        <c-ui.badge
+                        <c-cf.badge
                             value="{% blocktrans count count=pending_change_requests|length %}{{ count }} Pending Change{% plural %}{{ count }} Pending Changes{% endblocktrans %}"
                             bg_color="warning"
                         />
                     {% endif %}
                     {% if expiring_soon %}
-                        <c-ui.badge
+                        <c-cf.badge
                             value="{% blocktrans count count=expiring_soon|length %}{{ count }} Expiring Soon{% plural %}{{ count }} Expiring Soon{% endblocktrans %}"
                             bg_color="danger"
                         />
@@ -78,7 +78,7 @@
                                                 </td>
                                                 <td>{{ a.resource_object }}</td>
                                                 <td>
-                                                    <c-ui.badge
+                                                    <c-cf.badge
                                                         value="{{ a.status|title }}"
                                                         :bg_color="a.get_status_color"
                                                     />
@@ -121,7 +121,7 @@
                                                 </td>
                                                 <td>{{ cr.allocation.resource_object }}</td>
                                                 <td>
-                                                    <c-ui.badge
+                                                    <c-cf.badge
                                                         value="{{ cr.status|title }}"
                                                         :bg_color="cr.get_status_color"
                                                     />
@@ -221,7 +221,7 @@
                                                 <td><a href="{{ a.get_absolute_url }}">{{ a.slug }}</a></td>
                                                 <td>{{ a.resource_object }}</td>
                                                 <td>
-                                                    <c-ui.badge
+                                                    <c-cf.badge
                                                         value="{{ a.status|title }}"
                                                         :bg_color="a.get_status_color"
                                                     />
@@ -301,7 +301,7 @@
                                                     <a href="{{ a.project.get_absolute_url }}">{{ a.project.name }}</a>
                                                 </td>
                                                 <td>
-                                                    <c-ui.badge
+                                                    <c-cf.badge
                                                         value="{{ a.status|title }}"
                                                         :bg_color="a.get_status_color"
                                                     />
@@ -348,7 +348,7 @@
                 <c-card>
                     <h2 class="card-header">
                         {{ resource_type }}
-                        <c-ui.badge value="{{ resource_list|length }}" bg_color="primary" />
+                        <c-cf.badge value="{{ resource_list|length }}" bg_color="primary" />
                     </h2>
                     <div class="card-body">
                         {% for resource in resource_list|slice:":10" %}

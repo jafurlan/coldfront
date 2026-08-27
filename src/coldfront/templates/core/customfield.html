@@ -29,15 +29,15 @@
                 </c-card.fields.item>
 
                 <c-card.fields.item label="{% trans 'Required' %}">
-                    <c-ui.checkmark :value="object.required" />
+                    <c-cf.checkmark :value="object.required" />
                 </c-card.fields.item>
 
                 <c-card.fields.item label="{% trans 'Must be Unique' %}">
-                    <c-ui.checkmark :value="object.unique" />
+                    <c-cf.checkmark :value="object.unique" />
                 </c-card.fields.item>
 
                 <c-card.fields.item label="{% trans 'Cloneable' %}">
-                    <c-ui.checkmark :value="object.is_cloneable" />
+                    <c-cf.checkmark :value="object.is_cloneable" />
                 </c-card.fields.item>
 
                 {% if object.choice_set %}
