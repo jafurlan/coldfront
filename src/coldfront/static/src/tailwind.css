@@ -1,0 +1,338 @@
+/* Tailwind v4 entry — the app's single stylesheet (Cotton UI kit + app styles).
+ * Bootstrap has been removed; pages are migrated to the kit chunk by chunk. */
+@import 'tailwindcss';
+
+/* Kit tokens + `@source inline(...)` of every Cotton UI class. Regenerate on kit
+ * upgrade with: python manage.py cotton_ui_sources -o <this dir>/cotton-ui.sources.css */
+@import './cotton-ui.sources.css';
+
+/* Scan the Django templates so hand-written page utilities are emitted. */
+@source "../../templates";
+/* Table column renderers build class strings in Python (e.g. ActionsColumn's
+   Alpine dropdown, ChoiceFieldColumn's status pill), so scan them too. */
+@source "../../tables";
+
+/* Brand: ColdFront orange accent (overrides the kit's ink default). */
+:root {
+  --color-accent: #f39c12;
+  --color-accent-content: #d9880f;
+  --color-accent-foreground: #ffffff;
+  /* Light-mode page base a touch grey so white (raised) cards separate from it. */
+  --color-bg: var(--color-ink-100);
+}
+.dark {
+  --color-accent: #f39c12;
+  --color-accent-content: #f0a94a;
+  --color-accent-foreground: #1a1a1a;
+  /* Re-assert the kit's dark page base. These brand blocks are UNLAYERED, so the
+     :root override above would otherwise beat the kit's layered `.dark --color-bg`
+     and the page would stay light in dark mode. */
+  --color-bg: var(--color-ink-950);
+}
+
+/* ---------------------------------------------------------------------------
+ * Transitional Bootstrap-compat shims.
+ *
+ * Bridges Bootstrap-class markup that is still emitted by not-yet-migrated code
+ * paths — chiefly the Python-rendered action buttons (`{% action_buttons %}`,
+ * `c-button.*`) and the `.breadcrumb-item` blocks in page templates — so they
+ * look right on the Tailwind chrome. Delete each rule as its markup is ported to
+ * Cotton UI components.
+ * ------------------------------------------------------------------------- */
+@layer components {
+  .btn {
+    @apply inline-flex cursor-pointer items-center gap-1.5 rounded-button border border-transparent px-4 py-2 text-sm font-medium no-underline transition;
+  }
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs;
+  }
+  .btn-list {
+    @apply flex flex-wrap items-center gap-2;
+  }
+
+  .btn-primary {
+    @apply bg-accent text-[var(--color-accent-foreground)] hover:opacity-90;
+  }
+  .btn-secondary {
+    @apply bg-ink-200 text-ink-800 hover:bg-ink-300 dark:bg-ink-700 dark:text-ink-100 dark:hover:bg-ink-600;
+  }
+  /* `!important` so these also win when passed as the `class` override on a
+     c-ui.button, whose variant color classes have equal specificity and come first. */
+  .btn-success {
+    @apply border-transparent! bg-green-600! text-white! hover:bg-green-700!;
+  }
+  .btn-danger {
+    @apply border-transparent! bg-red-600! text-white! hover:bg-red-700!;
+  }
+  .btn-warning {
+    @apply border-transparent! bg-amber-500! text-white! hover:bg-amber-600!;
+  }
+  .btn-info {
+    @apply bg-sky-600 text-white hover:bg-sky-700;
+  }
+  .btn-light {
+    @apply bg-ink-100 text-ink-800 hover:bg-ink-200 dark:bg-ink-800 dark:text-ink-100;
+  }
+
+  .btn-outline-primary {
+    @apply border-accent text-accent hover:bg-accent/10;
+  }
+  .btn-outline-secondary {
+    @apply border-ink-300 text-ink-600 hover:bg-ink-100 dark:border-ink-600 dark:text-ink-300 dark:hover:bg-ink-800;
+  }
+  .btn-outline-success {
+    @apply border-green-600 text-green-700 hover:bg-green-50 dark:text-green-400 dark:hover:bg-green-950/30;
+  }
+  .btn-outline-danger {
+    @apply border-red-600 text-red-700 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/30;
+  }
+  .btn-outline-info {
+    @apply border-sky-600 text-sky-700 hover:bg-sky-50 dark:text-sky-400 dark:hover:bg-sky-950/30;
+  }
+
+  .breadcrumb {
+    @apply m-0 flex list-none flex-wrap items-center gap-1.5 p-0 text-sm text-ink-500 dark:text-ink-400;
+  }
+  .breadcrumb-item {
+    @apply flex items-center gap-1.5;
+  }
+  .breadcrumb-item + .breadcrumb-item::before {
+    content: '/';
+    @apply text-ink-300 dark:text-ink-600;
+  }
+  .breadcrumb-item a {
+    @apply text-ink-500 no-underline hover:text-ink-700 dark:text-ink-400 dark:hover:text-ink-200;
+  }
+}
+
+/* Spacing utilities emitted by crispy's (vendored, unscanned) field templates. */
+@source inline("mb-1 mb-3 mt-1 mt-2");
+
+/* ---------------------------------------------------------------------------
+ * Bootstrap text/display utility shims.
+ *
+ * A handful of Bootstrap utility classes still appear in code paths that are
+ * not worth touching class-by-class (crispy output, Python-rendered strings,
+ * and low-traffic pages). Map them onto kit tokens so they read correctly on
+ * the Tailwind chrome. Structural Bootstrap (cards, modals, tabs, grids) is
+ * migrated in the templates, not shimmed.
+ * ------------------------------------------------------------------------- */
+@layer utilities {
+  .text-muted { @apply text-ink-500 dark:text-ink-400; }
+  .text-secondary { @apply text-ink-500 dark:text-ink-400; }
+  .fw-bold { @apply font-bold; }
+  .fw-semibold { @apply font-semibold; }
+  .fw-medium { @apply font-medium; }
+  .fw-normal { @apply font-normal; }
+  .font-monospace { @apply font-mono; }
+  .text-end { @apply text-right; }
+  .text-start { @apply text-left; }
+  .float-end { @apply float-right; }
+  .float-start { @apply float-left; }
+  .d-print-none { @apply print:hidden; }
+  .visually-hidden { @apply sr-only; }
+  .fs-5 { @apply text-lg; }
+  .fs-6 { @apply text-base; }
+  .d-flex { @apply flex; }
+  .d-inline-flex { @apply inline-flex; }
+  .d-block { @apply block; }
+  .d-inline-block { @apply inline-block; }
+  .d-none { @apply hidden; }
+  .d-grid { @apply grid; }
+  .ms-1 { @apply ml-1; }
+  .ms-2 { @apply ml-2; }
+  .ms-3 { @apply ml-3; }
+  .ms-auto { @apply ml-auto; }
+  .me-1 { @apply mr-1; }
+  .me-2 { @apply mr-2; }
+  .me-3 { @apply mr-3; }
+}
+
+/* Change-log diff highlighting (core/objectchange). */
+@layer components {
+  .change-diff,
+  .change-data {
+    @apply overflow-x-auto rounded-control p-3 text-xs;
+  }
+  .change-data {
+    @apply bg-ink-50 text-ink-700 dark:bg-ink-800/40 dark:text-ink-300;
+  }
+  .change-removed {
+    @apply bg-red-50 text-red-800 dark:bg-red-950/30 dark:text-red-300;
+  }
+  .change-added {
+    @apply bg-green-50 text-green-800 dark:bg-green-950/30 dark:text-green-300;
+  }
+  .change-data .removed {
+    @apply block bg-red-100 dark:bg-red-950/40;
+  }
+  .change-data .added {
+    @apply block bg-green-100 dark:bg-green-950/40;
+  }
+}
+
+/* Table cell links. Plain data links (django-tables2 LinkColumn, MPTTColumn, etc.)
+   render as class-less `<a>`; tint them with the accent so they read as clickable.
+   `:not([class])` skips `.btn` action buttons and badge/label links, which carry
+   their own classes (and colored-label links, which we tag with a class below). */
+@layer components {
+  td a:not([class]) {
+    @apply text-accent font-medium no-underline hover:underline;
+  }
+}
+
+/* Form controls — crispy-bootstrap5 renders `.form-control`/`.form-select`/`.form-label`/…;
+   style them with the kit's tokens (stacked layout, set in forms/mixins.py). */
+@layer components {
+  .form-label {
+    @apply mb-1.5 block text-sm font-medium text-ink-700 dark:text-ink-300;
+  }
+  .form-control,
+  .form-select,
+  textarea.form-control,
+  .markdown-widget textarea {
+    @apply block w-full rounded-control border border-[color:var(--color-box-border)] bg-[var(--color-input-bg)] px-3 py-2 text-sm text-ink-900 placeholder:text-ink-400 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent dark:text-ink-100;
+  }
+  .form-select {
+    @apply pr-8;
+  }
+  /* Multi-select (e.g. Tags): render as a clean, list-style select box rather
+     than the single-line dropdown styling — no chevron padding, a sensible
+     min-height so it reads as a list, and accent-highlighted selected rows. */
+  select[multiple],
+  select[multiple].form-select {
+    @apply min-h-28 overflow-y-auto py-1 pr-3;
+    background-image: none;
+  }
+  select[multiple] option {
+    @apply rounded-control px-2 py-1 text-sm text-ink-800 dark:text-ink-100;
+  }
+  select[multiple] option:checked {
+    @apply bg-accent text-[var(--color-accent-foreground)];
+  }
+  /* Rendered Markdown — the `render_markdown` filter wraps its output in
+     `.rendered-markdown` (comment previews, custom-field help text, comment
+     entries). Preflight strips element defaults, so restore readable typography
+     with the app's tokens. */
+  .rendered-markdown {
+    @apply text-sm text-ink-800 dark:text-ink-100;
+  }
+  .rendered-markdown > :first-child {
+    @apply mt-0;
+  }
+  .rendered-markdown > :last-child {
+    @apply mb-0;
+  }
+  .rendered-markdown h1 {
+    @apply mb-2 mt-4 text-xl font-semibold text-ink-900 dark:text-ink-100;
+  }
+  .rendered-markdown h2 {
+    @apply mb-2 mt-4 text-lg font-semibold text-ink-900 dark:text-ink-100;
+  }
+  .rendered-markdown h3 {
+    @apply mb-1.5 mt-3 text-base font-semibold text-ink-900 dark:text-ink-100;
+  }
+  .rendered-markdown h4,
+  .rendered-markdown h5,
+  .rendered-markdown h6 {
+    @apply mb-1.5 mt-3 text-sm font-semibold text-ink-900 dark:text-ink-100;
+  }
+  .rendered-markdown p {
+    @apply my-2 leading-relaxed;
+  }
+  .rendered-markdown ul {
+    @apply my-2 list-disc pl-6;
+  }
+  .rendered-markdown ol {
+    @apply my-2 list-decimal pl-6;
+  }
+  .rendered-markdown li {
+    @apply my-1;
+  }
+  .rendered-markdown a {
+    @apply font-medium text-accent no-underline hover:underline;
+  }
+  .rendered-markdown strong {
+    @apply font-semibold;
+  }
+  .rendered-markdown em {
+    @apply italic;
+  }
+  .rendered-markdown code {
+    @apply rounded bg-ink-100 px-1 py-0.5 font-mono text-[0.85em] text-ink-800 dark:bg-ink-800 dark:text-ink-100;
+  }
+  .rendered-markdown pre {
+    @apply my-3 overflow-x-auto rounded-control bg-ink-100 p-3 dark:bg-ink-800;
+  }
+  .rendered-markdown pre code {
+    @apply bg-transparent p-0;
+  }
+  .rendered-markdown blockquote {
+    @apply my-3 border-l-4 border-[color:var(--color-box-border)] pl-4 italic text-ink-600 dark:text-ink-300;
+  }
+  .rendered-markdown hr {
+    @apply my-4 border-[color:var(--color-box-border)];
+  }
+  .rendered-markdown table {
+    @apply my-3 w-auto border-collapse text-sm;
+  }
+  .rendered-markdown th,
+  .rendered-markdown td {
+    @apply border border-[color:var(--color-box-border)] px-3 py-1.5 text-left;
+  }
+  .rendered-markdown th {
+    @apply bg-ink-100 font-semibold dark:bg-ink-800;
+  }
+  /* Input groups (crispy AppendedText/PrependedText — e.g. the slug field's
+     regenerate button, copy-to-clipboard). Bootstrap's .input-group is gone, so
+     shim it: lay the control and its addon out inline, joined, and equal-height. */
+  .input-group {
+    @apply flex w-full items-stretch;
+  }
+  .input-group > .form-control,
+  .input-group > .form-select {
+    @apply min-w-0 flex-1;
+  }
+  /* Collapse the seam so the input and its addon read as a single joined control. */
+  .input-group > :not(:first-child) {
+    @apply -ml-px rounded-l-none;
+  }
+  .input-group > :not(:last-child) {
+    @apply rounded-r-none;
+  }
+  /* Plain-text addon (prepend/append label). */
+  .input-group-text {
+    @apply inline-flex items-center border border-[color:var(--color-box-border)] bg-ink-100 px-3 text-sm text-ink-600 dark:bg-ink-800 dark:text-ink-300;
+  }
+  /* When the addon is a button (slug regenerate, copy-to-clipboard), let the
+     button be the control: unwrap the addon box and stretch the button to the
+     full input height (override the base addon's items-center, which would
+     otherwise leave the button at its shorter natural height). */
+  .input-group-text:has(> .btn) {
+    @apply items-stretch border-0 bg-transparent p-0;
+  }
+  .input-group .btn {
+    @apply rounded-l-none border border-[color:var(--color-box-border)] bg-ink-100 px-3 text-ink-600 hover:bg-ink-200 dark:bg-ink-800 dark:text-ink-300 dark:hover:bg-ink-700;
+  }
+  .form-check {
+    @apply flex items-center gap-2;
+  }
+  .form-check-input {
+    @apply size-4 rounded border-ink-300 text-accent focus:ring-accent dark:border-ink-600;
+  }
+  .form-check-label {
+    @apply text-sm text-ink-700 dark:text-ink-300;
+  }
+  .form-text {
+    @apply mt-1 text-xs text-ink-500 dark:text-ink-400;
+  }
+  .invalid-feedback {
+    @apply mt-1 block text-xs text-red-600 dark:text-red-400;
+  }
+  .asteriskField {
+    @apply ml-0.5 text-red-500;
+  }
+  fieldset legend {
+    @apply mb-2 text-base font-semibold text-ink-900 dark:text-ink-100;
+  }
+}

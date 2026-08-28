@@ -6,7 +6,6 @@
 {% comment %}
 Blocks:
   - title:    Page title
-  - tabs:     Page tabs
   - content:  Primary page content
 
 Context:
@@ -20,95 +19,73 @@ Context:
     {% trans "Delete" %} {{ table.rows|length }} {{ model|meta:"verbose_name_plural"|bettertitle }}?
 {% endblock %}
 
-{% block tabs %}
-    <ul class="nav nav-tabs">
-        <li class="nav-item" role="presentation">
-            <button
-                class="nav-link active"
-                id="delete-form-tab"
-                data-bs-toggle="tab"
-                data-bs-target="#delete-form"
-                type="button"
-                role="tab"
-                aria-controls="delete-form"
-                aria-selected="true"
-            >
-                {% trans "Bulk Delete" %}
-            </button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button
-                class="nav-link"
-                id="object-list-tab"
-                data-bs-toggle="tab"
-                data-bs-target="#object-list"
-                type="button"
-                role="tab"
-                aria-controls="object-list"
-                aria-selected="false"
-            >
-                {% trans "Selected Objects" %}
-                <c-cf.badge value="{{ table.rows|length }}" />
-            </button>
-        </li>
-    </ul>
-{% endblock tabs %}
-
 {% block alerts %}
     <c-alert.messages :form="form" only />
 {% endblock %}
 
 {% block content %}
-    {# Confirmation form #}
-    <div class="tab-pane show active" id="delete-form" role="tabpanel" aria-labelledby="delete-form-tab">
-        <div class="alert alert-danger bg-danger-subtle" role="alert">
-            <div class="d-flex">
+    <div x-data="{ tab: 'form' }">
+        {# Tab bar #}
+        <div class="mb-4 flex gap-1 border-b border-[color:var(--color-box-border)]">
+            <button
+                type="button"
+                @click="tab = 'form'"
+                :class="tab === 'form' ? 'border-accent text-accent' : 'border-transparent text-ink-500 hover:border-ink-300 hover:text-ink-800 dark:text-ink-400 dark:hover:text-ink-200'"
+                class="-mb-px flex items-center gap-1.5 border-b-2 px-3 py-2 text-sm font-medium transition-colors"
+            >
+                {% trans "Bulk Delete" %}
+            </button>
+            <button
+                type="button"
+                @click="tab = 'list'"
+                :class="tab === 'list' ? 'border-accent text-accent' : 'border-transparent text-ink-500 hover:border-ink-300 hover:text-ink-800 dark:text-ink-400 dark:hover:text-ink-200'"
+                class="-mb-px flex items-center gap-1.5 border-b-2 px-3 py-2 text-sm font-medium transition-colors"
+            >
+                {% trans "Selected Objects" %}
+                <c-tw.status_pill color="secondary">{{ table.rows|length }}</c-tw.status_pill>
+            </button>
+        </div>
+
+        {# Confirmation form #}
+        <div x-show="tab === 'form'">
+            <div class="mb-5 flex gap-3 rounded-box border border-red-200 bg-red-50 p-4 text-sm text-red-800 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-300">
+                <i class="fa-solid fa-circle-exclamation mt-0.5"></i>
                 <div>
-                    <i class="fa-solid fa-circle-exlamation p-2"></i>
-                </div>
-                <div>
-                    <h4 class="alert-title">{% trans "Confirm Bulk Deletion" %}</h4>
+                    <h4 class="mb-1 font-semibold">{% trans "Confirm Bulk Deletion" %}</h4>
                     {% blocktrans trimmed with count=table.rows|length type_plural=model|meta:"verbose_name_plural" %}
                         The following operation will delete <strong>{{ count }}</strong> {{ type_plural }}. Please
                         carefully review the selected objects and confirm this action.
                     {% endblocktrans %}
                 </div>
             </div>
-        </div>
 
-        <form action="" method="post" class="form form-horizontal mt-5">
-            <div id="form_fields">
-                {% csrf_token %}
+            <form action="" method="post">
+                <div id="form_fields">
+                    {% csrf_token %}
+                    {% for field in form.hidden_fields %}
+                        {{ field|as_crispy_field }}
+                    {% endfor %}
+                    {% if form.changelog_message %}
+                        {{ form.changelog_message|as_crispy_field }}
+                    {% endif %}
 
-                {# Form fields #}
-                {% for field in form.hidden_fields %}
-                    {{ field|as_crispy_field }}
-                {% endfor %}
-
-                {# Meta fields #}
-                {% if form.changelog_message %}
-                    {{ form.changelog_message|as_crispy_field }}
-                {% endif %}
-
-                {# Form buttons #}
-                <div class="col-lg-9 text-end">
-                    <a href="{{ return_url }}" class="btn btn-outline-secondary">{% trans "Cancel" %}</a>
-                    <button type="submit" name="_confirm" class="btn btn-danger">
-                        {% trans "Delete" %} {{ table.rows|length }} {{ model|meta:"verbose_name_plural" }}
-                    </button>
+                    <div class="mt-4 flex justify-end gap-2">
+                        <c-ui.button href="{{ return_url }}" variant="default">{% trans "Cancel" %}</c-ui.button>
+                        <c-ui.button type="submit" name="_confirm" variant="danger">
+                            {% trans "Delete" %} {{ table.rows|length }} {{ model|meta:"verbose_name_plural" }}
+                        </c-ui.button>
+                    </div>
                 </div>
-            </div>
-        </form>
-    </div>
-    {# /Confirmation form #}
+            </form>
+        </div>
 
-    {# Selected objects list #}
-    <div class="tab-pane" id="object-list" role="tabpanel" aria-labelledby="object-list-tab">
-        <div class="card">
-            <div class="table-responsive">
-                <c-table :table="table" />
-            </div>
+        {# Selected objects list #}
+        <div x-show="tab === 'list'" x-cloak>
+            <c-ui.card padding="none">
+                <div class="overflow-x-auto">
+                    <c-table :table="table" />
+                </div>
+            </c-ui.card>
         </div>
     </div>
-    {# /Selected objects list #}
 {% endblock content %}

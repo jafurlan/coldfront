@@ -44,8 +44,8 @@
         </c-slot>
         <c-slot name="right">
             <c-card header="{% trans 'Token Example' %}">
-                <div class="card-body">
-                    <pre id="token-example">
+                <div class="p-6">
+                    <pre id="token-example" class="overflow-x-auto rounded-control bg-ink-50 p-3 text-xs text-ink-800 dark:bg-ink-800/40 dark:text-ink-200 [&_mark]:rounded [&_mark]:bg-amber-200 [&_mark]:px-1 dark:[&_mark]:bg-amber-500/30 dark:[&_mark]:text-amber-200">
 curl -X GET \
   -H "Authorization: {{ object.get_auth_header_prefix }}<mark>&lt;TOKEN&gt;</mark>" \
   -H "Content-Type: application/json" \

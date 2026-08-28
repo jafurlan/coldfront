@@ -57,7 +57,7 @@ class TableConfigForm(HorizontalFormMixin, ChangelogMessageMixin, forms.ModelFor
     )
     columns = SimpleArrayField(
         base_field=forms.CharField(),
-        widget=forms.SelectMultiple(attrs={"size": 10, "class": "form-select select-all"}),
+        widget=forms.SelectMultiple(attrs={"size": 10, "class": "form-select", "data-select-all": True}),
         label=_("Selected Columns"),
     )
 

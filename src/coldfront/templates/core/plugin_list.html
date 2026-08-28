@@ -4,9 +4,9 @@
 {% block title %}{% trans "Plugins" %}{% endblock %}
 
 {% block tabs %}
-    <ul class="nav nav-tabs px-3">
-        <li class="nav-item" role="presentation">
-            <a class="nav-link active" role="tab">{% trans "Plugins" %}</a>
-        </li>
-    </ul>
+    <div class="flex gap-1 border-b border-[color:var(--color-box-border)]">
+        <span class="-mb-px border-b-2 border-accent px-3 py-2 text-sm font-medium text-accent">
+            {% trans "Plugins" %}
+        </span>
+    </div>
 {% endblock tabs %}

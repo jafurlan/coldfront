@@ -14,7 +14,7 @@ __all__ = (
 
 
 class EnhancedPaginator(Paginator):
-    default_page_lengths = (25, 50, 100, 250, 500, 1000)
+    default_page_lengths = (10, 25, 50, 100, 250, 500, 1000)
 
     def __init__(self, object_list, per_page, orphans=None, **kwargs):
 

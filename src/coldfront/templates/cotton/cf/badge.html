@@ -1,21 +1,29 @@
 {% cotton:vars bg_color="secondary" %}
 {% cotton:vars show_empty=False %}
-{% cotton:vars color value css_class title %}
+{% cotton:vars color value css_class title link %}
+
+{% comment %}
+Kit-styled pill badge. `bg_color` maps the app's Bootstrap-style status names to
+kit tones; `color` (a hex string) overrides with a custom swatch.
+{% endcomment %}
 
 {% if value or show_empty %}
-    {% if link %}
-        <a href="{{ link  }}">
-            <span
-                {% if title %}title="{{ title }}"{% endif %}
-                class="badge{% if not color %} text-bg-{{ bg_color }}{% endif %} me-1 {{ css_class }}"
-                {% if color %}style="color: {{ color|fgcolor }}; background-color: #{{ color }}"{% endif %}
-            >{{ value }}</span>
-        </a>
-    {% else %}
+    {% spaceless %}
+        {% if link %}<a href="{{ link }}" class="inline-block">{% endif %}
         <span
             {% if title %}title="{{ title }}"{% endif %}
-            class="badge{% if not color %} text-bg-{{ bg_color }}{% endif %} me-1 {{ css_class }}"
+            class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium
+                {% if not color %}
+                    {% if bg_color == "primary" %}bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400
+                    {% elif bg_color == "success" %}bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400
+                    {% elif bg_color == "danger" %}bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400
+                    {% elif bg_color == "warning" %}bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400
+                    {% elif bg_color == "info" %}bg-sky-100 text-sky-700 dark:bg-sky-900/30 dark:text-sky-400
+                    {% else %}bg-ink-100 text-ink-700 dark:bg-ink-800 dark:text-ink-300{% endif %}
+                {% endif %}
+                {{ css_class }}"
             {% if color %}style="color: {{ color|fgcolor }}; background-color: #{{ color }}"{% endif %}
         >{{ value }}</span>
-    {% endif %}
+        {% if link %}</a>{% endif %}
+    {% endspaceless %}
 {% endif %}

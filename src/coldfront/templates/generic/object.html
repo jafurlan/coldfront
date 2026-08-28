@@ -25,25 +25,26 @@ Context:
 {% endcomment %}
 
 {% block page-header %}
-    <div class="container-fluid">
-        <div class="d-flex justify-content-between align-items-center mt-2">
-            {# Breadcrumbs #}
-            <ol class="breadcrumb" aria-label="breadcrumbs">
-                {% block breadcrumbs %}
-                    <li class="breadcrumb-item">
-                        <a href="{% action_url object 'list' %}">{{ object|meta:'verbose_name_plural'|title }}</a>
-                    </li>
-                {% endblock breadcrumbs %}
-            </ol>
+    <div class="flex items-center justify-between gap-3">
+        {# Breadcrumbs #}
+        <ol
+            class="flex flex-wrap items-center gap-x-2 text-sm text-ink-500 dark:text-ink-400 [&>li+li]:before:mr-2 [&>li+li]:before:text-ink-300 [&>li+li]:before:content-['/'] dark:[&>li+li]:before:text-ink-600 [&_a]:text-ink-600 [&_a]:hover:text-ink-900 dark:[&_a]:text-ink-300 dark:[&_a]:hover:text-ink-100"
+            aria-label="breadcrumbs"
+        >
+            {% block breadcrumbs %}
+                <li>
+                    <a href="{% action_url object 'list' %}">{{ object|meta:'verbose_name_plural'|title }}</a>
+                </li>
+            {% endblock breadcrumbs %}
+        </ol>
 
-            {# Object identifier #}
-            <code class="d-block text-muted bg-transparent px-0">
-                {% block object_identifier %}
-                    {{ object|meta:"app_label" }}.{{ object|meta:"model_name" }}:{{ object.pk }}
-                    {% if object.slug %}({{ object.slug }}){% endif %}
-                {% endblock object_identifier %}
-            </code>
-        </div>
+        {# Object identifier #}
+        <code class="text-xs text-ink-400 dark:text-ink-500">
+            {% block object_identifier %}
+                {{ object|meta:"app_label" }}.{{ object|meta:"model_name" }}:{{ object.pk }}
+                {% if object.slug %}({{ object.slug }}){% endif %}
+            {% endblock object_identifier %}
+        </code>
     </div>
     {{ block.super }}
 {% endblock page-header %}
@@ -51,15 +52,17 @@ Context:
 {% block title %}{{ object }}{% endblock %}
 
 {% block subtitle %}
-    <div class="text-secondary fs-7">
-        Created <span title="{{ object.created | naturaltime }}">{{ object.created | date:'Y-m-d' }}</span>
-        <span class="separator">·</span>
-        Updated <span title="{{ object.last_updated | naturaltime }}">{{ object.last_updated | date:'Y-m-d' }}</span>
+    <div class="mt-0.5 text-sm text-ink-500 dark:text-ink-400">
+        {% trans "Created" %}
+        <span title="{{ object.created|naturaltime }}">{{ object.created|date:'Y-m-d' }}</span>
+        <span class="px-1">·</span>
+        {% trans "Updated" %}
+        <span title="{{ object.last_updated|naturaltime }}">{{ object.last_updated|date:'Y-m-d' }}</span>
     </div>
 {% endblock subtitle %}
 
 {% block controls %}
-    <div class="btn-list justify-content-end mb-2">
+    <div class="flex flex-wrap items-center gap-2 mb-2 justify-end">
         {% plugin_buttons object %}
 
         {# Add/edit/delete/etc. buttons #}
@@ -70,30 +73,28 @@ Context:
             {# Default buttons #}
             {% action_buttons actions object %}
         {% endblock control-buttons %}
-    </div>
-    {# Custom links #}
-    <div class="d-flex justify-content-end">
-        <div class="btn-list">
-            {% block custom-links %}
-                {% custom_links object %}
-            {% endblock custom-links %}
-        </div>
+
+        {# Custom links — rendered inline with the action buttons #}
+        {% block custom-links %}
+            {% custom_links object %}
+        {% endblock custom-links %}
     </div>
 {% endblock controls %}
 
 {% block tabs %}
-    <ul class="nav nav-tabs" role="presentation">
+    <nav class="flex flex-wrap items-center gap-1 border-b border-[color:var(--color-box-border)]" role="tablist">
         {# Primary tab #}
-        <li class="nav-item">
-            <a
-                class="nav-link{% if not tab %} active{% endif %}"
-                href="{{ object.get_absolute_url }}"
-            >{{ object|meta:"verbose_name"|title }}</a>
-        </li>
+        <a
+            href="{{ object.get_absolute_url }}"
+            class="
+                -mb-px border-b-2 px-3 py-2 text-sm font-medium transition-colors
+                {% if not tab %}border-accent text-accent{% else %}border-transparent text-ink-500 hover:border-ink-300 hover:text-ink-800 dark:text-ink-400 dark:hover:text-ink-200{% endif %}
+            "
+        >{{ object|meta:"verbose_name"|title }}</a>
 
-        {# Include tabs for registered model views #}
+        {# Tabs for registered model views #}
         {% model_view_tabs object %}
-    </ul>
+    </nav>
 {% endblock tabs %}
 
 {% block modals %}

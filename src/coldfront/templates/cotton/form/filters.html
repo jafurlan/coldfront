@@ -1,38 +1,35 @@
 {% load crispy_forms_tags %}
 {% load i18n %}
 
-<form class="form-horizontal" action="." method="get">
-    <div class="card">
-        <div class="card-body justify-content-between py-3">
-            {% if return_url %}
-                <input type="hidden" name="return_url" value="{{ return_url }}">
-            {% endif %}
-            {% crispy filter_form %}
+<form action="." method="get">
+    <c-ui.card>
+        {% if return_url %}
+            <input type="hidden" name="return_url" value="{{ return_url }}">
+        {% endif %}
+        {% crispy filter_form %}
 
-            {% if filter_form.custom_fields %}
-                <fieldset>
-                    <legend class="col-9 offset-3">{% trans "Custom Fields" %}</legend>
+        {% if filter_form.custom_fields %}
+            <fieldset class="mt-4">
+                <legend>{% trans "Custom Fields" %}</legend>
 
-                    {% for group, fields in filter_form.custom_field_groups.items %}
-                        {% if group %}
-                            <div class="row">
-                                <h3 class="col-9 offset-3 mb-3 h4">{{ group }}</h3>
-                            </div>
-                        {% endif %}
-                        {% for name in fields %}
-                            {{ filter_form|getfield:name|as_crispy_field }}
-                        {% endfor %}
+                {% for group, fields in filter_form.custom_field_groups.items %}
+                    {% if group %}
+                        <h3 class="mb-2 mt-4 font-semibold text-ink-800 dark:text-ink-200">{{ group }}</h3>
+                    {% endif %}
+                    {% for name in fields %}
+                        {{ filter_form|getfield:name|as_crispy_field }}
                     {% endfor %}
-                </fieldset>
-            {% endif %}
-        </div>
-    </div>
-    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-        <button type="button" class="btn btn-outline-danger btn-float" data-reset="" data-reset-preserve="return_url">
+                {% endfor %}
+            </fieldset>
+        {% endif %}
+    </c-ui.card>
+
+    <div class="mt-3 flex justify-end gap-2">
+        <c-ui.button variant="danger" outlined data-reset="" data-reset-preserve="return_url">
             <i class="fa-solid fa-filter-circle-xmark"></i> {% trans "Reset" %}
-        </button>
-        <button type="submit" class="btn btn-primary">
+        </c-ui.button>
+        <c-ui.button type="submit" variant="primary">
             <i class="fa-solid fa-magnifying-glass"></i> {% trans "Search" %}
-        </button>
+        </c-ui.button>
     </div>
 </form>

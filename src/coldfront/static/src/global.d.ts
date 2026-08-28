@@ -22,3 +22,23 @@ type APIResponse<T extends Dict> = T | APIError | ErrorBase;
 type APIUserConfig = Dict & {
   data: Dict;
 };
+
+// Cotton UI kit runtime reads the global Alpine instance.
+interface Window {
+  Alpine: unknown;
+}
+
+// The vendored kit runtime ships as plain ESM without types.
+declare module './vendor/cotton-ui.esm.js';
+
+// Alpine v3 + plugins ship without bundled type declarations.
+declare module 'alpinejs' {
+  const Alpine: {
+    plugin: (plugin: unknown) => void;
+    start: () => void;
+    data: (name: string, callback: unknown) => void;
+  };
+  export default Alpine;
+}
+declare module '@alpinejs/collapse';
+declare module '@alpinejs/focus';

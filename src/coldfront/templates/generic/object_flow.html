@@ -6,7 +6,6 @@
 Blocks:
   - title:      Page title
   - controls:   Control elements displayed between the header and content
-  - tabs:       Page tabs
   - content:    Primary page content
     - form:     Content within the <form> element
     - buttons:  Form submission buttons
@@ -23,44 +22,30 @@ Context:
 {% endblock title %}
 
 {% block tabs %}
-    <ul class="nav nav-tabs">
-        <li class="nav-item" role="presentation">
-            <button
-                class="nav-link active"
-                id="edit-form-tab"
-                data-bs-toggle="tab"
-                data-bs-target="#edit-form"
-                type="button"
-                role="tab"
-                aria-controls="edit-form"
-                aria-selected="true"
-            >
-                {{ flow.label }} {{ action.label }}
-            </button>
-        </li>
-    </ul>
+    <div class="flex gap-1 border-b border-[color:var(--color-box-border)]">
+        <span class="-mb-px border-b-2 border-accent px-3 py-2 text-sm font-medium text-accent">
+            {{ flow.label }} {{ action.label }}
+        </span>
+    </div>
 {% endblock tabs %}
 
 {% block content %}
-    <div class="tab-pane show active" id="edit-form" role="tabpanel" aria-labelledby="object-list-tab">
-        {% block object_info %}
-        {% endblock %}
+    {% block object_info %}{% endblock %}
 
-        <form action="" method="post" enctype="multipart/form-data" class="object-edit mt-5">
-            <div id="form_fields" hx-disinherit="hx-select hx-swap">
-                {% block form %}
-                    <c-form :form="form" />
-                {% endblock form %}
-            </div>
+    <form action="" method="post" enctype="multipart/form-data" class="object-edit">
+        <div id="form_fields" hx-disinherit="hx-select hx-swap">
+            {% block form %}
+                <c-form :form="form" />
+            {% endblock form %}
+        </div>
 
-            <div class="col-lg-9 text-end">
-                {% block buttons %}
-                    <a href="{{ return_url }}" class="btn btn-outline-secondary btn-float">{% trans "Cancel" %}</a>
-                    {% action_buttons action object type="submit" %}
-                {% endblock buttons %}
-            </div>
-        </form>
-    </div>
+        <div class="mt-4 flex justify-end gap-2">
+            {% block buttons %}
+                <c-ui.button href="{{ return_url }}" variant="default">{% trans "Cancel" %}</c-ui.button>
+                {% action_buttons action object type="submit" %}
+            {% endblock buttons %}
+        </div>
+    </form>
 {% endblock content %}
 
 {% block modals %}

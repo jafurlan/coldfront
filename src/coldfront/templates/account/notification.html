@@ -4,16 +4,11 @@
 {% block title %}{% trans "Notification" %}{% endblock %}
 
 {% block tabs %}
-    <div class="mb-3">
-        <div class="nav-tabs">
-            <ul class="nav nav-tabs" role="presentation">
-                <li class="nav-item" role="presentation">
-                    <a class="nav-link" href="{% url 'account:notification_list' %}">
-                        {% trans "Show All" %}
-                    </a>
-                </li>
-            </ul>
-        </div>
+    <div class="flex gap-1 border-b border-[color:var(--color-box-border)]">
+        <a
+            href="{% url 'account:notification_list' %}"
+            class="-mb-px border-b-2 border-transparent px-3 py-2 text-sm font-medium text-ink-500 transition-colors hover:border-ink-300 hover:text-ink-800 dark:text-ink-400 dark:hover:text-ink-200"
+        >{% trans "Show All" %}</a>
     </div>
 {% endblock %}
 
@@ -45,10 +40,10 @@
 
                 {% if notification.url %}
                     <c-card.fields.item label="{% trans 'Link' %}">
-                        <a href="{{ notification.url }}" class="btn btn-outline-primary btn-sm">
+                        <c-ui.button href="{{ notification.url }}" variant="primary" size="sm" outlined>
                             <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
                             {% trans "View Related" %}
-                        </a>
+                        </c-ui.button>
                     </c-card.fields.item>
                 {% endif %}
             </c-card.fields>

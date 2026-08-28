@@ -2,29 +2,30 @@
 
 <c-vars label="{% trans 'Export' %}" />
 
-<div class="dropdown">
-    <button
-        type="button"
-        class="btn btn-info dropdown-toggle"
-        data-bs-toggle="dropdown"
+<div x-data="{ open: false }" class="relative" @click.outside="open = false">
+    <c-ui.button
+        variant="subtle"
+        x-on:click="open = !open"
         aria-haspopup="true"
-        aria-expanded="false"
+        x-bind:aria-expanded="open"
     >
         <i class="fa-solid fa-download" aria-hidden="true"></i> {{ label }}
-    </button>
-    <ul class="dropdown-menu dropdown-menu-end">
-        <li>
-            <a
-                id="export_current_view"
-                class="dropdown-item"
-                href="?{% if url_params %}{{ url_params }}&{% endif %}export=table"
-            >{% trans "Current View" %}</a>
-        </li>
-        <li>
-            <a
-                class="dropdown-item"
-                href="?{% if url_params %}{{ url_params }}&{% endif %}export"
-            >{% trans "All Data" %} ({{ data_format }})</a>
-        </li>
-    </ul>
+        <i class="fa-solid fa-chevron-down text-[10px]"></i>
+    </c-ui.button>
+    <div
+        x-show="open"
+        x-cloak
+        x-transition
+        class="absolute right-0 z-20 mt-1 min-w-48 overflow-hidden rounded-control border border-[color:var(--color-box-border)] bg-[var(--color-surface)] py-1 shadow-lg"
+    >
+        <a
+            id="export_current_view"
+            class="block px-4 py-1.5 text-sm text-ink-700 hover:bg-ink-100 dark:text-ink-200 dark:hover:bg-ink-800"
+            href="?{% if url_params %}{{ url_params }}&{% endif %}export=table"
+        >{% trans "Current View" %}</a>
+        <a
+            class="block px-4 py-1.5 text-sm text-ink-700 hover:bg-ink-100 dark:text-ink-200 dark:hover:bg-ink-800"
+            href="?{% if url_params %}{{ url_params }}&{% endif %}export"
+        >{% trans "All Data" %} ({{ data_format }})</a>
+    </div>
 </div>

@@ -5,7 +5,6 @@
 {% comment %}
 Blocks:
   - title:    Page title
-  - tabs:     Page tabs
   - content:  Primary page content
 
 Context:
@@ -17,115 +16,87 @@ Context:
 
 {% block title %}{{ model|meta:"verbose_name"|bettertitle }} {% trans "Bulk Import" %}{% endblock %}
 
-{% block tabs %}
-    <ul class="nav nav-tabs">
-        <li class="nav-item" role="presentation">
-            <button
-                class="nav-link active"
-                id="import-form-tab"
-                data-bs-toggle="tab"
-                data-bs-target="#import-form"
-                data-href="#tab_import-form"
-                type="button"
-                role="tab"
-                aria-controls="import-form"
-                aria-selected="true"
-            >
-                {% trans "Direct Import" %}
-            </button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button
-                class="nav-link"
-                id="upload-form-tab"
-                data-bs-toggle="tab"
-                data-bs-target="#upload-form"
-                data-href="#tab_upload-form"
-                type="button"
-                role="tab"
-                aria-controls="upload-form"
-                aria-selected="false"
-            >
-                {% trans "Upload File" %}
-            </button>
-        </li>
-    </ul>
-{% endblock tabs %}
-
 {% block alerts %}
     <c-alert.messages :form="form" only />
 {% endblock %}
 
 {% block content %}
-    {# Data Import Form #}
-    <div class="tab-pane show active" id="import-form" role="tabpanel" aria-labelledby="import-form-tab">
-        <div class="col col-md-12 col-lg-10 offset-lg-1">
-            <form action="" method="post" enctype="multipart/form-data" class="form">
-                {% csrf_token %}
-                <input type="hidden" name="import_method" value="direct">
-
-                {# Form fields #}
-                {{ form.data|as_crispy_field }}
-                {{ form.format|as_crispy_field }}
-                {{ form.csv_delimiter|as_crispy_field }}
-
-                {# Meta fields #}
-                {% if form.changelog_message %}
-                    <div class="bg-primary-subtle border border-primary rounded-1 pt-3 px-3 mb-3">
-                        {{ form.changelog_message|as_crispy_field }}
-                    </div>
-                {% endif %}
-
-                <div class="form-group">
-                    <div class="col col-md-12 text-end">
-                        {% if return_url %}
-                            <a href="{{ return_url }}" class="btn btn-outline-secondary">{% trans "Cancel" %}</a>
-                        {% endif %}
-                        <button type="submit" name="data_submit" class="btn btn-primary">{% trans "Submit" %}</button>
-                    </div>
-                </div>
-            </form>
+    <div x-data="{ tab: 'direct' }">
+        {# Tab bar #}
+        <div class="mb-4 flex gap-1 border-b border-[color:var(--color-box-border)]">
+            <button
+                type="button"
+                @click="tab = 'direct'"
+                :class="tab === 'direct' ? 'border-accent text-accent' : 'border-transparent text-ink-500 hover:border-ink-300 hover:text-ink-800 dark:text-ink-400 dark:hover:text-ink-200'"
+                class="-mb-px border-b-2 px-3 py-2 text-sm font-medium transition-colors"
+            >
+                {% trans "Direct Import" %}
+            </button>
+            <button
+                type="button"
+                @click="tab = 'upload'"
+                :class="tab === 'upload' ? 'border-accent text-accent' : 'border-transparent text-ink-500 hover:border-ink-300 hover:text-ink-800 dark:text-ink-400 dark:hover:text-ink-200'"
+                class="-mb-px border-b-2 px-3 py-2 text-sm font-medium transition-colors"
+            >
+                {% trans "Upload File" %}
+            </button>
         </div>
-    </div>
 
-    {# File Upload Form #}
-    <div class="tab-pane show" id="upload-form" role="tabpanel" aria-labelledby="upload-form-tab">
-        <div class="col col-md-12 col-lg-10 offset-lg-1">
-            <form action="" method="post" enctype="multipart/form-data" class="form">
-                {% csrf_token %}
-                <input type="hidden" name="import_method" value="upload">
-
-                {# Form fields #}
-                {{ form.upload_file|as_crispy_field }}
-                {{ form.format|as_crispy_field }}
-                {{ form.csv_delimiter|as_crispy_field }}
-
-                {# Meta fields #}
-                {% if form.changelog_message %}
-                    <div class="bg-primary-subtle border border-primary rounded-1 pt-3 px-3 mb-3">
-                        {{ form.changelog_message|as_crispy_field }}
-                    </div>
-                {% endif %}
-
-                <div class="form-group">
-                    <div class="col col-md-12 text-end">
-                        {% if return_url %}
-                            <a href="{{ return_url }}" class="btn btn-outline-secondary">{% trans "Cancel" %}</a>
+        {# Direct import form #}
+        <div x-show="tab === 'direct'" class="mx-auto">
+            <c-card padding="lg">
+                <form action="" method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <input type="hidden" name="import_method" value="direct">
+                        {{ form.data|as_crispy_field }}
+                        {{ form.format|as_crispy_field }}
+                        {{ form.csv_delimiter|as_crispy_field }}
+                        {% if form.changelog_message %}
+                            <div class="mb-3 rounded-box border border-[color:var(--color-box-border)] bg-ink-50 p-3 dark:bg-ink-800/40">
+                                {{ form.changelog_message|as_crispy_field }}
+                            </div>
                         {% endif %}
-                        <button type="submit" name="file_submit" class="btn btn-primary">{% trans "Submit" %}</button>
+                    <div class="mt-4 flex justify-end gap-2">
+                        {% if return_url %}
+                            <c-ui.button href="{{ return_url }}" variant="default">{% trans "Cancel" %}</c-ui.button>
+                        {% endif %}
+                        <c-ui.button type="submit" name="data_submit" variant="primary">{% trans "Submit" %}</c-ui.button>
                     </div>
-                </div>
-            </form>
+                </form>
+            </c-card>
+        </div>
+
+        {# File upload form #}
+        <div x-show="tab === 'upload'" x-cloak class="mx-auto">
+            <c-card padding="lg">
+                <form action="" method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <input type="hidden" name="import_method" value="upload">
+                        {{ form.upload_file|as_crispy_field }}
+                        {{ form.format|as_crispy_field }}
+                        {{ form.csv_delimiter|as_crispy_field }}
+                        {% if form.changelog_message %}
+                            <div class="mb-3 rounded-box border border-[color:var(--color-box-border)] bg-ink-50 p-3 dark:bg-ink-800/40">
+                                {{ form.changelog_message|as_crispy_field }}
+                            </div>
+                        {% endif %}
+                    <div class="mt-4 flex justify-end gap-2">
+                        {% if return_url %}
+                            <c-ui.button href="{{ return_url }}" variant="default">{% trans "Cancel" %}</c-ui.button>
+                        {% endif %}
+                        <c-ui.button type="submit" name="file_submit" variant="primary">{% trans "Submit" %}</c-ui.button>
+                    </div>
+                </form>
+            </c-card>
         </div>
     </div>
 
     {% if fields %}
-        <div class="row my-3">
-            <div class="col col-md-12">
-                <div class="card">
-                    <h2 class="card-header">{% trans "Field Options" %}</h2>
-                    <table class="table">
-                        <thead>
+        <div class="mt-6">
+            <c-ui.card padding="none" title="{% trans 'Field Options' %}">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm [&_td]:px-3 [&_td]:py-2 [&_th]:px-3 [&_th]:py-2">
+                        <thead class="border-b border-[color:var(--color-box-border)] text-left text-ink-500 dark:text-ink-400">
                             <tr>
                                 <th>{% trans "Field" %}</th>
                                 <th>{% trans "Required" %}</th>
@@ -133,10 +104,10 @@ Context:
                                 <th>{% trans "Description" %}</th>
                             </tr>
                         </thead>
-                        <tbody>
+                        <tbody class="divide-y divide-ink-100 dark:divide-ink-800">
                             {% for name, field in fields.items %}
                                 <tr>
-                                    <td class="font-monospace{% if field.required %} fw-bold{% endif %}">
+                                    <td class="font-mono text-ink-800 dark:text-ink-200{% if field.required %} font-bold{% endif %}">
                                         {{ name }}
                                     </td>
                                     <td>
@@ -147,65 +118,69 @@ Context:
                                         {% endif %}
                                     </td>
                                     {% if field.to_field_name %}
-                                        <td class="font-monospace">{{ field.to_field_name }}</td>
+                                        <td class="font-mono text-ink-800 dark:text-ink-200">{{ field.to_field_name }}</td>
                                     {% else %}
                                         <td>{{ ''|placeholder }}</td>
                                     {% endif %}
-                                    <td>
+                                    <td class="text-ink-700 dark:text-ink-300">
                                         {% if field.help_text %}
                                             {{ field.help_text }}
                                         {% elif field.label %}
                                             {{ field.label }}
                                         {% endif %}
                                         {% if field.STATIC_CHOICES %}
-                                            <a
-                                                href="#"
-                                                data-bs-toggle="modal"
-                                                data-bs-target="#{{ name }}_choices"
-                                                aria-label='{{ name }} {% trans "choices" %}'
-                                            ><i class="fa-solid fa-circle-question"></i></a>
-                                            <div class="modal fade" id="{{ name }}_choices" tabindex="-1" role="dialog">
-                                                <div class="modal-dialog" role="document">
-                                                    <div class="modal-content">
-                                                        <div class="modal-header">
-                                                            <h5 class="modal-title">
-                                                                <span class="font-monospace">{{ name }}</span>
-                                                                {% trans "Choices" %}
-                                                            </h5>
-                                                            <button
-                                                                type="button"
-                                                                class="btn-close"
-                                                                data-bs-dismiss="modal"
-                                                                aria-label="Close"
-                                                            >
-                                                            </button>
-                                                        </div>
-                                                        <table class="table table-striped modal-body">
-                                                            <thead>
-                                                                <tr>
-                                                                    <th>{% trans "Import Value" %}</th>
-                                                                    <th>{% trans "Label" %}</th>
-                                                                </tr>
-                                                            </thead>
-                                                            <tbody>
-                                                                {% for value, label in field.choices %}
-                                                                    {% if value %}
+                                            <div x-data="{ open: false }" class="inline">
+                                                <button
+                                                    type="button"
+                                                    @click="open = true"
+                                                    class="text-accent hover:underline"
+                                                    aria-label='{{ name }} {% trans "choices" %}'
+                                                ><i class="fa-solid fa-circle-question"></i></button>
+                                                <div
+                                                    x-show="open"
+                                                    x-cloak
+                                                    @keydown.escape.window="open = false"
+                                                    class="fixed inset-0 z-50 overflow-y-auto bg-black/50"
+                                                >
+                                                    <div class="flex min-h-full items-start justify-center p-4" @click.self="open = false">
+                                                        <div x-show="open" x-transition class="relative mt-16 w-full max-w-lg rounded-box border border-[color:var(--color-box-border)] bg-[var(--color-surface)] shadow-xl">
+                                                            <div class="flex items-center justify-between border-b border-[color:var(--color-box-border)] px-6 py-4">
+                                                                <h5 class="text-base font-semibold text-ink-900 dark:text-ink-100">
+                                                                    <span class="font-mono">{{ name }}</span> {% trans "Choices" %}
+                                                                </h5>
+                                                                <button type="button" @click="open = false" class="text-ink-500 hover:text-ink-900 dark:hover:text-ink-100" aria-label="Close">
+                                                                    <i class="fa-solid fa-xmark"></i>
+                                                                </button>
+                                                            </div>
+                                                            <div class="max-h-96 overflow-y-auto">
+                                                                <table class="w-full text-sm [&_td]:px-6 [&_td]:py-1.5 [&_th]:px-6 [&_th]:py-2">
+                                                                    <thead class="border-b border-[color:var(--color-box-border)] text-left text-ink-500 dark:text-ink-400">
                                                                         <tr>
-                                                                            <td><samp>{{ value }}</samp></td>
-                                                                            <td>{{ label }}</td>
+                                                                            <th>{% trans "Import Value" %}</th>
+                                                                            <th>{% trans "Label" %}</th>
                                                                         </tr>
-                                                                    {% endif %}
-                                                                {% endfor %}
-                                                            </tbody>
-                                                        </table>
+                                                                    </thead>
+                                                                    <tbody class="divide-y divide-ink-100 dark:divide-ink-800">
+                                                                        {% for value, label in field.choices %}
+                                                                            {% if value %}
+                                                                                <tr>
+                                                                                    <td><samp class="font-mono">{{ value }}</samp></td>
+                                                                                    <td class="text-ink-700 dark:text-ink-300">{{ label }}</td>
+                                                                                </tr>
+                                                                            {% endif %}
+                                                                        {% endfor %}
+                                                                    </tbody>
+                                                                </table>
+                                                            </div>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
                                         {% endif %}
                                         {% if field|widget_type == 'dateinput' %}
-                                            <br><small class="text-muted">{% trans "Format: YYYY-MM-DD" %}</small>
+                                            <br><small class="text-ink-500 dark:text-ink-400">{% trans "Format: YYYY-MM-DD" %}</small>
                                         {% elif field|widget_type == 'checkboxinput' %}
-                                            <br><small class="text-muted">{% trans "Specify true or false" %}</small>
+                                            <br><small class="text-ink-500 dark:text-ink-400">{% trans "Specify true or false" %}</small>
                                         {% endif %}
                                     </td>
                                 </tr>
@@ -213,20 +188,21 @@ Context:
                         </tbody>
                     </table>
                 </div>
-            </div>
+            </c-ui.card>
+
+            <p class="mt-3 text-sm text-ink-500 dark:text-ink-400">
+                <i class="fa-solid fa-check text-green-600 dark:text-green-400"></i>
+                {% blocktrans trimmed %}
+                    Required fields <strong>must</strong> be specified for all objects.
+                {% endblocktrans %}
+            </p>
+            <p class="text-sm text-ink-500 dark:text-ink-400">
+                <i class="fa-solid fa-circle-info"></i>
+                {% blocktrans trimmed with example="vrf.rd" %}
+                    Related objects may be referenced by any unique attribute. For example, <code>{{ example }}</code> would
+                    identify a VRF by its route distinguisher.
+                {% endblocktrans %}
+            </p>
         </div>
-        <p class="small text-muted">
-            <i class="fa-solid fa-check text-success"></i>
-            {% blocktrans trimmed %}
-                Required fields <strong>must</strong> be specified for all objects.
-            {% endblocktrans %}
-        </p>
-        <p class="small text-muted">
-            <i class="fa-solid fa-circle-info"></i>
-            {% blocktrans trimmed with example="vrf.rd" %}
-                Related objects may be referenced by any unique attribute. For example, <code>{{ example }}</code> would
-                identify a VRF by its route distinguisher.
-            {% endblocktrans %}
-        </p>
     {% endif %}
 {% endblock content %}

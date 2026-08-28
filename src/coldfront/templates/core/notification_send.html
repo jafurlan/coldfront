@@ -4,7 +4,7 @@
 {% block title %}{% trans "Send Notification" %}{% endblock %}
 
 {% block content %}
-    <div class="m-4">
+    <div class="mx-auto max-w-2xl">
         <form action="." method="post" class="object-edit">
             <div id="form_fields">
                 {% block form %}
@@ -12,14 +12,12 @@
                 {% endblock form %}
             </div>
 
-            <div class="col-lg-9 text-end">
+            <div class="mt-4 flex justify-end gap-2">
                 {% block buttons %}
-                    <a href="{% url 'home' %}" class="btn btn-outline-secondary btn-float">{% trans "Cancel" %}</a>
-                    <div class="btn-group" role="group" aria-label='{% trans "Actions" %}'>
-                        <button type="submit" name="send" class="btn btn-primary">
-                            {% trans "Send" %}
-                        </button>
-                    </div>
+                    <c-ui.button href="{% url 'home' %}" variant="default">{% trans "Cancel" %}</c-ui.button>
+                    <c-ui.button type="submit" name="send" variant="primary">
+                        {% trans "Send" %}
+                    </c-ui.button>
                 {% endblock buttons %}
             </div>
         </form>

@@ -1,5 +1,14 @@
-<fieldset {% if fieldset.css_id %}id="{{ fieldset.css_id }}"{% endif %} {{ fieldset.flat_attrs }}>
-    {% if legend %}<legend class="{% if fieldset.css_class %}{{ fieldset.css_class }}{% else %}col-9 offset-3{% endif %}">
+{% comment %}
+Tailwind / cotton-kit override of crispy's bootstrap5 fieldset.
+
+Each Fieldset renders as a titled section: the legend is styled as a section header
+(divider rule + spacing) so it reads distinctly from the field labels below it, and
+sections are spaced apart. Without this the plain <legend> sat directly above a bold
+field label — and when a single-field section's legend matched that field's label
+(e.g. "Resource"/"Resource", "Tags"/"Tags") it looked like the label rendered twice.
+{% endcomment %}
+<fieldset {% if fieldset.css_id %}id="{{ fieldset.css_id }}"{% endif %} class="mb-8 last:mb-0" {{ fieldset.flat_attrs }}>
+    {% if legend %}<legend class="mb-4 w-full border-b border-[color:var(--color-box-border)] pb-2 text-base font-semibold text-ink-900 dark:text-ink-100 {{ fieldset.css_class }}">
             {{ legend|safe }}
         </legend>{% endif %}
     {{ fields|safe }}

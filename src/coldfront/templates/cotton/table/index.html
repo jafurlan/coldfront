@@ -7,14 +7,20 @@
 {% cotton:vars table %}
 
 {% if table.rows %}
-    <div class="table-container table-responsive">
+    <div class="overflow-x-auto">
         {% render_table table 'generic/table.html' %}
     </div>
     {% if show_paginator %}
         <c-table.paginator :paginator="table.paginator" :page="table.page" only />
     {% endif %}
 {% else %}
-    <div class="card-body text-muted">
-        {% if table.empty_text %}{{ table.empty_text }}{% else %}{% trans "None" %}{% endif %}
-    </div>
+    <c-ui.card padding="sm">
+        <p class="text-ink-500 dark:text-ink-400 text-center">
+            {% if table.empty_text %}
+                {{ table.empty_text }}
+            {% else %}
+                {% trans "None" %}
+            {% endif %}
+        </p>
+    </c-ui.card>
 {% endif %}

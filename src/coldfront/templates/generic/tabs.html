@@ -1,9 +1,16 @@
 {% load tabs %}
 
 {% for tab in tabs %}
-    <li role="presentation" class="nav-item">
-        <a href="{{ tab.url }}" class="nav-link{% if tab.is_active %} active{% endif %}">
-            {{ tab.label }} <c-cf.badge :value="tab.badge" />
-        </a>
-    </li>
+    <a
+        href="{{ tab.url }}"
+        class="
+            -mb-px flex items-center gap-1.5 border-b-2 px-3 py-2 text-sm font-medium transition-colors
+            {% if tab.is_active %}border-accent text-accent{% else %}border-transparent text-ink-500 hover:border-ink-300 hover:text-ink-800 dark:text-ink-400 dark:hover:text-ink-200{% endif %}
+        "
+    >
+        {{ tab.label }}
+        {% if tab.badge %}
+            <c-tw.status_pill color="secondary">{{ tab.badge }}</c-tw.status_pill>
+        {% endif %}
+    </a>
 {% endfor %}

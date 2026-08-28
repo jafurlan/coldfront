@@ -301,6 +301,11 @@ class NotificationListView(generic.ObjectListView):
         elif action == "delete_all":
             GenericNotification.objects.filter(recipient=request.user).delete()
 
+        # HTMX button posts (mark_all_read / delete_all) just reload the list —
+        # both the table and the header controls' visibility depend on the result.
+        if request.htmx:
+            return HttpResponse(headers={"HX-Refresh": "true"})
+
         archive = request.GET.get("archive", "false") == "true"
         redirect_url = reverse("account:notification_list")
         if archive:

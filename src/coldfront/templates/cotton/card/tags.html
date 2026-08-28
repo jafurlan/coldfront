@@ -1,11 +1,11 @@
 {% load i18n %}
 <c-card header='{% trans "Tags" %}'>
-    <div class="card-body">
+    <div class="flex flex-wrap gap-1.5 p-6">
         {% with viewname=object|validated_viewname:"list" %}
             {% for tag in object.tags.all %}
                 <c-cf.tag :tag="tag" :viewname="viewname" only />
             {% empty %}
-                <span class="text-muted">{% trans "No tags assigned" %}</span>
+                <span class="text-sm text-ink-500 dark:text-ink-400">{% trans "No tags assigned" %}</span>
             {% endfor %}
         {% endwith %}
     </div>

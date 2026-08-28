@@ -1,0 +1,108 @@
+<c-vars name="" placeholder="Select…" />
+
+{% comment %}
+    Multi-select listbox (local, Bootstrap-replacement namespace).
+
+    A chip-style trigger + dropdown of options with checkmarks, backed by Alpine.
+    Options are supplied as hidden `[data-ms-option]` carrier elements in the slot
+    (data-value / data-label / data-selected); the component reads them on init and
+    renders the interactive UI from that list, mirroring the kit's listbox pattern.
+    Each selected value is submitted via a hidden <input name="{name}">.
+{% endcomment %}
+<div
+    x-data="{
+        open: false,
+        options: [],
+        selected: [],
+        init() {
+            this.$nextTick(() => {
+                const els = this.$root.querySelectorAll('[data-ms-option]');
+                this.options = Array.from(els).map(el => ({ value: el.dataset.value, label: el.dataset.label }));
+                this.selected = Array.from(els)
+                    .filter(el => el.dataset.selected === 'true')
+                    .map(el => el.dataset.value);
+            });
+        },
+        isSelected(v) { return this.selected.includes(v); },
+        toggle(v) {
+            if (this.isSelected(v)) {
+                this.selected = this.selected.filter(x => x !== v);
+            } else {
+                this.selected.push(v);
+            }
+        },
+        get selectedOptions() { return this.options.filter(o => this.selected.includes(o.value)); }
+    }"
+    @click.outside="open = false"
+    @keydown.escape="open = false"
+    class="relative w-full"
+>
+    {# Hidden inputs submitted with the form — one per selected value #}
+    <template x-for="val in selected" :key="val">
+        <input type="hidden" name="{{ name }}" :value="val" />
+    </template>
+
+    {# Trigger — chips of the selected options, or the placeholder #}
+    <button
+        type="button"
+        @click="open = !open"
+        class="flex min-h-10 w-full flex-wrap items-center gap-1.5 rounded-control border border-ink-300 bg-[var(--color-input-bg)] px-2 py-1.5 text-left focus-ring dark:border-ink-700"
+        :class="{ 'ring-[length:var(--focus-ring-width)] ring-[var(--focus-ring-color)]': open }"
+    >
+        <template x-if="selectedOptions.length === 0">
+            <span class="px-1 text-sm text-ink-500 dark:text-ink-400">{{ placeholder }}</span>
+        </template>
+        <template x-for="opt in selectedOptions" :key="opt.value">
+            <span class="inline-flex items-center gap-1 rounded-control bg-accent/10 px-2 py-0.5 text-xs font-medium text-accent">
+                <span x-text="opt.label"></span>
+                <span
+                    role="button"
+                    tabindex="0"
+                    @click.stop="toggle(opt.value)"
+                    @keydown.enter.stop.prevent="toggle(opt.value)"
+                    class="cursor-pointer text-sm leading-none opacity-70 hover:opacity-100"
+                    aria-label="Remove"
+                >&times;</span>
+            </span>
+        </template>
+        <svg
+            class="ml-auto h-4 w-4 flex-shrink-0 text-ink-400 transition-transform"
+            :class="{ 'rotate-180': open }"
+            fill="none" viewBox="0 0 24 24" stroke="currentColor"
+        >
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+        </svg>
+    </button>
+
+    {# Dropdown — options with a checkmark on the selected ones #}
+    <div
+        x-show="open"
+        x-cloak
+        x-transition
+        class="absolute z-50 mt-1 max-h-56 w-full overflow-auto rounded-control border border-[color:var(--color-box-border)] bg-[var(--color-surface)] py-1 shadow-lg"
+    >
+        <template x-if="options.length === 0">
+            <div class="px-3 py-2 text-sm text-ink-500 dark:text-ink-400">No options</div>
+        </template>
+        <template x-for="opt in options" :key="opt.value">
+            <button
+                type="button"
+                @click.stop="toggle(opt.value)"
+                class="flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm transition-colors hover:bg-ink-100 dark:hover:bg-ink-800"
+                :class="isSelected(opt.value) ? 'text-accent' : 'text-ink-900 dark:text-ink-100'"
+            >
+                <span x-text="opt.label"></span>
+                <svg
+                    x-show="isSelected(opt.value)"
+                    class="h-4 w-4 flex-shrink-0 text-accent"
+                    fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                >
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+            </button>
+        </template>
+    </div>
+
+    {# Option data carriers (hidden), read by init() #}
+    <div class="hidden">{{ slot }}</div>
+</div>

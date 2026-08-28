@@ -133,6 +133,16 @@ class User(AbstractBaseUser, PermissionsMixin):
         """Return the short name for the user."""
         return self.first_name
 
+    def get_initials(self):
+        """
+        Return the initials of the user's first and last name. Falls back to the
+        first letter of the username if neither name is set.
+        """
+        initials = (self.first_name[:1] + self.last_name[:1]).upper()
+        if not initials:
+            initials = self.username[:1].upper()
+        return initials
+
     def email_user(self, subject, message, from_email=None, **kwargs):
         """Send an email to this user."""
         send_mail(subject, message, from_email, [self.email], **kwargs)

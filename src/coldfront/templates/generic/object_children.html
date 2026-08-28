@@ -34,7 +34,7 @@ Context:
     <form method="post">
         {% csrf_token %}
         <c-card.table.htmx :table="table" only />
-        <div class="d-print-none mt-2">
+        <div class="flex flex-wrap items-center gap-2 mt-2 print:hidden">
             {% block bulk_controls %}
                 {% if table.rows %}
                     {% action_buttons actions model multi=True return_url=request.path %}

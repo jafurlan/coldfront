@@ -53,6 +53,7 @@ dependencies = [
     "habanero>=2.9.2",
     "django-money>=3.6.1",
     "fpdf2>=2.8.8",
+    "django-cotton-ui>=0.3.2",
 ]
 
 [project.urls]

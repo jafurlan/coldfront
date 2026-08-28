@@ -3,7 +3,7 @@
 
 {% block content %}
     <c-card.table :table="table" only />
-    <div class="text-muted">
+    <div class="text-ink-500 dark:text-ink-400">
         {% trans "Change log retention" %}: {% if settings.CHANGELOG_RETENTION %}{{ settings.CHANGELOG_RETENTION }}
             {% trans "days" %}{% else %}{% trans "Indefinite" %}{% endif %}
     </div>

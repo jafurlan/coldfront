@@ -1,0 +1,17 @@
+{% comment %}
+Global override: date (and, via datetime.html, datetime) inputs render as the
+Cotton UI kit datepicker. The kit calendar submits a hidden input named after the
+field, formatted `yyyy-MM-dd`. A DateTimeField accepts that date-only value (parsed
+to midnight); this picker does not capture time-of-day.
+
+`widget.value` is the widget-formatted string (e.g. "2026-08-27" or
+"2026-08-27 14:30:00"); slice off any time component before seeding the picker.
+Two branches (rather than a conditional attribute) so the empty case seeds no value
+at all — cotton parses component attributes literally, so `{% templatetag openblock %} if {% templatetag closeblock %}` cannot live
+inside the tag.
+{% endcomment %}
+{% if widget.value %}
+    <c-ui.datepicker name="{{ widget.name }}" value="{{ widget.value|slice:':10' }}" id="{{ widget.attrs.id }}" />
+{% else %}
+    <c-ui.datepicker name="{{ widget.name }}" id="{{ widget.attrs.id }}" />
+{% endif %}

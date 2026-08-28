@@ -11,13 +11,13 @@
                     <c-card.fields.item label="{{ provider.display_name }}">
                         {% if provider.linked %}
                             {{ provider.account.account_id }}
-                            <a class="btn btn-danger btn-sm ms-2" href="{% url provider.unlink_url %}">
+                            <c-ui.button class="ms-2" variant="danger" size="sm" href="{% url provider.unlink_url %}">
                                 {% trans "Unlink" %}
-                            </a>
+                            </c-ui.button>
                         {% else %}
-                            <a class="btn btn-primary btn-sm" href="{% url provider.link_url %}">
+                            <c-ui.button variant="primary" size="sm" href="{% url provider.link_url %}">
                                 {% trans "Link" %} {{ provider.display_name }}
-                            </a>
+                            </c-ui.button>
                         {% endif %}
                     </c-card.fields.item>
                 {% empty %}

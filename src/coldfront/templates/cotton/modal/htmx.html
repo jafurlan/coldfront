@@ -1,7 +1,43 @@
-<div class="modal modal-lg fade" id="htmx-modal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog{% if size %} modal-{{ size }}{% endif %}">
-        <div class="modal-content" id="htmx-modal-content">
-            {# Dynamic content goes here #}
+<c-vars size="lg" />
+
+{% comment %}
+htmx modal (Alpine). Action buttons `hx-get` their form into #htmx-modal-content;
+this opens automatically on the resulting htmx swap. Closes on Escape, backdrop
+click, or the close button. (Replaces the former Bootstrap modal; the buttons'
+`data-bs-toggle`/`data-bs-target` attributes are now inert no-ops.)
+
+`x-data` sits on a contents-only wrapper and `x-show`/`x-cloak` on the backdrop
+child — putting x-show on the x-data root does not reliably hide the element.
+{% endcomment %}
+<div
+    x-data="{ open: false }"
+    style="display: contents"
+    @keydown.escape.window="open = false"
+    @close-modal.window="open = false"
+    @htmx:after-swap.window="if ($event.target && $event.target.id === 'htmx-modal-content' && $event.target.children.length) open = true"
+>
+    <div
+        id="htmx-modal"
+        x-show="open"
+        x-cloak
+        class="fixed inset-0 z-50 overflow-y-auto bg-black/50"
+    >
+        <div class="flex min-h-full items-start justify-center p-4" @click.self="open = false">
+            <div
+                x-show="open"
+                x-transition
+                class="relative mt-16 w-full {% if size == 'xl' %}max-w-4xl{% elif size == 'sm' %}max-w-md{% else %}max-w-2xl{% endif %} rounded-box border border-[color:var(--color-box-border)] bg-[var(--color-surface)] shadow-xl"
+            >
+                <button
+                    type="button"
+                    @click="open = false"
+                    class="absolute right-3 top-3 z-10 inline-flex size-8 items-center justify-center rounded-control text-ink-500 hover:bg-ink-100 hover:text-ink-900 dark:hover:bg-ink-800"
+                    aria-label="Close"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div id="htmx-modal-content" class="p-6"><!-- htmx swaps the form here --></div>
+            </div>
         </div>
     </div>
 </div>

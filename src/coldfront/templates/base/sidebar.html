@@ -1,25 +1,25 @@
+{% load i18n %}
+{% load static %}
 {% load navigation %}
 
-<!-- Sidebar -->
-<aside class="sidebar d-flex flex-column bg-body-tertiary">
-    <!-- Sidebar Header -->
-    <div class="d-flex justify-content-center align-items-center p-1 mb-2">
-        {% include 'base/brand.html' %}
-    </div>
+{# Cotton UI (Tailwind) sidebar — parallel to base/sidebar.html. #}
+<aside class="flex h-full w-64 flex-col border-r border-[color:var(--color-box-border)] bg-[var(--color-surface)]">
+    {# Brand #}
+    <a href="{% url 'home' %}" class="flex items-center gap-2 px-4 py-4">
+        <i class="fa-solid fa-snowflake fa-xl fa-fw" style="color: #f39c12"></i>
+        <span class="text-xl font-bold text-ink-900 dark:text-ink-100">ColdFront</span>
+    </a>
 
-    <!-- Sidebar Content -->
-    <div class="flex-grow-1 overflow-auto">
+    {# Navigation #}
+    <div class="flex-1 overflow-y-auto px-3 pb-4">
         {% nav %}
     </div>
 
-    <!-- Sidebar Footer -->
-    <div class="text-center py-2 px-1">
-        <p class="mb-1 small text-muted">ColdFront v{{ settings.VERSION }}</p>
-        <a
-            href="https://github.com/coldfront/coldfront"
-            class="btn btn-outline-primary btn-sm d-inline-flex align-items-center px-2 py-1"
-        >
-            <i class="fab fa-solid fa-github me-1"></i>GitHub
-        </a>
+    {# Footer #}
+    <div class="border-t border-[color:var(--color-box-border)] px-4 py-3 flex justify-center items-center gap-3">
+      <c-ui.badge size="2xl" color="emerald" href="https://github.com/coldfront/coldfront">
+        <i class="fab fa-github"></i>
+        ColdFront v{{ settings.VERSION }}
+      </c-ui.badge>
     </div>
 </aside>

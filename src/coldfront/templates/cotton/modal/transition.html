@@ -1,25 +1,21 @@
 {% load i18n %}
 {% load buttons %}
 
-<div class="modal-header">
-    <h2 class="modal-title">
+<div class="mb-4 flex items-center justify-between">
+    <h2 class="text-lg font-semibold text-ink-900 dark:text-ink-100">
         {{ action.label }} {{ object }}
     </h2>
-    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 </div>
-<div class="modal-body row">
-    <form action="{{ request.path }}" method="post" enctype="multipart/form-data" class="mt-5">
-        <c-form :form="form" />
-        <div class="text-end">
-            <button
-                type="button"
-                class="btn btn-outline-secondary btn-float"
-                data-bs-dismiss="modal"
-                aria-label="Cancel"
-            >
-                {% trans "Cancel" %}
-            </button>
-            {% action_buttons action object type="submit" %}
-        </div>
-    </form>
-</div>
+<form action="{{ request.path }}" method="post" enctype="multipart/form-data">
+    <c-form :form="form" />
+    <div class="mt-4 flex justify-end gap-2">
+        <c-ui.button
+            variant="default"
+            x-on:click="$dispatch('close-modal')"
+            aria-label="Cancel"
+        >
+            {% trans "Cancel" %}
+        </c-ui.button>
+        {% action_buttons action object type="submit" %}
+    </div>
+</form>

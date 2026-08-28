@@ -1,44 +1,80 @@
 {% load i18n %}
-{% load navigation %}
 
-<nav id="sidebar" class="nav flex-column sidebar collapse show">
-    {% for menu, groups in nav_items %}
-        <button
-            class="btn btn-toggle d-flex align-items-center w-100"
-            data-bs-toggle="collapse"
-            data-bs-target="#{{ menu.label }}-collapse"
-            aria-expanded="false"
-            aria-controls="{{ menu.label }}-collapse"
+{% comment %}
+Cotton UI (Tailwind) sidebar navigation — parallel to navigation/menu.html.
+
+Hand-rolled rather than built on <c-ui.navlist>: the app's menu rows carry trailing
+action buttons, but the kit navlist makes each item a single <a> and styles every
+descendant <a> as a full-width row — so button links can neither nest inside the item
+anchor (invalid HTML) nor sit inline. Here the item link and its buttons are siblings
+in a flex row, styled directly with the kit's ink/accent tokens.
+{% endcomment %}
+<nav data-sidebar-nav class="flex flex-col gap-1">
+    {% for menu, groups, active in nav_items %}
+        {% comment %}
+            Accordion: only the section containing the current page (server-set
+            `active`) is open on load, and opening one section closes the others.
+            State is not persisted — navigating to another group closes the one you
+            came from, since each page load re-derives `active`.
+        {% endcomment %}
+        <div
+            x-data="{
+                name: 'coldfront:nav:{{ menu.name|escapejs }}',
+                open: {{ active|yesno:'true,false' }},
+                toggle() {
+                    this.open = !this.open;
+                    if (this.open) window.dispatchEvent(new CustomEvent('nav-section-open', { detail: this.name }));
+                },
+            }"
+            @nav-section-open.window="if ($event.detail !== name) open = false"
+            class="space-y-1"
         >
-            <i class="{{ menu.icon_class }} fa-fw me-2"></i> {{ menu.label }}
-            <i class="fa-solid fa-chevron-down fa-xs ms-auto toggle-icon"></i>
-        </button>
-        <div class="collapse" id="{{ menu.label }}-collapse">
-            {% for group, items in groups %}
-                <ul class="nav flex-column">
-                    <li class="nav-item d-flex nav-link text-secondary text-uppercase fw-bold pt-1 justify-content-between py-0">
-                        {{ group.label }}
-                    </li>
-                    {% for item, buttons in items %}
-                        <li class="nav-item d-flex justify-content-between py-0">
-                            <a href="{{ item.url }}" class="nav-link">{{ item.link_text }}</a>
-                            {% if buttons %}
-                                <div class="btn-group btn-group-sm">
-                                    {% for button in buttons %}
-                                        <a
-                                            href="{{ button.url }}"
-                                            class='btn btn-sm btn-outline-{{ button.color|default:"secondary" }} px-1 py-2'
-                                            title="{{ button.title }}"
-                                        >
-                                            <i class="{{ button.icon_class }}"></i>
-                                        </a>
-                                    {% endfor %}
-                                </div>
-                            {% endif %}
-                        </li>
-                    {% endfor %}
-                </ul>
-            {% endfor %}
+            {# Collapsible menu section #}
+            <button
+                type="button"
+                @click="toggle()"
+                :aria-expanded="open"
+                class="flex w-full items-center gap-2 px-3 py-2 font-semibold text-ink-600 transition-colors hover:text-ink-900 dark:text-ink-300 dark:hover:text-ink-100"
+            >
+                <i class="{{ menu.icon_class }} fa-fw"></i>
+                <span>{{ menu.label }}</span>
+                <i
+                    class="fa-solid fa-chevron-down fa-xs ml-auto transition-transform"
+                    :class="open && 'rotate-180'"
+                ></i>
+            </button>
+
+            <div x-show="open" x-collapse x-cloak>
+                {% for group, items in groups %}
+                    <div class="pt-1">
+                        <div class="px-3 pb-1 text-xs font-semibold uppercase tracking-wide text-ink-400 dark:text-ink-500">
+                            {{ group.label }}
+                        </div>
+                        {% for item, buttons, item_active in items %}
+                            <div class="group flex items-center border-l-2 transition-colors hover:border-accent {% if item_active %}border-accent bg-accent/10{% else %}border-ink-200 dark:border-ink-800{% endif %}">
+                                <a
+                                    href="{{ item.url }}"
+                                    {% if item_active %}aria-current="page"{% endif %}
+                                    class="min-w-0 flex-1 truncate py-1 pl-4 pr-2 text-sm transition-colors {% if item_active %}font-medium text-accent{% else %}text-ink-600 hover:text-ink-900 dark:text-ink-400 dark:hover:text-ink-100{% endif %}"
+                                >{{ item.link_text }}</a>
+                                {% if buttons %}
+                                    <span class="flex flex-none items-center gap-1 pr-2">
+                                        {% for button in buttons %}
+                                            <a
+                                                href="{{ button.url }}"
+                                                title="{{ button.title }}"
+                                                class="group-hover:opacity-100 opacity-0 inline-flex size-6 flex-none items-center justify-center rounded-control text-ink-500 transition-colors hover:bg-ink-100 hover:text-ink-900 dark:text-ink-400 dark:hover:bg-ink-800 dark:hover:text-ink-100"
+                                            >
+                                                <i class="{{ button.icon_class }} text-xs"></i>
+                                            </a>
+                                        {% endfor %}
+                                    </span>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+            </div>
         </div>
     {% endfor %}
 </nav>

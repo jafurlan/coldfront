@@ -1,8 +1,9 @@
 {% cotton:vars type="warning" %}
 
-<div class="alert alert-{{ type }}" role="alert">
-    <span class="text-{{ type }} fs-1">
-        <i class="fa-solid fa-triangle-exclamation"></i>
-    </span>
+{% comment %}
+Local alert shell. Delegates to the kit's c-ui.alert, mapping the legacy Bootstrap
+contextual `type` (warning / success / info / danger) to a kit variant.
+{% endcomment %}
+<c-ui.alert variant="{% if type == 'danger' %}error{% elif type == 'success' %}success{% elif type == 'info' %}info{% else %}warning{% endif %}">
     {{ slot }}
-</div>
+</c-ui.alert>

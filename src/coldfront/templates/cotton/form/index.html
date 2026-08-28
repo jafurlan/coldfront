@@ -4,24 +4,20 @@
 {% cotton:vars show_custom_fields=True %}
 
 {% if form_message %}
-    <div class="row">
-        <div class="col-6 offset-3 mb-3 h4">
-            <c-alert type="info">{{ form_message }}</c-alert>
-        </div>
+    <div class="mb-4 rounded-box border border-[color:var(--color-box-border)] bg-[var(--color-surface)] px-4 py-3 text-sm text-ink-700 dark:text-ink-300">
+        {{ form_message }}
     </div>
 {% endif %}
 
 {% crispy form %}
 
 {% if show_custom_fields and form.custom_fields %}
-    <fieldset>
-        <legend class="col-9 offset-3">{% trans "Custom Fields" %}</legend>
+    <fieldset class="mt-4">
+        <legend>{% trans "Custom Fields" %}</legend>
 
         {% for group, fields in form.custom_field_groups.items %}
             {% if group %}
-                <div class="row">
-                    <h3 class="col-9 offset-3 mb-3 h4">{{ group }}</h3>
-                </div>
+                <h3 class="mb-2 mt-4 font-semibold text-ink-800 dark:text-ink-200">{{ group }}</h3>
             {% endif %}
             {% for name in fields %}
                 {{ form|getfield:name|as_crispy_field }}

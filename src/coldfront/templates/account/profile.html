@@ -46,7 +46,7 @@
                     </c-card.list.item>
                 {% empty %}
                     <c-card.list.item>
-                        <span class="text-muted">{% trans "None" %}</span>
+                        <span class="text-ink-500 dark:text-ink-400">{% trans "None" %}</span>
                     </c-card.list.item>
                 {% endfor %}
             </c-card.list>
@@ -57,13 +57,15 @@
                 <c-card.table :table="changelog_table" show_paginator=False only>
                     <c-slot name="header">
                         {% trans "Recent Activity" %}
-                        <div class="card-actions">
-                            <a
+                        <div class="ml-auto">
+                            <c-ui.button
                                 href="{% url 'core:objectchange_list' %}?user_id={{ user.pk }}"
-                                class="btn btn-ghost-primary btn-sm"
+                                variant="primary"
+                                size="sm"
+                                outlined
                             >
                                 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> {% trans "View All" %}
-                            </a>
+                            </c-ui.button>
                         </div>
                     </c-slot>
                 </c-card.table>

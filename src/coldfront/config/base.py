@@ -83,6 +83,7 @@ INSTALLED_APPS += [
     "django_tables2",
     "django_jsonform",
     "django_cotton.apps.SimpleAppConfig",
+    "django_cotton_ui",
     "rest_framework",
     "drf_spectacular",
     "drf_spectacular_sidecar",

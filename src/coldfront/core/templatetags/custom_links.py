@@ -14,22 +14,29 @@ register = template.Library()
 
 LINK_BUTTON = '<a href="{}"{} class="btn btn-sm btn-{}">{}</a>\n'
 
+# Alpine dropdown (the kit chrome has no Bootstrap JS, so `data-bs-toggle` is inert).
 GROUP_BUTTON = """
-<div class="dropdown">
+<div class="relative inline-flex" x-data="{{ open: false }}" @click.outside="open = false">
     <button
-        class="btn btn-sm btn-{} dropdown-toggle"
+        class="btn btn-sm btn-{} inline-flex items-center gap-1"
         type="button"
-        data-bs-toggle="dropdown"
-        aria-expanded="false">
-        {}
+        @click="open = !open">
+        {} <i class="fa-solid fa-chevron-down text-[10px]"></i>
     </button>
-    <ul class="dropdown-menu dropdown-menu-end">
+    <div
+        x-show="open"
+        x-cloak
+        x-transition
+        class="absolute right-0 top-full z-20 mt-1 min-w-40 overflow-hidden rounded-control border border-[color:var(--color-box-border)] bg-[var(--color-surface)] py-1 text-left shadow-lg">
         {}
-    </ul>
+    </div>
 </div>
 """
 
-GROUP_LINK = '<li><a class="dropdown-item" href="{}"{}>{}</a></li>\n'
+GROUP_LINK = (
+    '<a class="block px-4 py-1.5 text-sm text-ink-700 hover:bg-ink-100 '
+    'dark:text-ink-200 dark:hover:bg-ink-800" href="{}"{}>{}</a>\n'
+)
 
 
 @register.simple_tag(takes_context=True)
@@ -89,8 +96,8 @@ def custom_links(context, obj):
                     )
             except Exception as e:
                 links_rendered.append(
-                    f'<li><a class="dropdown-item" disabled="disabled" title="{e}">'
-                    f'<span class="text-muted"><i class="fa-solid fa-triangle-exclamation"></i> {cl.name}</span></a></li>'
+                    f'<span class="block px-4 py-1.5 text-sm text-ink-400 dark:text-ink-500" title="{e}">'
+                    f'<i class="fa-solid fa-triangle-exclamation"></i> {cl.name}</span>'
                 )
 
         if links_rendered:

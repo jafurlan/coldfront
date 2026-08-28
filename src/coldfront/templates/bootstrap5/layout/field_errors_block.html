@@ -1,0 +1,7 @@
+{% if form_show_errors and field.errors %}
+    <div id="{{ field.errors.field_id }}_error" class="text-sm text-red-600 dark:text-red-400 mt-1.5">
+    {% for error in field.errors %}
+        <p id="error_{{ forloop.counter }}_{{ field.auto_id }}" class="mb-0">{{ error }}</p>
+    {% endfor %}
+    </div>
+{% endif %}

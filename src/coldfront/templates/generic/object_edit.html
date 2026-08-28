@@ -1,6 +1,9 @@
 {% extends 'generic/base.html' %}
 {% load i18n %}
 
+{% comment %}Add/edit forms span the full content width — the inline (label + control) layout benefits from the extra room.{% endcomment %}
+{% block content_width %}max-w-none{% endblock %}
+
 {% comment %}
 Blocks:
   - title:      Page title
@@ -28,70 +31,53 @@ Context:
 {% endblock title %}
 
 {% block controls %}
-    <div class="btn-list">
+    <div class="flex flex-wrap items-center gap-2">
         {# Link to model documentation #}
         {% if settings.DOCS_ROOT and object.docs_url %}
-            <a
+            <c-ui.button
                 href="{{ object.docs_url }}"
                 target="_blank"
-                class="btn btn-outline-secondary"
+                variant="default"
                 title='{% trans "View model documentation" %}'
             >
                 <i class="fa-solid fa-life-ring"></i> {% trans "Help" %}
-            </a>
+            </c-ui.button>
         {% endif %}
     </div>
 {% endblock controls %}
 
 {% block tabs %}
-    <ul class="nav nav-tabs">
-        <li class="nav-item" role="presentation">
-            <button
-                class="nav-link active"
-                id="edit-form-tab"
-                data-bs-toggle="tab"
-                data-bs-target="#edit-form"
-                type="button"
-                role="tab"
-                aria-controls="edit-form"
-                aria-selected="true"
-            >
-                {% if object.pk %}{% trans "Edit" %}{% else %}{% trans "Create" %}{% endif %}
-            </button>
-        </li>
-    </ul>
+    <nav class="flex border-b border-[color:var(--color-box-border)]">
+        <span class="-mb-px border-b-2 border-accent px-3 py-2 text-sm font-medium text-accent">
+            {% if object.pk %}{% trans "Edit" %}{% else %}{% trans "Create" %}{% endif %}
+        </span>
+    </nav>
 {% endblock tabs %}
 
 {% block content %}
-    <div class="tab-pane show active" id="edit-form" role="tabpanel" aria-labelledby="object-list-tab">
-        <form action="" method="post" enctype="multipart/form-data" class="object-edit mt-5">
+    <form action="" method="post" enctype="multipart/form-data" class="object-edit">
+        <c-card padding="lg">
             <div id="form_fields" hx-disinherit="hx-select hx-swap">
                 {% block form %}
                     <c-form :form="form" />
                 {% endblock form %}
             </div>
+        </c-card>
 
-            <div class="col-lg-9 text-end">
-                {% block buttons %}
-                    <a href="{{ return_url }}" class="btn btn-outline-secondary btn-float">{% trans "Cancel" %}</a>
-                    {% if object.pk %}
-                        <button type="submit" name="_update" class="btn btn-primary">
-                            {% trans "Save" %}
-                        </button>
-                    {% else %}
-                        <div class="btn-group" role="group" aria-label='{% trans "Actions" %}'>
-                            <button type="submit" name="_create" class="btn btn-primary">
-                                {% trans "Create" %}
-                            </button>
-                            <button type="submit" name="_addanother" class="btn btn-outline-primary btn-float">
-                                {% trans "Create & Add Another" %}
-                            </button>
-                        </div>
-                    {% endif %}
-                {% endblock buttons %}
-            </div>
-        </form>
-    </div>
+        <div class="mt-4 flex justify-end gap-2">
+            {% block buttons %}
+                <c-ui.button href="{{ return_url }}" variant="default">{% trans "Cancel" %}</c-ui.button>
+                {% if object.pk %}
+                    <c-ui.button type="submit" name="_update" variant="primary">{% trans "Save" %}</c-ui.button>
+                {% else %}
+                    <c-ui.button type="submit" name="_addanother" variant="primary" outlined>
+                        {% trans "Create & Add Another" %}
+                    </c-ui.button>
+                    <c-ui.button type="submit" name="_create" variant="primary">{% trans "Create" %}</c-ui.button>
+                {% endif %}
+            {% endblock buttons %}
+        </div>
+    </form>
 {% endblock content %}
 
 {% block modals %}

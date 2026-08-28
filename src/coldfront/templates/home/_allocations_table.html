@@ -1,0 +1,35 @@
+{% load i18n %}
+{% load humanize %}
+
+{% comment %}
+Allocations table for the home dashboard (Cotton UI / Tailwind pilot).
+Context: rows (iterable of Allocation), show_project (bool).
+{% endcomment %}
+{% if rows %}
+    <c-ui.table>
+        <thead>
+            <tr>
+                <th>{% trans "Allocation" %}</th>
+                <th>{% trans "Resource" %}</th>
+                {% if show_project %}<th>{% trans "Project" %}</th>{% endif %}
+                <th>{% trans "Status" %}</th>
+                <th>{% trans "End Date" %}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for a in rows|slice:":5" %}
+                <tr>
+                    <td><a class="text-accent hover:underline" href="{{ a.get_absolute_url }}">{{ a.slug }}</a></td>
+                    <td>{{ a.resource_object }}</td>
+                    {% if show_project %}
+                        <td><a class="text-accent hover:underline" href="{{ a.project.get_absolute_url }}">{{ a.project.name }}</a></td>
+                    {% endif %}
+                    <td><c-tw.status_pill :color="a.get_status_color">{{ a.status|title }}</c-tw.status_pill></td>
+                    <td>{{ a.end_date|naturaltime }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </c-ui.table>
+{% else %}
+    <p class="px-6 py-4 text-ink-500 dark:text-ink-400">{% trans "None" %}</p>
+{% endif %}

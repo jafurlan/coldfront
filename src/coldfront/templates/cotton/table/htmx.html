@@ -9,14 +9,14 @@
 {% cotton:vars table %}
 
 {% if table.rows %}
-    <div class="htmx-container table-responsive" id="{{ id }}">
+    <div class="htmx-container overflow-x-auto" id="{{ id }}">
         {% render_table table 'generic/table_htmx.html' %}
         {% if show_paginator %}
             <c-table.paginator htmx=True :table="table" :paginator="table.paginator" :page="table.page" only />
         {% endif %}
     </div>
 {% else %}
-    <div class="htmx-container card-body text-muted">
+    <div class="htmx-container px-6 py-4 text-ink-500 dark:text-ink-400">
         {% if table.empty_text %}{{ table.empty_text }}{% else %}{% trans "None" %}{% endif %}
     </div>
 {% endif %}

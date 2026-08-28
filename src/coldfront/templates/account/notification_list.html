@@ -4,24 +4,40 @@
 {% block title %}{% trans "Notifications" %}{% endblock %}
 
 {% block extra_controls %}
-    {% if not archive and table.rows %}
-        <form method="post" class="d-inline">
-            {% csrf_token %}
-            <input type="hidden" name="action" value="mark_all_read">
-            <button type="submit" class="btn btn-outline-primary btn-sm">
-                <i class="fa-solid fa-check-double" aria-hidden="true"></i>
-                {% trans "Mark All as Read" %}
-            </button>
-        </form>
-    {% endif %}
-    {% if table.rows %}
-        <form method="post" class="d-inline">
-            {% csrf_token %}
-            <input type="hidden" name="action" value="delete_all">
-            <button type="submit" class="btn btn-outline-danger btn-sm">
-                <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
-                {% trans "Delete All" %}
-            </button>
-        </form>
-    {% endif %}
+    {% comment %}
+    Both actions POST to NotificationListView.post, which multiplexes on the
+    "action" value and responds with HX-Refresh so the list reloads.
+
+    Disabled state is bound with Alpine's x-bind:disabled rather than cotton's
+    :disabled — cotton (2.7.2) can't omit a falsy boolean attribute (:disabled
+    of False renders disabled="False", which HTML still disables), whereas
+    Alpine adds/removes the real attribute from the expression's truthiness.
+    A native disabled <button> also blocks HTMX, so no action can fire while
+    disabled even though the hx-* attributes are always present.
+    {% endcomment %}
+    <c-ui.button
+        variant="primary"
+        size="sm"
+        x-bind:disabled="{% if archive or not table.rows %}true{% else %}false{% endif %}"
+        hx-post="{% url 'account:notification_list' %}"
+        hx-headers='{"x-csrftoken": "{{ csrf_token }}"}'
+        hx-vals='{"action": "mark_all_read"}'
+        hx-swap="none"
+    >
+        <i class="fa-solid fa-check-double" aria-hidden="true"></i>
+        {% trans "Mark All as Read" %}
+    </c-ui.button>
+    <c-ui.button
+        variant="danger"
+        size="sm"
+        x-bind:disabled="{% if not table.rows %}true{% else %}false{% endif %}"
+        hx-post="{% url 'account:notification_list' %}"
+        hx-headers='{"x-csrftoken": "{{ csrf_token }}"}'
+        hx-vals='{"action": "delete_all"}'
+        hx-swap="none"
+        hx-confirm="{% trans 'Delete all notifications? This cannot be undone.' %}"
+    >
+        <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
+        {% trans "Delete All" %}
+    </c-ui.button>
 {% endblock %}

@@ -1,0 +1,66 @@
+{% load i18n %}
+{% comment %}
+Row-actions cell for ActionsColumn. The column's render() does the permission
+filtering and URL building and hands this template a clean context:
+
+  - primary:        the standalone action button, or None (dict: title, icon, variant, url)
+  - menu_items:     remaining actions for the dropdown (list of the same dicts)
+  - toggle_variant: c-ui.button variant for the dropdown toggle (the primary's, else "subtle")
+  - extra_html:     pre-rendered extra buttons (safe), shown before the actions
+
+The dropdown menu is `fixed`-positioned and anchored to the toggle button on open
+so it escapes the table's `overflow-x-auto` clipping — an `absolute` menu on a
+bottom row would otherwise be clipped and force the table container to scroll. The
+anchoring lives in the `toggle()` x-data method because the long expression cannot
+sit inside a <c-ui.button> opening tag (cotton parses component attributes literally).
+{% endcomment %}
+{% trans "Toggle Dropdown" as toggle_label %}
+{{ extra_html }}
+{% if primary and not menu_items %}
+    <c-ui.button
+        variant="{{ primary.variant }}"
+        size="xs"
+        href="{{ primary.url }}"
+        title="{{ primary.title }}"
+        aria-label="{{ primary.title }}"
+        class="{{ primary.btn_class }}"
+    ><i class="fa-solid fa-{{ primary.icon }}"></i></c-ui.button>
+{% elif primary or menu_items %}
+    <span
+        class="relative inline-flex{% if primary %} [&>a]:rounded-r-none [&>button]:rounded-l-none{% endif %}"
+        x-data="{ open: false, toggle(btn) { this.open = !this.open; if (this.open) { this.$nextTick(() => { const r = btn.getBoundingClientRect(); this.$refs.menu.style.top = (r.bottom + 4) + 'px'; this.$refs.menu.style.right = (window.innerWidth - r.right) + 'px'; }); } } }"
+        @click.outside="open = false"
+    >
+        {% if primary %}
+            <c-ui.button
+                variant="{{ primary.variant }}"
+                size="xs"
+                href="{{ primary.url }}"
+                title="{{ primary.title }}"
+                aria-label="{{ primary.title }}"
+                class="{{ primary.btn_class }}"
+            ><i class="fa-solid fa-{{ primary.icon }}"></i></c-ui.button>
+        {% endif %}
+        <c-ui.button
+            variant="{{ toggle_variant }}"
+            size="xs"
+            @click="toggle($el)"
+            aria-label="{{ toggle_label }}"
+            class="{{ toggle_class }}{% if primary %} !px-2 border-l border-black/10 dark:border-white/15{% endif %}"
+        ><i class="fa-solid fa-chevron-down text-[10px]"></i></c-ui.button>
+        <div
+            x-ref="menu"
+            x-show="open"
+            x-cloak
+            x-transition
+            class="fixed z-50 min-w-40 overflow-hidden rounded-control border border-[color:var(--color-box-border)] bg-[var(--color-surface)] py-1 text-left shadow-lg"
+        >
+            {% for item in menu_items %}
+                <a
+                    class="flex items-center gap-2 px-4 py-1.5 text-sm text-ink-700 hover:bg-ink-100 dark:text-ink-200 dark:hover:bg-ink-800"
+                    href="{{ item.url }}"
+                ><i class="fa-solid fa-{{ item.icon }} w-4"></i> {{ item.title }}</a>
+            {% endfor %}
+        </div>
+    </span>
+{% endif %}

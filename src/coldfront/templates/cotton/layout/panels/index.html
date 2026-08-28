@@ -1,25 +1,23 @@
 {% load plugins %}
-<c-layout.row>
-    <c-layout.col>
+<div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+    <div class="space-y-4">
         {{ left }}
         {% if object %}
             {% plugin_left_page object %}
         {% endif %}
-    </c-layout.col>
-    <c-layout.col>
+    </div>
+    <div class="space-y-4">
         {{ right }}
         {% if object %}
             {% plugin_right_page object %}
         {% endif %}
-    </c-layout.col>
-</c-layout.row>
+    </div>
+</div>
 {% if bottom %}
-    <c-layout.row>
-        <c-layout.col>
-            {{ bottom }}
-        </c-layout.col>
+    <div class="mt-4 space-y-4">
+        {{ bottom }}
         {% if object %}
             {% plugin_full_width_page object %}
         {% endif %}
-    </c-layout.row>
+    </div>
 {% endif %}

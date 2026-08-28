@@ -1,0 +1,29 @@
+{% load crispy_forms_filters %}
+{% load l10n %}
+
+<div {% if field_class %}class="{{ field_class }}"{% endif %}{% if flat_attrs %} {{ flat_attrs }}{% endif %}>
+
+    {% for group, options, index in field|optgroups %}
+    {% if group %}<strong class="block font-semibold text-ink-800 dark:text-ink-200 mt-2">{{ group }}</strong>{% endif %}
+    {% for option in options %}
+      <div class="flex items-center gap-2 py-0.5{% if inline_class %} inline-flex mr-4{% endif %}">
+        <input type="{{ option.type }}" class="size-4 border-ink-300 text-accent focus:ring-accent dark:border-ink-600{% if option.type == 'radio' %} rounded-full{% else %} rounded{% endif %}{% if field.errors %} border-red-500 dark:border-red-500{% endif %}" name="{{ field.html_name }}" value="{{ option.value|unlocalize }}" {% include "bootstrap5/layout/attrs.html" with widget=option %}>
+        <label for="{{ option.attrs.id }}" class="text-sm text-ink-800 dark:text-ink-200">
+            {{ option.label|unlocalize }}
+        </label>
+        {% if field.errors and forloop.last and not inline_class and forloop.parentloop.last %}
+            {% include 'bootstrap5/layout/field_errors_block.html' %}
+        {% endif %}
+     </div>
+    {% endfor %}
+    {% endfor %}
+
+</div>
+{% if field.errors and inline_class %}
+    <div id="{{ field.errors.field_id }}_error" class="text-sm text-red-600 dark:text-red-400 mt-1.5">
+        {% for error in field.errors %}
+            <p id="error_{{ forloop.counter }}_{{ field.auto_id }}" class="mb-0">{{ error }}</p>
+        {% endfor %}
+    </div>
+{% endif %}
+{% include 'bootstrap5/layout/help_text.html' %}

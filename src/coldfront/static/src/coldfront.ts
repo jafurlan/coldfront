@@ -2,48 +2,57 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import './scss/coldfront.scss';
-import 'bootstrap';
-import 'htmx.org';
-import { initDateSelector } from './dateSelector';
-import { initForm } from './form';
-import { initSelects } from './select';
-import { initQuickSearch } from './search';
-import { initHtmx } from './htmx';
-import { initTableConfig } from './tableConfig';
-import { initButtons } from './buttons';
-import { initBootstrap } from './bs';
-import { initNavLinks } from './sidenav';
-import { initMessages } from './messages';
-import { initTheme } from './theme';
-import { initClipboard } from './clipboard';
-import { initObjectSelector } from './objectSelector';
-import { initQuickAdd } from './quickAdd';
-import { initSavedFilterSelect } from './savedFilters';
+// Application bundle: Tailwind v4 + Cotton UI kit + Alpine + htmx. This is the
+// single frontend entry loaded by base/base.html. (The former Bootstrap bundle
+// modules under src/ remain for reference while pages are migrated page-by-page.)
 
-function initDocument(): void {
-  for (const init of [
-    initBootstrap,
-    initTheme,
-    initMessages,
-    initDateSelector,
-    initForm,
-    initSelects,
-    initQuickSearch,
-    initHtmx,
-    initNavLinks,
-    initButtons,
-    initTableConfig,
-    initClipboard,
-    initObjectSelector,
-    initQuickAdd,
-    initSavedFilterSelect,
-  ]) {
-    init();
-  }
+import './tailwind.css';
+// Font Awesome — menu/chrome icons are `fa-*` classes (incl. the backend-defined
+// menu.icon_class / button.icon_class values).
+import '@fortawesome/fontawesome-free/css/all.min.css';
+import 'htmx.org';
+import Alpine from 'alpinejs';
+import collapse from '@alpinejs/collapse';
+import focus from '@alpinejs/focus';
+// The Cotton UI kit runtime registers its Alpine components on `alpine:init`
+// using the global `Alpine`; its listener runs at Alpine.start(), so exposing
+// the global before start() (below) is sufficient.
+import './vendor/cotton-ui.esm.js';
+// Native (Alpine) driver for the API-backed `.api-select` widgets, replacing the
+// legacy TomSelect bundle. Rendered by cotton/cf/apiselect.html.
+import { registerApiSelect } from './select/apiSelect';
+// Row selection (select-all + shift-range) for bulk-action tables.
+import { initRowSelect } from './table/rowSelect';
+// Table-configuration modal: add/remove/reorder columns + save to the user API.
+import { initTableConfig } from './table/tableConfig';
+// Markdown widget Preview button: send the textarea content to core:render_markdown.
+import { initMarkdownPreviews } from './widgets/markdownPreview';
+
+window.Alpine = Alpine;
+Alpine.plugin(collapse);
+Alpine.plugin(focus);
+registerApiSelect(Alpine);
+
+/** Apply the persisted theme as a `.dark` class — the kit keys dark mode off `.dark`. */
+function applyTheme(): void {
+  const stored = localStorage.getItem('theme');
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const dark = stored ? stored === 'dark' : prefersDark;
+  document.documentElement.classList.toggle('dark', dark);
 }
-if (document.readyState !== 'loading') {
-  initDocument();
-} else {
-  document.addEventListener('DOMContentLoaded', initDocument);
+
+function initThemeToggle(): void {
+  const toggle = document.getElementById('theme-toggle');
+  toggle?.addEventListener('click', () => {
+    const dark = !document.documentElement.classList.contains('dark');
+    document.documentElement.classList.toggle('dark', dark);
+    localStorage.setItem('theme', dark ? 'dark' : 'light');
+  });
 }
+
+applyTheme();
+document.addEventListener('DOMContentLoaded', initThemeToggle);
+initRowSelect();
+initTableConfig();
+initMarkdownPreviews();
+Alpine.start();

@@ -1,7 +1,17 @@
-{% extends 'django_tables2/bootstrap5.html' %}
+{% extends 'django_tables2/table.html' %}
 
+{# django-tables2 render template, styled with the Cotton UI kit's table conventions
+   (descendant selectors so cells stay structural). The header (with its sort links)
+   and rows come from the base template via block.super. #}
 {% block table-wrapper %}
-    {% block table %}
-        {{ block.super }}
-    {% endblock table %}
+    <div class="overflow-x-auto">
+        {% block table %}
+            <c-ui.table
+            >
+                {% block table.thead %}{{ block.super }}{% endblock table.thead %}
+                {% block table.tbody %}{{ block.super }}{% endblock table.tbody %}
+                {% block table.tfoot %}{{ block.super }}{% endblock table.tfoot %}
+            </c-ui.table>
+        {% endblock table %}
+    </div>
 {% endblock table-wrapper %}

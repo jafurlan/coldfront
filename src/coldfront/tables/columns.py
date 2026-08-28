@@ -15,6 +15,7 @@ from django.contrib.auth.models import AnonymousUser
 from django.contrib.humanize.templatetags.humanize import naturalday
 from django.db.models import DateField, DateTimeField
 from django.template import Context, Template
+from django.template.loader import get_template
 from django.urls import reverse
 from django.utils.dateparse import parse_date
 from django.utils.html import escape, format_html
@@ -27,6 +28,18 @@ from coldfront.core.choices import CustomFieldTypeChoices
 from coldfront.core.models import ObjectType
 from coldfront.users.permissions import get_permission_for_model
 from coldfront.views import get_action_url
+
+# Cotton UI kit-tone pill classes keyed by the app's Bootstrap-style status color
+# names (as returned by get_FOO_color()). Mirrors cotton/tw/status_pill.html so
+# table status cells match the pills used on detail pages.
+PILL_CLASSES = {
+    "primary": "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400",
+    "secondary": "bg-ink-100 text-ink-700 dark:bg-ink-800 dark:text-ink-300",
+    "success": "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400",
+    "danger": "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400",
+    "warning": "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400",
+    "info": "bg-sky-100 text-sky-700 dark:bg-sky-900/30 dark:text-sky-400",
+}
 
 __all__ = (
     "ActionsColumn",
@@ -115,9 +128,9 @@ class BooleanColumn(tables.Column):
     character.
     """
 
-    TRUE_MARK = mark_safe('<span class="text-success"><i class="fa-solid fa-square-check"></i></span>')
-    FALSE_MARK = mark_safe('<span class="text-danger"><i class="fa-solid fa-rectangle-xmark"></i></span>')
-    EMPTY_MARK = mark_safe('<span class="text-muted">&mdash;</span>')  # Placeholder
+    TRUE_MARK = mark_safe('<span class="text-green-600 dark:text-green-500"><i class="fa-solid fa-square-check"></i></span>')
+    FALSE_MARK = mark_safe('<span class="text-red-600 dark:text-red-500"><i class="fa-solid fa-square-xmark"></i></span>')
+    EMPTY_MARK = mark_safe('<span class="text-ink-400 dark:text-ink-500">&mdash;</span>')  # Placeholder
 
     def __init__(self, *args, true_mark=TRUE_MARK, false_mark=FALSE_MARK, **kwargs):
         self.true_mark = true_mark
@@ -249,7 +262,11 @@ class ActionsItem:
     title: str
     icon: str
     permission: Optional[str] = None
-    css_class: Optional[str] = "secondary"
+    # c-ui.button variant name (default / primary / subtle / danger / ghost / text).
+    variant: Optional[str] = "subtle"
+    # Optional color-override class layered on the c-ui.button (e.g. "btn-warning",
+    # "btn-success"); its !important color wins over the variant's. "" = variant color.
+    btn_class: Optional[str] = ""
 
 
 class ActionsColumn(tables.Column):
@@ -263,15 +280,17 @@ class ActionsColumn(tables.Column):
         direct button link and icon (default: True)
     """
 
-    attrs = {"td": {"class": "text-end text-nowrap noprint p-1"}}
+    attrs = {"td": {"class": "text-right whitespace-nowrap print:hidden"}}
     empty_values = ()
     actions = {
-        "edit": ActionsItem("Edit", "pencil", "change", "warning"),
+        "edit": ActionsItem("Edit", "pencil", "change", "primary", "btn-warning"),
         "delete": ActionsItem("Delete", "trash-can", "delete", "danger"),
         "changelog": ActionsItem("Changelog", "history", "change"),
     }
 
     def __init__(self, *args, actions=("edit", "delete", "changelog"), extra_buttons="", split_actions=True, **kwargs):
+        # The actions column has no underlying sortable field, so it is never orderable.
+        kwargs.setdefault("orderable", False)
         super().__init__(*args, **kwargs)
 
         self.extra_buttons = extra_buttons
@@ -299,69 +318,58 @@ class ActionsColumn(tables.Column):
         else:
             url_appendix = ""
 
-        html = ""
-
-        # Compile actions menu
-        button = None
-        dropdown_class = "secondary"
-        dropdown_links = []
+        # Resolve the permission-visible actions into render-ready items.
         user = getattr(request, "user", AnonymousUser())
-        for idx, (action, attrs) in enumerate(self.actions.items()):
+        items = []
+        for action, attrs in self.actions.items():
             permission = get_permission_for_model(model, attrs.permission)
             if attrs.permission is None or user.has_perm(permission):
-                url = get_action_url(model, action=action, kwargs={"pk": record.pk})
+                items.append(
+                    {
+                        "title": attrs.title,
+                        "icon": attrs.icon,
+                        "variant": attrs.variant,
+                        "btn_class": attrs.btn_class,
+                        "url": get_action_url(model, action=action, kwargs={"pk": record.pk}) + url_appendix,
+                    }
+                )
 
-                # Render a separate button if a) only one action exists, or b) if split_actions is True
-                if len(self.actions) == 1 or (self.split_actions and idx == 0):
-                    dropdown_class = attrs.css_class
-                    button = (
-                        f'<a class="btn btn-sm btn-{attrs.css_class}" href="{url}{url_appendix}" title="{attrs.title}" type="button" '
-                        f'aria-label="{attrs.title}">'
-                        f'<i class="fa-solid fa-{attrs.icon}"></i></a>'
-                    )
+        # The first visible action becomes a standalone button when there is only one
+        # action, or when split_actions is enabled; the remainder fall into the dropdown.
+        # Otherwise every action lives in the dropdown menu.
+        primary = None
+        menu_items = items
+        if items and (len(items) == 1 or self.split_actions):
+            primary, menu_items = items[0], items[1:]
 
-                # Add dropdown menu items
-                else:
-                    dropdown_links.append(
-                        f'<li><a class="dropdown-item" href="{url}{url_appendix}">'
-                        f'<i class="fa-solid fa-{attrs.icon}"></i> {attrs.title}</a></li>'
-                    )
-
-        # Create the actions dropdown menu
-        toggle_text = _("Toggle Dropdown")
-        if button and dropdown_links:
-            html += (
-                f'<span class="btn-group dropdown">'
-                f"  {button}"
-                f'  <a class="btn btn-sm btn-{dropdown_class} dropdown-toggle" type="button" data-bs-toggle="dropdown" '
-                f'style="padding-left: 2px">'
-                f'  <span class="visually-hidden">{toggle_text}</span></a>'
-                f'  <ul class="dropdown-menu">{"".join(dropdown_links)}</ul>'
-                f"</span>"
-            )
-        elif button:
-            html += button
-        elif dropdown_links:
-            html += (
-                f'<span class="btn-group dropdown">'
-                f'  <a class="btn btn-sm btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">'
-                f'  <span class="visually-hidden">{toggle_text}</span></a>'
-                f'  <ul class="dropdown-menu">{"".join(dropdown_links)}</ul>'
-                f"</span>"
-            )
-
-        # Render any extra buttons from template code or a callable
+        # Render any extra buttons (a Django template string or a callable) that precede
+        # the standard actions.
+        extra_html = ""
         if self.extra_buttons:
             if callable(self.extra_buttons):
                 extra_html = self.extra_buttons(record, user, request)
             else:
-                template = Template(self.extra_buttons)
                 context = getattr(table, "context", Context())
                 context.update({"record": record})
-                extra_html = template.render(context)
-            html = extra_html + html
+                extra_html = Template(self.extra_buttons).render(context)
 
-        return mark_safe(html)
+        if not (primary or menu_items or extra_html):
+            return ""
+
+        # Render without a request: the context is fully pre-built here, so binding the
+        # request would only run every context processor once per cell (a DB hit for the
+        # notification count among them) for nothing.
+        return get_template("tables/columns/actions.html").render(
+            {
+                "primary": primary,
+                "menu_items": menu_items,
+                # The toggle button borrows the primary action's variant and color
+                # override so the split button reads as one cohesive control.
+                "toggle_variant": primary["variant"] if primary else "subtle",
+                "toggle_class": primary["btn_class"] if primary else "",
+                "extra_html": mark_safe(extra_html),
+            }
+        )
 
 
 class ColorColumn(tables.Column):
@@ -385,7 +393,7 @@ class ColoredLabelColumn(tables.TemplateColumn):
     template_code = """
   {% if value %}
   <span class="badge" style="color: {{ value.color|fgcolor }}; background-color: #{{ value.color }}">
-    <a href="{{ value.get_absolute_url }}">{{ value }}</a>
+    <a class="text-current no-underline hover:underline" href="{{ value.get_absolute_url }}">{{ value }}</a>
   </span>
 {% else %}
   &mdash;
@@ -492,7 +500,12 @@ class ChoiceFieldColumn(tables.Column):
             except AttributeError:
                 bg_color = self.DEFAULT_BG_COLOR
 
-        return format_html('<span class="badge text-bg-{}">{}</span>', bg_color, value)
+        classes = PILL_CLASSES.get(bg_color, PILL_CLASSES["secondary"])
+        return format_html(
+            '<span class="inline-flex items-center rounded-full px-2 py-1 text-xs font-medium {}">{}</span>',
+            mark_safe(classes),
+            value,
+        )
 
     def value(self, value):
         return value
@@ -609,9 +622,9 @@ class CustomFieldColumn(tables.Column):
 
     def render(self, value):
         if self.customfield.type == CustomFieldTypeChoices.TYPE_BOOLEAN and value is True:
-            return mark_safe('<i class="fa-solid fa-square-check text-success"></i>')
+            return mark_safe('<i class="fa-solid fa-square-check text-green-600 dark:text-green-400"></i>')
         if self.customfield.type == CustomFieldTypeChoices.TYPE_BOOLEAN and value is False:
-            return mark_safe('<i class="fa-solid fa-rectangle-xmark text-danger"></i>')
+            return mark_safe('<i class="fa-solid fa-square-xmark text-red-600 dark:text-red-400"></i>')
         if self.customfield.type == CustomFieldTypeChoices.TYPE_SELECT:
             return self.customfield.get_choice_label(value)
         if self.customfield.type == CustomFieldTypeChoices.TYPE_MULTISELECT:

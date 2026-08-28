@@ -1,0 +1,127 @@
+<c-vars config field_id="" />
+
+{% comment %}
+    API-backed select (local, Bootstrap-replacement namespace).
+
+    Replaces the legacy TomSelect `.api-select` widget: a single- or multi-select
+    whose options are fetched on demand from ColdFront's REST API. The `config`
+    var is the JSON produced by APISelectWidget.get_context (url, name, multiple,
+    static/dynamic params, null option, and the currently-selected initial value).
+    The interactive behavior lives in the `apiSelect` Alpine component
+    (src/select/apiSelect.ts).
+{% endcomment %}
+<div
+    x-data="apiSelect({{ config }})"
+    @click.outside="open = false"
+    @keydown.escape.stop="open = false"
+    class="api-select relative w-full"
+    {% if field_id %}id="{{ field_id }}"{% endif %}
+>
+    {# Hidden inputs submitted with the form — one per selected value #}
+    <template x-for="opt in selected" :key="opt.value">
+        <input type="hidden" :name="name" :value="opt.value" />
+    </template>
+
+    {# Trigger #}
+    <button
+        type="button"
+        @click="toggleOpen()"
+        class="flex min-h-10 w-full flex-wrap items-center gap-1.5 rounded-control border border-[color:var(--color-box-border)] bg-[var(--color-input-bg)] px-2 py-1.5 text-left text-sm focus-ring"
+        :class="{ 'ring-[length:var(--focus-ring-width)] ring-[var(--focus-ring-color)]': open }"
+        :aria-expanded="open"
+    >
+        {# Placeholder #}
+        <template x-if="selected.length === 0">
+            <span class="px-1 text-ink-500 dark:text-ink-400" x-text="placeholder || 'Select…'"></span>
+        </template>
+
+        {# Multi-select: chips #}
+        <template x-if="multiple">
+            <template x-for="opt in selected" :key="opt.value">
+                <span class="inline-flex items-center gap-1 rounded-control bg-accent/10 px-2 py-0.5 text-xs font-medium text-accent">
+                    <span x-text="opt.label"></span>
+                    <span
+                        role="button"
+                        tabindex="0"
+                        @click.stop="remove(opt.value)"
+                        @keydown.enter.stop.prevent="remove(opt.value)"
+                        class="cursor-pointer text-sm leading-none opacity-70 hover:opacity-100"
+                        aria-label="Remove"
+                    >&times;</span>
+                </span>
+            </template>
+        </template>
+
+        {# Single-select: plain label #}
+        <template x-if="!multiple && selected.length">
+            <span class="px-1 text-ink-900 dark:text-ink-100" x-text="displayLabel"></span>
+        </template>
+
+        <svg
+            class="ml-auto h-4 w-4 flex-shrink-0 text-ink-400 transition-transform"
+            :class="{ 'rotate-180': open }"
+            fill="none" viewBox="0 0 24 24" stroke="currentColor"
+        >
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+        </svg>
+    </button>
+
+    {# Dropdown #}
+    <div
+        x-show="open"
+        x-cloak
+        x-transition
+        class="absolute z-50 mt-1 w-full overflow-hidden rounded-control border border-[color:var(--color-box-border)] bg-[var(--color-surface)] shadow-lg"
+    >
+        <div class="border-b border-[color:var(--color-box-border)] p-2">
+            <input
+                type="text"
+                x-ref="searchInput"
+                x-model="search"
+                @input="onSearch()"
+                @keydown.down.prevent="move(1)"
+                @keydown.up.prevent="move(-1)"
+                @keydown.enter.prevent="chooseActive()"
+                placeholder="Search…"
+                class="w-full rounded-control border border-[color:var(--color-box-border)] bg-[var(--color-input-bg)] px-2 py-1 text-sm text-ink-900 placeholder:text-ink-400 focus:border-accent focus:outline-none dark:text-ink-100"
+            />
+        </div>
+
+        <div class="max-h-56 overflow-auto py-1">
+            <template x-if="loading">
+                <div class="px-3 py-2 text-sm text-ink-500 dark:text-ink-400">Loading…</div>
+            </template>
+            <template x-if="!loading && options.length === 0">
+                <div class="px-3 py-2 text-sm text-ink-500 dark:text-ink-400">No options</div>
+            </template>
+            <template x-for="(opt, i) in options" :key="opt.value">
+                <button
+                    type="button"
+                    @click.stop="choose(opt)"
+                    @mouseenter="activeIndex = i"
+                    class="flex w-full items-start justify-between gap-3 px-3 py-2 text-left text-sm transition-colors"
+                    :class="[
+                        i === activeIndex ? 'bg-ink-100 dark:bg-ink-800' : '',
+                        isSelected(opt.value) ? 'text-accent' : 'text-ink-900 dark:text-ink-100'
+                    ]"
+                >
+                    <span class="min-w-0">
+                        <span class="flex items-center gap-1">
+                            <span x-show="opt.depth" x-text="'─'.repeat(opt.depth || 0)" class="text-ink-400"></span>
+                            <span x-text="opt.label" class="truncate"></span>
+                            <span x-show="opt.parent" x-text="opt.parent" class="text-ink-400 dark:text-ink-500"></span>
+                        </span>
+                        <span x-show="opt.description" x-text="opt.description" class="block truncate text-xs text-ink-500 dark:text-ink-400"></span>
+                    </span>
+                    <svg
+                        x-show="isSelected(opt.value)"
+                        class="mt-0.5 h-4 w-4 flex-shrink-0 text-accent"
+                        fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                    >
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                </button>
+            </template>
+        </div>
+    </div>
+</div>

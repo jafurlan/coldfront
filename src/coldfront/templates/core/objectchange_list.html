@@ -5,7 +5,7 @@
 
 {% block content %}
     {{ block.super }}
-    <div class="text-muted px-3">
+    <div class="text-ink-500 dark:text-ink-400 px-3">
         {% trans "Change log retention" %}: {% if config.CHANGELOG_RETENTION %}{{ config.CHANGELOG_RETENTION }}
             {% trans "days" %}{% else %}{% trans "Indefinite" %}{% endif %}
     </div>

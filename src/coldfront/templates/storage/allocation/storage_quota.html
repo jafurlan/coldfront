@@ -10,94 +10,176 @@
 
 {% block content %}
     {% if storage_quota %}
-        <c-layout.panels>
-            <c-slot name="left">
-                <c-card.fields header="{% trans 'Storage Quota' %}" only>
-                    <c-card.fields.item label="{% trans 'Allocation' %}">
-                        {{ storage_quota.allocation|linkify }}
-                    </c-card.fields.item>
+        <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            {# ----- Left column ----- #}
+            <div class="space-y-4">
+                <c-ui.card title="{% trans 'Storage Quota' %}" padding="none">
+                    <dl class="divide-y divide-ink-100 text-sm dark:divide-ink-800 [&_a]:text-accent [&_a:hover]:underline">
+                        <div class="grid grid-cols-3 gap-3 px-6 py-2.5">
+                            <dt class="font-medium text-ink-500 dark:text-ink-400">{% trans "Allocation" %}</dt>
+                            <dd class="col-span-2 text-ink-800 dark:text-ink-200">
+                                {{ storage_quota.allocation|linkify }}
+                            </dd>
+                        </div>
+                        <div class="grid grid-cols-3 gap-3 px-6 py-2.5">
+                            <dt class="font-medium text-ink-500 dark:text-ink-400">{% trans "Storage Resource" %}</dt>
+                            <dd class="col-span-2 text-ink-800 dark:text-ink-200">
+                                {{ storage_quota.storage|linkify }}
+                            </dd>
+                        </div>
+                        <div class="grid grid-cols-3 gap-3 px-6 py-2.5">
+                            <dt class="font-medium text-ink-500 dark:text-ink-400">{% trans "Path" %}</dt>
+                            <dd class="col-span-2 text-ink-800 dark:text-ink-200">{{ storage_quota.path }}</dd>
+                        </div>
+                        <div class="grid grid-cols-3 gap-3 px-6 py-2.5">
+                            <dt class="font-medium text-ink-500 dark:text-ink-400">{% trans "Owning User" %}</dt>
+                            <dd class="col-span-2 text-ink-800 dark:text-ink-200">{{ storage_quota.owning_user }}</dd>
+                        </div>
+                        <div class="grid grid-cols-3 gap-3 px-6 py-2.5">
+                            <dt class="font-medium text-ink-500 dark:text-ink-400">{% trans "Owning Group" %}</dt>
+                            <dd class="col-span-2 text-ink-800 dark:text-ink-200">{{ storage_quota.owning_group }}</dd>
+                        </div>
+                        <div class="grid grid-cols-3 gap-3 px-6 py-2.5">
+                            <dt class="font-medium text-ink-500 dark:text-ink-400">{% trans "Path Mode" %}</dt>
+                            <dd class="col-span-2 text-ink-800 dark:text-ink-200">{{ storage_quota.path_mode }}</dd>
+                        </div>
+                        <div class="grid grid-cols-3 gap-3 px-6 py-2.5">
+                            <dt class="font-medium text-ink-500 dark:text-ink-400">{% trans "Clusters" %}</dt>
+                            <dd class="col-span-2 text-ink-800 dark:text-ink-200">
+                                {% if storage_quota.clusters.all %}
+                                    {% for cluster in storage_quota.clusters.all %}
+                                        {{ cluster.name }}{% if not forloop.last %}, {% endif %}
+                                    {% endfor %}
+                                {% else %}
+                                    {% trans 'All clusters of storage resource' %}
+                                {% endif %}
+                            </dd>
+                        </div>
+                        <div class="grid grid-cols-3 gap-3 px-6 py-2.5">
+                            <dt class="font-medium text-ink-500 dark:text-ink-400">{% trans "Hard Limit" %}</dt>
+                            <dd class="col-span-2 text-ink-800 dark:text-ink-200">
+                                {{ storage_quota.hard_limit_bytes|naturalsize }}
+                            </dd>
+                        </div>
+                        <div class="grid grid-cols-3 gap-3 px-6 py-2.5">
+                            <dt class="font-medium text-ink-500 dark:text-ink-400">{% trans "Soft Limit" %}</dt>
+                            <dd class="col-span-2 text-ink-800 dark:text-ink-200">
+                                {{ storage_quota.soft_limit_bytes|naturalsize }}
+                            </dd>
+                        </div>
+                        <div class="grid grid-cols-3 gap-3 px-6 py-2.5">
+                            <dt class="font-medium text-ink-500 dark:text-ink-400">{% trans "Hard Limit Files" %}</dt>
+                            <dd class="col-span-2 text-ink-800 dark:text-ink-200">
+                                {{ storage_quota.hard_limit_files|naturalsize }}
+                            </dd>
+                        </div>
+                        <div class="grid grid-cols-3 gap-3 px-6 py-2.5">
+                            <dt class="font-medium text-ink-500 dark:text-ink-400">{% trans "Soft Limit Files" %}</dt>
+                            <dd class="col-span-2 text-ink-800 dark:text-ink-200">
+                                {{ storage_quota.soft_limit_files|naturalsize }}
+                            </dd>
+                        </div>
+                        <div class="grid grid-cols-3 gap-3 px-6 py-2.5">
+                            <dt class="font-medium text-ink-500 dark:text-ink-400">{% trans "Grace Period" %}</dt>
+                            <dd class="col-span-2 text-ink-800 dark:text-ink-200">
+                                {{ storage_quota.grace_period|placeholder }}
+                            </dd>
+                        </div>
+                        <div class="grid grid-cols-3 gap-3 px-6 py-2.5">
+                            <dt class="font-medium text-ink-500 dark:text-ink-400">{% trans "Share Type" %}</dt>
+                            <dd class="col-span-2 text-ink-800 dark:text-ink-200">{{ storage_quota.share_type }}</dd>
+                        </div>
+                        <div class="grid grid-cols-3 gap-3 px-6 py-2.5">
+                            <dt class="font-medium text-ink-500 dark:text-ink-400">{% trans "Used" %}</dt>
+                            <dd class="col-span-2 text-ink-800 dark:text-ink-200">
+                                {{ storage_quota.used|naturalsize }}
+                            </dd>
+                        </div>
+                        <div class="grid grid-cols-3 gap-3 px-6 py-2.5">
+                            <dt class="font-medium text-ink-500 dark:text-ink-400">{% trans "Used Files" %}</dt>
+                            <dd class="col-span-2 text-ink-800 dark:text-ink-200">
+                                {{ storage_quota.used_files|naturalsize }}
+                            </dd>
+                        </div>
+                        <div class="grid grid-cols-3 gap-3 px-6 py-2.5">
+                            <dt class="font-medium text-ink-500 dark:text-ink-400">{% trans "State" %}</dt>
+                            <dd class="col-span-2 text-ink-800 dark:text-ink-200">
+                                {{ storage_quota.state|placeholder }}
+                            </dd>
+                        </div>
+                        <div class="grid grid-cols-3 gap-3 px-6 py-2.5">
+                            <dt class="font-medium text-ink-500 dark:text-ink-400">{% trans "Snapshot Policy" %}</dt>
+                            <dd class="col-span-2 text-ink-800 dark:text-ink-200">
+                                {{ storage_quota.snapshot_policy|placeholder }}
+                            </dd>
+                        </div>
+                    </dl>
+                </c-ui.card>
 
-                    <c-card.fields.item label="{% trans 'Storage Resource' %}">
-                        {{ storage_quota.storage|linkify }}
-                    </c-card.fields.item>
-
-                    <c-card.fields.item label="{% trans 'Path' %}">
-                        {{ storage_quota.path }}
-                    </c-card.fields.item>
-
-                    <c-card.fields.item label="{% trans 'Owning User' %}">
-                        {{ storage_quota.owning_user }}
-                    </c-card.fields.item>
-
-                    <c-card.fields.item label="{% trans 'Owning Group' %}">
-                        {{ storage_quota.owning_group }}
-                    </c-card.fields.item>
-
-                    <c-card.fields.item label="{% trans 'Path Mode' %}">
-                        {{ storage_quota.path_mode }}
-                    </c-card.fields.item>
-
-                    <c-card.fields.item label="{% trans 'Clusters' %}">
-                        {% if storage_quota.clusters.all %}
-                            {% for cluster in storage_quota.clusters.all %}
-                                {{ cluster.name }}{% if not forloop.last %}, {% endif %}
+                {# Tags #}
+                <c-ui.card title="{% trans 'Tags' %}">
+                    <div class="flex flex-wrap gap-1.5">
+                        {% with viewname=storage_quota|validated_viewname:"list" %}
+                            {% for tag in storage_quota.tags.all %}
+                                <a
+                                    href="{% if viewname %}{% url viewname %}?tag={{ tag.slug }}{% endif %}"
+                                    title="{{ tag.description }}"
+                                    class="inline-flex items-center rounded-full px-2 py-1 text-xs font-medium"
+                                    style="background-color: #{{ tag.color }}; color: {{ tag.color|fgcolor }}"
+                                >{{ tag }}</a>
+                            {% empty %}
+                                <span
+                                    class="text-sm text-ink-500 dark:text-ink-400"
+                                >{% trans "No tags assigned" %}</span>
                             {% endfor %}
-                        {% else %}
-                            {% trans 'All clusters of storage resource' %}
-                        {% endif %}
-                    </c-card.fields.item>
+                        {% endwith %}
+                    </div>
+                </c-ui.card>
+            </div>
 
-                    <c-card.fields.item label="{% trans 'Hard Limit' %}">
-                        {{ storage_quota.hard_limit_bytes|naturalsize }}
-                    </c-card.fields.item>
-
-                    <c-card.fields.item label="{% trans 'Soft Limit' %}">
-                        {{ storage_quota.soft_limit_bytes|naturalsize }}
-                    </c-card.fields.item>
-
-                    <c-card.fields.item label="{% trans 'Hard Limit Files' %}">
-                        {{ storage_quota.hard_limit_files|naturalsize }}
-                    </c-card.fields.item>
-
-                    <c-card.fields.item label="{% trans 'Soft Limit Files' %}">
-                        {{ storage_quota.soft_limit_files|naturalsize }}
-                    </c-card.fields.item>
-
-                    <c-card.fields.item label="{% trans 'Grace Period' %}">
-                        {{ storage_quota.grace_period|placeholder }}
-                    </c-card.fields.item>
-
-                    <c-card.fields.item label="{% trans 'Share Type' %}">
-                        {{ storage_quota.share_type }}
-                    </c-card.fields.item>
-
-                    <c-card.fields.item label="{% trans 'Used' %}">
-                        {{ storage_quota.used|naturalsize }}
-                    </c-card.fields.item>
-
-                    <c-card.fields.item label="{% trans 'Used Files' %}">
-                        {{ storage_quota.used_files|naturalsize }}
-                    </c-card.fields.item>
-
-                    <c-card.fields.item label="{% trans 'State' %}">
-                        {{ storage_quota.state|placeholder }}
-                    </c-card.fields.item>
-
-                    <c-card.fields.item label="{% trans 'Snapshot Policy' %}">
-                        {{ storage_quota.snapshot_policy|placeholder }}
-                    </c-card.fields.item>
-                </c-card.fields>
-
-                <c-card.tags :object="storage_quota" only />
-            </c-slot>
-
-            <c-slot name="right">
-                <c-card.custom_fields :object="storage_quota" only />
-            </c-slot>
-        </c-layout.panels>
+            {# ----- Right column ----- #}
+            <div class="space-y-4">
+                {% with custom_fields=storage_quota.get_custom_fields_by_group %}
+                    {% if custom_fields %}
+                        <c-ui.card title="{% trans 'Custom Fields' %}" padding="none">
+                            <dl class="divide-y divide-ink-100 text-sm dark:divide-ink-800">
+                                {% for group_name, fields in custom_fields.items %}
+                                    {% if group_name %}
+                                        <div class="bg-ink-50 px-6 py-2 font-semibold text-ink-700 dark:bg-ink-800/40 dark:text-ink-200">
+                                            {{ group_name }}
+                                        </div>
+                                    {% endif %}
+                                    {% for field, value in fields.items %}
+                                        <div class="grid grid-cols-3 gap-3 px-6 py-2.5">
+                                            <dt class="font-medium text-ink-500 dark:text-ink-400">
+                                                {{ field }}
+                                                {% if field.description %}
+                                                    <c-ui.tooltip content="{{ field.description|escape }}" position="top"><i class="fa-solid fa-circle-info text-accent"></i></c-ui.tooltip>
+                                                {% endif %}
+                                            </dt>
+                                            <dd class="col-span-2 text-ink-800 dark:text-ink-200">
+                                                {% customfield_value field value %}
+                                            </dd>
+                                        </div>
+                                    {% endfor %}
+                                {% endfor %}
+                            </dl>
+                        </c-ui.card>
+                    {% endif %}
+                {% endwith %}
+            </div>
+        </div>
     {% else %}
-        <c-card.alert header="{% trans 'No Storage Quota' %}">
-            {% trans 'This allocation does not have an associated storage quota.' %}
-        </c-card.alert>
+        <c-ui.card>
+            <div class="flex items-start gap-3">
+                <i class="fa-solid fa-circle-info mt-0.5 text-ink-400"></i>
+                <div>
+                    <h3 class="font-semibold text-ink-900 dark:text-ink-100">{% trans "No Storage Quota" %}</h3>
+                    <p class="mt-1 text-sm text-ink-500 dark:text-ink-400">
+                        {% trans 'This allocation does not have an associated storage quota.' %}
+                    </p>
+                </div>
+            </div>
+        </c-ui.card>
     {% endif %}
 {% endblock %}

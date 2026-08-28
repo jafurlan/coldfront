@@ -11,6 +11,10 @@
     "file": "fa-solid-900.woff2",
     "src": "../node_modules/@fortawesome/fontawesome-free/webfonts/fa-solid-900.woff2"
   },
+  "../node_modules/@fortawesome/fontawesome-free/webfonts/fa-v4compatibility.woff2": {
+    "file": "fa-v4compatibility.woff2",
+    "src": "../node_modules/@fortawesome/fontawesome-free/webfonts/fa-v4compatibility.woff2"
+  },
   "coldfront.ts": {
     "file": "coldfront.js",
     "name": "coldfront",
@@ -20,9 +24,10 @@
       "coldfront.css"
     ],
     "assets": [
-      "fa-solid-900.woff2",
       "fa-brands-400.woff2",
-      "fa-regular-400.woff2"
+      "fa-regular-400.woff2",
+      "fa-solid-900.woff2",
+      "fa-v4compatibility.woff2"
     ]
   }
 }

@@ -29,6 +29,32 @@ class APISelectWidget(forms.Select):
         if hasattr(self, "quick_add_context"):
             context["quick_add"] = self.quick_add_context
 
+        # Assemble the JSON config consumed by the `apiSelect` Alpine component
+        # (cotton/cf/apiselect.html). Options are loaded on demand from the REST
+        # API; only the currently-selected ones are rendered server-side, so seed
+        # the component with those as its initial value.
+        widget_ctx = context["widget"]
+        widget_attrs = widget_ctx["attrs"]
+
+        initial = []
+        for _group, options, _index in widget_ctx["optgroups"]:
+            for option in options:
+                if option["selected"]:
+                    initial.append({"value": str(option["value"]), "label": str(option["label"])})
+
+        context["config_json"] = json.dumps(
+            {
+                "url": widget_attrs.get("data-url", ""),
+                "name": widget_ctx["name"],
+                "multiple": bool(self.allow_multiple_selected),
+                "placeholder": str(widget_attrs.get("placeholder", "")),
+                "nullOption": widget_attrs.get("data-null-option"),
+                "staticParams": json.loads(widget_attrs.get("data-static-params", "[]")),
+                "dynamicParams": json.loads(widget_attrs.get("data-dynamic-params", "[]")),
+                "initial": initial,
+                "limit": 100,
+            }
+        )
         return context
 
     def __init__(self, api_url=None, full=False, *args, **kwargs):

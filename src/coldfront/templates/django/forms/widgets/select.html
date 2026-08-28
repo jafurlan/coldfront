@@ -1,0 +1,53 @@
+{% comment %}
+Global override of Django's <select> widget.
+
+Single selects render as the Cotton UI kit listbox (c-ui.select variant="listbox")
+— a searchable, styled dropdown matching the API-backed `.api-select` fields.
+Multiple selects keep the native <select multiple>, which the table-config modal and
+other multi-select widgets still rely on.
+
+The listbox submits through a hidden input named after the field. The kit dispatches
+a (non-native) `select-change` event; the wrapper bridges it to a bubbling native
+`change` so form-level HTMX triggers (e.g. the object selector's `hx-trigger="change"`)
+and the apiSelect dependency wiring keep firing.
+
+The widget's HTML attrs (id, class, hx-*, data-*, …) go on the wrapper <div> rather
+than the cotton tag: cotton parses component attributes literally, so a `{% templatetag openblock %} for {% templatetag closeblock %}`
+spread can't live inside the tag. Putting the HTMX attrs on the wrapper also lets the
+bridged native `change` bubble up to them — HTMXSelectWidget sets `hx-trigger="change"`
+so its form-reloading request still fires as a listbox.
+{% endcomment %}
+{% if widget.attrs.multiple %}
+    <select name="{{ widget.name }}"{% include "django/forms/widgets/attrs.html" %}>{% for group_name, group_choices, group_index in widget.optgroups %}{% if group_name %}
+        <optgroup label="{{ group_name }}">{% endif %}{% for option in group_choices %}
+        {% include option.template_name with widget=option %}{% endfor %}{% if group_name %}
+        </optgroup>{% endif %}{% endfor %}
+    </select>
+{% else %}
+    <div
+        x-data
+        @select-change="$nextTick(() => { const i = $event.target.querySelector('input[type=hidden]'); if (i) i.dispatchEvent(new Event('change', { bubbles: true })); })"
+        {% comment %}Drop class/style here: the kit listbox styles itself, and a styling attr on the wrapper renders a second background/border around it. Behavioral attrs (id, hx-*, data-*) still pass through.{% endcomment %}
+        {% for k, v in widget.attrs.items %}{% if k != 'class' and k != 'style' and k != 'multiple' and k != 'required' and k != 'disabled' %} {{ k }}="{{ v }}"{% endif %}{% endfor %}
+    >
+        {% comment %}
+        Emit required/disabled as bare boolean attrs only when true. Passing a rendered
+        "true"/"false" string (e.g. via |yesno) instead marks the hidden input required and
+        each option disabled unconditionally, because the kit consumes them Django-side with
+        {% templatetag openblock %} if %} — where a non-empty "false" string is truthy.
+        {% endcomment %}
+        <c-ui.select
+            variant="listbox"
+            name="{{ widget.name }}"
+            value="{{ widget.value.0|default:'' }}"
+            {% if widget.attrs.required %}required{% endif %}
+            {% if widget.attrs.disabled %}disabled{% endif %}
+        >
+            {% for group_name, group_choices, group_index in widget.optgroups %}
+                {% for option in group_choices %}
+                    <c-ui.menu.item value="{{ option.value }}" group="{{ group_name|default:'' }}"{% if option.attrs.disabled %} disabled{% endif %}>{{ option.label }}</c-ui.menu.item>
+                {% endfor %}
+            {% endfor %}
+        </c-ui.select>
+    </div>
+{% endif %}

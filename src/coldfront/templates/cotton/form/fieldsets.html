@@ -4,11 +4,9 @@
 {% cotton:vars :form="form" %}
 
 {% for fieldset in form.fieldsets %}
-    <div class="field-group mb-5">
+    <div class="mb-6">
         {% if fieldset.legend %}
-            <div class="row">
-                <h2 class="col-9 offset-3">{{ fieldset.legend }}</h2>
-            </div>
+            <h2 class="mb-3 text-lg font-semibold text-ink-900 dark:text-ink-100">{{ fieldset.legend }}</h2>
         {% endif %}
         {% for field_name in fieldset.fields %}
             {% with field=form|get_bound_field:field_name %}

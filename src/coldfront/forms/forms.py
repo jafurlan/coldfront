@@ -67,7 +67,7 @@ class TableConfigForm(forms.Form):
     columns = forms.MultipleChoiceField(
         choices=[],
         required=False,
-        widget=forms.SelectMultiple(attrs={"size": 10, "class": "form-select select-all"}),
+        widget=forms.SelectMultiple(attrs={"size": 10, "class": "form-select", "data-select-all": True}),
         label=_("Selected Columns"),
     )
 
@@ -259,10 +259,7 @@ class BulkDeleteForm(ConfirmationForm):
         crispy forms helper which defines the form rendering behavior.
         """
         helper = FormHelper()
-        helper.form_class = "form-horizontal"
         helper.form_tag = False
-        helper.label_class = "col-lg-3 text-end"
-        helper.field_class = "col-lg-6"
         return helper
 
 

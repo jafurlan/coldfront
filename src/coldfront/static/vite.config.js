@@ -1,5 +1,6 @@
 import { defineConfig, loadEnv } from "vite";
 import eslint from 'vite-plugin-eslint';
+import tailwindcss from "@tailwindcss/vite";
 import path from "path";
 
 export default defineConfig(({ mode }) => {
@@ -21,7 +22,7 @@ export default defineConfig(({ mode }) => {
         ),
       },
     },
-    plugins: [eslint()],
+    plugins: [eslint(), tailwindcss()],
     base: "",
     build: {
       // Where Vite will save its output files.

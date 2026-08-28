@@ -1,0 +1,8 @@
+{% if form.non_field_errors %}
+    <div class="mb-4 rounded-box border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-700 dark:text-red-300">
+        {% if form_error_title %}<h4 class="mb-1 font-semibold">{{ form_error_title }}</h4>{% endif %}
+        <ul class="m-0 list-inside list-disc">
+            {{ form.non_field_errors|unordered_list }}
+        </ul>
+    </div>
+{% endif %}

@@ -3,17 +3,17 @@
 
 {% block extra_controls %}
     {% if perms.ras.add_projectinvite %}
-        <a
+        <c-ui.button
             href="{% url 'ras:projectinvite_add' %}?project={{ object.pk }}&return_url={% url 'ras:project_invites' pk=object.pk %}"
-            class="btn btn-primary"
+            variant="primary"
         >
             <i class="fa-solid fa-plus" aria-hidden="true"></i> {% trans "Invite User" %}
-        </a>
-        <a
+        </c-ui.button>
+        <c-ui.button
             href="{% url 'ras:projectinvite_bulk_import' %}?project={{ object.pk }}&return_url={% url 'ras:project_invites' pk=object.pk %}"
-            class="btn btn-success"
+            variant="default"
         >
             <i class="fa-solid fa-upload" aria-hidden="true"></i> {% trans "Import Invites" %}
-        </a>
+        </c-ui.button>
     {% endif %}
 {% endblock extra_controls %}

@@ -1,0 +1,21 @@
+{% comment %}
+Row action buttons for AllocationTable — the workflow transition buttons
+(approve / deny / activate) a user may perform on an allocation directly from its
+list row. Rendered via ActionsColumn's `extra_buttons`, ahead of the standard
+edit/delete/changelog actions.
+
+The callable that supplies `buttons` does the permission/URL work and maps each
+action to its icon/variant (dict: url, label, icon, variant). Each renders as an
+icon-only c-ui.button link (href → anchor to the confirmation view) with the
+action name as its tooltip/aria-label.
+{% endcomment %}
+{% for button in buttons %}
+    <c-ui.button
+        variant="{{ button.variant }}"
+        size="xs"
+        href="{{ button.url }}"
+        title="{{ button.label }}"
+        aria-label="{{ button.label }}"
+        class="{{ button.btn_class }}"
+    ><i class="fa-solid fa-{{ button.icon }}"></i></c-ui.button>
+{% endfor %}

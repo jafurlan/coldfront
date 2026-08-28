@@ -20,11 +20,27 @@ class HTMXSelectWidget(forms.Select):
             "hx-include": f"#{hx_target_id}",
             "hx-params": "not csrfmiddlewaretoken",
             "hx-target": f"#{hx_target_id}",
+            # Rendered as the kit listbox (a <div>, not a native <select>), whose
+            # implicit HTMX trigger would be `click`. The listbox bridges its
+            # selection to a bubbling native `change` (see the select.html widget
+            # override), so trigger the form reload on that instead.
+            "hx-trigger": "change",
         }
         if attrs:
             _attrs.update(attrs)
 
         super().__init__(attrs=_attrs, **kwargs)
+
+
+class TagSelectMultiple(forms.SelectMultiple):
+    """
+    Multi-select rendered as the Cotton UI ``c-cf.multiselect`` listbox — a
+    chip-style trigger with a checkmark dropdown — instead of a native
+    ``<select multiple>``. Submits the selected values under the field name,
+    so it is a drop-in for any ``ModelMultipleChoiceField`` (e.g. Tags).
+    """
+
+    template_name = "widgets/tag_multiselect.html"
 
 
 class BulkEditNullBooleanSelect(forms.NullBooleanSelect):

@@ -1,51 +1,83 @@
-{% extends 'django_tables2/bootstrap5.html' %}
+{% extends 'django_tables2/table.html' %}
 
 {% load django_tables2 %}
 {% load i18n %}
 
+{# htmx-enabled django-tables2 render template, styled with the Cotton UI kit's
+   table conventions. Header links swap the enclosing .htmx-container. #}
 {% block table-wrapper %}
-    {% block table %}
-        <table {% render_attrs table.attrs class="table" %} hx-disinherit="hx-target hx-select" hx-swap="outerHTML">
-            {% block table.thead %}
-                {% if table.show_header %}
-                    <thead
-                        hx-target="closest .htmx-container"
-                        {% if not table.embedded %}hx-push-url="true"{% endif %}
-                        {{ table.attrs.thead.as_html }}
-                    >
-                        <tr>
-                            {% for column in table.columns %}
-                                <th {{ column.attrs.th.as_html }} scope="col">
-                                    {% if column.orderable %}
-                                        {% if column.is_ordered %}
-                                            <div class="float-end">
-                                                <a
-                                                    href="#"
-                                                    hx-get="{{ table.htmx_url }}{% querystring_replace table.prefixed_order_by_field='' %}"
-                                                    class="text-danger"
-                                                    title='{% trans "Clear ordering" %}'
-                                                ><i class="fa-solid fa-xmark"></i></a>
-                                            </div>
+    <div class="overflow-x-auto">
+        {% block table %}
+            <c-ui.table
+                hx-disinherit="hx-target hx-select"
+                hx-swap="outerHTML"
+            >
+                {% block table.thead %}
+                    {% if table.show_header %}
+                        <thead
+                            hx-target="closest .htmx-container"
+                            {% if not table.embedded %}hx-push-url="true"{% endif %}
+                            {{ table.attrs.thead.as_html }}
+                        >
+                            <tr>
+                                {% for column in table.columns %}
+                                    <th scope="col" {{ column.attrs.th.as_html }}>
+                                        {% if column.orderable %}
+                                            {% comment %}
+                                            Sort control cycles in three states on repeated
+                                            clicks: unordered -> ascending -> descending ->
+                                            unordered. django-tables2's `order_by_alias.next`
+                                            only toggles asc<->desc, so the target order is
+                                            computed here instead. Resolve the URL into a
+                                            variable first: `querystring_replace` (a block tag)
+                                            cannot live inside the <c-ui.button> opening tag.
+                                            {% endcomment %}
+                                            <span class="inline-flex items-center gap-1.5">
+                                                <span>{{ column.header }}</span>
+                                                {% if not column.is_ordered %}
+                                                    {% querystring_replace table.prefixed_order_by_field=column.order_by_alias as=sort_url %}
+                                                    <c-ui.button
+                                                        variant="ghost"
+                                                        size="xs"
+                                                        href="#"
+                                                        hx-get="{{ table.htmx_url }}{{ sort_url }}"
+                                                        aria-label="{% trans 'Sort ascending' %}"
+                                                        class="!px-1.5 !py-1 leading-none text-ink-400 hover:text-ink-700 dark:text-ink-500 dark:hover:text-ink-200"
+                                                    ><i class="fa-solid fa-sort text-xs"></i></c-ui.button>
+                                                {% elif column.order_by_alias.is_ascending %}
+                                                    {% querystring_replace table.prefixed_order_by_field=column.order_by_alias.opposite as=sort_url %}
+                                                    <c-ui.button
+                                                        variant="ghost"
+                                                        size="xs"
+                                                        href="#"
+                                                        hx-get="{{ table.htmx_url }}{{ sort_url }}"
+                                                        aria-label="{% trans 'Sort descending' %}"
+                                                        class="!px-1.5 !py-1 leading-none text-accent"
+                                                    ><i class="fa-solid fa-sort-up text-xs"></i></c-ui.button>
+                                                {% else %}
+                                                    {% querystring_replace table.prefixed_order_by_field='' as=sort_url %}
+                                                    <c-ui.button
+                                                        variant="ghost"
+                                                        size="xs"
+                                                        href="#"
+                                                        hx-get="{{ table.htmx_url }}{{ sort_url }}"
+                                                        aria-label="{% trans 'Clear sorting' %}"
+                                                        class="!px-1.5 !py-1 leading-none text-accent"
+                                                    ><i class="fa-solid fa-sort-down text-xs"></i></c-ui.button>
+                                                {% endif %}
+                                            </span>
+                                        {% else %}
+                                            {{ column.header }}
                                         {% endif %}
-                                        <a
-                                            href="#"
-                                            hx-get="{% querystring_replace table.prefixed_order_by_field=column.order_by_alias.next %}"
-                                        >{{ column.header }}</a>
-                                    {% else %}
-                                        {{ column.header }}
-                                    {% endif %}
-                                </th>
-                            {% endfor %}
-                        </tr>
-                    </thead>
-                {% endif %}
-            {% endblock table.thead %}
-            {% block table.tbody %}
-                {{ block.super }}
-            {% endblock table.tbody %}
-            {% block table.tfoot %}
-                {{ block.super }}
-            {% endblock table.tfoot %}
-        </table>
-    {% endblock table %}
+                                    </th>
+                                {% endfor %}
+                            </tr>
+                        </thead>
+                    {% endif %}
+                {% endblock table.thead %}
+                {% block table.tbody %}{{ block.super }}{% endblock table.tbody %}
+                {% block table.tfoot %}{{ block.super }}{% endblock table.tfoot %}
+            </c-ui.table>
+        {% endblock table %}
+    </div>
 {% endblock table-wrapper %}

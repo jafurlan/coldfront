@@ -1,0 +1,72 @@
+{% comment %}
+Shared body for the "link existing objects to a project" add pages
+(ris/publication_add.html, ris/funding_add.html). A Results tab listing selectable
+objects plus an optional Filters tab.
+
+Params (via {% templatetag openblock %} include ... with %}):
+  add_url         — URL *name* of the POST target (resolved with pk=project.pk)
+  providers_label — already-translated heading for the provider badges
+  badge_color     — c-cf.badge bg_color token for the provider badges
+
+Remaining context (table, model, filter_form, return_url, project, providers) is
+inherited from the including template.
+{% endcomment %}
+{% load i18n %}
+<div x-data="{ tab: 'results' }">
+    {# Tab bar #}
+    <div class="mb-4 flex gap-1 border-b border-[color:var(--color-box-border)]">
+        <button
+            type="button"
+            @click="tab = 'results'"
+            :class="tab === 'results' ? 'border-accent text-accent' : 'border-transparent text-ink-500 hover:border-ink-300 hover:text-ink-800 dark:text-ink-400 dark:hover:text-ink-200'"
+            class="-mb-px flex items-center gap-1.5 border-b-2 px-3 py-2 text-sm font-medium transition-colors"
+        >
+            {% trans "Results" %}
+            <c-tw.status_pill color="secondary">{% if table.page.paginator.count %}{{ table.page.paginator.count }}{% else %}0{% endif %}</c-tw.status_pill>
+        </button>
+        {% if filter_form %}
+            <button
+                type="button"
+                @click="tab = 'filters'"
+                :class="tab === 'filters' ? 'border-accent text-accent' : 'border-transparent text-ink-500 hover:border-ink-300 hover:text-ink-800 dark:text-ink-400 dark:hover:text-ink-200'"
+                class="-mb-px flex items-center gap-1.5 border-b-2 px-3 py-2 text-sm font-medium transition-colors"
+            >
+                {% trans "Filters" %}
+                {% if filter_form.changed_data %}
+                    <c-tw.status_pill color="primary">{{ filter_form.changed_data|length }}</c-tw.status_pill>
+                {% endif %}
+            </button>
+        {% endif %}
+    </div>
+
+    {# Results tab #}
+    <div x-show="tab === 'results'">
+        <form method="post" action="{% url add_url pk=project.pk %}">
+            {% csrf_token %}
+            <input type="hidden" name="return_url" value="{{ return_url }}">
+
+            {% if providers %}
+                <div class="mb-3 flex flex-wrap items-center gap-1.5">
+                    <span class="text-sm text-ink-600 dark:text-ink-300">{{ providers_label }}</span>
+                    {% for provider in providers %}
+                        <c-cf.badge :value="provider" bg_color="{{ badge_color }}" css_class="rounded-full" only />
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <c-card.table.htmx :table="table" :model="model" only />
+
+            <div class="flex flex-wrap items-center gap-2 mt-4 justify-end print:hidden">
+                <c-ui.button href="{{ return_url }}" variant="default">{% trans "Cancel" %}</c-ui.button>
+                <c-ui.button type="submit" variant="primary">{% trans "Link Selected" %}</c-ui.button>
+            </div>
+        </form>
+    </div>
+
+    {# Filters tab #}
+    {% if filter_form %}
+        <div x-show="tab === 'filters'" x-cloak>
+            <c-form.filters :filter_form="filter_form" :return_url="return_url" only />
+        </div>
+    {% endif %}
+</div>

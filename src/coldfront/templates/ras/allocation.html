@@ -4,18 +4,18 @@
 
 {% block breadcrumbs %}
     {% if object.tenant %}
-        <li class="breadcrumb-item">
+        <li>
             <a href="{% url 'ras:project_list' %}?tenant_id={{ object.tenant.id }}">{{ object.tenant }}</a>
         </li>
     {% elif object.project.tenant %}
-        <li class="breadcrumb-item">
+        <li>
             <a
                 href="{% url 'ras:project_list' %}?tenant_id={{ object.project.tenant.id }}"
             >{{ object.project.tenant }}</a>
         </li>
     {% endif %}
-    <li class="breadcrumb-item">{{ object.project|linkify }}</li>
-    <li class="breadcrumb-item"><a href="{% url 'ras:project_allocations' pk=object.project.pk %}">Allocations</a></li>
+    <li>{{ object.project|linkify }}</li>
+    <li><a href="{% url 'ras:project_allocations' pk=object.project.pk %}">Allocations</a></li>
 {% endblock %}
 
 {% block extra_controls %}
@@ -25,67 +25,159 @@
 {% endblock extra_controls %}
 
 {% block content %}
-    <c-layout.panels>
-        <c-slot name="left">
-            <c-card.fields only>
+    <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        {# ----- Left column ----- #}
+        <div class="space-y-4">
+            <c-ui.card padding="none">
                 <c-slot name="header">
-                    Allocation <c-cf.badge value="{{object.status|title}}" :bg_color="object.get_status_color" />
+                    <div class="flex items-center gap-2">
+                        <h3 class="font-semibold text-ink-900 dark:text-ink-100">{% trans "Allocation" %}</h3>
+                        <c-tw.status_pill :color="object.get_status_color">{{ object.status|title }}</c-tw.status_pill>
+                    </div>
                 </c-slot>
 
-                <c-card.fields.item label="{% trans 'Slug' %}">
-                    {{ object.slug }}
-                </c-card.fields.item>
-
-                <c-card.fields.item label="{% trans 'Project' %}">
-                    {{ object.project|linkify }}
-                </c-card.fields.item>
-
-                <c-card.fields.item label="{% trans 'Owner' %}">
-                    {{ object.owner }}
-                </c-card.fields.item>
-
-                <c-card.fields.item label="{% trans 'Start Date' %}">
-                    {{ object.start_date|isodate }}
-                </c-card.fields.item>
-
-                <c-card.fields.item label="{% trans 'End Date' %}">
-                    {{ object.end_date|isodate }}
-                </c-card.fields.item>
-
-                <c-card.fields.item label="{% trans 'Resources' %}">
-                    <div>
-                        <c-cf.badge
-                            :value="object.resource_object"
-                            link="{{ object.resource_object.get_absolute_url }}"
-                        />
+                <dl class="divide-y divide-ink-100 text-sm dark:divide-ink-800 [&_a]:text-accent [&_a:hover]:underline">
+                    <div class="grid grid-cols-3 gap-3 px-6 py-2.5">
+                        <dt class="font-medium text-ink-500 dark:text-ink-400">{% trans "Slug" %}</dt>
+                        <dd class="col-span-2 text-ink-800 dark:text-ink-200">{{ object.slug }}</dd>
                     </div>
-                </c-card.fields.item>
+                    <div class="grid grid-cols-3 gap-3 px-6 py-2.5">
+                        <dt class="font-medium text-ink-500 dark:text-ink-400">{% trans "Project" %}</dt>
+                        <dd class="col-span-2 text-ink-800 dark:text-ink-200">{{ object.project|linkify }}</dd>
+                    </div>
+                    <div class="grid grid-cols-3 gap-3 px-6 py-2.5">
+                        <dt class="font-medium text-ink-500 dark:text-ink-400">{% trans "Owner" %}</dt>
+                        <dd class="col-span-2 text-ink-800 dark:text-ink-200">{{ object.owner }}</dd>
+                    </div>
+                    <div class="grid grid-cols-3 gap-3 px-6 py-2.5">
+                        <dt class="font-medium text-ink-500 dark:text-ink-400">{% trans "Start Date" %}</dt>
+                        <dd class="col-span-2 text-ink-800 dark:text-ink-200">{{ object.start_date|isodate }}</dd>
+                    </div>
+                    <div class="grid grid-cols-3 gap-3 px-6 py-2.5">
+                        <dt class="font-medium text-ink-500 dark:text-ink-400">{% trans "End Date" %}</dt>
+                        <dd class="col-span-2 text-ink-800 dark:text-ink-200">{{ object.end_date|isodate }}</dd>
+                    </div>
+                    <div class="grid grid-cols-3 gap-3 px-6 py-2.5">
+                        <dt class="font-medium text-ink-500 dark:text-ink-400">{% trans "Resources" %}</dt>
+                        <dd class="col-span-2 text-ink-800 dark:text-ink-200">
+                            <a
+                                href="{{ object.resource_object.get_absolute_url }}"
+                                class="inline-flex items-center rounded-full bg-ink-100 px-2 py-1 text-xs font-medium text-ink-700 hover:bg-ink-200 dark:bg-ink-800 dark:text-ink-300"
+                            >
+                                {{ object.resource_object }}
+                            </a>
+                        </dd>
+                    </div>
+                    <div class="grid grid-cols-3 gap-3 px-6 py-2.5">
+                        <dt class="font-medium text-ink-500 dark:text-ink-400">{% trans "Description" %}</dt>
+                        <dd class="col-span-2 text-ink-800 dark:text-ink-200">{{ object.description|placeholder }}</dd>
+                    </div>
+                    <div class="grid grid-cols-3 gap-3 px-6 py-2.5">
+                        <dt class="font-medium text-ink-500 dark:text-ink-400">{% trans "Justification" %}</dt>
+                        <dd class="col-span-2 text-ink-800 dark:text-ink-200">
+                            {{ object.justification|placeholder }}
+                        </dd>
+                    </div>
+                </dl>
+            </c-ui.card>
 
-                <c-card.fields.item label="{% trans 'Description' %}">
-                    {{ object.description|placeholder }}
-                </c-card.fields.item>
+            {# Tags #}
+            <c-ui.card title="{% trans 'Tags' %}">
+                <div class="flex flex-wrap gap-1.5">
+                    {% with viewname=object|validated_viewname:"list" %}
+                        {% for tag in object.tags.all %}
+                            <a
+                                href="{% if viewname %}{% url viewname %}?tag={{ tag.slug }}{% endif %}"
+                                title="{{ tag.description }}"
+                                class="inline-flex items-center rounded-full px-2 py-1 text-xs font-medium"
+                                style="background-color: #{{ tag.color }}; color: {{ tag.color|fgcolor }}"
+                            >{{ tag }}</a>
+                        {% empty %}
+                            <span class="text-sm text-ink-500 dark:text-ink-400">{% trans "No tags assigned" %}</span>
+                        {% endfor %}
+                    {% endwith %}
+                </div>
+            </c-ui.card>
 
-                <c-card.fields.item label="{% trans 'Justification' %}">
-                    {{ object.justification|placeholder }}
-                </c-card.fields.item>
-            </c-card.fields>
-
-            <c-card.tags :object="object" only />
-            <c-card.related_objects :object="object" :models="related_models" only />
-        </c-slot>
-
-        <c-slot name="right">
-            {% if object.attributes %}
-                <c-card.fields header="{% trans 'Attributes' %}" only>
-                    {% for k, v in object.attributes.items %}
-                        <c-card.fields.item :label="k">
-                            {{ v|placeholder }}
-                        </c-card.fields.item>
+            {# Related objects #}
+            <c-ui.card title="{% trans 'Related' %}" padding="none">
+                <ul class="divide-y divide-ink-100 text-sm dark:divide-ink-800">
+                    {% for related in related_models %}
+                        {% if related.queryset.count == 1 %}
+                            {% with related_object=related.queryset.first %}
+                                <li>
+                                    <a
+                                        href="{{ related_object.get_absolute_url }}"
+                                        class="flex items-center justify-between px-6 py-2.5 hover:bg-ink-50 dark:hover:bg-ink-800/50"
+                                    >
+                                        <span class="text-accent">{{ related.name }}</span>
+                                        <c-tw.status_pill color="primary">1</c-tw.status_pill>
+                                    </a>
+                                </li>
+                            {% endwith %}
+                        {% else %}
+                            {% action_url related.queryset.model 'list' as list_url %}
+                            <li>
+                                <a
+                                    href="{% if list_url %}{{ list_url }}?{{ related.filter_param }}={{ object.pk }}{% endif %}"
+                                    class="flex items-center justify-between px-6 py-2.5 hover:bg-ink-50 dark:hover:bg-ink-800/50"
+                                >
+                                    <span class="text-accent">{{ related.name }}</span>
+                                    <c-tw.status_pill color="primary">{{ related.queryset.count }}</c-tw.status_pill>
+                                </a>
+                            </li>
+                        {% endif %}
+                    {% empty %}
+                        <li class="px-6 py-2.5 text-ink-500 dark:text-ink-400">{% trans "None" %}</li>
                     {% endfor %}
-                </c-card.fields>
+                </ul>
+            </c-ui.card>
+        </div>
+
+        {# ----- Right column ----- #}
+        <div class="space-y-4">
+            {% if object.attributes %}
+                <c-ui.card title="{% trans 'Attributes' %}" padding="none">
+                    <dl class="divide-y divide-ink-100 text-sm dark:divide-ink-800">
+                        {% for k, v in object.attributes.items %}
+                            <div class="grid grid-cols-3 gap-3 px-6 py-2.5">
+                                <dt class="font-medium text-ink-500 dark:text-ink-400">{{ k }}</dt>
+                                <dd class="col-span-2 text-ink-800 dark:text-ink-200">{{ v|placeholder }}</dd>
+                            </div>
+                        {% endfor %}
+                    </dl>
+                </c-ui.card>
             {% endif %}
 
-            <c-card.custom_fields :object="object" only />
-        </c-slot>
-    </c-layout.panels>
+            {# Custom fields #}
+            {% with custom_fields=object.get_custom_fields_by_group %}
+                {% if custom_fields %}
+                    <c-ui.card title="{% trans 'Custom Fields' %}" padding="none">
+                        <dl class="divide-y divide-ink-100 text-sm dark:divide-ink-800">
+                            {% for group_name, fields in custom_fields.items %}
+                                {% if group_name %}
+                                    <div class="bg-ink-50 px-6 py-2 font-semibold text-ink-700 dark:bg-ink-800/40 dark:text-ink-200">
+                                        {{ group_name }}
+                                    </div>
+                                {% endif %}
+                                {% for field, value in fields.items %}
+                                    <div class="grid grid-cols-3 gap-3 px-6 py-2.5">
+                                        <dt class="font-medium text-ink-500 dark:text-ink-400">
+                                            {{ field }}
+                                            {% if field.description %}
+                                                <c-ui.tooltip content="{{ field.description|escape }}" position="top"><i class="fa-solid fa-circle-info text-accent"></i></c-ui.tooltip>
+                                            {% endif %}
+                                        </dt>
+                                        <dd class="col-span-2 text-ink-800 dark:text-ink-200">
+                                            {% customfield_value field value %}
+                                        </dd>
+                                    </div>
+                                {% endfor %}
+                            {% endfor %}
+                        </dl>
+                    </c-ui.card>
+                {% endif %}
+            {% endwith %}
+        </div>
+    </div>
 {% endblock %}

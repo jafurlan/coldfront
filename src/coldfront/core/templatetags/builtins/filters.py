@@ -46,7 +46,7 @@ def placeholder(value):
     if value not in ("", None):
         return value
 
-    return mark_safe('<span class="text-muted">&mdash;</span>')
+    return mark_safe('<span class="text-ink-400 dark:text-ink-500">&mdash;</span>')
 
 
 @register.filter()
@@ -166,6 +166,10 @@ def render_markdown(value):
         extensions=[
             "def_list",
             "fenced_code",
+            # Keep ordered and unordered lists distinct (so a numbered list after a
+            # bulleted one isn't merged into one bulleted list) and render tight lists
+            # without wrapping each item in a <p>.
+            "sane_lists",
             TableExtension(use_align_attribute=True),
         ],
     )
@@ -284,6 +288,44 @@ def status_from_tag(tag: str = "info") -> str:
         "info": "info",
     }
     return status_map.get(tag.lower(), "info")
+
+
+@register.filter
+def toast_variant(tag: str = "info") -> str:
+    """
+    Map Django's Message.level_tag to a django_cotton_ui toast variant
+    (info / success / warning / error). Note the kit uses "error", not
+    Bootstrap's "danger".
+    """
+    variant_map = {
+        "warning": "warning",
+        "success": "success",
+        "error": "error",
+        "danger": "error",
+        "debug": "info",
+        "info": "info",
+    }
+    return variant_map.get(tag.lower(), "info")
+
+
+@register.filter
+def button_variant(css_class: str = "") -> str:
+    """
+    Map a legacy Bootstrap button class (btn-primary, btn-danger, ...) to a
+    django_cotton_ui `c-ui.button` variant (default / primary / subtle / danger).
+
+    The kit has no success/info/warning button colors, so those fold onto the
+    nearest available tone. Unrecognized values fall back to "default".
+    """
+    variant_map = {
+        "btn-primary": "primary",
+        "btn-success": "primary",
+        "btn-danger": "danger",
+        "btn-warning": "default",
+        "btn-secondary": "default",
+        "btn-info": "subtle",
+    }
+    return variant_map.get((css_class or "").strip().lower(), "default")
 
 
 @register.filter

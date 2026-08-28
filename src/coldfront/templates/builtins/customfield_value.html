@@ -26,7 +26,7 @@
 {% elif value %}
     {{ value }}
 {% elif customfield.required %}
-    <span class="text-warning"><i class="fa-solid fa-exclamation"></i> {% trans "Not defined" %}</span>
+    <span class="text-amber-600 dark:text-amber-400"><i class="fa-solid fa-exclamation"></i> {% trans "Not defined" %}</span>
 {% else %}
     {{ ''|placeholder }}
 {% endif %}

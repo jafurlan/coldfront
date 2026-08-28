@@ -1,18 +1,18 @@
 {% load i18n %}
 {% if applied_filters %}
-    <div class="mb-3">
+    <div class="mb-3 flex flex-wrap items-center gap-1.5">
         {% for filter in applied_filters %}
-            <a href="{{ filter.link_url }}" class="badge rounded-pill text-bg-primary text-decoration-none me-1">
+            <a href="{{ filter.link_url }}" class="inline-flex items-center gap-1 rounded-full bg-blue-100 px-2 py-0.5 text-xs font-medium text-blue-700 no-underline hover:bg-blue-200 dark:bg-blue-900/30 dark:text-blue-400">
                 <i class="fa-solid fa-xmark"></i> {{ filter.link_text }}
             </a>
         {% endfor %}
         {% if applied_filters|length > 1 %}
-            <a href="?" class="badge rounded-pill text-bg-danger text-decoration-none me-1">
+            <a href="?" class="inline-flex items-center gap-1 rounded-full bg-red-100 px-2 py-0.5 text-xs font-medium text-red-700 no-underline hover:bg-red-200 dark:bg-red-900/30 dark:text-red-400">
                 <i class="fa-solid fa-ban"></i> {% trans "Clear all" %}
             </a>
         {% endif %}
         {% if save_link %}
-            <a href="{{ save_link }}" class="badge rounded-pill text-bg-success text-decoration-none me-1">
+            <a href="{{ save_link }}" class="inline-flex items-center gap-1 rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-700 no-underline hover:bg-green-200 dark:bg-green-900/30 dark:text-green-400">
                 <i class="fa-solid fa-floppy-disk"></i> {% trans "Save" %}
             </a>
         {% endif %}

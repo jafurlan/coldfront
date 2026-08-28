@@ -1,7 +1,19 @@
-<div class="card">
+<c-vars header="" footer="" padding="none" variant="raised" />
+
+{% comment %}
+Local card shell. Delegates to the kit's `c-ui.card` so every `<c-card>` caller
+inherits the Tailwind surface. Body padding stays `none` because callers supply
+their own body wrapper (`.card-body` blocks are ported to `p-6` in-place).
+Pass `header` as a plain string; it is wrapped in the kit's heading style.
+{% endcomment %}
+<c-ui.card padding="{{ padding }}" variant="{{ variant }}">
     {% if header %}
-        <h2 class="card-header d-flex justify-content-between">{{ header }}</h2>
+        <c-slot name="header">
+            <h3 class="font-semibold text-ink-900 dark:text-ink-100">{{ header }}</h3>
+        </c-slot>
     {% endif %}
     {{ slot }}
-    {{ footer }}
-</div>
+    {% if footer %}
+        <div class="border-t border-[color:var(--color-box-border)] px-6 py-4">{{ footer }}</div>
+    {% endif %}
+</c-ui.card>

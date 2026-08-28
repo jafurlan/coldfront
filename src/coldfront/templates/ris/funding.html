@@ -3,7 +3,7 @@
 {% load djmoney %}
 
 {% block breadcrumbs %}
-    <li class="breadcrumb-item">
+    <li>
         <a href="{% url 'ris:funding_list' %}">{{ object|meta:'verbose_name_plural'|title }}</a>
     </li>
 {% endblock breadcrumbs %}

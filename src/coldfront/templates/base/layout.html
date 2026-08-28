@@ -7,102 +7,82 @@
 {% endblock %}
 
 {% block layout %}
-    <div class="layout-wrapper">
-        {% include 'base/sidebar.html' %}
-
-        <!-- Main content area -->
-        <main
-            class="main-content"
-            id="main-content"
-            data-bs-spy="scroll"
-            data-bs-target="#sidebar-nav"
-            data-bs-offset="100"
-            tabindex="0"
+    <div x-data="{ sidebarOpen: false }" class="flex min-h-screen">
+        {# Sidebar — off-canvas on mobile, static on desktop #}
+        <div
+            x-show="sidebarOpen"
+            x-transition.opacity
+            @click="sidebarOpen = false"
+            class="fixed inset-0 z-30 bg-black/40 lg:hidden"
+            x-cloak
+        ></div>
+        <div
+            class="fixed inset-y-0 left-0 z-40 -translate-x-full transition-transform lg:static lg:translate-x-0"
+            :class="sidebarOpen && 'translate-x-0'"
         >
-            <div class="py-5 mb-5">
-                <!-- Search bar and user menu -->
-                <div class="d-flex justify-content-between align-items-center mb-4">
-                    <div class="d-flex align-items-center gap-2">
-                        <button
-                            class="sidebar-toggle-mobile btn btn-outline-secondary"
-                            type="button"
-                            id="sidebarToggle"
-                            title="Toggle sidebar navigation"
-                        >
-                            <i class="fas fa-bars"></i>
-                        </button>
-                        <form class="d-flex" role="search">
-                            <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
-                            <button class="btn btn-outline-success" type="submit">Search</button>
-                        </form>
-                    </div>
+            {% include 'base/sidebar.html' %}
+        </div>
 
-                    <div class="d-flex align-items-center">
+        {# Main content area #}
+        <main id="main-content" class="min-w-0 flex-1">
+            <div class="mx-auto {% block content_width %}max-w-7xl{% endblock %} px-4 py-6 sm:px-6 lg:px-8">
+                {# Top bar #}
+                <div class="mb-6 flex items-center justify-between gap-3">
+                    <button
+                        type="button"
+                        @click="sidebarOpen = true"
+                        class="inline-flex size-9 items-center justify-center rounded-control border border-[color:var(--color-box-border)] text-ink-600 hover:bg-ink-100 lg:hidden dark:text-ink-300 dark:hover:bg-ink-800"
+                        title="{% trans 'Toggle navigation' %}"
+                    >
+                        <i class="fas fa-bars"></i>
+                    </button>
+
+                    <div class="ml-auto flex items-center gap-2">
                         {% plugin_navbar %}
-                        <button id="theme-toggle" class="btn btn-outline-secondary me-2" title="Toggle dark mode">
-                            <i class="fas fa-lightbulb"></i>
-                        </button>
+                        <c-ui.mode-toggle variant="menu" size="sm" />
 
                         {% if request.user.is_authenticated %}
-                            <a
+                            <c-ui.button
                                 href="{% url 'account:notification_list' %}"
-                                class="btn btn-outline-secondary me-4 position-relative"
-                                title='{% trans "Notifications" %}'
+                                variant=""
+                                title="{% trans 'Notifications' %}"
+                                class="relative"
                             >
                                 <i class="fa-solid fa-bell"></i>
                                 {% if unread_notifications_count %}
-                                    <span
-                                        class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
-                                    >
+                                    <span class="absolute -right-1 -top-1 inline-flex min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-semibold text-white">
                                         {{ unread_notifications_count }}
-                                        <span class="visually-hidden">{% trans "unread notifications" %}</span>
                                     </span>
                                 {% endif %}
-                            </a>
-                            <div class="dropdown">
-                                <button
-                                    class="btn btn-secondary dropdown-toggle"
-                                    type="button"
-                                    id="userMenu"
-                                    data-bs-toggle="dropdown"
-                                    aria-expanded="false"
+                            </c-ui.button>
+
+                            <c-ui.dropdown align="end">
+                                <c-slot name="trigger">
+                                    <c-ui.button variant="subtle">
+                                        <c-ui.avatar size="xs" initials="{{ user.get_initials }}" />
+                                        <span>{{ user.username }}</span>
+                                    </c-ui.button>
+                                </c-slot>
+                                <c-ui.dropdown.item href="{% url 'account:profile' %}">
+                                    <i class="fas fa-user-circle mr-2"></i> {% trans 'Profile' %}
+                                </c-ui.dropdown.item>
+                                <c-ui.dropdown.item href="{% url 'account:change_password' %}">
+                                    <i class="fas fa-lock mr-2"></i> {% trans 'Change Password' %}
+                                </c-ui.dropdown.item>
+                                {% if perms.users.view_token %}
+                                    <c-ui.dropdown.item href="{% url 'account:usertoken_list' %}">
+                                        <i class="fas fa-key mr-2"></i> {% trans 'API Tokens' %}
+                                    </c-ui.dropdown.item>
+                                {% endif %}
+                                <c-ui.dropdown.separator />
+                                <c-ui.dropdown.item
+                                    hx-post="{% url 'logout' %}"
+                                    hx-headers='{"x-csrftoken": "{{ csrf_token }}"}'
+                                    hx-swap="none"
                                 >
-                                    {{ user.username }}
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end">
-                                    <li>
-                                        <a class="dropdown-item" href="{% url 'account:profile' %}"><i
-                                                class="fas fa-user-circle"
-                                                aria-hidden="true"
-                                            ></i> Profile</a>
-                                    </li>
-                                    <li>
-                                        <a class="dropdown-item" href="{% url 'account:change_password' %}"><i
-                                                class="fas fa-lock"
-                                                aria-hidden="true"
-                                            ></i> Change Password</a>
-                                    </li>
-                                    {% if perms.users.view_token %}
-                                        <li>
-                                            <a class="dropdown-item" href="{% url 'account:usertoken_list' %}"><i
-                                                    class="fas fa-key"
-                                                    aria-hidden="true"
-                                                ></i> API Tokens</a>
-                                        </li>
-                                    {% endif %}
-                                    <li><hr class="dropdown-divider"></li>
-                                    <li>
-                                        <button
-                                            class="dropdown-item"
-                                            hx-post="{% url 'logout' %}"
-                                            hx-headers='{"x-csrftoken": "{{ csrf_token }}"}'
-                                            hx-swap="none"
-                                        >
-                                            <i class="fas fa-sign-out-alt" aria-hidden="true"></i> Log Out
-                                        </button>
-                                    </li>
-                                </ul>
-                            </div>
+                                    <i class="fas fa-sign-out-alt mr-2"></i> {% trans 'Log Out' %}
+                                </c-ui.dropdown.item>
+                            </c-ui.dropdown>
                         {% endif %}
                     </div>
                 </div>
@@ -112,20 +92,18 @@
 
                 {# Page body #}
                 {% block page %}
-                    <div class="page-body my-1">
-                        <div class="container-fluid tab-content py-3">
-                            {# Page alerts #}
-                            {% block alerts %}{% endblock %}
-                            {# /Page alerts #}
+                    <div class="space-y-4">
+                        {% block alerts %}{% endblock %}
 
-                            {# Page content #}
-                            {% block content %}{% endblock %}
-                            {# /Page content #}
-                        </div>
+                        {% comment %}
+                        Django messages are surfaced as toasts globally from
+                        base/base.html (django_cotton_ui toast container).
+                        {% endcomment %}
+
+                        {% block content %}{% endblock %}
                     </div>
                 {% endblock page %}
 
-                {# BS5 pop-up modals #}
                 {% block modals %}{% endblock %}
             </div>
         </main>

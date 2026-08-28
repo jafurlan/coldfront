@@ -3,41 +3,31 @@
 {% load accounts %}
 
 {% block tabs %}
-    <ul class="nav nav-tabs" role="presentation">
-        <li class="nav-item">
-            <a
-                class="nav-link{% if active_tab == 'profile' %} active{% endif %}"
-                href="{% url 'account:profile' %}"
-            >{% trans "Profile" %}</a>
-        </li>
+    <div class="flex gap-1 overflow-x-auto border-b border-[color:var(--color-box-border)]">
+        <a
+            href="{% url 'account:profile' %}"
+            class="-mb-px whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium transition-colors {% if active_tab == 'profile' %}border-accent text-accent{% else %}border-transparent text-ink-500 hover:border-ink-300 hover:text-ink-800 dark:text-ink-400 dark:hover:text-ink-200{% endif %}"
+        >{% trans "Profile" %}</a>
         {% if request.user.has_usable_password %}
-            <li class="nav-item">
-                <a
-                    class="nav-link{% if active_tab == 'password' %} active{% endif %}"
-                    href="{% url 'account:change_password' %}"
-                >{% trans "Password" %}</a>
-            </li>
-        {% endif %}
-        <li class="nav-item">
             <a
-                class="nav-link{% if active_tab == 'api-tokens' %} active{% endif %}"
-                href="{% url 'account:usertoken_list' %}"
-            >{% trans "API Tokens" %}</a>
-        </li>
+                href="{% url 'account:change_password' %}"
+                class="-mb-px whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium transition-colors {% if active_tab == 'password' %}border-accent text-accent{% else %}border-transparent text-ink-500 hover:border-ink-300 hover:text-ink-800 dark:text-ink-400 dark:hover:text-ink-200{% endif %}"
+            >{% trans "Password" %}</a>
+        {% endif %}
+        <a
+            href="{% url 'account:usertoken_list' %}"
+            class="-mb-px whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium transition-colors {% if active_tab == 'api-tokens' %}border-accent text-accent{% else %}border-transparent text-ink-500 hover:border-ink-300 hover:text-ink-800 dark:text-ink-400 dark:hover:text-ink-200{% endif %}"
+        >{% trans "API Tokens" %}</a>
         {% get_thirdparty_accounts as thirdparty_accounts %}
         {% if thirdparty_accounts %}
-            <li class="nav-item">
-                <a
-                    class="nav-link{% if active_tab == 'third-party' %} active{% endif %}"
-                    href="{% url 'account:third_party_accounts' %}"
-                >{% trans "Third-Party Accounts" %}</a>
-            </li>
-        {% endif %}
-        <li class="nav-item">
             <a
-                class="nav-link{% if active_tab == 'notifications' %} active{% endif %}"
-                href="{% url 'account:notification_preferences' %}"
-            >{% trans "Notifications" %}</a>
-        </li>
-    </ul>
+                href="{% url 'account:third_party_accounts' %}"
+                class="-mb-px whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium transition-colors {% if active_tab == 'third-party' %}border-accent text-accent{% else %}border-transparent text-ink-500 hover:border-ink-300 hover:text-ink-800 dark:text-ink-400 dark:hover:text-ink-200{% endif %}"
+            >{% trans "Third-Party Accounts" %}</a>
+        {% endif %}
+        <a
+            href="{% url 'account:notification_preferences' %}"
+            class="-mb-px whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium transition-colors {% if active_tab == 'notifications' %}border-accent text-accent{% else %}border-transparent text-ink-500 hover:border-ink-300 hover:text-ink-800 dark:text-ink-400 dark:hover:text-ink-200{% endif %}"
+        >{% trans "Notifications" %}</a>
+    </div>
 {% endblock %}

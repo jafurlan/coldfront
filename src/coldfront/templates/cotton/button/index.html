@@ -1,25 +1,45 @@
+{% comment %}
+Base action button. Delegates to the kit's <c-ui.button>, translating the legacy
+Bootstrap `css_class` (btn-primary, btn-danger, ...) into a kit `variant` via the
+`button_variant` filter. The ~30 action variants under cotton/button/ wrap this and
+inherit the kit styling automatically.
+
+Vars: url, label, icon, title, css_class, small, type (link | modal | submit | button).
+{% endcomment %}
 {% if type == "link" %}
-    <a
-        title="{% if title %}{{ title }}{% else %}{{ label }}{% endif %}"
+    <c-ui.button
         href="{{ url }}"
-        class="btn {%if small %}btn-sm{%endif%} {{ css_class }}"
-    >
-        <i class="{{ icon }}" aria-hidden="true"></i> {{ label }}
-    </a>
-{% else %}
-    <button
+        variant="{{ css_class|button_variant }}"
+        size="{% if small %}sm{% else %}md{% endif %}"
         title="{% if title %}{{ title }}{% else %}{{ label }}{% endif %}"
-        class="btn {{ css_class }}"
-        {% if type == "submit" %}
-            type="submit"
-        {% elif type == "modal" %}
-            type="button"
-            data-bs-toggle="modal"
-            data-bs-target="#htmx-modal"
-            hx-get="{{ url }}?_modal=True"
-            hx-target="#htmx-modal-content"
-        {% endif %}
     >
-        <i class="{{ icon }}"></i> {{ label }}
-    </button>
+        {% if icon %}<i class="{{ icon }}" aria-hidden="true"></i> {% endif %}{{ label }}
+    </c-ui.button>
+{% elif type == "modal" %}
+    <c-ui.button
+        variant="{{ css_class|button_variant }}"
+        size="{% if small %}sm{% else %}md{% endif %}"
+        title="{% if title %}{{ title }}{% else %}{{ label }}{% endif %}"
+        hx-get="{{ url }}?_modal=True"
+        hx-target="#htmx-modal-content"
+    >
+        {% if icon %}<i class="{{ icon }}" aria-hidden="true"></i> {% endif %}{{ label }}
+    </c-ui.button>
+{% elif type == "submit" %}
+    <c-ui.button
+        type="submit"
+        variant="{{ css_class|button_variant }}"
+        size="{% if small %}sm{% else %}md{% endif %}"
+        title="{% if title %}{{ title }}{% else %}{{ label }}{% endif %}"
+    >
+        {% if icon %}<i class="{{ icon }}" aria-hidden="true"></i> {% endif %}{{ label }}
+    </c-ui.button>
+{% else %}
+    <c-ui.button
+        variant="{{ css_class|button_variant }}"
+        size="{% if small %}sm{% else %}md{% endif %}"
+        title="{% if title %}{{ title }}{% else %}{{ label }}{% endif %}"
+    >
+        {% if icon %}<i class="{{ icon }}" aria-hidden="true"></i> {% endif %}{{ label }}
+    </c-ui.button>
 {% endif %}

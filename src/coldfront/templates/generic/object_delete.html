@@ -18,11 +18,9 @@ Context:
 {% endblock %}
 
 {% block content %}
-    <div class="modal modal-lg" tabindex="-1" style="display: block; position: static">
-        <div class="modal-dialog">
-            <div class="modal-content border-1 border-danger">
-                <c-form.delete />
-            </div>
-        </div>
+    <div class="mx-auto max-w-2xl">
+        <c-ui.card variant="outline" padding="lg" class="border-red-500 dark:border-red-500">
+            <c-form.delete />
+        </c-ui.card>
     </div>
 {% endblock %}

@@ -17,6 +17,7 @@ from django.utils.translation import gettext as _
 from coldfront.core.choices import CustomFieldUIEditableChoices
 from coldfront.core.models import CustomField, ObjectType, SavedFilter, Tag
 from coldfront.forms.fields import DynamicModelMultipleChoiceField
+from coldfront.forms.widgets import TagSelectMultiple
 from coldfront.registry import get_allocation_extensions
 from coldfront.users.permissions import get_permission_for_model
 
@@ -294,7 +295,11 @@ class AllocationExtensionFormMixin:
 
 class HorizontalFormMixin:
     """
-    Mixin for horizontal form layouts with crispy
+    Mixin defining the crispy form layout.
+
+    Renders a stacked (vertical) layout — label above field — which the Tailwind
+    form styling in the app stylesheet targets. (Named "Horizontal" historically,
+    from the former Bootstrap horizontal grid layout.)
     """
 
     @property
@@ -304,9 +309,14 @@ class HorizontalFormMixin:
         """
         helper = FormHelper()
         helper.form_tag = False
-        helper.form_class = "form-horizontal"
-        helper.label_class = "col-lg-3 text-end"
-        helper.field_class = "col-lg-6"
+        # Inline (horizontal) layout: field_class is an on/off marker the field
+        # template checks to lay the label beside the control at sm+ (fixed-width
+        # label column, control fills the rest). The actual Tailwind classes live in
+        # the template (bootstrap5/field.html) so Tailwind generates them — classes
+        # written here, in a Python file, are never scanned. Filter panels clear these
+        # (see BaseModelFilterSetForm) to keep their narrow fields stacked.
+        helper.label_class = "inline"
+        helper.field_class = "inline"
         helper.layout = self.get_layout()
         return helper
 
@@ -329,6 +339,7 @@ class TagsMixin(forms.Form):
         queryset=Tag.objects.all(),
         required=False,
         label=_("Tags"),
+        widget=TagSelectMultiple,
     )
 
     def __init__(self, *args, **kwargs):

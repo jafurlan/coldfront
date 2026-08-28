@@ -13,10 +13,8 @@
         {{ field|as_crispy_field }}
     {% endfor %}
 
-    <div class="field-group my-5">
-        <div class="row">
-            <h2 class="col-9 offset-3">{% trans "Table Configuration" %}</h2>
-        </div>
+    <div class="my-6">
+        <h2 class="mb-3 text-lg font-semibold text-ink-900 dark:text-ink-100">{% trans "Table Configuration" %}</h2>
         {{ form.name|as_crispy_field }}
         {{ form.object_type|as_crispy_field }}
         {{ form.table|as_crispy_field }}
@@ -28,31 +26,31 @@
     </div>
 
     {# Column picker #}
-    <div class="field-group my-5">
-        <div class="row">
-            <div class="col-3 offset-2 text-center">
-                <label class="form-label">{{ form.available_columns.label }}</label>
-                {{ form.available_columns }}
+    <div class="my-6 grid grid-cols-12 items-center gap-3 [&_select]:w-full [&_select]:rounded-control [&_select]:border [&_select]:border-[color:var(--color-box-border)] [&_select]:bg-[var(--color-input-bg)] [&_select]:p-2 [&_select]:text-sm">
+        <div class="col-span-5 space-y-1 text-center">
+            <label class="block font-semibold text-ink-900 dark:text-ink-100 mb-1.5">{{ form.available_columns.label }}</label>
+            {{ form.available_columns }}
+        </div>
+        <div class="col-span-2 flex items-center justify-center">
+            <div class="w-full space-y-2">
+                <c-ui.button tabindex="0" variant="primary" size="sm" id="add_columns" class="w-full">
+                    <i class="fa-solid fa-arrow-right"></i> {% trans "Add" %}
+                </c-ui.button>
+                <c-ui.button tabindex="0" variant="danger" size="sm" id="remove_columns" class="w-full">
+                    <i class="fa-solid fa-arrow-left"></i> {% trans "Remove" %}
+                </c-ui.button>
             </div>
-            <div class="col-1 d-flex align-items-center">
-                <div>
-                    <a tabindex="0" class="btn btn-success btn-sm w-100 my-2" id="add_columns">
-                        <i class="fa-solid fa-arrow-right"></i> {% trans "Add" %}
-                    </a>
-                    <a tabindex="0" class="btn btn-danger btn-sm w-100 my-2" id="remove_columns">
-                        <i class="fa-solid fa-arrow-left"></i> {% trans "Remove" %}
-                    </a>
-                </div>
-            </div>
-            <div class="col-3 text-center">
-                <label class="form-label">{{ form.columns.label }}</label>
-                {{ form.columns }}
-                <a tabindex="0" class="btn btn-primary btn-sm mt-2 move-option-up" data-target="columns">
+        </div>
+        <div class="col-span-5 space-y-1 text-center">
+            <label class="block font-semibold text-ink-900 dark:text-ink-100 mb-1.5">{{ form.columns.label }}</label>
+            {{ form.columns }}
+            <div class="flex justify-center gap-2 pt-1">
+                <c-ui.button tabindex="0" variant="default" size="sm" class="move-option-up" data-target="columns">
                     <i class="fa-solid fa-arrow-up"></i> {% trans "Move Up" %}
-                </a>
-                <a tabindex="0" class="btn btn-primary btn-sm mt-2 move-option-down" data-target="columns">
+                </c-ui.button>
+                <c-ui.button tabindex="0" variant="default" size="sm" class="move-option-down" data-target="columns">
                     <i class="fa-solid fa-arrow-down"></i> {% trans "Move Down" %}
-                </a>
+                </c-ui.button>
             </div>
         </div>
     </div>
@@ -65,8 +63,8 @@
 
 {# Form buttons #}
 {% block buttons %}
-    <a href="{{ return_url }}" class="btn btn-outline-secondary">{% trans "Cancel" %}</a>
-    <button type="submit" name="_update" class="btn btn-primary">
+    <c-ui.button href="{{ return_url }}" variant="default">{% trans "Cancel" %}</c-ui.button>
+    <c-ui.button type="submit" name="_update" variant="primary">
         {% trans "Save" %}
-    </button>
+    </c-ui.button>
 {% endblock buttons %}

@@ -4,7 +4,7 @@
 {% block title %}{% trans "Invite Accepted" %}{% endblock %}
 
 {% block content %}
-    <div class="alert alert-success">
+    <c-ui.alert variant="success">
         {% blocktrans %}You have joined the project <strong>{{ invite.project.name }}</strong>.{% endblocktrans %}
-    </div>
+    </c-ui.alert>
 {% endblock %}

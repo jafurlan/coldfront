@@ -2,10 +2,10 @@
 {% cotton:vars :perms="perms" %}
 {% cotton:vars table actions model link %}
 
-<c-card>
+<c-ui.card padding="none">
     {% if link %}
         <div
-            class="htmx-container table-responsive"
+            class="htmx-container overflow-x-auto"
             hx-get="{{ link }}"
             hx-target="this"
             hx-trigger="load"
@@ -16,4 +16,4 @@
     {% else %}
         <c-table.htmx :table="table" :actions="actions" :id="id" only />
     {% endif %}
-</c-card>
+</c-ui.card>

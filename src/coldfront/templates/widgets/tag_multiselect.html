@@ -1,0 +1,13 @@
+{% load i18n %}
+<c-cf.multiselect name="{{ widget.name }}" placeholder="{% trans 'Select tags…' %}">
+    {% for group, options, index in widget.optgroups %}
+        {% for option in options %}
+            <div
+                data-ms-option
+                data-value="{{ option.value }}"
+                data-label="{{ option.label }}"
+                data-selected="{% if option.selected %}true{% else %}false{% endif %}"
+            ></div>
+        {% endfor %}
+    {% endfor %}
+</c-cf.multiselect>

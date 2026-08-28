@@ -1,54 +1,42 @@
 {% load i18n %}
-<div class="markdown-widget">
-    <ul class="nav nav-pills mb-1">
-        <li class="nav-item" role="presentation">
-            <button
-                class="nav-link active"
-                id="{{ widget.name }}-input-tab"
-                data-bs-toggle="tab"
-                data-bs-target="#{{ widget.name }}-input"
-                type="button"
-                role="tab"
-                aria-controls="{{ widget.name }}-input"
-                aria-selected="true"
-            >
-                {% trans "Write" %}
-            </button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button
-                hx-target="#{{ widget.name }}-preview"
-                hx-swap="innerHTML"
-                hx-post="{% url 'core:render_markdown' %}"
-                class="nav-link preview-button"
-                id="{{ widget.name }}-markdown-preview-tab"
-                data-bs-toggle="tab"
-                data-bs-target="#{{ widget.name }}-markdown-preview"
-                type="button"
-                role="tab"
-                aria-controls="{{ widget.name }}-markdown-preview"
-                aria-selected="false"
-            >
-                {% trans "Preview" %}
-            </button>
-        </li>
-    </ul>
-    <div class="tab-content text-bg-body rounded-bottom">
-        <div
-            class="tab-pane show active"
-            id="{{ widget.name }}-input"
-            role="tabpanel"
-            aria-labelledby="{{ widget.name }}-input-tab"
+<div class="markdown-widget" x-data="{ tab: 'write' }">
+    <div class="mb-1 flex gap-1" role="tablist" aria-label="{% trans 'Markdown editor' %}">
+        <button
+            type="button"
+            @click="tab = 'write'"
+            id="{{ widget.name }}-write-tab"
+            role="tab"
+            :aria-selected="tab === 'write' ? 'true' : 'false'"
+            aria-controls="{{ widget.name }}-write-panel"
+            :class="tab === 'write' ? 'bg-accent text-[var(--color-accent-foreground)]' : 'text-ink-600 hover:bg-ink-100 dark:text-ink-300 dark:hover:bg-ink-800'"
+            class="rounded-control px-3 py-1 text-sm font-medium"
         >
-            {% include "django/forms/widgets/textarea.html" %}
-        </div>
-        <div
-            class="tab-pane show"
-            id="{{ widget.name }}-markdown-preview"
-            role="tabpanel"
-            aria-labelledby="{{ widget.name }}-markdown-preview-tab"
+            {% trans "Write" %}
+        </button>
+        <button
+            type="button"
+            @click="tab = 'preview'"
+            id="{{ widget.name }}-preview-tab"
+            role="tab"
+            :aria-selected="tab === 'preview' ? 'true' : 'false'"
+            aria-controls="{{ widget.name }}-preview-panel"
+            hx-target="#{{ widget.name }}-preview"
+            hx-swap="innerHTML"
+            hx-post="{% url 'core:render_markdown' %}"
+            :class="tab === 'preview' ? 'bg-accent text-[var(--color-accent-foreground)]' : 'text-ink-600 hover:bg-ink-100 dark:text-ink-300 dark:hover:bg-ink-800'"
+            class="preview-button rounded-control px-3 py-1 text-sm font-medium"
         >
-            <div id="{{ widget.name }}-preview" class="preview px-3 py-2 border-1"></div>
+            {% trans "Preview" %}
+        </button>
+    </div>
+    <div x-show="tab === 'write'" role="tabpanel" id="{{ widget.name }}-write-panel" aria-labelledby="{{ widget.name }}-write-tab" tabindex="0">
+        {% include "django/forms/widgets/textarea.html" %}
+    </div>
+    <div x-show="tab === 'preview'" x-cloak role="tabpanel" id="{{ widget.name }}-preview-panel" aria-labelledby="{{ widget.name }}-preview-tab" tabindex="0">
+        <div
+            id="{{ widget.name }}-preview"
+            class="preview min-h-24 rounded-control border border-[color:var(--color-box-border)] px-3 py-2 text-sm text-ink-800 dark:text-ink-200"
+        >
         </div>
     </div>
 </div>

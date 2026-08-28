@@ -4,7 +4,7 @@
 {% block breadcrumbs %}
     {{ block.super }}
     {% if object.group %}
-        <li class="breadcrumb-item">
+        <li>
             <a href="{% url 'tenancy:tenant_list' %}?group_id={{ object.group.pk }}">{{ object.group }}</a>
         </li>
     {% endif %}

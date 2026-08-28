@@ -11,9 +11,9 @@
 
                 <c-card.fields.item label='{% trans "Enabled" %}'>
                     {% if object.enabled %}
-                        <i class="fa-solid fa-check text-success"></i>
+                        <i class="fa-solid fa-check text-green-600 dark:text-green-400"></i>
                     {% else %}
-                        <i class="fa-solid fa-xmark text-danger"></i>
+                        <i class="fa-solid fa-xmark text-red-600 dark:text-red-400"></i>
                     {% endif %}
                 </c-card.fields.item>
 
@@ -31,9 +31,9 @@
 
                 <c-card.fields.item label='{% trans "New Window" %}'>
                     {% if object.new_window %}
-                        <i class="fa-solid fa-check text-success"></i>
+                        <i class="fa-solid fa-check text-green-600 dark:text-green-400"></i>
                     {% else %}
-                        <i class="fa-solid fa-xmark text-danger"></i>
+                        <i class="fa-solid fa-xmark text-red-600 dark:text-red-400"></i>
                     {% endif %}
                 </c-card.fields.item>
             </c-card.fields>

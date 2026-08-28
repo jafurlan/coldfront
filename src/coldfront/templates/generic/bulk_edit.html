@@ -6,7 +6,6 @@
 {% comment %}
 Blocks:
   - title:    Page title
-  - tabs:     Page tabs
   - content:  Primary page content
 
 Context:
@@ -20,94 +19,79 @@ Context:
     {% trans "Editing" %} {{ table.rows|length }} {{ model|meta:"verbose_name_plural"|bettertitle }}
 {% endblock %}
 
-{% block tabs %}
-    <ul class="nav nav-tabs">
-        <li class="nav-item" role="presentation">
-            <button
-                class="nav-link active"
-                id="edit-form-tab"
-                data-bs-toggle="tab"
-                data-bs-target="#edit-form"
-                type="button"
-                role="tab"
-                aria-controls="edit-form"
-                aria-selected="true"
-            >
-                {% trans "Bulk Edit" %}
-            </button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button
-                class="nav-link"
-                id="object-list-tab"
-                data-bs-toggle="tab"
-                data-bs-target="#object-list"
-                type="button"
-                role="tab"
-                aria-controls="object-list"
-                aria-selected="false"
-            >
-                {% trans "Selected Objects" %}
-                <c-cf.badge value="{{ table.rows|length }}" />
-            </button>
-        </li>
-    </ul>
-{% endblock tabs %}
-
 {% block alerts %}
     <c-alert.messages :form="form" only />
 {% endblock %}
 
 {% block content %}
-    {# Edit form #}
-    <div class="tab-pane show active" id="edit-form" role="tabpanel" aria-labelledby="edit-form-tab">
-        <form action="" method="post" class="form form-horizontal mt-5">
-            <div id="form_fields">
-                {% csrf_token %}
-                {% if request.POST.return_url %}
-                    <input type="hidden" name="return_url" value="{{ request.POST.return_url }}">
-                {% endif %}
-                {% for field in form.hidden_fields %}
-                    {{ field|as_crispy_field }}
-                {% endfor %}
+    <div x-data="{ tab: 'form' }">
+        {# Tab bar #}
+        <div class="mb-4 flex gap-1 border-b border-[color:var(--color-box-border)]">
+            <button
+                type="button"
+                @click="tab = 'form'"
+                :class="tab === 'form' ? 'border-accent text-accent' : 'border-transparent text-ink-500 hover:border-ink-300 hover:text-ink-800 dark:text-ink-400 dark:hover:text-ink-200'"
+                class="-mb-px flex items-center gap-1.5 border-b-2 px-3 py-2 text-sm font-medium transition-colors"
+            >
+                {% trans "Bulk Edit" %}
+            </button>
+            <button
+                type="button"
+                @click="tab = 'list'"
+                :class="tab === 'list' ? 'border-accent text-accent' : 'border-transparent text-ink-500 hover:border-ink-300 hover:text-ink-800 dark:text-ink-400 dark:hover:text-ink-200'"
+                class="-mb-px flex items-center gap-1.5 border-b-2 px-3 py-2 text-sm font-medium transition-colors"
+            >
+                {% trans "Selected Objects" %}
+                <c-tw.status_pill color="secondary">{{ table.rows|length }}</c-tw.status_pill>
+            </button>
+        </div>
 
-                {# Render visible fields with nullable support #}
-                {% if form.fieldsets %}
-                    <c-form.fieldsets :form="form" />
-                {% else %}
-                    {% for field in form.visible_fields %}
-                        {% if field.name in form.meta_fields %}
-                            {# Skip meta fields - they're rendered separately #}
-                        {% elif field.name in form.nullable_fields %}
-                            <c-field.nullify :field="field" :form="form" />
-                        {% else %}
-                            {{ field|as_crispy_field }}
+        {# Edit form #}
+        <div x-show="tab === 'form'">
+            <form action="" method="post">
+                <c-card padding="lg">
+                    <div id="form_fields">
+                        {% csrf_token %}
+                        {% if request.POST.return_url %}
+                            <input type="hidden" name="return_url" value="{{ request.POST.return_url }}">
                         {% endif %}
-                    {% endfor %}
-                {% endif %}
+                        {% for field in form.hidden_fields %}
+                            {{ field|as_crispy_field }}
+                        {% endfor %}
 
-                {# Meta fields #}
-                {% if form.changelog_message %}
-                    {{ form.changelog_message|as_crispy_field }}
-                {% endif %}
+                        {% if form.fieldsets %}
+                            <c-form.fieldsets :form="form" />
+                        {% else %}
+                            {% for field in form.visible_fields %}
+                                {% if field.name in form.meta_fields %}
+                                {% elif field.name in form.nullable_fields %}
+                                    <c-field.nullify :field="field" :form="form" />
+                                {% else %}
+                                    {{ field|as_crispy_field }}
+                                {% endif %}
+                            {% endfor %}
+                        {% endif %}
 
-                {# Form buttons #}
-                <div class="col-lg-9 text-end">
-                    <a href="{{ return_url }}" class="btn btn-outline-secondary">{% trans "Cancel" %}</a>
-                    <button type="submit" name="_apply" class="btn btn-primary">{% trans "Apply" %}</button>
+                        {% if form.changelog_message %}
+                            {{ form.changelog_message|as_crispy_field }}
+                        {% endif %}
+                    </div>
+                </c-card>
+
+                <div class="mt-4 flex justify-end gap-2">
+                    <c-ui.button href="{{ return_url }}" variant="default">{% trans "Cancel" %}</c-ui.button>
+                    <c-ui.button type="submit" name="_apply" variant="primary">{% trans "Apply" %}</c-ui.button>
                 </div>
-            </div>
-        </form>
-    </div>
-    {# /Edit form #}
+            </form>
+        </div>
 
-    {# Selected objects list #}
-    <div class="tab-pane" id="object-list" role="tabpanel" aria-labelledby="object-list-tab">
-        <div class="card">
-            <div class="table-responsive">
-                <c-table :table="table" />
-            </div>
+        {# Selected objects list #}
+        <div x-show="tab === 'list'" x-cloak>
+            <c-ui.card padding="none">
+                <div class="overflow-x-auto">
+                    <c-table :table="table" />
+                </div>
+            </c-ui.card>
         </div>
     </div>
-    {# /Selected objects list #}
 {% endblock content %}

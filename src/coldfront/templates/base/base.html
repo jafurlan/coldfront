@@ -3,6 +3,10 @@
 {% load static %}
 {% load django_vite %}
 
+{% comment %}
+Cotton UI (Tailwind) base shell — parallel to base/base.html. Loads only the
+Tailwind + Alpine + kit runtime bundle.
+{% endcomment %}
 <!DOCTYPE html>
 <html lang="en">
     <head>
@@ -12,7 +16,9 @@
             (function() {
               var theme = localStorage.getItem('theme');
               var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-              document.documentElement.setAttribute('data-bs-theme', theme || (prefersDark ? 'dark' : 'light'));
+              if (theme ? theme === 'dark' : prefersDark) {
+                document.documentElement.classList.add('dark');
+              }
             })();
         </script>
         <link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/apple-touch-icon.png' %}">
@@ -27,27 +33,34 @@
             <script type="module" crossorigin="" src='{% static "coldfront.js" %}?v={{ settings.VERSION }}'></script>
         {% endif %}
         <link rel="manifest" href="{% static 'site.webmanifest' %}">
-        <link rel="stylesheet" href="{% static 'css/coldfront-site.css' %}">
         {% django_htmx_script %}
 
         <script type="text/javascript">
             window.CSRF_TOKEN = "{{ csrf_token }}";
         </script>
-        {# Page title #}
         <title>{% block title %}{% trans "Home" %}{% endblock %} | ColdFront</title>
 
-        {# Additional <head> content #}
         {% block head %}{% endblock %}
     </head>
 
-    <body>
-        {# Page layout #}
+    <body class="bg-[var(--color-bg)] text-ink-900 dark:text-ink-100">
         {% block layout %}{% endblock %}
 
-        {% block javascript %}
-        {% endblock %}
+        {% comment %}
+        Global toast stack (django_cotton_ui). Django messages — login, form
+        results, etc. — are piped into it once Alpine's store exists.
+        {% endcomment %}
+        <c-ui.toast.container position="top-right" />
+        {% if messages %}
+            <div
+                x-data
+                x-init="[
+                    {% for message in messages %}{ variant: '{{ message.level_tag|toast_variant }}', message: '{{ message|escapejs }}' }{% if not forloop.last %},{% endif %}{% endfor %}
+                ].forEach(t => $store.toasts.add(t))"
+                hidden
+            ></div>
+        {% endif %}
 
-        {# Toast Alerts #}
-        <c-alert.messages :messages="messages" :form="form" only />
+        {% block javascript %}{% endblock %}
     </body>
 </html>

@@ -1,19 +1,19 @@
-<div class="list-group">
+<div class="flex flex-col divide-y divide-ink-100 rounded-box border border-[color:var(--color-box-border)] dark:divide-ink-800">
     {% for object in results %}
         <a
             href="#"
-            class="list-group-item list-group-item-action p-2"
+            class="block p-2 text-sm hover:bg-ink-50 dark:hover:bg-ink-800/50"
             data-label="{{ object }}"
             data-value="{{ object.pk }}"
-            data-bs-dismiss="modal"
+            onclick="window.dispatchEvent(new CustomEvent('close-modal'))"
         >
-            {{ object }}
+            <span class="text-ink-800 dark:text-ink-200">{{ object }}</span>
             {% if object.status %}<c-cf.badge
                     :value="object.get_status_display"
                     :bg_color="object.get_status_color"
                 />{% endif %}
             {% if object.description %}
-                <small class="d-block text-muted">{{ object.description }}</small>
+                <small class="block text-ink-500 dark:text-ink-400">{{ object.description }}</small>
             {% endif %}
         </a>
     {% endfor %}

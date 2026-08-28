@@ -22,7 +22,7 @@
                 </c-card.fields.item>
 
                 <c-card.fields.item label="{% trans 'Used by' %}">
-                    <ul class="list-unstyled mb-0">
+                    <ul class="list-none mb-0">
                         {% for cf in object.choices_for.all %}
                             <li>{{ cf|linkify }}</li>
                         {% endfor %}

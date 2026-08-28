@@ -36,6 +36,10 @@ class BaseModelFilterSetForm(SavedFiltersMixin, HorizontalFormMixin, CustomField
         """
         helper = super().helper
         helper.form_method = "get"
+        # Filter panels are narrow — keep fields stacked (label above control)
+        # rather than the inline layout used by the wide add/edit forms.
+        helper.label_class = ""
+        helper.field_class = ""
         return helper
 
     def _get_content_type(self):
