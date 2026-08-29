@@ -33,11 +33,13 @@ Context:
     {% block object_info %}{% endblock %}
 
     <form action="" method="post" enctype="multipart/form-data" class="object-edit">
-        <div id="form_fields" hx-disinherit="hx-select hx-swap">
-            {% block form %}
-                <c-form :form="form" />
-            {% endblock form %}
-        </div>
+        <c-card padding="lg">
+            <div id="form_fields" hx-disinherit="hx-select hx-swap">
+                {% block form %}
+                    <c-form :form="form" />
+                {% endblock form %}
+            </div>
+        </c-card>
 
         <div class="mt-4 flex justify-end gap-2">
             {% block buttons %}

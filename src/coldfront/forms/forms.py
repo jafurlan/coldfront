@@ -17,6 +17,7 @@ from coldfront.core.choices import CSVDelimiterChoices, ImportFormatChoices, Imp
 from coldfront.forms.fields import CSVModelChoiceField, DynamicModelChoiceField, QueryField
 from coldfront.forms.mixins import ChangelogMessageMixin, HorizontalFormMixin
 from coldfront.forms.utils import parse_csv
+from coldfront.forms.widgets import KitSelectMultiple
 from coldfront.models.features import ChangeLoggingMixin
 from coldfront.tenancy.models import Tenant, TenantGroup
 
@@ -61,13 +62,13 @@ class TableConfigForm(forms.Form):
     available_columns = forms.MultipleChoiceField(
         choices=[],
         required=False,
-        widget=forms.SelectMultiple(attrs={"size": 10, "class": "form-select"}),
+        widget=KitSelectMultiple(attrs={"size": 10}),
         label=_("Available Columns"),
     )
     columns = forms.MultipleChoiceField(
         choices=[],
         required=False,
-        widget=forms.SelectMultiple(attrs={"size": 10, "class": "form-select", "data-select-all": True}),
+        widget=KitSelectMultiple(attrs={"size": 10, "data-select-all": True}),
         label=_("Selected Columns"),
     )
 

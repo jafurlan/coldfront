@@ -1,0 +1,27 @@
+{% comment %}
+Template for KitComposer (coldfront.forms.widgets.kit): the kit composer — a focus-ring
+shell around a transparent, auto-growing textarea. The value is the textarea content
+(multi-line safe, unlike a component attribute), and remaining widget attrs (rows,
+placeholder, required, …) render via Django's attrs.html; get_context stripped
+class/style so the shell self-styles. The composer's leading/trailing action slots are
+omitted — as a form-field control the surrounding form owns submission.
+{% endcomment %}
+<div
+    x-data="{
+        grow() {
+            const el = this.$refs.textarea;
+            if (!el) return;
+            el.style.height = 'auto';
+            el.style.height = Math.min(el.scrollHeight, 320) + 'px';
+        }
+    }"
+    x-init="$nextTick(() => grow())"
+    class="rounded-control border border-ink-300 bg-[var(--color-input-bg)] shadow-[var(--shadow-input)] transition-colors focus-within:border-accent focus-within:ring-[length:var(--focus-ring-width)] focus-within:ring-[var(--focus-ring-color)] dark:border-ink-700"
+>
+    <textarea
+        x-ref="textarea"
+        @input="grow()"
+        name="{{ widget.name }}"{% include "django/forms/widgets/attrs.html" %}
+        class="block min-h-[3.5rem] w-full resize-none border-0 bg-transparent px-4 pb-2 pt-3 text-sm text-ink-900 placeholder:text-ink-400 focus:outline-none focus:ring-0 dark:text-ink-100 dark:placeholder:text-ink-500"
+    >{% if widget.value %}{{ widget.value }}{% endif %}</textarea>
+</div>

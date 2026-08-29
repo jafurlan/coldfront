@@ -4,9 +4,12 @@
 # SPDX-License-Identifier: Apache-2.0
 
 from django import forms
+from django.utils.translation import gettext_lazy as _
+
+from .kit import KitComboBox, KitSelect
 
 
-class HTMXSelectWidget(forms.Select):
+class HTMXSelectWidget(KitSelect):
     """
     Selection widget that will re-generate the HTML form upon the selection of a new option.
     """
@@ -20,10 +23,8 @@ class HTMXSelectWidget(forms.Select):
             "hx-include": f"#{hx_target_id}",
             "hx-params": "not csrfmiddlewaretoken",
             "hx-target": f"#{hx_target_id}",
-            # Rendered as the kit listbox (a <div>, not a native <select>), whose
-            # implicit HTMX trigger would be `click`. The listbox bridges its
-            # selection to a bubbling native `change` (see the select.html widget
-            # override), so trigger the form reload on that instead.
+            # A native <select> fires a native `change` on selection, so the form reload
+            # triggers directly (no listbox event-bridge needed).
             "hx-trigger": "change",
         }
         if attrs:
@@ -32,20 +33,24 @@ class HTMXSelectWidget(forms.Select):
         super().__init__(attrs=_attrs, **kwargs)
 
 
-class TagSelectMultiple(forms.SelectMultiple):
+class TagSelectMultiple(KitComboBox):
     """
-    Multi-select rendered as the Cotton UI ``c-cf.multiselect`` listbox — a
-    chip-style trigger with a checkmark dropdown — instead of a native
-    ``<select multiple>``. Submits the selected values under the field name,
-    so it is a drop-in for any ``ModelMultipleChoiceField`` (e.g. Tags).
+    Multi-select for tags: the kit-styled searchable combobox (:class:`KitComboBox`),
+    a chip trigger with a checkmark dropdown. Displays tag names but submits tag PKs,
+    so it is a drop-in for any ``ModelMultipleChoiceField`` (e.g. Tags). Fixed choice
+    list (``writable=False``) — users pick from existing tags, they don't free-type new ones.
     """
 
-    template_name = "widgets/tag_multiselect.html"
+    def __init__(self, *args, **kwargs):
+        kwargs.setdefault("searchable", True)
+        kwargs.setdefault("writable", False)
+        kwargs.setdefault("placeholder", _("Select tags…"))
+        super().__init__(*args, **kwargs)
 
 
-class BulkEditNullBooleanSelect(forms.NullBooleanSelect):
+class BulkEditNullBooleanSelect(KitSelect, forms.NullBooleanSelect):
     """
-    A Select widget for NullBooleanFields
+    A Select widget for NullBooleanFields, kit-styled.
     """
 
     def __init__(self, *args, **kwargs):

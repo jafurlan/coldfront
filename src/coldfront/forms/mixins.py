@@ -17,7 +17,7 @@ from django.utils.translation import gettext as _
 from coldfront.core.choices import CustomFieldUIEditableChoices
 from coldfront.core.models import CustomField, ObjectType, SavedFilter, Tag
 from coldfront.forms.fields import DynamicModelMultipleChoiceField
-from coldfront.forms.widgets import TagSelectMultiple
+from coldfront.forms.widgets import TagSelectMultiple, apply_kit_widgets
 from coldfront.registry import get_allocation_extensions
 from coldfront.users.permissions import get_permission_for_model
 
@@ -300,7 +300,18 @@ class HorizontalFormMixin:
     Renders a stacked (vertical) layout — label above field — which the Tailwind
     form styling in the app stylesheet targets. (Named "Horizontal" historically,
     from the former Bootstrap horizontal grid layout.)
+
+    Also promotes stock ``forms.Select``/``DateInput`` widgets to the Cotton UI kit
+    equivalents (see :func:`coldfront.forms.widgets.apply_kit_widgets`). This runs
+    after ``super().__init__`` builds ``self.fields`` — since this mixin is placed
+    first in the MRO of the base forms, custom/CustomField fields added by later
+    mixins are already present. Declare a widget explicitly (e.g.
+    ``KitSelect(searchable=True)``) to opt a field out or into options.
     """
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        apply_kit_widgets(self.fields)
 
     @property
     def helper(self):
@@ -312,7 +323,7 @@ class HorizontalFormMixin:
         # Inline (horizontal) layout: field_class is an on/off marker the field
         # template checks to lay the label beside the control at sm+ (fixed-width
         # label column, control fills the rest). The actual Tailwind classes live in
-        # the template (bootstrap5/field.html) so Tailwind generates them — classes
+        # the template (crispy_cotton/field.html) so Tailwind generates them — classes
         # written here, in a Python file, are never scanned. Filter panels clear these
         # (see BaseModelFilterSetForm) to keep their narrow fields stacked.
         helper.label_class = "inline"

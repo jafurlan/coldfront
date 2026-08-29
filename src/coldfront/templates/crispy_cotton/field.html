@@ -1,0 +1,105 @@
+{% load crispy_forms_field %}
+{% comment %}
+django-crispy-forms field template for the `crispy_cotton` pack.
+
+Chrome (label, help/description, errors) delegates to the django_cotton_ui kit
+components — <c-ui.label>, <c-ui.description>, <c-ui.error> — so form styling is
+sourced from the kit rather than copied class strings. The control itself is still
+rendered by crispy/Django ({% templatetag openblock %} crispy_field {% templatetag closeblock %}),
+so every widget type keeps working (Select/Textarea, ColdFront's custom widgets,
+api-select, and the globally-themed date/datetime/select widgets).
+
+Layout: the standard branch uses the kit atoms directly (rather than the kit's
+<c-ui.field> wrapper) so it can render a full-width control in the inline layout and
+keep the red required marker — neither of which the kit's field wrapper supports.
+
+Inline (horizontal) vs stacked: a truthy `field_class` (set by HorizontalFormMixin,
+cleared by BaseModelFilterSetForm) lays the label beside the control at sm+; the
+column classes are written literally here so Tailwind — which scans templates, not
+the Python helper — generates them.
+
+The only duplicated class string is the input control's (`input_class`) — unavoidable
+because crispy, not the kit, renders the variable widget. It lives here, once.
+{% endcomment %}
+{% if field.is_hidden %}
+    {{ field }}
+{% else %}
+    {% with input_class="block w-full rounded-control border bg-[var(--color-input-bg)] text-ink-900 dark:text-ink-100 border-ink-300 dark:border-ink-700 shadow-[var(--shadow-input)] placeholder:text-ink-400 dark:placeholder:text-ink-500 focus-ring disabled:opacity-50 disabled:cursor-not-allowed text-sm py-2 px-3" input_invalid_class="block w-full rounded-control border bg-[var(--color-input-bg)] text-ink-900 dark:text-ink-100 border-red-500 dark:border-red-500 shadow-[var(--shadow-input)] placeholder:text-ink-400 dark:placeholder:text-ink-500 focus-ring disabled:opacity-50 disabled:cursor-not-allowed text-sm py-2 px-3" check_class="size-4 rounded border-ink-300 text-accent focus:ring-accent dark:border-ink-600" check_invalid_class="size-4 rounded border-red-500 text-accent focus:ring-accent dark:border-red-500" %}
+        {% if field.field.widget.is_kit_switch and form_show_labels %}
+            <div
+                id="div_{{ field.auto_id }}"
+                class="mb-4{% if wrapper_class %} {{ wrapper_class }}{% endif %}{% if field.css_classes %} {{ field.css_classes }}{% endif %}"
+            >
+                <c-ui.field
+                    variant="toggle"
+                    label="{{ field.label }}{% if field.field.required %} *{% endif %}"
+                    description="{{ field.help_text|striptags }}"
+                    :for="field.id_for_label"
+                    :form="field.form"
+                    name="{{ field.name }}"
+                    error="1"
+                >
+                    {% crispy_field field %}
+                </c-ui.field>
+            </div>
+        {% elif field|is_checkbox and form_show_labels %}
+            {# Single checkbox: control + trailing label, help/errors below. #}
+            <div
+                id="div_{{ field.auto_id }}"
+                class="mb-4{% if wrapper_class %} {{ wrapper_class }}{% endif %}{% if field.css_classes %} {{ field.css_classes }}{% endif %}"
+            >
+                <div class="flex items-center gap-2">
+                    {% if field.errors %}
+                        {% crispy_field field 'class' check_invalid_class %}
+                    {% else %}
+                        {% crispy_field field 'class' check_class %}
+                    {% endif %}
+                    <label for="{{ field.id_for_label }}" class="text-sm text-ink-800 dark:text-ink-200">
+                        {{ field.label }}{% if field.field.required %}<span class="text-red-500">*</span>{% endif %}
+                    </label>
+                </div>
+                {% if field.help_text %}<c-ui.description>{{ field.help_text|safe }}</c-ui.description>{% endif %}
+                <c-ui.error :form="field.form" name="{{ field.name }}" />
+            </div>
+        {% elif field|is_checkboxselectmultiple or field|is_radioselect %}
+            {# Radio / checkbox group: titled fieldset with the option list. #}
+            <fieldset
+                id="div_{{ field.auto_id }}"
+                class="mb-4{% if wrapper_class %} {{ wrapper_class }}{% endif %}{% if field.css_classes %} {{ field.css_classes }}{% endif %}"
+                {% if field.aria_describedby %}aria-describedby="{{ field.aria_describedby }}"{% endif %}
+            >
+                {% if field.label and form_show_labels %}
+                    <legend class="mb-1.5 block font-semibold text-ink-900 dark:text-ink-100">
+                        {{ field.label }}{% if field.field.required %}<span class="text-red-500">*</span>{% endif %}
+                    </legend>
+                {% endif %}
+                {% include 'crispy_cotton/layout/radio_checkbox_select.html' %}
+            </fieldset>
+        {% else %}
+            {# Standard field: kit-styled label/help/error atoms + crispy-rendered control. #}
+            <div
+                id="div_{{ field.auto_id }}"
+                class="{% if field_class and not field.use_fieldset %}mb-4 sm:flex sm:items-start sm:gap-4{% else %}mb-4{% endif %}{% if wrapper_class %} {{ wrapper_class }}{% endif %}{% if field.css_classes %} {{ field.css_classes }}{% endif %}"
+            >
+                {% if field.label and form_show_labels %}
+                    <c-ui.label
+                        :for="field.id_for_label"
+                        class="{% if field_class and not field.use_fieldset %}sm:mb-0 sm:w-56 sm:shrink-0 sm:pt-2 sm:text-right{% endif %}"
+                    >{{ field.label }}{% if field.field.required %}<span class="text-red-500"
+                            >*</span>{% endif %}</c-ui.label>
+                {% endif %}
+                <div class="{% if field_class and not field.use_fieldset %}sm:flex-1 sm:min-w-0{% endif %}">
+                    {% if field|is_file %}
+                        {% include 'crispy_cotton/layout/field_file.html' %}
+                    {% elif field.errors %}
+                        {% crispy_field field 'class' input_invalid_class %}
+                    {% else %}
+                        {% crispy_field field 'class' input_class %}
+                    {% endif %}
+                    {% if field.help_text %}<c-ui.description>{{ field.help_text|safe }}</c-ui.description>{% endif %}
+                    <c-ui.error :form="field.form" name="{{ field.name }}" />
+                </div>
+            </div>
+        {% endif %}
+    {% endwith %}
+{% endif %}

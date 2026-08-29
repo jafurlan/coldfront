@@ -1,0 +1,35 @@
+{% load crispy_forms_field %}
+{% comment %}
+crispy AppendedText / PrependedText for the crispy_cotton pack (used by the Slug and
+CopyClipboard layout objects). Kit-styled label/help/error atoms wrap a flex "input
+group": optional prepend addon, the crispy-rendered control, optional append addon
+(typically an action button supplied as HTML).
+{% endcomment %}
+{% if field.is_hidden %}
+    {{ field }}
+{% else %}
+    {% with input_class="block w-full min-w-0 rounded-control border bg-[var(--color-input-bg)] text-ink-900 dark:text-ink-100 border-ink-300 dark:border-ink-700 shadow-[var(--shadow-input)] placeholder:text-ink-400 dark:placeholder:text-ink-500 focus-ring disabled:opacity-50 disabled:cursor-not-allowed text-sm py-2 px-3" input_invalid_class="block w-full min-w-0 rounded-control border bg-[var(--color-input-bg)] text-ink-900 dark:text-ink-100 border-red-500 dark:border-red-500 shadow-[var(--shadow-input)] placeholder:text-ink-400 dark:placeholder:text-ink-500 focus-ring disabled:opacity-50 disabled:cursor-not-allowed text-sm py-2 px-3" %}
+    <div id="div_{{ field.auto_id }}" class="{% if field_class %}mb-4 sm:flex sm:items-start sm:gap-4{% else %}mb-4{% endif %}{% if wrapper_class %} {{ wrapper_class }}{% endif %}{% if field.css_classes %} {{ field.css_classes }}{% endif %}">
+        {% if field.label and form_show_labels %}
+            <c-ui.label :for="field.id_for_label" class="{% if field_class %}sm:mb-0 sm:w-56 sm:shrink-0 sm:pt-2 sm:text-right{% endif %}">{{ field.label }}{% if field.field.required %}<span class="text-red-500">*</span>{% endif %}</c-ui.label>
+        {% endif %}
+        <div class="{% if field_class %}sm:flex-1 sm:min-w-0{% endif %}">
+            <div class="flex items-stretch gap-2">
+                {% if crispy_prepended_text %}
+                    <span class="inline-flex items-center rounded-control border border-ink-300 bg-ink-100 px-3 text-sm text-ink-700 dark:border-ink-700 dark:bg-ink-800 dark:text-ink-300">{{ crispy_prepended_text }}</span>
+                {% endif %}
+                {% if field.errors %}
+                    {% crispy_field field 'class' input_invalid_class %}
+                {% else %}
+                    {% crispy_field field 'class' input_class %}
+                {% endif %}
+                {% if crispy_appended_text %}
+                    <span class="inline-flex shrink-0 items-center">{{ crispy_appended_text }}</span>
+                {% endif %}
+            </div>
+            {% if field.help_text %}<c-ui.description>{{ field.help_text|safe }}</c-ui.description>{% endif %}
+            <c-ui.error :form="field.form" name="{{ field.name }}" />
+        </div>
+    </div>
+    {% endwith %}
+{% endif %}

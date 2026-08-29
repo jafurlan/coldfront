@@ -77,7 +77,6 @@ INSTALLED_APPS = [
 
 INSTALLED_APPS += [
     "crispy_forms",
-    "crispy_bootstrap5",
     "django_vite",
     "django_htmx",
     "django_tables2",
@@ -226,8 +225,8 @@ if len(SITE_TEMPLATES) > 0:
     else:
         raise ImproperlyConfigured("SITE_TEMPLATES should be a path to a directory")
 
-CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
-CRISPY_TEMPLATE_PACK = "bootstrap5"
+CRISPY_ALLOWED_TEMPLATE_PACKS = ("crispy_cotton",)
+CRISPY_TEMPLATE_PACK = "crispy_cotton"
 
 # This allows us to override Django's stock form widget templates
 FORM_RENDERER = "django.forms.renderers.TemplatesSetting"

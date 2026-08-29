@@ -181,26 +181,12 @@
   }
 }
 
-/* Form controls — crispy-bootstrap5 renders `.form-control`/`.form-select`/`.form-label`/…;
-   style them with the kit's tokens (stacked layout, set in forms/mixins.py). */
+/* Native multi-select (KitSelectMultiple — e.g. the table-config column picker): a
+   list-style box rather than a single-line dropdown — a min-height so it reads as a list,
+   no chevron, and accent-highlighted selected rows. Every other control is styled by its
+   widget template (KitSelect/KitDatePicker) or the crispy_cotton field template. */
 @layer components {
-  .form-label {
-    @apply mb-1.5 block text-sm font-medium text-ink-700 dark:text-ink-300;
-  }
-  .form-control,
-  .form-select,
-  textarea.form-control,
-  .markdown-widget textarea {
-    @apply block w-full rounded-control border border-[color:var(--color-box-border)] bg-[var(--color-input-bg)] px-3 py-2 text-sm text-ink-900 placeholder:text-ink-400 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent dark:text-ink-100;
-  }
-  .form-select {
-    @apply pr-8;
-  }
-  /* Multi-select (e.g. Tags): render as a clean, list-style select box rather
-     than the single-line dropdown styling — no chevron padding, a sensible
-     min-height so it reads as a list, and accent-highlighted selected rows. */
-  select[multiple],
-  select[multiple].form-select {
+  select[multiple] {
     @apply min-h-28 overflow-y-auto py-1 pr-3;
     background-image: none;
   }
@@ -283,45 +269,9 @@
   .rendered-markdown th {
     @apply bg-ink-100 font-semibold dark:bg-ink-800;
   }
-  /* Input groups (crispy AppendedText/PrependedText — e.g. the slug field's
-     regenerate button, copy-to-clipboard). Bootstrap's .input-group is gone, so
-     shim it: lay the control and its addon out inline, joined, and equal-height. */
-  .input-group {
-    @apply flex w-full items-stretch;
-  }
-  .input-group > .form-control,
-  .input-group > .form-select {
-    @apply min-w-0 flex-1;
-  }
-  /* Collapse the seam so the input and its addon read as a single joined control. */
-  .input-group > :not(:first-child) {
-    @apply -ml-px rounded-l-none;
-  }
-  .input-group > :not(:last-child) {
-    @apply rounded-r-none;
-  }
-  /* Plain-text addon (prepend/append label). */
-  .input-group-text {
-    @apply inline-flex items-center border border-[color:var(--color-box-border)] bg-ink-100 px-3 text-sm text-ink-600 dark:bg-ink-800 dark:text-ink-300;
-  }
-  /* When the addon is a button (slug regenerate, copy-to-clipboard), let the
-     button be the control: unwrap the addon box and stretch the button to the
-     full input height (override the base addon's items-center, which would
-     otherwise leave the button at its shorter natural height). */
-  .input-group-text:has(> .btn) {
-    @apply items-stretch border-0 bg-transparent p-0;
-  }
-  .input-group .btn {
-    @apply rounded-l-none border border-[color:var(--color-box-border)] bg-ink-100 px-3 text-ink-600 hover:bg-ink-200 dark:bg-ink-800 dark:text-ink-300 dark:hover:bg-ink-700;
-  }
-  .form-check {
-    @apply flex items-center gap-2;
-  }
+  /* Table row-select checkboxes (tables/columns.py). */
   .form-check-input {
     @apply size-4 rounded border-ink-300 text-accent focus:ring-accent dark:border-ink-600;
-  }
-  .form-check-label {
-    @apply text-sm text-ink-700 dark:text-ink-300;
   }
   .form-text {
     @apply mt-1 text-xs text-ink-500 dark:text-ink-400;

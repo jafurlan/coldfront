@@ -693,7 +693,7 @@ class CustomField(CloningMixin, ChangeLoggedModel):
             widget = (
                 forms.Textarea
                 if self.type == CustomFieldTypeChoices.TYPE_LONGTEXT
-                else forms.TextInput(attrs={"class": "textinput form-control"})
+                else forms.TextInput()
             )
             field = forms.CharField(required=required, initial=initial, widget=widget)
             if self.validation_regex:

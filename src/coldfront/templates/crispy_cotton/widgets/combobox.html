@@ -1,0 +1,135 @@
+{% comment %}
+Template for KitComboBox / TagSelectMultiple (coldfront.forms.widgets.kit,
+.select): a kit-styled, searchable multi-select that DISPLAYS option labels but
+SUBMITS option values (PKs for a ModelMultipleChoiceField).
+
+The kit's own `combobox` Alpine component is string-only (tag == value), so this is
+driven by ColdFront's `cfComboBox` component (static/src/select/comboBox.ts) using
+the same kit markup. Config is read from the DOM in the component's init(): scalars
+from data-* attributes; the choice list from the hidden `[data-cb-option]` carriers
+below. Selected values submit through the hidden <select multiple>. get_context has
+stripped class/style so the control self-styles.
+{% endcomment %}
+<div
+    x-data="cfComboBox"
+    data-name="{{ widget.name }}"
+    data-placeholder="{{ widget.placeholder }}"
+    data-searchable="{{ widget.searchable|yesno:'true,false' }}"
+    data-writable="{{ widget.writable|yesno:'true,false' }}"
+    data-max-tags="{{ widget.max_tags }}"
+    {% if widget.attrs.disabled %}data-disabled="true"{% endif %}
+    class="relative w-full"
+>
+    {# Choice carriers, read once by cfComboBox.init() #}
+    {% for option in widget.options %}
+        <div
+            data-cb-option
+            data-value="{{ option.value }}"
+            data-label="{{ option.label }}"
+            data-selected="{{ option.selected|yesno:'true,false' }}"
+            hidden
+        ></div>
+    {% endfor %}
+
+    {# Trigger — selected labels as chips, or the placeholder #}
+    <div
+        id="{{ widget.attrs.id }}"
+        x-ref="trigger"
+        @click="openDropdown()"
+        @keydown.enter.prevent="isOpen ? handleEnter() : openDropdown()"
+        @keydown.space.prevent="isOpen ? handleEnter() : openDropdown()"
+        @keydown.arrow-down.prevent="isOpen ? highlightNext() : openDropdown()"
+        @keydown.arrow-up.prevent="isOpen && highlightPrev()"
+        @keydown.backspace="removeLastTag()"
+        @keydown.escape.stop="isOpen && closeDropdown()"
+        tabindex="0"
+        role="combobox"
+        :aria-expanded="isOpen"
+        class="flex min-h-[42px] w-full flex-wrap items-center gap-1.5 rounded-control border border-ink-300 bg-[var(--color-input-bg)] px-2 py-1.5 text-left text-sm shadow-[var(--shadow-input)] transition-colors focus-ring dark:border-ink-700"
+        :class="{ 'ring-[length:var(--focus-ring-width)] ring-[var(--focus-ring-color)]': isOpen, 'opacity-60 cursor-not-allowed': disabled }"
+    >
+        <template x-for="opt in selectedOptions" :key="opt.value">
+            <span class="inline-flex items-center gap-1 rounded-control bg-accent/10 px-2 py-0.5 text-xs font-medium text-accent">
+                <span x-text="opt.label"></span>
+                <span
+                    role="button"
+                    tabindex="0"
+                    @click.stop="removeTag(opt.value)"
+                    @keydown.enter.stop.prevent="removeTag(opt.value)"
+                    class="cursor-pointer text-sm leading-none opacity-70 hover:opacity-100"
+                    aria-label="Remove"
+                >&times;</span>
+            </span>
+        </template>
+
+        <span x-show="selected.length === 0" class="select-none px-1 text-ink-500 dark:text-ink-400" x-text="getPlaceholder"></span>
+
+        <svg
+            class="ml-auto h-4 w-4 flex-shrink-0 text-ink-400 transition-transform"
+            :class="{ 'rotate-180': isOpen }"
+            fill="none" viewBox="0 0 24 24" stroke="currentColor"
+        >
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+        </svg>
+    </div>
+
+    {# Dropdown — optional search + option list with checkmarks #}
+    <div
+        x-show="isOpen"
+        x-cloak
+        x-transition
+        @click.outside="closeDropdown()"
+        class="absolute z-50 mt-1 w-full overflow-hidden rounded-control border border-[color:var(--color-box-border)] bg-[var(--color-surface)] shadow-lg"
+    >
+        <template x-if="searchable">
+            <div class="border-b border-[color:var(--color-box-border)] p-2">
+                <input
+                    type="text"
+                    x-ref="searchInput"
+                    x-model="searchTerm"
+                    @keydown.enter.stop.prevent="handleEnter()"
+                    @keydown.escape.stop="closeDropdown()"
+                    @keydown.arrow-down.prevent="highlightNext()"
+                    @keydown.arrow-up.prevent="highlightPrev()"
+                    placeholder="Search…"
+                    class="w-full rounded-control border border-[color:var(--color-box-border)] bg-[var(--color-input-bg)] px-2 py-1 text-sm text-ink-900 placeholder:text-ink-400 focus:border-accent focus:outline-none dark:text-ink-100"
+                />
+            </div>
+        </template>
+
+        <div class="max-h-56 overflow-auto py-1" x-ref="optionsList">
+            <template x-for="(opt, i) in filteredOptions" :key="opt.value">
+                <button
+                    type="button"
+                    data-cb-item
+                    @click.stop="toggleOption(opt)"
+                    @mouseenter="highlightedIndex = i"
+                    class="flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm transition-colors"
+                    :class="[
+                        i === highlightedIndex ? 'bg-ink-100 dark:bg-ink-800' : '',
+                        isSelected(opt.value) ? 'text-accent' : 'text-ink-900 dark:text-ink-100'
+                    ]"
+                >
+                    <span x-text="opt.label" class="truncate"></span>
+                    <svg
+                        x-show="isSelected(opt.value)"
+                        class="h-4 w-4 flex-shrink-0 text-accent"
+                        fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                    >
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                </button>
+            </template>
+            <div x-show="filteredOptions.length === 0" class="px-3 py-2 text-center text-sm text-ink-500 dark:text-ink-400">
+                No options found
+            </div>
+        </div>
+    </div>
+
+    {# Hidden control submitted with the form — one <option> per selected value (PK) #}
+    <select name="{{ widget.name }}" multiple class="hidden" tabindex="-1" aria-hidden="true">
+        <template x-for="val in selected" :key="val">
+            <option :value="val" selected></option>
+        </template>
+    </select>
+</div>

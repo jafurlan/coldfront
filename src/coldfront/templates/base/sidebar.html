@@ -2,7 +2,6 @@
 {% load static %}
 {% load navigation %}
 
-{# Cotton UI (Tailwind) sidebar — parallel to base/sidebar.html. #}
 <aside class="flex h-full w-64 flex-col border-r border-[color:var(--color-box-border)] bg-[var(--color-surface)]">
     {# Brand #}
     <a href="{% url 'home' %}" class="flex items-center gap-2 px-4 py-4">
@@ -17,9 +16,9 @@
 
     {# Footer #}
     <div class="border-t border-[color:var(--color-box-border)] px-4 py-3 flex justify-center items-center gap-3">
-      <c-ui.badge size="2xl" color="emerald" href="https://github.com/coldfront/coldfront">
-        <i class="fab fa-github"></i>
-        ColdFront v{{ settings.VERSION }}
-      </c-ui.badge>
+        <c-ui.badge size="2xl" color="emerald" href="https://github.com/coldfront/coldfront">
+            <i class="fab fa-github"></i>
+            ColdFront v{{ settings.VERSION }}
+        </c-ui.badge>
     </div>
 </aside>

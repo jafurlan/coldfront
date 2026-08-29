@@ -1,0 +1,23 @@
+{% load crispy_forms_field %}
+{% comment %}
+Tailwind file-input for the crispy_cotton pack. Renders the file widget (and, for a
+clearable file, the current-file link + clear checkbox). Help text and errors are
+rendered by the surrounding field.html via the kit atoms, so they are not repeated here.
+{% endcomment %}
+{% for widget in field.subwidgets %}
+    {% if widget.data.is_initial %}
+        <div class="mb-2 flex items-center gap-2 text-sm text-ink-700 dark:text-ink-300">
+            <span>{{ widget.data.initial_text }}:</span>
+            <a href="{{ field.value.url }}" class="text-accent hover:underline">{{ field.value.name }}</a>
+            {% if not widget.data.required %}
+                <label class="ml-2 inline-flex items-center gap-1" for="{{ widget.data.checkbox_id }}">
+                    <input type="checkbox" name="{{ widget.data.checkbox_name }}" id="{{ widget.data.checkbox_id }}" class="size-4 rounded border-ink-300 text-accent focus:ring-accent dark:border-ink-600"{% if field.field.disabled %} disabled{% endif %}>
+                    {{ widget.data.clear_checkbox_label }}
+                </label>
+            {% endif %}
+        </div>
+    {% endif %}
+    <input type="{{ widget.data.type }}" name="{{ widget.data.name }}"
+        class="block w-full text-sm text-ink-900 dark:text-ink-100 file:mr-3 file:rounded-control file:border-0 file:bg-ink-100 file:px-3 file:py-2 file:text-sm file:font-medium file:text-ink-800 dark:file:bg-ink-700 dark:file:text-ink-100{% if widget.data.attrs.class %} {{ widget.data.attrs.class }}{% endif %}"
+        {% if field.field.disabled %}disabled {% endif %}{% for name, value in widget.data.attrs.items %}{% if value is not False and name != 'class' %}{{ name }}{% if value is not True %}="{{ value|stringformat:'s' }}"{% endif %} {% endif %}{% endfor %}>
+{% endfor %}

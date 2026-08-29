@@ -6,6 +6,8 @@
 from django import forms
 from djmoney.forms.widgets import MoneyWidget
 
+from .kit import KitSelect
+
 
 class MarkdownWidget(forms.Textarea):
     """
@@ -27,11 +29,11 @@ class MarkdownWidget(forms.Textarea):
 
 class MoneyWidget(MoneyWidget):
     """
-    Render a django-money amount + currency pair as an input-group.
+    Render a django-money amount + currency pair as a side-by-side row.
 
-    The amount input and the currency select are emitted as siblings inside a
-    single ``.input-group`` so they sit side-by-side in one row. The amount
-    input receives ``form-control`` and the currency select ``form-select``.
+    The amount input is kit-styled by crispy's field template; the currency select
+    is promoted to :class:`~coldfront.forms.widgets.kit.KitSelect` so it renders as
+    the kit's styled native ``<select>`` like every other select.
     """
 
     template_name = "widgets/money_input.html"
@@ -40,9 +42,8 @@ class MoneyWidget(MoneyWidget):
     # Django's default <fieldset>/<legend> wrapper for MultiWidgets.
     use_fieldset = False
 
-    def get_context(self, name, value, attrs):
-        context = super().get_context(name, value, attrs)
-        subwidgets = context["widget"]["subwidgets"]
-        if len(subwidgets) >= 2:
-            subwidgets[1]["attrs"]["class"] = "form-select"
-        return context
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # The currency subwidget is a stock forms.Select; render it kit-styled.
+        if len(self.widgets) >= 2 and type(self.widgets[1]) is forms.Select:
+            self.widgets[1].__class__ = KitSelect

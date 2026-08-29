@@ -15,7 +15,8 @@
             @click="sidebarOpen = false"
             class="fixed inset-0 z-30 bg-black/40 lg:hidden"
             x-cloak
-        ></div>
+        >
+        </div>
         <div
             class="fixed inset-y-0 left-0 z-40 -translate-x-full transition-transform lg:static lg:translate-x-0"
             :class="sidebarOpen && 'translate-x-0'"
@@ -50,7 +51,9 @@
                             >
                                 <i class="fa-solid fa-bell"></i>
                                 {% if unread_notifications_count %}
-                                    <span class="absolute -right-1 -top-1 inline-flex min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-semibold text-white">
+                                    <span
+                                        class="absolute -right-1 -top-1 inline-flex min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-semibold text-white"
+                                    >
                                         {{ unread_notifications_count }}
                                     </span>
                                 {% endif %}

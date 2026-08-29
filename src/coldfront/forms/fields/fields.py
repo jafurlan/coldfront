@@ -26,7 +26,7 @@ class SimpleArrayField(forms.CharField):
     def __init__(self, base_field=None, delimiter=",", *args, **kwargs):
         self.base_field = base_field or forms.CharField()
         self.delimiter = delimiter
-        kwargs.setdefault("widget", forms.TextInput(attrs={"class": "form-control"}))
+        kwargs.setdefault("widget", forms.TextInput())
         kwargs.setdefault("required", False)
         super().__init__(*args, **kwargs)
 
@@ -143,7 +143,7 @@ class CommentField(forms.CharField):
 
 class MoneyField(DjangoMoneyField):
     """
-    A django-money amount + currency field rendered as a Bootstrap input-group.
+    A django-money amount + currency field rendered as a side-by-side row.
 
     Keeps the MultiValueField contract (POST keys ``amount_awarded_0`` /
     ``amount_awarded_1``) while swapping django-money's default ``MoneyWidget``

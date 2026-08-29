@@ -1,0 +1,13 @@
+{% comment %}
+Submit / Button input for the crispy_cotton pack, rendered as a kit button. (ColdFront
+forms use form_tag=False and place their action buttons in templates via the
+cotton/button components, so this is provided for completeness / third-party layouts.)
+{% endcomment %}
+<c-ui.button
+    type="{{ input.input_type }}"
+    variant="{% if input.input_type == 'submit' %}primary{% else %}default{% endif %}"
+    {% if input.id %}id="{{ input.id }}"{% endif %}
+    name="{% if input.name|wordcount > 1 %}{{ input.name|slugify }}{% else %}{{ input.name }}{% endif %}"
+    value="{{ input.value }}"
+    {{ input.flat_attrs }}
+>{{ input.value }}</c-ui.button>

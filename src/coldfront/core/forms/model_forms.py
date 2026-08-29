@@ -52,12 +52,12 @@ class TableConfigForm(HorizontalFormMixin, ChangelogMessageMixin, forms.ModelFor
     available_columns = SimpleArrayField(
         base_field=forms.CharField(),
         required=False,
-        widget=forms.SelectMultiple(attrs={"size": 10, "class": "form-select"}),
+        widget=forms.SelectMultiple(attrs={"size": 10}),
         label=_("Available Columns"),
     )
     columns = SimpleArrayField(
         base_field=forms.CharField(),
-        widget=forms.SelectMultiple(attrs={"size": 10, "class": "form-select", "data-select-all": True}),
+        widget=forms.SelectMultiple(attrs={"size": 10, "data-select-all": True}),
         label=_("Selected Columns"),
     )
 

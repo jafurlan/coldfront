@@ -21,6 +21,9 @@ import './vendor/cotton-ui.esm.js';
 // Native (Alpine) driver for the API-backed `.api-select` widgets, replacing the
 // legacy TomSelect bundle. Rendered by cotton/cf/apiselect.html.
 import { registerApiSelect } from './select/apiSelect';
+// Value/label-aware multi-select (submits PKs) for KitComboBox / TagSelectMultiple,
+// rendered by crispy_cotton/widgets/combobox.html.
+import { registerComboBox } from './select/comboBox';
 // Row selection (select-all + shift-range) for bulk-action tables.
 import { initRowSelect } from './table/rowSelect';
 // Table-configuration modal: add/remove/reorder columns + save to the user API.
@@ -32,6 +35,7 @@ window.Alpine = Alpine;
 Alpine.plugin(collapse);
 Alpine.plugin(focus);
 registerApiSelect(Alpine);
+registerComboBox(Alpine);
 
 /** Apply the persisted theme as a `.dark` class — the kit keys dark mode off `.dark`. */
 function applyTheme(): void {
