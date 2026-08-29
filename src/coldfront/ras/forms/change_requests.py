@@ -10,8 +10,8 @@ from django.utils.translation import gettext_lazy as _
 from coldfront.core.models import ObjectType
 from coldfront.forms import PrimaryModelForm
 from coldfront.forms.fields import CommentField
-from coldfront.forms.mixins import AllocationExtensionFormMixin
-from coldfront.forms.widgets import HTMXSelectWidget
+from coldfront.forms.mixins import AllocationExtensionMixin
+from coldfront.forms.widgets import HTMXSelect
 from coldfront.ras.models import Allocation
 from coldfront.ras.models.change_requests import (
     AllocationChangeRequest,
@@ -20,7 +20,7 @@ from coldfront.users.permissions import get_permission_for_model
 from coldfront.utils.jsonschema import JSONSchemaProperty
 
 
-class AllocationChangeRequestForm(AllocationExtensionFormMixin, PrimaryModelForm):
+class AllocationChangeRequestForm(AllocationExtensionMixin, PrimaryModelForm):
     """Form for creating or editing an AllocationChangeRequest.
 
     Dynamically adds fields for the proposed changes based on the
@@ -34,7 +34,7 @@ class AllocationChangeRequestForm(AllocationExtensionFormMixin, PrimaryModelForm
         label=_("Allocation"),
         queryset=Allocation.objects.all(),
         required=True,
-        widget=HTMXSelectWidget(),
+        widget=HTMXSelect(),
     )
 
     class Meta:

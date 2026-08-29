@@ -9,7 +9,7 @@ from django.utils.translation import gettext_lazy as _
 from coldfront.core.choices import CustomFieldFilterLogicChoices
 from coldfront.core.models import CustomField, ObjectType
 
-from .mixins import CustomFieldsMixin, HorizontalFormMixin, SavedFiltersMixin
+from ..mixins import CrispyFormMixin, CustomFieldsMixin, SavedFiltersMixin
 
 __all__ = (
     "ColdFrontModelFilterSetForm",
@@ -19,7 +19,7 @@ __all__ = (
 )
 
 
-class BaseModelFilterSetForm(SavedFiltersMixin, HorizontalFormMixin, CustomFieldsMixin, forms.Form):
+class BaseModelFilterSetForm(SavedFiltersMixin, CrispyFormMixin, CustomFieldsMixin, forms.Form):
     """
     Base form for FilerSet forms. These are used to filter object lists in the ColdFront UI. Note that the
     corresponding FilterSet *must* provide a `q` filter.

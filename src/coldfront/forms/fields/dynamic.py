@@ -83,7 +83,7 @@ class DynamicModelChoiceMixin:
     """
 
     filter = django_filters.ModelChoiceFilter
-    widget = widgets.APISelectWidget
+    widget = widgets.APISelect
 
     def __init__(
         self,
@@ -211,7 +211,7 @@ class DynamicModelMultipleChoiceField(DynamicModelChoiceMixin, forms.ModelMultip
     """
 
     filter = django_filters.ModelMultipleChoiceFilter
-    widget = widgets.APISelectMultipleWidget
+    widget = widgets.APISelectMultiple
 
     def clean(self, value):
         value = value or []

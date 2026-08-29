@@ -1,8 +1,8 @@
 {% load i18n %}
 {% comment %}
-    APISelectWidget — API-backed dynamic select. Rendered with the native Alpine
+    APISelect — API-backed dynamic select. Rendered with the native Alpine
     `c-cf.apiselect` component (options fetched from `data-url`); `config` carries
-    the JSON assembled in APISelectWidget.get_context.
+    the JSON assembled in APISelect.get_context.
 {% endcomment %}
 <div class="flex items-center gap-1">
     <c-cf.apiselect :config="config_json" field_id="{{ widget.attrs.id }}" />

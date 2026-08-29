@@ -12,7 +12,7 @@ from coldfront.forms import (
 )
 from coldfront.forms.fields import JSONField
 from coldfront.forms.fields.bytes import BytesField
-from coldfront.forms.widgets import BulkEditNullBooleanSelect
+from coldfront.forms.widgets import TriStateSelect
 from coldfront.storage.choices import StorageShareTypeChoices
 from coldfront.storage.models import StorageCluster, StorageQuota, StorageResource, StorageSnapshotPolicy
 from coldfront.users.models import Group, User
@@ -90,7 +90,7 @@ class StorageClusterBulkEditForm(PrimaryModelBulkEditForm):
     )
     auto_sync_enabled = forms.NullBooleanField(
         label=_("Auto Sync Enabled"),
-        widget=BulkEditNullBooleanSelect,
+        widget=TriStateSelect,
         required=False,
     )
     sync_interval = forms.IntegerField(

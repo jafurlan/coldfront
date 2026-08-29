@@ -2,32 +2,41 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-from .apiselect import APISelectMultipleWidget, APISelectWidget
-from .kit import (
-    KitComboBox,
-    KitComposer,
-    KitDatePicker,
-    KitSelect,
-    KitSelectMultiple,
-    KitSwitch,
-    apply_kit_widgets,
+from .datetime import DatePicker
+from .money import MoneyInput
+from .select import (
+    APISelect,
+    APISelectMultiple,
+    ComboBox,
+    HTMXSelect,
+    StyledSelect,
+    StyledSelectMixin,
+    StyledSelectMultiple,
+    TagComboBox,
+    TriStateSelect,
 )
-from .select import BulkEditNullBooleanSelect, HTMXSelectWidget, TagSelectMultiple
-from .widgets import MarkdownWidget, MoneyWidget
+from .swaps import WIDGET_SWAPS, apply_default_widgets
+from .text import Composer, MarkdownTextarea
+from .toggle import Switch
 
 __all__ = (
-    "HTMXSelectWidget",
-    "BulkEditNullBooleanSelect",
-    "TagSelectMultiple",
-    "APISelectWidget",
-    "APISelectMultipleWidget",
-    "KitSelect",
-    "KitSelectMultiple",
-    "KitDatePicker",
-    "KitSwitch",
-    "KitComboBox",
-    "KitComposer",
-    "apply_kit_widgets",
-    "MarkdownWidget",
-    "MoneyWidget",
+    # select family
+    "StyledSelect",
+    "StyledSelectMultiple",
+    "StyledSelectMixin",
+    "ComboBox",
+    "TagComboBox",
+    "APISelect",
+    "APISelectMultiple",
+    "HTMXSelect",
+    "TriStateSelect",
+    # other controls
+    "DatePicker",
+    "Switch",
+    "Composer",
+    "MarkdownTextarea",
+    "MoneyInput",
+    # auto-promotion
+    "apply_default_widgets",
+    "WIDGET_SWAPS",
 )

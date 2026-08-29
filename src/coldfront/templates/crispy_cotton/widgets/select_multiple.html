@@ -1,10 +1,10 @@
 {% comment %}
-Template for KitSelectMultiple (coldfront.forms.widgets.kit): the kit-styled native
+Template for StyledSelectMultiple (coldfront.forms.widgets.select): the kit-styled native
 <select multiple>. `multiple` comes through widget.attrs (Django sets it for multiple
 selects); the `select[multiple]` rules in tailwind.css add the list height, remove the
 chevron, and accent selected rows. get_context strips class/style so the control
-self-styles. Rich/searchable multi-select is served by TagSelectMultiple /
-APISelectMultipleWidget.
+self-styles. Rich/searchable multi-select is served by TagComboBox /
+APISelectMultiple.
 {% endcomment %}
 <select name="{{ widget.name }}"{% include "django/forms/widgets/attrs.html" %}
     class="w-full rounded-control border text-sm px-3 py-2 bg-[var(--color-input-bg)] shadow-[var(--shadow-input)] border-ink-300 dark:border-ink-700 focus-ring disabled:opacity-50 disabled:cursor-not-allowed"

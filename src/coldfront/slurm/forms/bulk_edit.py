@@ -12,7 +12,7 @@ from coldfront.forms import (
     PrimaryModelBulkEditForm,
 )
 from coldfront.forms.fields import JSONField
-from coldfront.forms.widgets import BulkEditNullBooleanSelect
+from coldfront.forms.widgets import TriStateSelect
 from coldfront.slurm.choices import (
     SlurmAdminLevelChoices,
     SlurmPartitionStateChoices,
@@ -187,12 +187,12 @@ class SlurmPartitionBulkEditForm(AllocatableResourceBulkEditForm, PrimaryModelBu
     )
     locked = forms.NullBooleanField(
         label=_("Locked"),
-        widget=BulkEditNullBooleanSelect,
+        widget=TriStateSelect,
         required=False,
     )
     is_default = forms.NullBooleanField(
         label=_("Default"),
-        widget=BulkEditNullBooleanSelect,
+        widget=TriStateSelect,
         required=False,
     )
     default_time = forms.IntegerField(

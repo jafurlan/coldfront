@@ -37,8 +37,8 @@ from coldfront.forms.fields import (
 from coldfront.forms.fields.bytes import BytesField
 from coldfront.forms.fields.content_types import ContentTypeChoiceField
 from coldfront.forms.fields.csv import CSVChoiceField
-from coldfront.forms.mixins import HorizontalFormMixin
-from coldfront.forms.widgets import HTMXSelectWidget
+from coldfront.forms.mixins import CrispyFormMixin
+from coldfront.forms.widgets import HTMXSelect
 from coldfront.registry import billing_scope_types, get_billing_sources
 from coldfront.users.models import User
 from coldfront.users.querysets import RestrictedQuerySet
@@ -345,14 +345,14 @@ class BillingScopeFormMixin(forms.Form):
     scope_object_type = ContentTypeChoiceField(
         queryset=ObjectType.objects.none(),
         required=True,
-        widget=HTMXSelectWidget(),
+        widget=HTMXSelect(),
         label=_("Scope type"),
         help_text=_("Content type of the rate scope (e.g. a StorageResource or SlurmCluster)."),
     )
     scope_object_id = forms.ChoiceField(
         choices=[],
         required=True,
-        widget=HTMXSelectWidget(),
+        widget=HTMXSelect(),
         label=_("Scope object"),
         help_text=_("Select the object to scope this rate to. Options are filtered by the scope type."),
     )
@@ -670,14 +670,14 @@ class DiscountForm(BillingScopeFormMixin, PrimaryModelForm):
     scope_object_type = ContentTypeChoiceField(
         queryset=ObjectType.objects.none(),
         required=False,
-        widget=HTMXSelectWidget(),
+        widget=HTMXSelect(),
         label=_("Scope type"),
         help_text=_("Content type of the discount scope (e.g. a StorageResource or SlurmCluster)."),
     )
     scope_object_id = forms.ChoiceField(
         choices=[],
         required=False,
-        widget=HTMXSelectWidget(),
+        widget=HTMXSelect(),
         label=_("Scope object"),
         help_text=_("Select the object to scope this discount to. Leave empty for a global discount."),
     )
@@ -798,7 +798,7 @@ class InvoiceTransitionFormMixin(forms.Form):
             )
 
 
-class InvoiceTransitionForm(InvoiceTransitionFormMixin, HorizontalFormMixin, forms.ModelForm):
+class InvoiceTransitionForm(InvoiceTransitionFormMixin, CrispyFormMixin, forms.ModelForm):
     """
     Empty form used by status transitions that need no user input (e.g. void).
     """
@@ -827,7 +827,7 @@ class InvoiceTransitionForm(InvoiceTransitionFormMixin, HorizontalFormMixin, for
         ]
 
 
-class InvoiceFinalizeForm(InvoiceTransitionFormMixin, HorizontalFormMixin, forms.ModelForm):
+class InvoiceFinalizeForm(InvoiceTransitionFormMixin, CrispyFormMixin, forms.ModelForm):
     """
     Finalize transition: block if the invoice has no valid charge lines.
     """
@@ -849,7 +849,7 @@ class InvoiceFinalizeForm(InvoiceTransitionFormMixin, HorizontalFormMixin, forms
             )
 
 
-class PaymentForm(InvoiceTransitionFormMixin, HorizontalFormMixin, forms.ModelForm):
+class PaymentForm(InvoiceTransitionFormMixin, CrispyFormMixin, forms.ModelForm):
     payment_date = forms.DateTimeField(
         label=_("Payment date"),
         required=False,

@@ -10,12 +10,12 @@ from django.utils.translation import gettext as _
 
 from coldfront.forms.fields import SlugField
 
-from .forms import TenancyForm
-from .mixins import ChangelogMessageMixin, CheckLastUpdatedMixin, CustomFieldsMixin, HorizontalFormMixin, TagsMixin
+from ..mixins import ChangelogMessageMixin, CheckLastUpdatedMixin, CrispyFormMixin, CustomFieldsMixin, TagsMixin
+from .tenancy import TenancyForm
 
 
 class ColdFrontModelForm(
-    HorizontalFormMixin,
+    CrispyFormMixin,
     ChangelogMessageMixin,
     CheckLastUpdatedMixin,
     CustomFieldsMixin,

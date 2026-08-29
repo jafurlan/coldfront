@@ -17,14 +17,14 @@ from django.utils.translation import gettext as _
 from coldfront.core.choices import CustomFieldUIEditableChoices
 from coldfront.core.models import CustomField, ObjectType, SavedFilter, Tag
 from coldfront.forms.fields import DynamicModelMultipleChoiceField
-from coldfront.forms.widgets import TagSelectMultiple, apply_kit_widgets
+from coldfront.forms.widgets import TagComboBox, apply_default_widgets
 from coldfront.registry import get_allocation_extensions
 from coldfront.users.permissions import get_permission_for_model
 
 logger = logging.getLogger(__name__)
 
 
-class AllocationExtensionFormMixin:
+class AllocationExtensionMixin:
     """
     Mixin for forms that need dynamic fields for allocation extensions.
 
@@ -37,7 +37,7 @@ class AllocationExtensionFormMixin:
     markers (``$related:<fk>.<field>``) which surface fields on the FK target.
 
     Usage:
-        class MyForm(AllocationExtensionFormMixin, PrimaryModelForm):
+        class MyForm(AllocationExtensionMixin, PrimaryModelForm):
             def __init__(self, *args, **kwargs):
                 super().__init__(*args, **kwargs)
                 self._build_extension_fields()
@@ -293,25 +293,23 @@ class AllocationExtensionFormMixin:
         return result
 
 
-class HorizontalFormMixin:
+class CrispyFormMixin:
     """
-    Mixin defining the crispy form layout.
+    Installs the crispy ``FormHelper`` that renders the form and promotes stock
+    widgets to the app's themed defaults — the base styling mixin for app forms.
+    (Formerly ``HorizontalFormMixin``, from the retired Bootstrap horizontal grid.)
 
-    Renders a stacked (vertical) layout — label above field — which the Tailwind
-    form styling in the app stylesheet targets. (Named "Horizontal" historically,
-    from the former Bootstrap horizontal grid layout.)
-
-    Also promotes stock ``forms.Select``/``DateInput`` widgets to the Cotton UI kit
-    equivalents (see :func:`coldfront.forms.widgets.apply_kit_widgets`). This runs
+    Promotes stock ``forms.Select``/``DateInput``/``CheckboxInput`` widgets to the
+    themed equivalents (see :func:`coldfront.forms.widgets.apply_default_widgets`). This runs
     after ``super().__init__`` builds ``self.fields`` — since this mixin is placed
     first in the MRO of the base forms, custom/CustomField fields added by later
     mixins are already present. Declare a widget explicitly (e.g.
-    ``KitSelect(searchable=True)``) to opt a field out or into options.
+    ``StyledSelect(searchable=True)``) to opt a field out or into options.
     """
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        apply_kit_widgets(self.fields)
+        apply_default_widgets(self.fields)
 
     @property
     def helper(self):
@@ -350,7 +348,7 @@ class TagsMixin(forms.Form):
         queryset=Tag.objects.all(),
         required=False,
         label=_("Tags"),
-        widget=TagSelectMultiple,
+        widget=TagComboBox,
     )
 
     def __init__(self, *args, **kwargs):

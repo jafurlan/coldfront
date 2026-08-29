@@ -5,10 +5,10 @@
 from crispy_forms.layout import Layout
 from django.contrib.auth.forms import PasswordChangeForm as _PasswordChangeForm
 
-from coldfront.forms.mixins import HorizontalFormMixin
+from coldfront.forms.mixins import CrispyFormMixin
 
 
-class PasswordChangeForm(HorizontalFormMixin, _PasswordChangeForm):
+class PasswordChangeForm(CrispyFormMixin, _PasswordChangeForm):
     fieldsets = (
         Layout(
             "old_password",

@@ -2,6 +2,15 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
+from .common import (
+    CommentField,
+    JSONField,
+    MoneyField,
+    QueryField,
+    SimpleArrayField,
+    SlugField,
+    TagFilterField,
+)
 from .content_types import (
     ContentTypeChoiceField,
     ContentTypeMultipleChoiceField,
@@ -22,15 +31,6 @@ from .dynamic import (
     DynamicModelChoiceField,
     DynamicModelMultipleChoiceField,
     DynamicMultipleChoiceField,
-)
-from .fields import (
-    CommentField,
-    JSONField,
-    MoneyField,
-    QueryField,
-    SimpleArrayField,
-    SlugField,
-    TagFilterField,
 )
 
 __all__ = (

@@ -18,14 +18,14 @@ from coldfront.forms.fields import (
     JSONField,
 )
 from coldfront.forms.layouts import CopyClipboard, DateTime
-from coldfront.forms.mixins import HorizontalFormMixin
+from coldfront.forms.mixins import CrispyFormMixin
 from coldfront.registry import registry
 from coldfront.users.constants import CONSTRAINT_TOKEN_USER, OBJECTPERMISSION_OBJECT_TYPES, RESERVED_ACTIONS
 from coldfront.users.models import Group, ObjectPermission, Role, Token, User
 from coldfront.users.permissions import qs_filter_from_constraints
 
 
-class UserForm(HorizontalFormMixin, forms.ModelForm):
+class UserForm(CrispyFormMixin, forms.ModelForm):
     password = forms.CharField(
         label=_("Password"),
         widget=forms.PasswordInput(),
@@ -125,7 +125,7 @@ class UserForm(HorizontalFormMixin, forms.ModelForm):
             password_validation.validate_password(self.cleaned_data["password"], self.instance)
 
 
-class GroupForm(HorizontalFormMixin, forms.ModelForm):
+class GroupForm(CrispyFormMixin, forms.ModelForm):
     users = DynamicModelMultipleChoiceField(
         label=_("Users"),
         required=False,
@@ -190,7 +190,7 @@ class GroupForm(HorizontalFormMixin, forms.ModelForm):
         return instance
 
 
-class ObjectPermissionForm(HorizontalFormMixin, forms.ModelForm):
+class ObjectPermissionForm(CrispyFormMixin, forms.ModelForm):
     object_types = ContentTypeMultipleChoiceField(
         label=_("Object types"),
         queryset=ObjectType.objects.filter(OBJECTPERMISSION_OBJECT_TYPES),
@@ -429,7 +429,7 @@ class ObjectPermissionForm(HorizontalFormMixin, forms.ModelForm):
         return instance
 
 
-class RoleForm(HorizontalFormMixin, forms.ModelForm):
+class RoleForm(CrispyFormMixin, forms.ModelForm):
     object_permissions = DynamicModelMultipleChoiceField(
         required=False,
         label=_("Permissions"),
@@ -496,7 +496,7 @@ class RoleForm(HorizontalFormMixin, forms.ModelForm):
         return instance
 
 
-class UserTokenForm(HorizontalFormMixin, forms.ModelForm):
+class UserTokenForm(CrispyFormMixin, forms.ModelForm):
     token = forms.CharField(
         label=_("Token"),
         help_text=_(

@@ -13,7 +13,7 @@ Layout: the standard branch uses the kit atoms directly (rather than the kit's
 <c-ui.field> wrapper) so it can render a full-width control in the inline layout and
 keep the red required marker — neither of which the kit's field wrapper supports.
 
-Inline (horizontal) vs stacked: a truthy `field_class` (set by HorizontalFormMixin,
+Inline (horizontal) vs stacked: a truthy `field_class` (set by CrispyFormMixin,
 cleared by BaseModelFilterSetForm) lays the label beside the control at sm+; the
 column classes are written literally here so Tailwind — which scans templates, not
 the Python helper — generates them.
@@ -25,7 +25,7 @@ because crispy, not the kit, renders the variable widget. It lives here, once.
     {{ field }}
 {% else %}
     {% with input_class="block w-full rounded-control border bg-[var(--color-input-bg)] text-ink-900 dark:text-ink-100 border-ink-300 dark:border-ink-700 shadow-[var(--shadow-input)] placeholder:text-ink-400 dark:placeholder:text-ink-500 focus-ring disabled:opacity-50 disabled:cursor-not-allowed text-sm py-2 px-3" input_invalid_class="block w-full rounded-control border bg-[var(--color-input-bg)] text-ink-900 dark:text-ink-100 border-red-500 dark:border-red-500 shadow-[var(--shadow-input)] placeholder:text-ink-400 dark:placeholder:text-ink-500 focus-ring disabled:opacity-50 disabled:cursor-not-allowed text-sm py-2 px-3" check_class="size-4 rounded border-ink-300 text-accent focus:ring-accent dark:border-ink-600" check_invalid_class="size-4 rounded border-red-500 text-accent focus:ring-accent dark:border-red-500" %}
-        {% if field.field.widget.is_kit_switch and form_show_labels %}
+        {% if field.field.widget.is_switch and form_show_labels %}
             <div
                 id="div_{{ field.auto_id }}"
                 class="mb-4{% if wrapper_class %} {{ wrapper_class }}{% endif %}{% if field.css_classes %} {{ field.css_classes }}{% endif %}"

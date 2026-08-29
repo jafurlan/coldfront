@@ -15,7 +15,7 @@
 // options come from `data-*` attributes on the root; the choice list arrives as
 // hidden `[data-cb-option]` carrier elements (data-value / data-label /
 // data-selected). Rendered by `crispy_cotton/widgets/combobox.html`
-// (`KitComboBox` / `TagSelectMultiple`).
+// (`ComboBox` / `TagComboBox`).
 
 // Alpine ships without bundled types; we only need `data()` here.
 type AlpineLike = { data: (name: string, callback: unknown) => void };

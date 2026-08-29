@@ -24,7 +24,7 @@ from coldfront.core.models import (
 )
 from coldfront.forms import ColdFrontModelBulkEditForm
 from coldfront.forms.fields import CommentField
-from coldfront.forms.widgets.select import BulkEditNullBooleanSelect
+from coldfront.forms.widgets.select import TriStateSelect
 from coldfront.utils.forms import add_blank_choice
 
 #
@@ -195,12 +195,12 @@ class SavedFilterBulkEditForm(ColdFrontModelBulkEditForm):
     enabled = forms.NullBooleanField(
         label=_("Enabled"),
         required=False,
-        widget=BulkEditNullBooleanSelect,
+        widget=TriStateSelect,
     )
     shared = forms.NullBooleanField(
         label=_("Shared"),
         required=False,
-        widget=BulkEditNullBooleanSelect,
+        widget=TriStateSelect,
     )
 
     model = SavedFilter
@@ -236,12 +236,12 @@ class TableConfigBulkEditForm(ColdFrontModelBulkEditForm):
     enabled = forms.NullBooleanField(
         label=_("Enabled"),
         required=False,
-        widget=BulkEditNullBooleanSelect,
+        widget=TriStateSelect,
     )
     shared = forms.NullBooleanField(
         label=_("Shared"),
         required=False,
-        widget=BulkEditNullBooleanSelect,
+        widget=TriStateSelect,
     )
 
     model = TableConfig
@@ -264,7 +264,7 @@ class CustomLinkBulkEditForm(ColdFrontModelBulkEditForm):
     enabled = forms.NullBooleanField(
         label=_("Enabled"),
         required=False,
-        widget=BulkEditNullBooleanSelect,
+        widget=TriStateSelect,
     )
     weight = forms.IntegerField(
         label=_("Weight"),
@@ -283,7 +283,7 @@ class CustomLinkBulkEditForm(ColdFrontModelBulkEditForm):
     new_window = forms.NullBooleanField(
         label=_("New window"),
         required=False,
-        widget=BulkEditNullBooleanSelect,
+        widget=TriStateSelect,
     )
     link_text = forms.CharField(
         label=_("Link text"),

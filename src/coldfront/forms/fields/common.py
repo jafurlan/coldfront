@@ -130,7 +130,7 @@ class CommentField(forms.CharField):
     A textarea with support for Markdown rendering.
     """
 
-    widget = widgets.MarkdownWidget
+    widget = widgets.MarkdownTextarea
     label = _("Comments")
     help_text = _(
         '<i class="fa-solid fa-circle-info"></i> '
@@ -147,13 +147,13 @@ class MoneyField(DjangoMoneyField):
 
     Keeps the MultiValueField contract (POST keys ``amount_awarded_0`` /
     ``amount_awarded_1``) while swapping django-money's default ``MoneyWidget``
-    for ``MoneyWidget`` so the amount input and currency select sit
+    for ``MoneyInput`` so the amount input and currency select sit
     side-by-side in a single row.
     """
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.widget = widgets.MoneyWidget(
+        self.widget = widgets.MoneyInput(
             amount_widget=self.fields[0].widget,
             currency_widget=self.fields[1].widget,
             default_currency=get_default_currency(),

@@ -8,86 +8,102 @@ import json
 from io import StringIO
 
 import yaml
-from crispy_forms.helper import FormHelper
 from django import forms
-from django.utils.translation import gettext as _
+from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 from coldfront.constants import CSV_DELIMITERS
-from coldfront.core.choices import CSVDelimiterChoices, ImportFormatChoices, ImportMethodChoices
-from coldfront.forms.fields import CSVModelChoiceField, DynamicModelChoiceField, QueryField
-from coldfront.forms.mixins import ChangelogMessageMixin, HorizontalFormMixin
+from coldfront.core.choices import (
+    CSVDelimiterChoices,
+    CustomFieldUIEditableChoices,
+    ImportFormatChoices,
+    ImportMethodChoices,
+)
+from coldfront.core.models import CustomField, Tag
+from coldfront.forms.mixins import ChangelogMessageMixin, CrispyFormMixin
 from coldfront.forms.utils import parse_csv
-from coldfront.forms.widgets import KitSelectMultiple
-from coldfront.models.features import ChangeLoggingMixin
-from coldfront.tenancy.models import Tenant, TenantGroup
+
+from ..fields import CSVModelMultipleChoiceField, SlugField
+from .edit import ColdFrontModelForm, CSVModelForm
 
 
-class ConfirmationForm(forms.Form):
+class ColdFrontModelImportForm(CSVModelForm, ColdFrontModelForm):
     """
-    A generic confirmation form. The form is not valid unless the `confirm` field is checked.
-    """
-
-    return_url = forms.CharField(required=False, widget=forms.HiddenInput())
-    confirm = forms.BooleanField(required=True, widget=forms.HiddenInput(), initial=True)
-
-
-class DeleteForm(ConfirmationForm):
-    """
-    Confirm the deletion of an object, optionally providing a changelog message.
+    Base form for creating ColdFront objects from CSV data. Used for bulk importing.
     """
 
-    changelog_message = forms.CharField(required=False, max_length=200)
-
-    def __init__(self, *args, instance=None, **kwargs):
-        super().__init__(*args, **kwargs)
-
-        # Hide the changelog_message filed if the model doesn't support change logging
-        if instance is None or not issubclass(instance._meta.model, ChangeLoggingMixin):
-            self.fields.pop("changelog_message")
-
-
-class FilterForm(forms.Form):
-    """
-    Base Form class for FilterSet forms.
-    """
-
-    q = QueryField(required=False, label=_("Search"))
-
-
-class TableConfigForm(forms.Form):
-    """
-    Form for configuring user's table preferences.
-    """
-
-    available_columns = forms.MultipleChoiceField(
-        choices=[],
+    tags = CSVModelMultipleChoiceField(
+        label=_("Tags"),
+        queryset=Tag.objects.all(),
         required=False,
-        widget=KitSelectMultiple(attrs={"size": 10}),
-        label=_("Available Columns"),
-    )
-    columns = forms.MultipleChoiceField(
-        choices=[],
-        required=False,
-        widget=KitSelectMultiple(attrs={"size": 10, "data-select-all": True}),
-        label=_("Selected Columns"),
+        to_field_name="slug",
+        help_text=_('Tag slugs separated by commas, encased with double quotes (e.g. "tag1,tag2,tag3")'),
     )
 
-    def __init__(self, table, *args, **kwargs):
-        self.table = table
+    def _get_custom_fields(self, content_type):
+        # Return only custom fields that are editable in the UI
+        return [
+            cf
+            for cf in CustomField.objects.get_for_model(content_type.model_class())
+            if cf.ui_editable == CustomFieldUIEditableChoices.YES
+        ]
 
-        super().__init__(*args, **kwargs)
+    def _get_form_field(self, customfield):
+        return customfield.to_form_field(for_csv_import=True)
 
-        # Initialize columns field based on table attributes
-        if table:
-            self.fields["available_columns"].choices = table.available_columns
-            self.fields["columns"].choices = table.selected_columns
+    def clean(self):
+        """
+        Cleans data in a form, ensuring proper handling of model fields with `null=True`.
+        Overrides the `clean` method from the parent form to process and sanitize cleaned
+        data for defined fields in the associated model.
+        """
+        super().clean()
+        cleaned = self.cleaned_data
 
-    @property
-    def table_name(self):
-        return self.table.__class__.__name__
+        model = getattr(self._meta, "model", None)
+        if not model:
+            return cleaned
+
+        for f in model._meta.get_fields():
+            # Only forward, DB-backed fields (skip M2M & reverse relations)
+            if not isinstance(f, models.Field) or not f.concrete or f.many_to_many:
+                continue
+
+            if getattr(f, "null", False):
+                name = f.name
+                if name not in cleaned:
+                    continue
+                val = cleaned[name]
+                # Only coerce empty strings; leave other types alone
+                if isinstance(val, str) and val.strip() == "":
+                    cleaned[name] = None
+
+        return cleaned
 
 
-class BulkImportForm(HorizontalFormMixin, ChangelogMessageMixin, forms.Form):
+class PrimaryModelImportForm(ColdFrontModelImportForm):
+    """
+    Bulk import form for models which inherit from PrimaryModel.
+    """
+
+    pass
+
+
+class OrganizationalModelImportForm(ColdFrontModelImportForm):
+    """
+    Bulk import form for models which inherit from OrganizationalModel.
+    """
+
+
+class NestedGroupModelImportForm(ColdFrontModelImportForm):
+    """
+    Bulk import form for models which inherit from NestedGroupModel.
+    """
+
+    slug = SlugField()
+
+
+class BulkImportForm(CrispyFormMixin, ChangelogMessageMixin, forms.Form):
     import_method = forms.ChoiceField(choices=ImportMethodChoices, required=False)
     data = forms.CharField(
         required=False,
@@ -236,56 +252,3 @@ class BulkImportForm(HorizontalFormMixin, ChangelogMessageMixin, forms.Form):
             raise forms.ValidationError({self.data_field: f"Invalid YAML data: {err}"})
 
         return records
-
-
-class BulkDeleteForm(ConfirmationForm):
-    pk = forms.ModelMultipleChoiceField(
-        queryset=None,
-        widget=forms.MultipleHiddenInput,
-    )
-    changelog_message = forms.CharField(required=False, max_length=200)
-
-    def __init__(self, model, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-
-        self.fields["pk"].queryset = model.objects.all()
-
-        # Hide the changelog_message filed if the model doesn't support change logging
-        if model is None or not issubclass(model, ChangeLoggingMixin):
-            self.fields.pop("changelog_message")
-
-    @property
-    def helper(self):
-        """
-        crispy forms helper which defines the form rendering behavior.
-        """
-        helper = FormHelper()
-        helper.form_tag = False
-        return helper
-
-
-class TenancyForm(forms.Form):
-    tenant_group = DynamicModelChoiceField(
-        label=_("Tenant group"),
-        queryset=TenantGroup.objects.all(),
-        required=False,
-        null_option="None",
-        initial_params={"tenants": "$tenant"},
-    )
-    tenant = DynamicModelChoiceField(
-        label=_("Tenant"),
-        queryset=Tenant.objects.all(),
-        required=False,
-        quick_add=True,
-        query_params={"group_id": "$tenant_group"},
-    )
-
-
-class TenancyImportForm(forms.Form):
-    tenant = CSVModelChoiceField(
-        label=_("Tenant"),
-        queryset=Tenant.objects.all(),
-        required=False,
-        to_field_name="name",
-        help_text=_("Assigned tenant"),
-    )

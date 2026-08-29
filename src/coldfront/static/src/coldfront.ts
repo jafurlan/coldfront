@@ -21,7 +21,7 @@ import './vendor/cotton-ui.esm.js';
 // Native (Alpine) driver for the API-backed `.api-select` widgets, replacing the
 // legacy TomSelect bundle. Rendered by cotton/cf/apiselect.html.
 import { registerApiSelect } from './select/apiSelect';
-// Value/label-aware multi-select (submits PKs) for KitComboBox / TagSelectMultiple,
+// Value/label-aware multi-select (submits PKs) for ComboBox / TagComboBox,
 // rendered by crispy_cotton/widgets/combobox.html.
 import { registerComboBox } from './select/comboBox';
 // Row selection (select-all + shift-range) for bulk-action tables.

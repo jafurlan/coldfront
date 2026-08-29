@@ -5,7 +5,7 @@
 // Native (Alpine) replacement for the TomSelect-backed `.api-select` widget.
 //
 // The dynamic select fields (`DynamicModelChoiceField` / ...MultipleChoiceField,
-// rendered by `APISelectWidget`) have no server-rendered options — their choices
+// rendered by `APISelect`) have no server-rendered options — their choices
 // are fetched on demand from ColdFront's REST API. The legacy Bootstrap bundle
 // initialized these with TomSelect; the Tailwind bundle drives them with this
 // Alpine component instead, rendered by `cotton/cf/apiselect.html`.

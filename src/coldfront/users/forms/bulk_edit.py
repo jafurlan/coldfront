@@ -8,8 +8,8 @@ from django.utils.translation import gettext_lazy as _
 
 from coldfront.forms import BulkEditForm
 from coldfront.forms.fields import DynamicModelMultipleChoiceField
-from coldfront.forms.mixins import HorizontalFormMixin
-from coldfront.forms.widgets import BulkEditNullBooleanSelect
+from coldfront.forms.mixins import CrispyFormMixin
+from coldfront.forms.widgets import TriStateSelect
 from coldfront.users.models import Group, ObjectPermission, Role, Token, User
 
 #
@@ -17,7 +17,7 @@ from coldfront.users.models import Group, ObjectPermission, Role, Token, User
 #
 
 
-class UserBulkEditForm(HorizontalFormMixin, BulkEditForm):
+class UserBulkEditForm(CrispyFormMixin, BulkEditForm):
     pk = forms.ModelMultipleChoiceField(
         queryset=User.objects.all(),
         widget=forms.MultipleHiddenInput,
@@ -38,7 +38,7 @@ class UserBulkEditForm(HorizontalFormMixin, BulkEditForm):
     )
     is_active = forms.NullBooleanField(
         label=_("Active"),
-        widget=BulkEditNullBooleanSelect,
+        widget=TriStateSelect,
         required=False,
     )
     add_groups = DynamicModelMultipleChoiceField(
@@ -81,7 +81,7 @@ class UserBulkEditForm(HorizontalFormMixin, BulkEditForm):
 #
 
 
-class GroupBulkEditForm(HorizontalFormMixin, BulkEditForm):
+class GroupBulkEditForm(CrispyFormMixin, BulkEditForm):
     pk = forms.ModelMultipleChoiceField(
         queryset=Group.objects.all(),
         widget=forms.MultipleHiddenInput,
@@ -110,7 +110,7 @@ class GroupBulkEditForm(HorizontalFormMixin, BulkEditForm):
 #
 
 
-class RoleBulkEditForm(HorizontalFormMixin, BulkEditForm):
+class RoleBulkEditForm(CrispyFormMixin, BulkEditForm):
     pk = forms.ModelMultipleChoiceField(
         queryset=Role.objects.all(),
         widget=forms.MultipleHiddenInput,
@@ -139,7 +139,7 @@ class RoleBulkEditForm(HorizontalFormMixin, BulkEditForm):
         ]
 
 
-class ObjectPermissionBulkEditForm(HorizontalFormMixin, BulkEditForm):
+class ObjectPermissionBulkEditForm(CrispyFormMixin, BulkEditForm):
     pk = forms.ModelMultipleChoiceField(
         queryset=ObjectPermission.objects.all(),
         widget=forms.MultipleHiddenInput,
@@ -151,7 +151,7 @@ class ObjectPermissionBulkEditForm(HorizontalFormMixin, BulkEditForm):
     )
     enabled = forms.NullBooleanField(
         label=_("Enabled"),
-        widget=BulkEditNullBooleanSelect,
+        widget=TriStateSelect,
         required=False,
     )
 
@@ -174,7 +174,7 @@ class ObjectPermissionBulkEditForm(HorizontalFormMixin, BulkEditForm):
 #
 
 
-class TokenBulkEditForm(HorizontalFormMixin, BulkEditForm):
+class TokenBulkEditForm(CrispyFormMixin, BulkEditForm):
     pk = forms.ModelMultipleChoiceField(
         queryset=Token.objects.all(),
         widget=forms.MultipleHiddenInput,
@@ -186,12 +186,12 @@ class TokenBulkEditForm(HorizontalFormMixin, BulkEditForm):
     )
     enabled = forms.NullBooleanField(
         label=_("Enabled"),
-        widget=BulkEditNullBooleanSelect,
+        widget=TriStateSelect,
         required=False,
     )
     write_enabled = forms.NullBooleanField(
         label=_("Write enabled"),
-        widget=BulkEditNullBooleanSelect,
+        widget=TriStateSelect,
         required=False,
     )
 

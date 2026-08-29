@@ -9,7 +9,7 @@ from django.utils.translation import gettext_lazy as _
 from generic_notifications.registry import registry
 
 from coldfront.forms.fields.dynamic import DynamicModelMultipleChoiceField
-from coldfront.forms.mixins import HorizontalFormMixin
+from coldfront.forms.mixins import CrispyFormMixin
 from coldfront.users.models import Group, User
 
 
@@ -21,7 +21,7 @@ class RenderMarkdownForm(forms.Form):
     text = forms.CharField(label=_("Text"), required=False)
 
 
-class AdminNotificationForm(HorizontalFormMixin, forms.Form):
+class AdminNotificationForm(CrispyFormMixin, forms.Form):
     """
     Form for superusers to send notifications to users.
     """

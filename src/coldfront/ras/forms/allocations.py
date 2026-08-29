@@ -24,8 +24,8 @@ from coldfront.forms.fields import (
     DynamicModelChoiceField,
 )
 from coldfront.forms.layouts import DateTime
-from coldfront.forms.mixins import AllocationExtensionFormMixin, HorizontalFormMixin
-from coldfront.forms.widgets import HTMXSelectWidget
+from coldfront.forms.mixins import AllocationExtensionMixin, CrispyFormMixin
+from coldfront.forms.widgets import HTMXSelect
 from coldfront.ras.choices import get_resource_object_choices
 from coldfront.ras.models import Allocation, Project
 from coldfront.users.models import User
@@ -34,11 +34,11 @@ from coldfront.utils.forms import get_field_value
 from coldfront.utils.jsonschema import JSONSchemaProperty
 
 
-class AllocationBaseForm(AllocationExtensionFormMixin, PrimaryModelForm):
+class AllocationBaseForm(AllocationExtensionMixin, PrimaryModelForm):
     resource_object = forms.ChoiceField(
         choices=[],
         label=_("Resource"),
-        widget=HTMXSelectWidget(),
+        widget=HTMXSelect(),
         help_text=_("Select a resources for this allocation request"),
     )
 
@@ -238,7 +238,7 @@ class AllocationRequestForm(AllocationBaseForm):
         return fieldsets
 
 
-class AllocationReviewForm(HorizontalFormMixin, forms.ModelForm):
+class AllocationReviewForm(CrispyFormMixin, forms.ModelForm):
     project = forms.ModelChoiceField(
         label=_("Project"),
         queryset=Project.objects.all(),

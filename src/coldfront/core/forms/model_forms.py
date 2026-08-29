@@ -33,12 +33,12 @@ from coldfront.forms.fields import (
     SlugField,
 )
 from coldfront.forms.layouts import Slug
-from coldfront.forms.mixins import ChangelogMessageMixin, HorizontalFormMixin
+from coldfront.forms.mixins import ChangelogMessageMixin, CrispyFormMixin
 from coldfront.tables.utils import get_table_for_model
 from coldfront.utils.forms import get_field_value
 
 
-class TableConfigForm(HorizontalFormMixin, ChangelogMessageMixin, forms.ModelForm):
+class TableConfigForm(CrispyFormMixin, ChangelogMessageMixin, forms.ModelForm):
     object_type = ContentTypeChoiceField(
         label=_("Object type"),
         queryset=ObjectType.objects.all(),
@@ -126,7 +126,7 @@ class TableConfigForm(HorizontalFormMixin, ChangelogMessageMixin, forms.ModelFor
     )
 
 
-class SavedFilterForm(HorizontalFormMixin, ChangelogMessageMixin, forms.ModelForm):
+class SavedFilterForm(CrispyFormMixin, ChangelogMessageMixin, forms.ModelForm):
     slug = SlugField()
     object_types = ContentTypeMultipleChoiceField(
         label=_("Object types"),
@@ -161,7 +161,7 @@ class SavedFilterForm(HorizontalFormMixin, ChangelogMessageMixin, forms.ModelFor
         super().__init__(*args, initial=initial, **kwargs)
 
 
-class TagForm(HorizontalFormMixin, ChangelogMessageMixin, forms.ModelForm):
+class TagForm(CrispyFormMixin, ChangelogMessageMixin, forms.ModelForm):
     slug = SlugField()
     object_types = ContentTypeMultipleChoiceField(
         label=_("Object types"),
@@ -193,7 +193,7 @@ class TagForm(HorizontalFormMixin, ChangelogMessageMixin, forms.ModelForm):
     )
 
 
-class CustomFieldChoiceSetForm(HorizontalFormMixin, ChangelogMessageMixin, forms.ModelForm):
+class CustomFieldChoiceSetForm(CrispyFormMixin, ChangelogMessageMixin, forms.ModelForm):
     choices = JSONFormField(
         schema=CustomFieldChoiceSet.CHOICES_SCHEMA,
         help_text=mark_safe(
@@ -222,7 +222,7 @@ class CustomFieldChoiceSetForm(HorizontalFormMixin, ChangelogMessageMixin, forms
     )
 
 
-class CustomFieldForm(HorizontalFormMixin, ChangelogMessageMixin, forms.ModelForm):
+class CustomFieldForm(CrispyFormMixin, ChangelogMessageMixin, forms.ModelForm):
     object_types = ContentTypeMultipleChoiceField(
         label=_("Object types"),
         queryset=ObjectType.objects.with_feature("custom_fields"),
@@ -357,7 +357,7 @@ class CustomFieldForm(HorizontalFormMixin, ChangelogMessageMixin, forms.ModelFor
             del self.fields["choice_set"]
 
 
-class CustomLinkForm(HorizontalFormMixin, ChangelogMessageMixin, forms.ModelForm):
+class CustomLinkForm(CrispyFormMixin, ChangelogMessageMixin, forms.ModelForm):
     object_types = ContentTypeMultipleChoiceField(
         label=_("Object types"),
         queryset=ObjectType.objects.with_feature("custom_links"),

@@ -17,7 +17,7 @@ from coldfront.core.models import ObjectType
 from coldfront.models.utils import get_default_currency
 
 
-class CSVSelectWidget(forms.Select):
+class CSVSelect(forms.Select):
     """
     Custom Select widget for CSV imports that treats blank values as omitted.
     This allows model defaults to be applied when a CSV field is present but empty.
@@ -46,7 +46,7 @@ class CSVChoiceField(CSVChoicesMixin, forms.ChoiceField):
     Treats blank CSV values as omitted to allow model defaults.
     """
 
-    widget = CSVSelectWidget
+    widget = CSVSelect
 
 
 class CSVMultipleChoiceField(CSVChoicesMixin, forms.MultipleChoiceField):
@@ -69,7 +69,7 @@ class CSVTypedChoiceField(forms.TypedChoiceField):
     """
 
     STATIC_CHOICES = True
-    widget = CSVSelectWidget
+    widget = CSVSelect
 
 
 class CSVModelChoiceField(forms.ModelChoiceField):
