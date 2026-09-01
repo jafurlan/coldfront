@@ -37,6 +37,48 @@ Alpine.plugin(focus);
 registerApiSelect(Alpine);
 registerComboBox(Alpine);
 
+// The Cotton UI kit's `switchInput` binds its hidden checkbox with
+// `x-model.boolean`. On a checkbox the `.boolean` modifier casts the element's
+// `value` ("on") to a Boolean — always true — so the checkbox is pinned `checked`
+// regardless of the visible toggle, and any BooleanField rendered as a switch
+// always submits its "on" value. The binding can't be fixed in place: the kit
+// applies it through an `x-bind` object, and Alpine does not reactively update an
+// input's `checked` property via object bindings (only via a direct attribute).
+// So drop the model binding and sync the checkbox imperatively from `switchOn`.
+// Patched here rather than in the vendored bundle so it survives re-vendoring.
+const originalAlpineData = Alpine.data.bind(Alpine);
+Alpine.data = ((
+  name: string,
+  factory: (...args: unknown[]) => Record<string, unknown>
+) => {
+  if (name !== 'switchInput') return originalAlpineData(name, factory);
+  return originalAlpineData(name, (...args: unknown[]) => {
+    const component = factory(...args);
+    const input = { ...(component.input as Record<string, unknown>) };
+    delete input['x-model.boolean'];
+    component.input = input;
+    const originalInit = component.init as (() => void) | undefined;
+    component.init = function (this: {
+      switchOn: boolean;
+      $el: HTMLElement;
+      $watch: (prop: string, cb: (value: boolean) => void) => void;
+    }) {
+      originalInit?.call(this);
+      // The kit's `x-ref="input"` is set through the same x-bind object and does
+      // not register (empty `$refs`), so reach the checkbox via the root element.
+      const checkbox = this.$el.querySelector<HTMLInputElement>(
+        'input[type="checkbox"]'
+      );
+      const sync = (value: boolean) => {
+        if (checkbox) checkbox.checked = value;
+      };
+      sync(this.switchOn);
+      this.$watch('switchOn', sync);
+    };
+    return component;
+  });
+}) as typeof Alpine.data;
+
 /** Apply the persisted theme as a `.dark` class — the kit keys dark mode off `.dark`. */
 function applyTheme(): void {
   const stored = localStorage.getItem('theme');
