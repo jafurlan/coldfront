@@ -3,9 +3,11 @@ import eslint from 'vite-plugin-eslint';
 import tailwindcss from "@tailwindcss/vite";
 import path from "path";
 
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, command }) => {
   const env = loadEnv(mode, process.cwd(), "");
   const appPort = env.APP_PORT ? Number(env.APP_PORT) : 5173;
+  const basePath = env.BASE_PATH ? `${env.BASE_PATH.replace(/^\/+|\/+$/g, "")}/` : "";
+  const staticUrl = `/${basePath}static/`;
   return {
     server: {
       port: appPort,
@@ -23,7 +25,7 @@ export default defineConfig(({ mode }) => {
       },
     },
     plugins: [eslint(), tailwindcss()],
-    base: "",
+    base: command === "serve" ? `/${staticUrl}static/` : "",
     build: {
       // Where Vite will save its output files.
       // This should be added to django settings.STATICFILES_DIRS
