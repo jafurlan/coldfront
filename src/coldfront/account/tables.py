@@ -23,7 +23,6 @@ class NotificationTable(ColdFrontTable):
 
     subject = tables.Column(
         verbose_name=_("Subject"),
-        linkify=True,
     )
     text = tables.Column(
         verbose_name=_("Message"),
@@ -34,7 +33,7 @@ class NotificationTable(ColdFrontTable):
         timespec="minutes",
     )
     read = tables.TemplateColumn(
-        template_code='{% load humanize %}{% if value %}{{ value|naturaltime }}{% else %}{% cotton ui.badge bg_color="primary" value="New" /%}{% endif %}',
+        template_code='{% load humanize %}{% if value %}{{ value|naturaltime }}{% else %}{% cotton ui.badge color="blue" %}New{% endcotton %}{% endif %}',
         verbose_name=_("Read"),
     )
     notification_type = tables.Column(

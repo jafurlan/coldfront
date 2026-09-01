@@ -13,22 +13,61 @@
 @source "../../tables";
 
 /* Brand: ColdFront orange accent (overrides the kit's ink default). */
-:root {
+/*:root {
   --color-accent: #f39c12;
   --color-accent-content: #d9880f;
   --color-accent-foreground: #ffffff;
-  /* Light-mode page base a touch grey so white (raised) cards separate from it. */
   --color-bg: var(--color-ink-100);
 }
 .dark {
   --color-accent: #f39c12;
   --color-accent-content: #f0a94a;
   --color-accent-foreground: #1a1a1a;
-  /* Re-assert the kit's dark page base. These brand blocks are UNLAYERED, so the
-     :root override above would otherwise beat the kit's layered `.dark --color-bg`
-     and the page would stay light in dark mode. */
   --color-bg: var(--color-ink-950);
+}*/
+/* Cotton UI Theme: */
+:root {
+    /* Accent: primary buttons, links, focus ring, active states */
+    --color-accent: var(--color-amber-500);
+    --color-accent-content: var(--color-amber-600);
+    --color-accent-foreground: #ffffff;
+
+    /* Gray base: re-tone the kit neutral to stone (overrides the kit --color-ink-* tokens) */
+    --color-ink-50: var(--color-stone-50);
+    --color-ink-100: var(--color-stone-100);
+    --color-ink-200: var(--color-stone-200);
+    --color-ink-300: var(--color-stone-300);
+    --color-ink-400: var(--color-stone-400);
+    --color-ink-500: var(--color-stone-500);
+    --color-ink-600: var(--color-stone-600);
+    --color-ink-700: var(--color-stone-700);
+    --color-ink-800: var(--color-stone-800);
+    --color-ink-900: var(--color-stone-900);
+    --color-ink-950: var(--color-stone-950);
+    --color-bg: var(--color-stone-50);
+
+    /* Corner radius, by role */
+    --radius-control: 0.375rem;     /* inputs, segments */
+    --radius-box: 0.5rem;         /* cards, dialogs, menus */
+
+    /* Form controls */
+    --focus-ring-width: 3px;
+    --shadow-input: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+
+    /* Structural surfaces */
+    --shadow-box: 0 1px 2px 0 rgb(0 0 0 / 0.05);
 }
+
+.dark {
+    /* Dark mode: lighter accent so it stays vivid on dark surfaces */
+    --color-accent: var(--color-amber-400);
+    --color-accent-content: var(--color-amber-300);
+    --color-accent-foreground: var(--color-amber-950);
+    --color-bg: var(--color-stone-950);
+    --surface-level: 5%;
+}
+
+
 
 /* ---------------------------------------------------------------------------
  * Transitional Bootstrap-compat shims.
@@ -146,6 +185,25 @@
   .me-1 { @apply mr-1; }
   .me-2 { @apply mr-2; }
   .me-3 { @apply mr-3; }
+}
+
+@theme {
+  --animate-bell: bell 3s ease-in-out infinite;
+
+  @keyframes bell {
+    0%   { transform: rotate(0); }
+    3%   { transform: rotate(26deg); }
+    6%   { transform: rotate(-22deg); }
+    9%   { transform: rotate(18deg); }
+    12%  { transform: rotate(-14deg); }
+    15%  { transform: rotate(10deg); }
+    18%  { transform: rotate(-7deg); }
+    21%  { transform: rotate(4deg); }
+    24%  { transform: rotate(-2deg); }
+    27%  { transform: rotate(1deg); }
+    30%  { transform: rotate(0); }
+    100% { transform: rotate(0); }
+  }
 }
 
 /* Change-log diff highlighting (core/objectchange). */

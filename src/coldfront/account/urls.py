@@ -18,6 +18,7 @@ urlpatterns = [
     path("api-tokens/<int:pk>/", include(get_model_urls("account", "usertoken"))),
     # Notification views
     path("notifications/", views.NotificationListView.as_view(), name="notification_list"),
+    path("notifications/drawer/", views.NotificationDrawerView.as_view(), name="notification_drawer"),
     path("notifications/<int:pk>/", views.NotificationDetailView.as_view(), name="notification"),
     path("notifications/preferences/", views.NotificationPreferencesView.as_view(), name="notification_preferences"),
 ]

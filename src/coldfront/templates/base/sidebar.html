@@ -26,12 +26,19 @@
                                 class="flex w-full cursor-pointer items-center gap-3 rounded-control px-2 py-2 text-left transition-colors hover:bg-ink-100 dark:hover:bg-ink-800"
                             >
                                 <c-ui.avatar size="sm" initials="{{ user.get_initials }}">
-                                    {% if unread_notifications_count %}
-                                        <span
-                                            class="absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full bg-red-500 ring-2 ring-[var(--color-surface)]"
-                                            title="{% blocktrans count counter=unread_notifications_count %}{{ counter }} unread notification{% plural %}{{ counter }} unread notifications{% endblocktrans %}"
-                                        ></span>
-                                    {% endif %}
+                                    <span id="sidebar-unread-dot">
+                                        {% if unread_notifications_count %}
+                                            <span class="flex size-2 absolute -bottom-0.5 -right-0.5">
+                                                <span
+                                                    class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75"
+                                                ></span>
+                                                <span
+                                                    class="absolute inline-flex size-2 rounded-full bg-accent"
+                                                    title="{% trans 'Unread Notifications' %}"
+                                                ></span>
+                                            </span>
+                                        {% endif %}
+                                    </span>
                                 </c-ui.avatar>
                                 <span class="min-w-0 flex-1">
                                     <span class="block truncate text-sm font-medium text-ink-900 dark:text-ink-100">
@@ -52,16 +59,15 @@
                         {% endwith %}
                     </c-slot>
 
-                    <c-ui.dropdown.item href="{% url 'account:notification_list' %}">
-                        <c-slot name="icon"><i class="fa-solid fa-bell"></i></c-slot>
-                        {% trans 'Notifications' %}
-                        {% if unread_notifications_count %}
-                            <span
-                                class="ml-2 inline-flex min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-semibold text-white"
-                            >
-                                {{ unread_notifications_count }}
+                    <c-ui.dropdown.item x-on:click="$dispatch('open-notifications')">
+                        <c-slot name="icon">
+                            <span id="sidebar-unread-bell">
+                                <i
+                                    class="fa-solid fa-bell {% if unread_notifications_count %}text-accent origin-top animate-bell{% endif %}"
+                                ></i>
                             </span>
-                        {% endif %}
+                        </c-slot>
+                        {% trans 'Notifications' %}
                     </c-ui.dropdown.item>
                     <c-ui.dropdown.item href="{% url 'account:profile' %}">
                         <c-slot name="icon"><i class="fas fa-user-circle"></i></c-slot>
@@ -132,6 +138,37 @@
                         {% trans 'Log Out' %}
                     </c-ui.dropdown.item>
                 </c-ui.dropdown>
+
+                <c-ui.drawer
+                    title="{% trans 'Notifications' %}"
+                    side="left"
+                    size="md"
+                    @open-notifications.window="drawerOpen = true"
+                >
+                    <c-slot name="content">
+                        <div
+                            id="notification-drawer-body"
+                            hx-get="{% url 'account:notification_drawer' %}"
+                            hx-trigger="open-notifications from:body"
+                            hx-target="this"
+                            hx-swap="innerHTML"
+                        >
+                            <div class="flex justify-center py-16 text-ink-400">
+                                <i class="fa-solid fa-spinner fa-spin fa-lg" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                    </c-slot>
+                    <c-slot name="footer">
+                        <div class="flex items-center gap-2">
+                            <c-ui.button href="{% url 'account:notification_list' %}" size="sm" class="flex-1">
+                                {% trans "View all" %}
+                            </c-ui.button>
+                            <c-ui.button href="{% url 'account:notification_preferences' %}" size="sm" class="flex-1">
+                                {% trans "Preferences" %}
+                            </c-ui.button>
+                        </div>
+                    </c-slot>
+                </c-ui.drawer>
             </div>
         {% else %}
             {# Signed-out footer keeps the theme switch and version badge reachable #}

@@ -1,0 +1,143 @@
+{% load i18n humanize %}
+
+{% comment %}
+POC drawer body, rendered by account.views.NotificationDrawerView and lazy-loaded /
+re-swapped over htmx into #notification-drawer-body. Every in-drawer action (mark
+read / mark all / delete / delete all) POSTs back to account:notification_drawer and
+swaps this whole partial back in, so button/empty state stay consistent.
+
+The two top-level hx-swap-oob spans keep the sidebar unread indicator (count badge +
+avatar dot in base/sidebar.html) in sync after an action. htmx lifts them out of the
+response and swaps them into the sidebar, so they never render inside the drawer body.
+{% endcomment %}
+
+<span id="sidebar-unread-bell" hx-swap-oob="true">
+    <i class="fa-solid fa-bell {% if unread_notifications_count %}text-accent origin-top animate-bell{% endif %}"></i>
+</span>
+<span id="sidebar-unread-dot" hx-swap-oob="true">
+    {% if unread_count %}
+        <span class="flex size-2 absolute -bottom-0.5 -right-0.5">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75"></span>
+            <span
+                class="absolute inline-flex size-2 rounded-full bg-accent"
+                title="{% trans 'Unread Notifications' %}"
+            ></span>
+        </span>
+    {% endif %}
+</span>
+
+<div class="-mx-5 -my-4">
+    {% if notifications %}
+        {# Toolbar #}
+        <div class="flex items-center justify-between gap-2 border-b border-ink-100 px-5 py-2.5 dark:border-ink-800">
+            <span class="text-xs font-medium text-ink-500 dark:text-ink-400">
+                {% if unread_count %}
+                    {% blocktrans count counter=unread_count %}{{ counter }} unread{% plural %}{{ counter }}
+                        unread{% endblocktrans %}
+                {% else %}
+                    {% trans "All caught up" %}
+                {% endif %}
+            </span>
+            <div class="flex items-center gap-2">
+                <c-ui.button
+                    variant="primary"
+                    size="xs"
+                    {% if not unread_count %}disabled{% endif %}
+                    hx-post="{% url 'account:notification_drawer' %}"
+                    hx-headers='{"x-csrftoken": "{{ csrf_token }}"}'
+                    hx-vals='{"action": "mark_all_read"}'
+                    hx-target="#notification-drawer-body"
+                    hx-swap="innerHTML"
+                >{% trans "Mark all read" %}</c-ui.button>
+                <c-ui.button
+                    variant="danger"
+                    size="xs"
+                    hx-post="{% url 'account:notification_drawer' %}"
+                    hx-headers='{"x-csrftoken": "{{ csrf_token }}"}'
+                    hx-vals='{"action": "delete_all"}'
+                    hx-target="#notification-drawer-body"
+                    hx-swap="innerHTML"
+                    hx-confirm="{% trans 'Delete all notifications? This cannot be undone.' %}"
+                >{% trans "Clear all" %}</c-ui.button>
+            </div>
+        </div>
+
+        {# Feed #}
+        <ul class="divide-y divide-ink-100 dark:divide-ink-800">
+            {% for n in notifications %}
+                <li class="group relative flex gap-3 px-5 py-3.5 transition-colors hover:bg-ink-50 dark:hover:bg-ink-800/40 {% if n.is_read %}opacity-50{% endif %}">
+                    {% if not n.is_read %}
+                        <span class="absolute inset-y-0 left-0 w-0.5 bg-blue-500" aria-hidden="true"></span>
+                    {% endif %}
+
+                    {# Whole row links to the (to-be-overhauled) detail page, which marks it read on view. #}
+                    <a href="{% url 'account:notification' n.id %}" class="min-w-0 flex-1 rounded-control focus-ring">
+                        {# Type-colored badge while unread; neutral (default) once read. #}
+                        <c-ui.badge
+                            color="{% if n.is_read %}ink{% else %}{{ n.badge_color }}{% endif %}"
+                            size="sm"
+                        >{{ n.type_label }}</c-ui.badge>
+                        <p class="ml-2 mt-1.5 text-sm leading-snug {% if not n.is_read %}font-semibold text-ink-900 dark:text-ink-100{% else %}font-medium text-ink-700 dark:text-ink-300{% endif %}">
+                            {{ n.get_subject }}
+                        </p>
+
+                        {% with text=n.get_text %}
+                            {% if text %}
+                                <p class="ml-2 mt-0.5 line-clamp-2 text-xs leading-relaxed text-ink-500 dark:text-ink-400">
+                                    {{ text }}
+                                </p>
+                            {% endif %}
+                        {% endwith %}
+                    </a>
+
+                    {# Right rail: timestamp by default, swapped for action icons on row hover. #}
+                    <div class="flex shrink-0 items-start">
+                        <time
+                            class="pt-0.5 text-[11px] text-ink-400 group-hover:hidden dark:text-ink-500"
+                        >{{ n.added|naturaltime }}</time>
+                        <div class="hidden items-center gap-0.5 group-hover:flex">
+                            {% if not n.is_read %}
+                                <c-ui.button
+                                    variant="ghost"
+                                    size="xs"
+                                    class="!p-1.5 !text-ink-400 hover:!text-accent"
+                                    title="{% trans 'Mark read' %}"
+                                    hx-post="{% url 'account:notification_drawer' %}"
+                                    hx-headers='{"x-csrftoken": "{{ csrf_token }}"}'
+                                    hx-vals='{"action": "mark_read", "notification_id": "{{ n.id }}"}'
+                                    hx-target="#notification-drawer-body"
+                                    hx-swap="innerHTML"
+                                >
+                                    <i class="fa-solid fa-check text-xs" aria-hidden="true"></i>
+                                    <span class="sr-only">{% trans "Mark read" %}</span>
+                                </c-ui.button>
+                            {% endif %}
+                            <c-ui.button
+                                variant="ghost"
+                                size="xs"
+                                class="!p-1.5 !text-ink-400 hover:!text-red-600 dark:hover:!text-red-400"
+                                title="{% trans 'Delete' %}"
+                                hx-post="{% url 'account:notification_drawer' %}"
+                                hx-headers='{"x-csrftoken": "{{ csrf_token }}"}'
+                                hx-vals='{"action": "delete", "notification_id": "{{ n.id }}"}'
+                                hx-target="#notification-drawer-body"
+                                hx-swap="innerHTML"
+                            >
+                                <i class="fa-solid fa-trash-can text-xs" aria-hidden="true"></i>
+                                <span class="sr-only">{% trans "Delete" %}</span>
+                            </c-ui.button>
+                        </div>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <div class="flex flex-col items-center justify-center px-5 py-20 text-center">
+            <span class="flex size-14 items-center justify-center rounded-full bg-ink-100 dark:bg-ink-800">
+                <i class="fa-regular fa-bell text-xl text-ink-400 dark:text-ink-500" aria-hidden="true"></i>
+            </span>
+            <p class="mt-4 text-sm font-medium text-ink-700 dark:text-ink-300">{% trans "You're all caught up" %}</p>
+            <p class="mt-1 text-xs text-ink-400 dark:text-ink-500">{% trans "New notifications will appear here." %}</p>
+        </div>
+    {% endif %}
+</div>

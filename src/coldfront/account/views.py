@@ -21,7 +21,7 @@ from django.views.generic import View
 from generic_notifications.models import Notification as GenericNotification
 from generic_notifications.preferences import get_notification_preferences, save_notification_preferences
 from generic_notifications.registry import registry as notification_registry
-from generic_notifications.utils import get_notifications, mark_notifications_as_read
+from generic_notifications.utils import get_notifications, get_unread_count, mark_notifications_as_read
 from social_core.backends.utils import load_backends
 
 from coldfront.account.models import UserToken
@@ -311,6 +311,58 @@ class NotificationListView(generic.ObjectListView):
         if archive:
             redirect_url += "?archive=true"
         return redirect(redirect_url)
+
+
+class NotificationDrawerView(LoginRequiredMixin, View):
+    """
+    POC: renders the sidebar notification drawer body. Self-contained and separate
+    from NotificationListView — GET returns the drawer partial (htmx lazy-loads it on
+    open) and POST performs an action, then re-renders the same partial so htmx swaps
+    only the drawer body (never a full-page HX-Refresh).
+    """
+
+    template_name = "account/notification_drawer.html"
+    limit = 20
+
+    #: Badge color (a c-ui.badge palette key) per notification type; unknown types fall back to "zinc".
+    badge_colors = {
+        "system_message": "amber",
+        "allocations_notification": "blue",
+        "billing_invoice_notification": "emerald",
+    }
+
+    def _render(self, request) -> HttpResponse:
+        notifications = list(get_notifications(user=request.user, limit=self.limit))
+        type_names = {t.key: t.name for t in notification_registry.get_all_types()}
+        for n in notifications:
+            n.type_label = type_names.get(n.notification_type) or n.notification_type.replace("_", " ").title()
+            n.badge_color = self.badge_colors.get(n.notification_type, "zinc")
+        return render(
+            request,
+            self.template_name,
+            {
+                "notifications": notifications,
+                "unread_count": get_unread_count(request.user),
+            },
+        )
+
+    def get(self, request):
+        return self._render(request)
+
+    def post(self, request):
+        action = request.POST.get("action", "")
+        notification_id = request.POST.get("notification_id", "")
+
+        if action == "mark_read" and notification_id:
+            mark_notifications_as_read(user=request.user, notification_ids=[notification_id])
+        elif action == "mark_all_read":
+            mark_notifications_as_read(user=request.user)
+        elif action == "delete" and notification_id:
+            GenericNotification.objects.filter(id=notification_id, recipient=request.user).delete()
+        elif action == "delete_all":
+            GenericNotification.objects.filter(recipient=request.user).delete()
+
+        return self._render(request)
 
 
 class NotificationDetailView(LoginRequiredMixin, View):
