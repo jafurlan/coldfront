@@ -15,10 +15,133 @@
     </div>
 
     {# Footer #}
-    <div class="border-t border-[color:var(--color-box-border)] px-4 py-3 flex justify-center items-center gap-3">
-        <c-ui.badge size="2xl" color="emerald" href="https://github.com/coldfront/coldfront">
-            <i class="fab fa-github"></i>
-            ColdFront v{{ settings.VERSION }}
-        </c-ui.badge>
+    <div class="border-t border-[color:var(--color-box-border)] p-3">
+        {% if request.user.is_authenticated %}
+            {% trans "Signed in" as signed_in_label %}
+            <div class="flex flex-col">
+                <c-ui.dropdown position="top" align="start" min_width="14rem">
+                    <c-slot name="trigger">
+                        {% with primary_role=user.roles.first %}
+                            <span
+                                class="flex w-full cursor-pointer items-center gap-3 rounded-control px-2 py-2 text-left transition-colors hover:bg-ink-100 dark:hover:bg-ink-800"
+                            >
+                                <c-ui.avatar size="sm" initials="{{ user.get_initials }}">
+                                    {% if unread_notifications_count %}
+                                        <span
+                                            class="absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full bg-red-500 ring-2 ring-[var(--color-surface)]"
+                                            title="{% blocktrans count counter=unread_notifications_count %}{{ counter }} unread notification{% plural %}{{ counter }} unread notifications{% endblocktrans %}"
+                                        ></span>
+                                    {% endif %}
+                                </c-ui.avatar>
+                                <span class="min-w-0 flex-1">
+                                    <span class="block truncate text-sm font-medium text-ink-900 dark:text-ink-100">
+                                        {{ user.username }}
+                                    </span>
+                                    <span class="block truncate text-xs text-ink-500 dark:text-ink-400">
+                                        {% if user.is_superuser %}
+                                            {% trans 'Administrator' %}
+                                        {% elif primary_role %}
+                                            {{ primary_role.name }}
+                                        {% else %}
+                                            {{ user.email|default:signed_in_label }}
+                                        {% endif %}
+                                    </span>
+                                </span>
+                                <i class="fas fa-chevron-up text-xs text-ink-400"></i>
+                            </span>
+                        {% endwith %}
+                    </c-slot>
+
+                    <c-ui.dropdown.item href="{% url 'account:notification_list' %}">
+                        <c-slot name="icon"><i class="fa-solid fa-bell"></i></c-slot>
+                        {% trans 'Notifications' %}
+                        {% if unread_notifications_count %}
+                            <span
+                                class="ml-2 inline-flex min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-semibold text-white"
+                            >
+                                {{ unread_notifications_count }}
+                            </span>
+                        {% endif %}
+                    </c-ui.dropdown.item>
+                    <c-ui.dropdown.item href="{% url 'account:profile' %}">
+                        <c-slot name="icon"><i class="fas fa-user-circle"></i></c-slot>
+                        {% trans 'Profile' %}
+                    </c-ui.dropdown.item>
+                    <c-ui.dropdown.item href="{% url 'account:change_password' %}">
+                        <c-slot name="icon"><i class="fas fa-lock"></i></c-slot>
+                        {% trans 'Change Password' %}
+                    </c-ui.dropdown.item>
+                    {% if perms.users.view_token %}
+                        <c-ui.dropdown.item href="{% url 'account:usertoken_list' %}">
+                            <c-slot name="icon"><i class="fas fa-key"></i></c-slot>
+                            {% trans 'API Tokens' %}
+                        </c-ui.dropdown.item>
+                    {% endif %}
+
+                    <c-ui.dropdown.separator />
+
+                    <c-ui.dropdown.item
+                        href="https://github.com/coldfront/coldfront"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <c-slot name="icon"><i class="fab fa-github"></i></c-slot>
+                        ColdFront v{{ settings.VERSION }}
+                    </c-ui.dropdown.item>
+
+                    <c-ui.dropdown.separator />
+
+                    {% trans "Theme" as theme_label %}
+                    <c-ui.mode-toggle variant="headless">
+                        <div @dropdown-close.stop>
+                            <c-ui.dropdown.group label="{{ theme_label }}">
+                                <c-ui.dropdown.item x-on:click="set('light')">
+                                    <c-slot name="icon">
+                                        <i class="fas fa-check" x-show="mode === 'light'" x-cloak></i>
+                                        <i class="fas fa-sun" x-show="mode !== 'light'" x-cloak></i>
+                                    </c-slot>
+                                    {% trans 'Light' %}
+                                </c-ui.dropdown.item>
+                                <c-ui.dropdown.item x-on:click="set('dark')">
+                                    <c-slot name="icon">
+                                        <i class="fas fa-check" x-show="mode === 'dark'" x-cloak></i>
+                                        <i class="fas fa-moon" x-show="mode !== 'dark'" x-cloak></i>
+                                    </c-slot>
+                                    {% trans 'Dark' %}
+                                </c-ui.dropdown.item>
+                                <c-ui.dropdown.item x-on:click="set('system')">
+                                    <c-slot name="icon">
+                                        <i class="fas fa-check" x-show="mode === 'system'" x-cloak></i>
+                                        <i class="fas fa-desktop" x-show="mode !== 'system'" x-cloak></i>
+                                    </c-slot>
+                                    {% trans 'System' %}
+                                </c-ui.dropdown.item>
+                            </c-ui.dropdown.group>
+                        </div>
+                    </c-ui.mode-toggle>
+
+                    <c-ui.dropdown.separator />
+
+                    <c-ui.dropdown.item
+                        variant="danger"
+                        hx-post="{% url 'logout' %}"
+                        hx-headers='{"x-csrftoken": "{{ csrf_token }}"}'
+                        hx-swap="none"
+                    >
+                        <c-slot name="icon"><i class="fas fa-sign-out-alt"></i></c-slot>
+                        {% trans 'Log Out' %}
+                    </c-ui.dropdown.item>
+                </c-ui.dropdown>
+            </div>
+        {% else %}
+            {# Signed-out footer keeps the theme switch and version badge reachable #}
+            <div class="flex items-center justify-between gap-3 px-1">
+                <c-ui.mode-toggle variant="menu" size="sm" />
+                <c-ui.badge size="2xl" color="emerald" href="https://github.com/coldfront/coldfront">
+                    <i class="fab fa-github"></i>
+                    ColdFront v{{ settings.VERSION }}
+                </c-ui.badge>
+            </div>
+        {% endif %}
     </div>
 </aside>

@@ -7,7 +7,7 @@
 {% endblock %}
 
 {% block layout %}
-    <div x-data="{ sidebarOpen: false }" class="flex min-h-screen">
+    <div x-data="{ sidebarOpen: false }" class="flex h-screen overflow-hidden">
         {# Sidebar — off-canvas on mobile, static on desktop #}
         <div
             x-show="sidebarOpen"
@@ -25,7 +25,7 @@
         </div>
 
         {# Main content area #}
-        <main id="main-content" class="min-w-0 flex-1">
+        <main id="main-content" class="min-w-0 flex-1 overflow-y-auto">
             <div class="mx-auto {% block content_width %}max-w-7xl{% endblock %} px-4 py-6 sm:px-6 lg:px-8">
                 {# Top bar #}
                 <div class="mb-6 flex items-center justify-between gap-3">
@@ -40,53 +40,6 @@
 
                     <div class="ml-auto flex items-center gap-2">
                         {% plugin_navbar %}
-                        <c-ui.mode-toggle variant="menu" size="sm" />
-
-                        {% if request.user.is_authenticated %}
-                            <c-ui.button
-                                href="{% url 'account:notification_list' %}"
-                                variant=""
-                                title="{% trans 'Notifications' %}"
-                                class="relative"
-                            >
-                                <i class="fa-solid fa-bell"></i>
-                                {% if unread_notifications_count %}
-                                    <span
-                                        class="absolute -right-1 -top-1 inline-flex min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-semibold text-white"
-                                    >
-                                        {{ unread_notifications_count }}
-                                    </span>
-                                {% endif %}
-                            </c-ui.button>
-
-                            <c-ui.dropdown align="end">
-                                <c-slot name="trigger">
-                                    <c-ui.button variant="subtle">
-                                        <c-ui.avatar size="xs" initials="{{ user.get_initials }}" />
-                                        <span>{{ user.username }}</span>
-                                    </c-ui.button>
-                                </c-slot>
-                                <c-ui.dropdown.item href="{% url 'account:profile' %}">
-                                    <i class="fas fa-user-circle mr-2"></i> {% trans 'Profile' %}
-                                </c-ui.dropdown.item>
-                                <c-ui.dropdown.item href="{% url 'account:change_password' %}">
-                                    <i class="fas fa-lock mr-2"></i> {% trans 'Change Password' %}
-                                </c-ui.dropdown.item>
-                                {% if perms.users.view_token %}
-                                    <c-ui.dropdown.item href="{% url 'account:usertoken_list' %}">
-                                        <i class="fas fa-key mr-2"></i> {% trans 'API Tokens' %}
-                                    </c-ui.dropdown.item>
-                                {% endif %}
-                                <c-ui.dropdown.separator />
-                                <c-ui.dropdown.item
-                                    hx-post="{% url 'logout' %}"
-                                    hx-headers='{"x-csrftoken": "{{ csrf_token }}"}'
-                                    hx-swap="none"
-                                >
-                                    <i class="fas fa-sign-out-alt mr-2"></i> {% trans 'Log Out' %}
-                                </c-ui.dropdown.item>
-                            </c-ui.dropdown>
-                        {% endif %}
                     </div>
                 </div>
 
