@@ -7,6 +7,7 @@ from django.core.exceptions import ObjectDoesNotExist
 from django.utils.translation import gettext_lazy as _
 
 from coldfront.forms import (
+    GridFormMixin,
     OrganizationalModelForm,
     PrimaryModelForm,
     PrimaryModelImportForm,
@@ -19,7 +20,7 @@ from coldfront.users.models import Group, User
 from coldfront.utils.forms import get_field_value
 
 
-class ProjectForm(TenancyForm, OrganizationalModelForm):
+class ProjectForm(GridFormMixin, TenancyForm, OrganizationalModelForm):
     class Meta:
         model = Project
         fields = [
@@ -32,13 +33,17 @@ class ProjectForm(TenancyForm, OrganizationalModelForm):
             "tenant_group",
         ]
 
+    # Responsive 2-column grid (GridFormMixin). Fields listed here span one column;
+    # names in grid_full_width span the whole row. The mixin also grids the perm-gated
+    # Tenant/Tags fieldsets the base get_layout() appends — so Tenant group / Tenant pair.
+    grid_full_width = ("name", "description", "tags")
     fieldsets = (
         Fieldset(
             _("Project"),
             "name",
-            "slug",
             "description",
             "group",
+            "slug",
         ),
     )
 

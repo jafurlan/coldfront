@@ -26,21 +26,25 @@ because crispy, not the kit, renders the variable widget. It lives here, once.
 {% else %}
     {% with input_class="block w-full rounded-control border bg-[var(--color-input-bg)] text-ink-900 dark:text-ink-100 border-ink-300 dark:border-ink-700 shadow-[var(--shadow-input)] placeholder:text-ink-400 dark:placeholder:text-ink-500 focus-ring disabled:opacity-50 disabled:cursor-not-allowed text-sm py-2 px-3" input_invalid_class="block w-full rounded-control border bg-[var(--color-input-bg)] text-ink-900 dark:text-ink-100 border-red-500 dark:border-red-500 shadow-[var(--shadow-input)] placeholder:text-ink-400 dark:placeholder:text-ink-500 focus-ring disabled:opacity-50 disabled:cursor-not-allowed text-sm py-2 px-3" check_class="size-4 rounded border-ink-300 text-accent focus:ring-accent dark:border-ink-600" check_invalid_class="size-4 rounded border-red-500 text-accent focus:ring-accent dark:border-red-500" %}
         {% if field.field.widget.is_switch and form_show_labels %}
+            {% comment %}Toggle row: label/description on the left, control on the right, vertically
+            centered against the text block. Rendered here (rather than via the kit's
+            <c-ui.field variant="toggle">) because that component top-aligns the control
+            (items-start), which looks unbalanced beside taller fields — e.g. a select in
+            the same grid row. Kept in step with the kit's toggle atoms otherwise.{% endcomment %}
             <div
                 id="div_{{ field.auto_id }}"
                 class="mb-4{% if wrapper_class %} {{ wrapper_class }}{% endif %}{% if field.css_classes %} {{ field.css_classes }}{% endif %}"
             >
-                <c-ui.field
-                    variant="toggle"
-                    label="{{ field.label }}{% if field.field.required %} *{% endif %}"
-                    description="{{ field.help_text|striptags }}"
-                    :for="field.id_for_label"
-                    :form="field.form"
-                    name="{{ field.name }}"
-                    error="1"
-                >
-                    {% crispy_field field %}
-                </c-ui.field>
+                <div class="space-y-1.5">
+                    <div class="flex items-center justify-between gap-4">
+                        <div class="space-y-1">
+                            <c-ui.label :for="field.id_for_label">{{ field.label }}{% if field.field.required %}<span class="text-red-500">*</span>{% endif %}</c-ui.label>
+                            {% if field.help_text %}<c-ui.description>{{ field.help_text|safe }}</c-ui.description>{% endif %}
+                        </div>
+                        <div class="shrink-0">{% crispy_field field %}</div>
+                    </div>
+                    <c-ui.error :form="field.form" name="{{ field.name }}" />
+                </div>
             </div>
         {% elif field|is_checkbox and form_show_labels %}
             {# Single checkbox: control + trailing label, help/errors below. #}

@@ -6,11 +6,18 @@
 {% block content %}
     <div class="mx-auto max-w-2xl">
         <form action="." method="post" class="object-edit">
-            <div id="form_fields">
-                {% block form %}
-                    <c-form :form="form" />
-                {% endblock form %}
-            </div>
+            <c-card padding="lg">
+                {% comment %}
+                When "Notify all users" is on, the Users/Groups selects are irrelevant (the view
+                sends to everyone), so disable them. fieldToggle (static/src/widgets/fieldToggle.ts)
+                marks each field inert + dimmed while the switch is on, keeping their values intact.
+                {% endcomment %}
+                <div id="form_fields" x-data="fieldToggle({ source: 'notify_all', disable: ['users', 'groups'] })">
+                    {% block form %}
+                        <c-form :form="form" />
+                    {% endblock form %}
+                </div>
+            </c-card>
 
             <div class="mt-4 flex justify-end gap-2">
                 {% block buttons %}

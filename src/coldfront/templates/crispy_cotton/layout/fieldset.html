@@ -8,7 +8,7 @@ field label — and when a single-field section's legend matched that field's la
 (e.g. "Resource"/"Resource", "Tags"/"Tags") it looked like the label rendered twice.
 {% endcomment %}
 <fieldset {% if fieldset.css_id %}id="{{ fieldset.css_id }}"{% endif %} class="mb-8 last:mb-0" {{ fieldset.flat_attrs }}>
-    {% if legend %}<legend class="mb-4 w-full border-b border-[color:var(--color-box-border)] pb-2 text-base font-semibold text-ink-900 dark:text-ink-100 {{ fieldset.css_class }}">
+    {% if legend %}<legend class="mb-4 w-full border-b border-[color:var(--color-box-border)] pb-2 text-lg font-semibold text-ink-900 dark:text-ink-100 {{ fieldset.css_class }}">
             {{ legend|safe }}
         </legend>{% endif %}
     {{ fields|safe }}

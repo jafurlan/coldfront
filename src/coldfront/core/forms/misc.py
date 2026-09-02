@@ -3,13 +3,12 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-from crispy_forms.layout import Layout
 from django import forms
 from django.utils.translation import gettext_lazy as _
 from generic_notifications.registry import registry
 
 from coldfront.forms.fields.dynamic import DynamicModelMultipleChoiceField
-from coldfront.forms.mixins import CrispyFormMixin
+from coldfront.forms.mixins import GridFormMixin
 from coldfront.users.models import Group, User
 
 
@@ -21,7 +20,7 @@ class RenderMarkdownForm(forms.Form):
     text = forms.CharField(label=_("Text"), required=False)
 
 
-class AdminNotificationForm(CrispyFormMixin, forms.Form):
+class AdminNotificationForm(GridFormMixin, forms.Form):
     """
     Form for superusers to send notifications to users.
     """
@@ -57,15 +56,16 @@ class AdminNotificationForm(CrispyFormMixin, forms.Form):
         required=True,
     )
 
+    # Responsive 2-column grid (GridFormMixin). notification_type + notify_all pair on
+    # one row; the rest span the full width.
+    grid_full_width = ("users", "groups", "subject", "text")
     fieldsets = (
-        Layout(
-            "notify_all",
-            "users",
-            "groups",
-            "notification_type",
-            "subject",
-            "text",
-        ),
+        "notification_type",
+        "notify_all",
+        "users",
+        "groups",
+        "subject",
+        "text",
     )
 
     def __init__(self, *args, **kwargs):

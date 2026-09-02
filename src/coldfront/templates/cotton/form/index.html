@@ -12,16 +12,29 @@
 {% crispy form %}
 
 {% if show_custom_fields and form.custom_fields %}
-    <fieldset class="mt-4">
-        <legend>{% trans "Custom Fields" %}</legend>
-
-        {% for group, fields in form.custom_field_groups.items %}
-            {% if group %}
-                <h3 class="mb-2 mt-4 font-semibold text-ink-800 dark:text-ink-200">{{ group }}</h3>
-            {% endif %}
-            {% for name in fields %}
-                {{ form|getfield:name|as_crispy_field }}
+    <fieldset class="mb-8 last:mb-0">
+        {% comment %}Match the crispy fieldset legend (crispy_cotton/layout/fieldset.html):
+        a section header with a divider rule under it.{% endcomment %}
+        <legend class="mb-4 w-full border-b border-[color:var(--color-box-border)] pb-2 text-lg font-semibold text-ink-900 dark:text-ink-100">
+            {% trans "Custom Fields" %}
+        </legend>
+        {% comment %}Custom-field help text is pre-rendered markdown (.rendered-markdown), which
+        carries the darker prose color; mute it here so it reads like other fields' help text.{% endcomment %}
+        <div class="[&_.rendered-markdown]:text-ink-600 dark:[&_.rendered-markdown]:text-ink-400">
+            {% for group, fields in form.custom_field_groups.items %}
+                {# Each sub-section is inset from the Custom Fields header. #}
+                <div class="mt-4 pl-4 first:mt-0">
+                    {% if group %}
+                        <h3 class="mb-2 font-semibold text-ink-800 dark:text-ink-200">{{ group }}</h3>
+                    {% endif %}
+                    {# Fields inset again from their sub-section header. #}
+                    <div class="{% if group %}pl-4{% endif %}">
+                        {% for name in fields %}
+                            {{ form|getfield:name|as_crispy_field }}
+                        {% endfor %}
+                    </div>
+                </div>
             {% endfor %}
-        {% endfor %}
+        </div>
     </fieldset>
 {% endif %}

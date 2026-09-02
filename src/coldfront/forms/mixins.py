@@ -7,7 +7,7 @@ import logging
 import time
 
 from crispy_forms.helper import FormHelper
-from crispy_forms.layout import Layout
+from crispy_forms.layout import Div, Field, Fieldset, Layout
 from django import forms
 from django.core.validators import EMPTY_VALUES
 from django.db import models as dj_models
@@ -334,6 +334,76 @@ class CrispyFormMixin:
         The crispy layout for the form. Sub-classes can override for custom layout
         """
         return Layout(*self.fieldsets)
+
+
+class GridFormMixin(CrispyFormMixin):
+    """
+    Lay the form out as a responsive N-column grid with labels stacked above their
+    controls, instead of the default inline (label-beside-control) layout.
+
+    Each field takes one grid column; list a field in ``grid_full_width`` to make it
+    span the whole row (a name, a textarea, a wide multi-select). Every section is
+    gridded — including fieldsets appended by a base ``get_layout()`` (e.g. the
+    Tenant/Tags fieldsets on model forms) — and fields declared without a fieldset are
+    gridded together, so the whole form stays consistent.
+
+    Declare the grid on the form; no per-field template markup::
+
+        class ProjectForm(GridFormMixin, OrganizationalModelForm):
+            grid_full_width = ("name", "description", "tags")
+            fieldsets = (Fieldset(_("Project"), "name", "description", "group", "slug"),)
+    """
+
+    #: Columns at the sm+ breakpoint (one column below it).
+    grid_cols: int = 2
+    #: Field names that span every column instead of one.
+    grid_full_width: tuple[str, ...] = ()
+
+    @property
+    def helper(self):
+        helper = super().helper
+        # Stack labels: the grid columns are too narrow for the inline label layout.
+        helper.label_class = ""
+        helper.field_class = ""
+        if isinstance(helper.layout, Layout):
+            helper.layout = self._gridify(helper.layout)
+        return helper
+
+    def _gridify(self, layout: Layout) -> Layout:
+        """Wrap each fieldset's fields (and any loose top-level fields) in a grid Div."""
+        items: list[object] = []
+        loose: list[str] = []
+
+        def flush_loose() -> None:
+            if loose:
+                items.append(self._grid(list(loose)))
+                loose.clear()
+
+        for item in layout.fields:
+            if isinstance(item, Fieldset):
+                flush_loose()
+                items.append(Fieldset(item.legend, self._grid(item.fields), css_id=item.css_id, css_class=item.css_class))
+            elif isinstance(item, str):
+                loose.append(item)
+            else:
+                # Already a Div/Layout the form built itself — leave it untouched.
+                flush_loose()
+                items.append(item)
+        flush_loose()
+
+        layout.fields = items
+        return layout
+
+    def _grid(self, fields: list[object]) -> Div:
+        """Build a grid Div from field names; ``grid_full_width`` names span all columns."""
+        span = f"sm:col-span-{self.grid_cols}"
+        cells = [
+            (Field(name, wrapper_class=span) if name in self.grid_full_width else Field(name))
+            if isinstance(name, str)
+            else name
+            for name in fields
+        ]
+        return Div(*cells, css_class=f"grid grid-cols-1 gap-x-6 sm:grid-cols-{self.grid_cols}")
 
 
 class TagsMixin(forms.Form):

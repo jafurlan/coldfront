@@ -11,6 +11,10 @@
 /* Table column renderers build class strings in Python (e.g. ActionsColumn's
    Alpine dropdown, ChoiceFieldColumn's status pill), so scan them too. */
 @source "../../tables";
+/* GridFormMixin builds its grid classes from an f-string (sm:grid-cols-{n},
+   sm:col-span-{n}), which Tailwind's scanner can't see. Safelist the range the
+   mixin can emit (grid_cols 1–4) so full-width fields actually span. */
+@source inline("sm:grid-cols-{1,2,3,4} sm:col-span-{1,2,3,4}");
 
 /* Brand: ColdFront orange accent (overrides the kit's ink default). */
 /*:root {
