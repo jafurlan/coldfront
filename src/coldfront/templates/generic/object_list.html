@@ -74,63 +74,68 @@ Context:
                 {% applied_filters model filter_form request.GET %}
             {% endif %}
 
-            {# Object table controls #}
-            <c-table.controls
-                :table="table"
-                table_modal="ObjectTable_config"
-                :table_configs="table_configs"
-                :filter_form="filter_form"
-                only
-            />
+            <c-ui.card padding="none">
+                <div class="border-b border-[color:var(--color-box-border)] px-4 pt-4">
+                    <c-table.controls
+                        :table="table"
+                        table_modal="ObjectTable_config"
+                        :table_configs="table_configs"
+                        :filter_form="filter_form"
+                        only
+                    />
+                </div>
 
-            <form method="post">
-                {% csrf_token %}
-                {# "Select all" box #}
-                {% if table.paginator.num_pages > 1 %}
-                    <div
-                        id="select-all-box"
-                        class="mb-2 hidden rounded-box border border-[color:var(--color-box-border)] bg-[var(--color-surface)] px-4 py-3 print:hidden"
-                    >
-                        <div class="flex items-center justify-between">
-                            <label class="flex items-center gap-2 text-sm">
-                                <input type="checkbox" id="select-all" name="_all" class="rounded border-ink-300">
-                                {% blocktrans trimmed with count=table.page.paginator.count object_type_plural=table.data.verbose_name_plural %}
-                                    Select <strong>all <span class="total-object-count">{{ count }}</span>
-                                        {{ object_type_plural }}</strong> matching query
-                                {% endblocktrans %}
-                            </label>
-                            <div class="bulk-action-buttons flex flex-wrap items-center gap-2">
-                                {% action_buttons actions model multi=True %}
+                <form method="post">
+                    {% csrf_token %}
+                    {# "Select all" box #}
+                    {% if table.paginator.num_pages > 1 %}
+                        <div
+                            id="select-all-box"
+                            class="mx-4 mt-4 hidden rounded-box border border-[color:var(--color-box-border)] bg-[var(--color-surface)] px-4 py-3 print:hidden"
+                        >
+                            <div class="flex items-center justify-between">
+                                <label class="flex items-center gap-2 text-sm">
+                                    <input type="checkbox" id="select-all" name="_all" class="rounded border-ink-300">
+                                    {% blocktrans trimmed with count=table.page.paginator.count object_type_plural=table.data.verbose_name_plural %}
+                                        Select <strong>all <span class="total-object-count">{{ count }}</span>
+                                            {{ object_type_plural }}</strong> matching query
+                                    {% endblocktrans %}
+                                </label>
+                                <div class="bulk-action-buttons flex flex-wrap items-center gap-2">
+                                    {% action_buttons actions model multi=True %}
+                                </div>
                             </div>
                         </div>
-                    </div>
-                {% endif %}
+                    {% endif %}
 
-                <input
-                    type="hidden"
-                    name="return_url"
-                    value="{% if return_url %}{{ return_url }}{% else %}{{ request.path }}{% if request.GET %}?{{ request.GET.urlencode }}{% endif %}{% endif %}"
-                >
+                    <input
+                        type="hidden"
+                        name="return_url"
+                        value="{% if return_url %}{{ return_url }}{% else %}{{ request.path }}{% if request.GET %}?{{ request.GET.urlencode }}{% endif %}{% endif %}"
+                    >
 
-                {# Warn of any missing prerequisite objects #}
-                {% if prerequisite_model %}
-                    <c-alert.missing_prereqs :model="model" :prerequisite_model="prerequisite_model" only />
-                {% endif %}
+                    {# Warn of any missing prerequisite objects #}
+                    {% if prerequisite_model %}
+                        <div class="px-4 pt-4">
+                            <c-alert.missing_prereqs :model="model" :prerequisite_model="prerequisite_model" only />
+                        </div>
+                    {% endif %}
 
-                {# Objects table #}
-                <c-card.table.htmx :table="table" only />
+                    {# Objects table (flush inside the card) #}
+                    <c-table.htmx :table="table" only />
 
-                {# Bulk action buttons #}
-                <div class="flex flex-wrap items-center gap-2 mt-2 print:hidden">
-                    {% block bulk_buttons %}
-                        {% if table.rows %}
-                            <div class="bulk-action-buttons flex flex-wrap items-center gap-2">
-                                {% action_buttons actions model multi=True %}
-                            </div>
-                        {% endif %}
-                    {% endblock %}
-                </div>
-            </form>
+                    {# Bulk action buttons #}
+                    {% if table.rows %}
+                        <div class="border-t border-[color:var(--color-box-border)] px-4 py-3 print:hidden">
+                            {% block bulk_buttons %}
+                                <div class="bulk-action-buttons flex flex-wrap items-center gap-2">
+                                    {% action_buttons actions model multi=True %}
+                                </div>
+                            {% endblock %}
+                        </div>
+                    {% endif %}
+                </form>
+            </c-ui.card>
         </div>
 
         {# Filters tab #}

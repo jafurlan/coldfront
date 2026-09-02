@@ -4,10 +4,9 @@
    (descendant selectors so cells stay structural). The header (with its sort links)
    and rows come from the base template via block.super. #}
 {% block table-wrapper %}
-    <div class="overflow-x-auto">
+    <div>
         {% block table %}
-            <c-ui.table
-            >
+            <c-ui.table>
                 {% block table.thead %}{{ block.super }}{% endblock table.thead %}
                 {% block table.tbody %}{{ block.super }}{% endblock table.tbody %}
                 {% block table.tfoot %}{{ block.super }}{% endblock table.tfoot %}

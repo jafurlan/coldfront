@@ -6,7 +6,7 @@
 {# htmx-enabled django-tables2 render template, styled with the Cotton UI kit's
    table conventions. Header links swap the enclosing .htmx-container. #}
 {% block table-wrapper %}
-    <div class="overflow-x-auto">
+    <div>
         {% block table %}
             <c-ui.table
                 hx-disinherit="hx-target hx-select"

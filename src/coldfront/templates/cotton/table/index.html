@@ -7,7 +7,7 @@
 {% cotton:vars table %}
 
 {% if table.rows %}
-    <div class="overflow-x-auto">
+    <div>
         {% render_table table 'generic/table.html' %}
     </div>
     {% if show_paginator %}
