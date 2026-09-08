@@ -8,6 +8,7 @@ from django.utils.translation import gettext_lazy as _
 
 from coldfront.forms import (
     AllocatableResourceBulkEditForm,
+    GridFormMixin,
     OrganizationalModelBulkEditForm,
     PrimaryModelBulkEditForm,
 )
@@ -21,7 +22,10 @@ from coldfront.utils.forms import add_blank_choice
 #
 
 
-class ResourceTypeBulkEditForm(OrganizationalModelBulkEditForm):
+class ResourceTypeBulkEditForm(GridFormMixin, OrganizationalModelBulkEditForm):
+    # Responsive 2-column grid (GridFormMixin); the description spans the row.
+    grid_full_width = ("description",)
+
     color = forms.CharField(
         max_length=100,
         required=False,
@@ -50,7 +54,10 @@ class ResourceTypeBulkEditForm(OrganizationalModelBulkEditForm):
 #
 
 
-class ResourceBulkEditForm(AllocatableResourceBulkEditForm, PrimaryModelBulkEditForm):
+class ResourceBulkEditForm(GridFormMixin, AllocatableResourceBulkEditForm, PrimaryModelBulkEditForm):
+    # Responsive 2-column grid (GridFormMixin); the description and JSON schema span the row.
+    grid_full_width = ("description", "schema")
+
     resource_type = forms.ModelChoiceField(
         queryset=ResourceType.objects.all(),
         required=False,
@@ -102,7 +109,10 @@ class ResourceBulkEditForm(AllocatableResourceBulkEditForm, PrimaryModelBulkEdit
 #
 
 
-class ProjectBulkEditForm(OrganizationalModelBulkEditForm):
+class ProjectBulkEditForm(GridFormMixin, OrganizationalModelBulkEditForm):
+    # Responsive 2-column grid (GridFormMixin); the description spans the row.
+    grid_full_width = ("description",)
+
     owner = forms.ModelChoiceField(
         queryset=User.objects.all(),
         required=False,
@@ -140,7 +150,8 @@ class ProjectBulkEditForm(OrganizationalModelBulkEditForm):
 #
 
 
-class ProjectUserBulkEditForm(PrimaryModelBulkEditForm):
+class ProjectUserBulkEditForm(GridFormMixin, PrimaryModelBulkEditForm):
+    # Responsive 2-column grid (GridFormMixin).
     project = forms.ModelChoiceField(
         queryset=Project.objects.all(),
         required=False,
@@ -164,7 +175,10 @@ class ProjectUserBulkEditForm(PrimaryModelBulkEditForm):
 #
 
 
-class AllocationBulkEditForm(PrimaryModelBulkEditForm):
+class AllocationBulkEditForm(GridFormMixin, PrimaryModelBulkEditForm):
+    # Responsive 2-column grid (GridFormMixin); the description and justification span the row.
+    grid_full_width = ("description", "justification")
+
     project = forms.ModelChoiceField(
         queryset=Project.objects.all(),
         required=False,

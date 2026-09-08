@@ -8,7 +8,7 @@ from django.core.validators import EMPTY_VALUES
 from django.utils.translation import gettext_lazy as _
 
 from coldfront.core.models import ObjectType
-from coldfront.forms import PrimaryModelForm
+from coldfront.forms import GridFormMixin, PrimaryModelForm
 from coldfront.forms.fields import CommentField
 from coldfront.forms.mixins import AllocationExtensionMixin
 from coldfront.forms.widgets import HTMXSelect
@@ -20,7 +20,7 @@ from coldfront.users.permissions import get_permission_for_model
 from coldfront.utils.jsonschema import JSONSchemaProperty
 
 
-class AllocationChangeRequestForm(AllocationExtensionMixin, PrimaryModelForm):
+class AllocationChangeRequestForm(GridFormMixin, AllocationExtensionMixin, PrimaryModelForm):
     """Form for creating or editing an AllocationChangeRequest.
 
     Dynamically adds fields for the proposed changes based on the
@@ -29,6 +29,9 @@ class AllocationChangeRequestForm(AllocationExtensionMixin, PrimaryModelForm):
     """
 
     form_mode = "change"
+
+    # Responsive 2-column grid (GridFormMixin); the justification textarea spans the row.
+    grid_full_width = ("allocation", "justification", "extension_days")
 
     allocation = forms.ModelChoiceField(
         label=_("Allocation"),
@@ -212,8 +215,11 @@ class AllocationChangeRequestForm(AllocationExtensionMixin, PrimaryModelForm):
         return fieldsets
 
 
-class AllocationChangeRequestReviewForm(PrimaryModelForm):
+class AllocationChangeRequestReviewForm(GridFormMixin, PrimaryModelForm):
     """Form for reviewing a change request (approve/deny transitions)."""
+
+    # Responsive 2-column grid (GridFormMixin); the comment box spans the row.
+    grid_full_width = ("comments",)
 
     comments = CommentField()
 
@@ -226,9 +232,7 @@ class AllocationChangeRequestReviewForm(PrimaryModelForm):
 
     @property
     def fieldsets(self):
-        from crispy_forms.layout import Layout
-
-        return Layout("comments")
+        return ["comments"]
 
     def save(self, commit=True):
         instance = super().save(commit=False)
@@ -251,8 +255,11 @@ class AllocationChangeRequestReviewForm(PrimaryModelForm):
             )
 
 
-class AllocationChangeRequestApplyForm(PrimaryModelForm):
+class AllocationChangeRequestApplyForm(GridFormMixin, PrimaryModelForm):
     """Confirmation form for the apply transition."""
+
+    # Responsive 2-column grid (GridFormMixin); the comment box spans the row.
+    grid_full_width = ("comments",)
 
     comments = CommentField()
 
@@ -265,9 +272,7 @@ class AllocationChangeRequestApplyForm(PrimaryModelForm):
 
     @property
     def fieldsets(self):
-        from crispy_forms.layout import Layout
-
-        return Layout("comments")
+        return ["comments"]
 
     def save(self, commit=True):
         instance = super().save(commit=False)

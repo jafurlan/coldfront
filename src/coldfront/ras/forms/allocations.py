@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-from crispy_forms.layout import Fieldset, Layout
+from crispy_forms.layout import Fieldset
 from django import forms
 from django.contrib.contenttypes.models import ContentType
 from django.core.exceptions import ObjectDoesNotExist
@@ -12,6 +12,7 @@ from django.utils.translation import gettext_lazy as _
 from coldfront.core.choices import CommentKindChoices
 from coldfront.core.models import CommentEntry, ObjectType
 from coldfront.forms import (
+    GridFormMixin,
     PrimaryModelForm,
     PrimaryModelImportForm,
     TenancyForm,
@@ -24,7 +25,7 @@ from coldfront.forms.fields import (
     DynamicModelChoiceField,
 )
 from coldfront.forms.layouts import DateTime
-from coldfront.forms.mixins import AllocationExtensionMixin, CrispyFormMixin
+from coldfront.forms.mixins import AllocationExtensionMixin
 from coldfront.forms.widgets import HTMXSelect
 from coldfront.ras.choices import get_resource_object_choices
 from coldfront.ras.models import Allocation, Project
@@ -189,7 +190,7 @@ class AllocationBaseForm(AllocationExtensionMixin, PrimaryModelForm):
         return dict(sorted(attr_fields.items()))
 
 
-class AllocationRequestForm(AllocationBaseForm):
+class AllocationRequestForm(GridFormMixin, AllocationBaseForm):
     project = forms.ModelChoiceField(
         label=_("Project"),
         queryset=Project.objects.all(),
@@ -218,6 +219,7 @@ class AllocationRequestForm(AllocationBaseForm):
             self._create_extensions(instance)
         return instance
 
+    grid_full_width = ("justification",)
     @property
     def fieldsets(self):
         fieldsets = [
@@ -238,7 +240,10 @@ class AllocationRequestForm(AllocationBaseForm):
         return fieldsets
 
 
-class AllocationReviewForm(CrispyFormMixin, forms.ModelForm):
+class AllocationReviewForm(GridFormMixin, forms.ModelForm):
+    # Responsive 2-column grid (GridFormMixin); the comment box spans the row.
+    grid_full_width = ("comments",)
+
     project = forms.ModelChoiceField(
         label=_("Project"),
         queryset=Project.objects.all(),
@@ -266,12 +271,11 @@ class AllocationReviewForm(CrispyFormMixin, forms.ModelForm):
 
     @property
     def fieldsets(self):
+        # Loose fields (no legend); GridFormMixin lays them out in the grid.
         return [
-            Layout(
-                "project",
-                "owner",
-                "comments",
-            ),
+            "project",
+            "owner",
+            "comments",
         ]
 
     def save(self, commit=True):
@@ -292,7 +296,10 @@ class AllocationReviewForm(CrispyFormMixin, forms.ModelForm):
             )
 
 
-class AllocationForm(AllocationBaseForm, TenancyForm, PrimaryModelForm):
+class AllocationForm(GridFormMixin, AllocationBaseForm, TenancyForm, PrimaryModelForm):
+    # Responsive 2-column grid (GridFormMixin); long text and the tag picker span the row.
+    grid_full_width = ("description", "justification", "comments", "tags")
+
     project = DynamicModelChoiceField(
         label=_("Project"),
         queryset=Project.objects.all(),
@@ -389,7 +396,10 @@ class AllocationForm(AllocationBaseForm, TenancyForm, PrimaryModelForm):
         return fieldsets
 
 
-class AllocationActivateForm(AllocationBaseForm, PrimaryModelForm):
+class AllocationActivateForm(GridFormMixin, AllocationBaseForm, PrimaryModelForm):
+    # Responsive 2-column grid (GridFormMixin); long text spans the row.
+    grid_full_width = ("description", "justification", "comments")
+
     project = DynamicModelChoiceField(
         label=_("Project"),
         queryset=Project.objects.all(),

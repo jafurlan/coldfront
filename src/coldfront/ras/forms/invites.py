@@ -6,7 +6,7 @@ from crispy_forms.layout import Fieldset
 from django import forms
 from django.utils.translation import gettext_lazy as _
 
-from coldfront.forms import ColdFrontModelFilterSetForm, ColdFrontModelForm, CSVModelForm
+from coldfront.forms import ColdFrontModelFilterSetForm, ColdFrontModelForm, CSVModelForm, GridFormMixin
 from coldfront.forms.fields import CSVModelChoiceField
 from coldfront.ras.models import Project, ProjectInvite
 
@@ -25,8 +25,10 @@ PROJECT_INVITE_STATUS_CHOICES = (
 )
 
 
-class ProjectInviteForm(ColdFrontModelForm):
+class ProjectInviteForm(GridFormMixin, ColdFrontModelForm):
     """Create/edit a single project invite (one email address per invite)."""
+
+    # Responsive 2-column grid (GridFormMixin); email and project each take one column.
 
     project = forms.ModelChoiceField(
         label=_("Project"),

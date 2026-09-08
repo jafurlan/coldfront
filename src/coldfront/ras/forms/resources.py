@@ -7,6 +7,7 @@ from django import forms
 from django.utils.translation import gettext_lazy as _
 
 from coldfront.forms import (
+    GridFormMixin,
     NestedGroupModelForm,
     NestedGroupModelImportForm,
     OrganizationalModelForm,
@@ -19,7 +20,7 @@ from coldfront.forms.layouts import Slug
 from coldfront.ras.models import Resource, ResourceType
 
 
-class ResourceTypeForm(OrganizationalModelForm):
+class ResourceTypeForm(GridFormMixin, OrganizationalModelForm):
     slug = SlugField()
 
     class Meta:
@@ -32,18 +33,19 @@ class ResourceTypeForm(OrganizationalModelForm):
             "tags",
         ]
 
+    grid_full_width = ("description", "color", "tags")
     fieldsets = (
         Fieldset(
             _("Resource Type"),
             "name",
             Slug(),
-            "color",
             "description",
+            "color",
         ),
     )
 
 
-class ResourceForm(TenancyForm, NestedGroupModelForm):
+class ResourceForm(GridFormMixin, TenancyForm, NestedGroupModelForm):
     resource_type = forms.ModelChoiceField(
         queryset=ResourceType.objects.all(),
         label=_("Resource Type"),
@@ -78,18 +80,19 @@ class ResourceForm(TenancyForm, NestedGroupModelForm):
             "tenant",
         ]
 
+    grid_full_width = ("resource_type", "description", "parent", "schema", "tags")
     fieldsets = (
         Fieldset(
-            "Resource Type",
+            _("Resource Type"),
             "resource_type",
         ),
         Fieldset(
             _("Resource"),
             "name",
             Slug(),
+            "description",
             "parent",
             "status",
-            "description",
             "locked",
             "schema",
         ),
