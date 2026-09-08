@@ -78,7 +78,6 @@
         </small>
 
         {# Per-page selector #}
-        {# TODO: position top is a hack, this should render above the containing table #}
         <c-ui.dropdown trigger_text="Per Page">
             {% for n in page.paginator.get_page_lengths %}
                 <c-ui.dropdown.item
