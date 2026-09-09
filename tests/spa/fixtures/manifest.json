@@ -1,0 +1,25 @@
+{
+  "src/main.tsx": {
+    "file": "assets/main-TEST.js",
+    "name": "main",
+    "isEntry": true,
+    "css": ["assets/main-TEST.css"],
+    "imports": ["src/shared/react-jsx-runtime.ts", "_vendor-TEST.js"]
+  },
+  "_vendor-TEST.js": {
+    "file": "assets/vendor-TEST.js",
+    "imports": ["_react-TEST.js"]
+  },
+  "_react-TEST.js": { "file": "assets/react-TEST.js" },
+  "src/shared/react.ts": { "file": "assets/shared/react-TEST.js", "isEntry": true },
+  "src/shared/react-dom.ts": { "file": "assets/shared/react-dom-TEST.js", "isEntry": true },
+  "src/shared/react-dom-client.ts": { "file": "assets/shared/react-dom-client-TEST.js", "isEntry": true },
+  "src/shared/react-jsx-runtime.ts": { "file": "assets/shared/react-jsx-runtime-TEST.js", "isEntry": true },
+  "src/shared/react-jsx-dev-runtime.ts": { "file": "assets/shared/react-jsx-dev-runtime-TEST.js", "isEntry": true },
+  "src/shared/router.ts": { "file": "assets/shared/router-TEST.js", "isEntry": true },
+  "src/shared/query.ts": { "file": "assets/shared/query-TEST.js", "isEntry": true },
+  "src/shared/table.ts": { "file": "assets/shared/table-TEST.js", "isEntry": true },
+  "src/shared/form.ts": { "file": "assets/shared/form-TEST.js", "isEntry": true },
+  "src/shared/ui.ts": { "file": "assets/shared/ui-TEST.js", "isEntry": true },
+  "src/shared/sdk.ts": { "file": "assets/shared/sdk-TEST.js", "isEntry": true }
+}

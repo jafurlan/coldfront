@@ -39,6 +39,9 @@ jobs:
       - name: Install frontend packages
         run: npm --prefix src/coldfront/static install
 
+      - name: Install SPA packages
+        run: npm --prefix frontend install
+
       - name: Check for lint violations
         run: uv run ruff check
 
@@ -73,6 +76,14 @@ jobs:
           else
             echo "Bundled frontend static assets check passed."
           fi
+
+      # The SPA bundle is not committed (see frontend/README.md), so it is built here and the
+      # checks in tests/spa/test_build.py -- which skip without it -- run against the result.
+      - name: Check the SPA with tsc, eslint and prettier
+        run: npm --prefix frontend run check
+
+      - name: Build the SPA
+        run: npm --prefix frontend run build
 
       - name: Check licence with reuse
         run: uv run reuse lint

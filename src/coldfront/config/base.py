@@ -108,6 +108,7 @@ INSTALLED_APPS += [
     "coldfront.storage",
     "coldfront.ris",
     "coldfront.billing",
+    "coldfront.spa",
 ]
 
 # ------------------------------------------------------------------------------
@@ -244,6 +245,15 @@ DJANGO_VITE = {
 
 if DEBUG and not DJANGO_VITE["default"]["dev_mode"]:
     DJANGO_VITE["default"]["manifest_path"] = PROJECT_ROOT("coldfront/static/bundles/manifest.json")
+
+# ------------------------------------------------------------------------------
+# Single-page interface
+# ------------------------------------------------------------------------------
+
+# Point at a running `npm run dev` origin to develop the SPA with hot reload. Module resolution
+# there is Vite's, not the import map's, so plugin loading must always be re-checked against a
+# production build.
+SPA_DEV_SERVER_URL = ENV.str("SPA_DEV_SERVER_URL", default="")
 
 STATIC_ROOT = ENV.str("STATIC_ROOT", default=PROJECT_ROOT("static_root"))
 STATICFILES_DIRS = [

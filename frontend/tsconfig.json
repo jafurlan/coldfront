@@ -1,0 +1,17 @@
+{
+  "files": [],
+  "references": [
+    {
+      "path": "./packages/plugin-sdk"
+    },
+    {
+      "path": "./packages/ui"
+    },
+    {
+      "path": "./app"
+    },
+    {
+      "path": "./app/tsconfig.node.json"
+    }
+  ]
+}

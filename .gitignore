@@ -25,3 +25,10 @@ db.json
 .bin/*
 node_modules
 .coverage
+
+# SPA build output. Not committed during the migration: it changes on every frontend edit and
+# would dominate every diff. CI builds it; see frontend/README.md.
+src/coldfront/spa/static/spa/
+frontend/**/dist/
+frontend/**/dist-types/
+frontend/**/*.tsbuildinfo

@@ -43,6 +43,9 @@ urlpatterns = [
     # HTMX views
     path("htmx/object-selector/", ObjectSelectorView.as_view(), name="htmx_object_selector"),
     path("user/", include("coldfront.account.urls")),
+    # React single-page interface. Registered before the per-app includes so that "app" can
+    # never be shadowed by a model URL.
+    path("app/", include("coldfront.spa.urls")),
     # ColdFront core apps
     path("users/", include("coldfront.users.urls")),
     path("core/", include("coldfront.core.urls")),

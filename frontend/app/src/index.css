@@ -1,0 +1,32 @@
+/*
+ * SPDX-FileCopyrightText: (C) University at Buffalo
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+@import 'tailwindcss';
+@import '@coldfront/ui/tokens.css';
+
+/*
+ * @coldfront/ui is a workspace package, so it resolves through a node_modules symlink, which
+ * Tailwind's automatic source detection skips. Point at the real directory so the library's
+ * utility classes survive into the build.
+ */
+@source '../../packages/ui/src';
+
+/*
+ * Preflight is scoped to this document rather than suppressed. The SPA is served as its own page
+ * at /app/*, so it never shares a document with a Bootstrap-rendered Django page and the two CSS
+ * frameworks cannot collide -- the concern is only for the strangler window's mixed navigation,
+ * which is full page loads either way.
+ */
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+}

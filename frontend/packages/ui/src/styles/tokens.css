@@ -1,0 +1,126 @@
+/*
+ * SPDX-FileCopyrightText: (C) University at Buffalo
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * The design tokens every ColdFront UI surface is built from.
+ *
+ * These custom properties are semver-stable API: a plugin that runs its own Tailwind build
+ * consumes them rather than hard-coding colours, so it follows the host's theme. Renaming or
+ * removing one is a breaking change to @coldfront/ui.
+ */
+
+@theme inline {
+  --color-background: var(--cf-background);
+  --color-foreground: var(--cf-foreground);
+  --color-card: var(--cf-card);
+  --color-card-foreground: var(--cf-card-foreground);
+  --color-popover: var(--cf-popover);
+  --color-popover-foreground: var(--cf-popover-foreground);
+  --color-primary: var(--cf-primary);
+  --color-primary-foreground: var(--cf-primary-foreground);
+  --color-secondary: var(--cf-secondary);
+  --color-secondary-foreground: var(--cf-secondary-foreground);
+  --color-muted: var(--cf-muted);
+  --color-muted-foreground: var(--cf-muted-foreground);
+  --color-accent: var(--cf-accent);
+  --color-accent-foreground: var(--cf-accent-foreground);
+  --color-destructive: var(--cf-destructive);
+  --color-destructive-foreground: var(--cf-destructive-foreground);
+  --color-success: var(--cf-success);
+  --color-success-foreground: var(--cf-success-foreground);
+  --color-warning: var(--cf-warning);
+  --color-warning-foreground: var(--cf-warning-foreground);
+  --color-border: var(--cf-border);
+  --color-input: var(--cf-input);
+  --color-ring: var(--cf-ring);
+  --radius-sm: calc(var(--cf-radius) - 2px);
+  --radius-md: var(--cf-radius);
+  --radius-lg: calc(var(--cf-radius) + 2px);
+}
+
+:root {
+  --cf-radius: 0.5rem;
+
+  --cf-background: oklch(1 0 0);
+  --cf-foreground: oklch(0.21 0.02 260);
+  --cf-card: oklch(1 0 0);
+  --cf-card-foreground: oklch(0.21 0.02 260);
+  --cf-popover: oklch(1 0 0);
+  --cf-popover-foreground: oklch(0.21 0.02 260);
+  --cf-primary: oklch(0.48 0.13 252);
+  --cf-primary-foreground: oklch(0.98 0.01 250);
+  --cf-secondary: oklch(0.96 0.01 255);
+  --cf-secondary-foreground: oklch(0.28 0.03 258);
+  --cf-muted: oklch(0.96 0.01 255);
+  --cf-muted-foreground: oklch(0.53 0.02 257);
+  --cf-accent: oklch(0.96 0.01 255);
+  --cf-accent-foreground: oklch(0.28 0.03 258);
+  --cf-destructive: oklch(0.58 0.21 27);
+  --cf-destructive-foreground: oklch(0.98 0.01 250);
+  --cf-success: oklch(0.6 0.13 155);
+  --cf-success-foreground: oklch(0.98 0.01 250);
+  --cf-warning: oklch(0.75 0.15 78);
+  --cf-warning-foreground: oklch(0.26 0.04 70);
+  --cf-border: oklch(0.92 0.01 255);
+  --cf-input: oklch(0.92 0.01 255);
+  --cf-ring: oklch(0.48 0.13 252);
+}
+
+/*
+ * The theme follows the same three states the Django UI uses: an explicit choice is stamped on
+ * the root element, and the default "system" setting leaves it to prefers-color-scheme.
+ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --cf-background: oklch(0.19 0.02 260);
+    --cf-foreground: oklch(0.96 0.01 255);
+    --cf-card: oklch(0.23 0.02 260);
+    --cf-card-foreground: oklch(0.96 0.01 255);
+    --cf-popover: oklch(0.23 0.02 260);
+    --cf-popover-foreground: oklch(0.96 0.01 255);
+    --cf-primary: oklch(0.68 0.13 250);
+    --cf-primary-foreground: oklch(0.19 0.02 260);
+    --cf-secondary: oklch(0.29 0.02 259);
+    --cf-secondary-foreground: oklch(0.96 0.01 255);
+    --cf-muted: oklch(0.29 0.02 259);
+    --cf-muted-foreground: oklch(0.7 0.02 257);
+    --cf-accent: oklch(0.29 0.02 259);
+    --cf-accent-foreground: oklch(0.96 0.01 255);
+    --cf-destructive: oklch(0.65 0.19 27);
+    --cf-destructive-foreground: oklch(0.19 0.02 260);
+    --cf-success: oklch(0.68 0.13 155);
+    --cf-success-foreground: oklch(0.19 0.02 260);
+    --cf-warning: oklch(0.8 0.14 78);
+    --cf-warning-foreground: oklch(0.22 0.03 70);
+    --cf-border: oklch(0.32 0.02 259);
+    --cf-input: oklch(0.32 0.02 259);
+    --cf-ring: oklch(0.68 0.13 250);
+  }
+}
+
+:root[data-theme='dark'] {
+  --cf-background: oklch(0.19 0.02 260);
+  --cf-foreground: oklch(0.96 0.01 255);
+  --cf-card: oklch(0.23 0.02 260);
+  --cf-card-foreground: oklch(0.96 0.01 255);
+  --cf-popover: oklch(0.23 0.02 260);
+  --cf-popover-foreground: oklch(0.96 0.01 255);
+  --cf-primary: oklch(0.68 0.13 250);
+  --cf-primary-foreground: oklch(0.19 0.02 260);
+  --cf-secondary: oklch(0.29 0.02 259);
+  --cf-secondary-foreground: oklch(0.96 0.01 255);
+  --cf-muted: oklch(0.29 0.02 259);
+  --cf-muted-foreground: oklch(0.7 0.02 257);
+  --cf-accent: oklch(0.29 0.02 259);
+  --cf-accent-foreground: oklch(0.96 0.01 255);
+  --cf-destructive: oklch(0.65 0.19 27);
+  --cf-destructive-foreground: oklch(0.19 0.02 260);
+  --cf-success: oklch(0.68 0.13 155);
+  --cf-success-foreground: oklch(0.19 0.02 260);
+  --cf-warning: oklch(0.8 0.14 78);
+  --cf-warning-foreground: oklch(0.22 0.03 70);
+  --cf-border: oklch(0.32 0.02 259);
+  --cf-input: oklch(0.32 0.02 259);
+  --cf-ring: oklch(0.68 0.13 250);
+}
