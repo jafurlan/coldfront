@@ -5,6 +5,7 @@
 import logging
 
 from coldfront.core.notifications import send_system_notification
+from coldfront.users.permissions import get_permission_for_model
 
 logger = logging.getLogger(__name__)
 
@@ -15,9 +16,13 @@ class ColdFrontFlow(object):
     states and transitions between them using a FSM field.
 
     - actions is a tuple that lists the valid ObjectActions for the Workflow
+    - state_attr names the fsm.State attribute holding the workflow's status
     """
 
     actions = tuple()
+
+    # Name of the fsm.State attribute on this flow.
+    state_attr = "status"
 
     # Registry mapping target_state -> list of callbacks
     # Callbacks are invoked when a transition successfully reaches the target state.
@@ -31,6 +36,9 @@ class ColdFrontFlow(object):
     #   user: the User requesting the transition
     #   Returns True to allow the transition, False to deny.
     _transition_permission_callbacks: dict = {}
+
+    def __init__(self, obj=None):
+        self.obj = obj
 
     def __init_subclass__(cls, **kwargs):
         """Ensure each subclass gets its own callback registries."""
@@ -129,6 +137,40 @@ class ColdFrontFlow(object):
             return func.label
 
         return ""
+
+    def get_permitted_actions(self, user):
+        """
+        Return the ObjectActions ``user`` may perform on this flow's object, given its current
+        state. Two gates apply: the Django model permission for the action, then the transition's
+        own ``permission`` callable, which runs any plugin permission callbacks registered for
+        that transition.
+
+        Note that the second gate calls arbitrary plugin code once per candidate action, so this
+        is not free -- do not call it per row of an unbounded list.
+        """
+        obj = self.obj
+        if obj is None:
+            return []
+
+        current_state = getattr(self, self.state_attr, None)
+        if not current_state:
+            return []
+
+        state_field = getattr(type(self), self.state_attr)
+        outgoing = state_field.get_outgoing_transitions(current_state)
+
+        permitted = []
+        for action in self.get_actions([t.slug for t in outgoing]):
+            # Gate 1: Django model permission
+            required_perms = [get_permission_for_model(obj, p) for p in action.permissions_required]
+            if required_perms and not user.has_perms(required_perms):
+                continue
+            # Gate 2: FSM transition permission, including plugin callbacks
+            if not getattr(self, action.transition).has_perm(user):
+                continue
+            permitted.append(action)
+
+        return permitted
 
 
 def register_target_callback(flow_cls, target_state):

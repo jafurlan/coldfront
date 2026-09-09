@@ -10,10 +10,8 @@ from viewflow import fsm, this
 from coldfront.billing import object_actions as actions
 from coldfront.billing.choices import InvoiceStatusChoices
 from coldfront.billing.generation import finalize_invoice, generate_invoice
-from coldfront.billing.models import Invoice
 from coldfront.billing.notifications import InvoiceNotificationType
 from coldfront.flows import ColdFrontFlow
-from coldfront.users.permissions import get_permission_for_model
 
 
 class InvoiceStatusFlow(ColdFrontFlow):
@@ -32,6 +30,7 @@ class InvoiceStatusFlow(ColdFrontFlow):
     )
 
     def __init__(self, invoice):
+        super().__init__(invoice)
         self.invoice = invoice
 
     @status.setter()
@@ -125,29 +124,3 @@ class InvoiceStatusFlow(ColdFrontFlow):
 
     def can_void(self, user):
         return self._check_permission_callbacks("void", self.invoice, user)
-
-
-def get_permitted_transition_actions(invoice, user):
-    """
-    Return a list of ObjectAction instances the user may perform on the given
-    invoice, based on its current state. Checks both Django model permissions
-    and FSM plugin permission callbacks.
-    """
-    if not invoice.status:
-        return []
-
-    outgoing = InvoiceStatusFlow.status.get_outgoing_transitions(invoice.status)
-    action_classes = InvoiceStatusFlow.get_actions([t.slug for t in outgoing])
-
-    permitted = []
-    flow = InvoiceStatusFlow(invoice)
-    for action in action_classes:
-        required_perms = [get_permission_for_model(Invoice, p) for p in action.permissions_required]
-        if required_perms and not user.has_perms(required_perms):
-            continue
-        transition_func = getattr(flow, action.transition)
-        if not transition_func.has_perm(user):
-            continue
-        permitted.append(action)
-
-    return permitted

@@ -19,11 +19,7 @@ from coldfront.exceptions import AbortRequest
 from coldfront.flows import ColdFrontFlow
 from coldfront.ras import object_actions as actions
 from coldfront.ras.choices import AllocationChangeRequestStatusChoices
-from coldfront.ras.models.change_requests import (
-    AllocationChangeRequest,
-)
 from coldfront.ras.signals import allocation_change_request_status_change
-from coldfront.users.permissions import get_permission_for_model
 
 logger = logging.getLogger(__name__)
 
@@ -61,6 +57,7 @@ class AllocationChangeRequestFlow(ColdFrontFlow):
     )
 
     def __init__(self, change_request):
+        super().__init__(change_request)
         self.change_request = change_request
 
     @status.setter()
@@ -225,31 +222,3 @@ class AllocationChangeRequestFlow(ColdFrontFlow):
         if not self._check_permission_callbacks("apply", self.change_request, user):
             return False
         return True
-
-
-def get_permitted_transition_actions(change_request, user):
-    """
-    Return a list of ObjectAction instances the user may perform on the given
-    change request, based on its current state.  Checks both Django model
-    permissions and FSM plugin permission callbacks.
-    """
-    if not change_request.status:
-        return []
-
-    outgoing = AllocationChangeRequestFlow.status.get_outgoing_transitions(change_request.status)
-    action_classes = AllocationChangeRequestFlow.get_actions([t.slug for t in outgoing])
-
-    permitted = []
-    flow = AllocationChangeRequestFlow(change_request)
-    for action in action_classes:
-        # Gate 1: Django model permission
-        required_perms = [get_permission_for_model(AllocationChangeRequest, p) for p in action.permissions_required]
-        if required_perms and not user.has_perms(required_perms):
-            continue
-        # Gate 2: FSM plugin callbacks
-        transition_func = getattr(flow, action.transition)
-        if not transition_func.has_perm(user):
-            continue
-        permitted.append(action)
-
-    return permitted

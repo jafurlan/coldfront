@@ -11,10 +11,7 @@ from django.utils.translation import gettext_lazy as _
 from coldfront.ras import filtersets, forms, tables
 from coldfront.ras import object_actions as actions
 from coldfront.ras.choices import AllocationChangeRequestStatusChoices
-from coldfront.ras.flows.change_requests import (
-    AllocationChangeRequestFlow,
-    get_permitted_transition_actions,
-)
+from coldfront.ras.flows.change_requests import AllocationChangeRequestFlow
 from coldfront.ras.models import Allocation
 from coldfront.ras.models.change_requests import AllocationChangeRequest
 from coldfront.registry import get_allocation_extensions, register_model_view
@@ -56,7 +53,7 @@ class AllocationChangeRequestView(generic.ObjectView):
         return permitted
 
     def get_extra_context(self, request, instance):
-        transitions = get_permitted_transition_actions(instance, request.user)
+        transitions = self.flow(instance).get_permitted_actions(request.user)
 
         allocation = instance.allocation
         pre = {}

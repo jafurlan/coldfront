@@ -6,7 +6,7 @@ import pytest
 from django.contrib.auth.models import Permission
 
 from coldfront.billing.choices import InvoiceLineTypeChoices, InvoiceStatusChoices, UnitFormatChoiceSet
-from coldfront.billing.flows import InvoiceStatusFlow, get_permitted_transition_actions
+from coldfront.billing.flows import InvoiceStatusFlow
 from coldfront.billing.models import Invoice, Rate
 from coldfront.ras.choices import AllocationStatusChoices
 from coldfront.ras.models import Allocation, Project
@@ -92,7 +92,7 @@ def test_no_permissions_returns_no_actions():
     invoice = _invoice(owner)
 
     # Without billing ObjectPermissions the user sees no transition actions
-    assert get_permitted_transition_actions(invoice, owner) == []
+    assert InvoiceStatusFlow(invoice).get_permitted_actions(owner) == []
 
 
 @pytest.mark.django_db
