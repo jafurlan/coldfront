@@ -34,6 +34,30 @@ export const PORTED_VIEWS = {
   'core:plugin_list': '/core/plugins',
 } as const;
 
+/**
+ * The create and edit pages that have landed, per model.
+ *
+ * Separate from PORTED_ROUTES because they are flipped separately: a model's list and detail can
+ * be in the SPA while its form is still Django's, which is the state most models will be in for
+ * a while. An "Add" button consults this to decide between a route and a full page load.
+ */
+export const FORM_ROUTES = {
+  'ras.project': { add: '/ras/projects/add', edit: '/ras/projects/$id/edit' },
+} as const;
+
+export type FormRouteModel = keyof typeof FORM_ROUTES;
+export type AddPath = (typeof FORM_ROUTES)[FormRouteModel]['add'];
+export type EditPath = (typeof FORM_ROUTES)[FormRouteModel]['edit'];
+
+/** The in-app path for a model's create page, or null while it is still Django's. */
+export function addPath(model: string): AddPath | null {
+  return FORM_ROUTES[model as FormRouteModel]?.add ?? null;
+}
+
+export function editPath(model: string): EditPath | null {
+  return FORM_ROUTES[model as FormRouteModel]?.edit ?? null;
+}
+
 export type PortedModel = keyof typeof PORTED_ROUTES;
 export type PortedView = keyof typeof PORTED_VIEWS;
 /** The literal paths, so a link built from one still typechecks against the route tree. */

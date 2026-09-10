@@ -17,6 +17,10 @@ import { Route as indexRoute } from './routes/index.js';
 import { Route as pluginDetailRoute } from './routes/plugin-detail.js';
 import { Route as pluginsRoute } from './routes/plugins.js';
 import {
+  createRouteDefinition as projectCreateRoute,
+  editRoute as projectEditRoute,
+} from './routes/project-form.js';
+import {
   detailRoute as projectDetailRoute,
   detailTabRoute as projectDetailTabRoute,
 } from './routes/project-detail.js';
@@ -45,6 +49,8 @@ export function createAppRouter() {
     allocationsRoute,
     allocationDetailRoute.addChildren([allocationDetailTabRoute]),
     projectsRoute,
+    projectCreateRoute,
+    projectEditRoute,
     projectDetailRoute.addChildren([projectDetailTabRoute]),
     pluginsRoute,
     pluginDetailRoute,

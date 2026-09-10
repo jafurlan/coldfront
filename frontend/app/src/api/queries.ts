@@ -8,15 +8,23 @@ import {
   navigationRetrieve,
   pluginsInstalledList,
   pluginsInstalledRetrieve,
+  rasAllocationsFormSchemaRetrieve,
+  rasAllocationsFormSubmitCreate,
   rasAllocationsList,
   rasAllocationsMetaRetrieve,
+  rasAllocationsObjectFormSchemaRetrieve,
+  rasAllocationsObjectFormSubmitUpdate,
   rasAllocationsRetrieve,
   rasProjectInvitesList,
   rasProjectInvitesMetaRetrieve,
   rasProjectUsersList,
   rasProjectUsersMetaRetrieve,
+  rasProjectsFormSchemaRetrieve,
+  rasProjectsFormSubmitCreate,
   rasProjectsList,
   rasProjectsMetaRetrieve,
+  rasProjectsObjectFormSchemaRetrieve,
+  rasProjectsObjectFormSubmitUpdate,
   rasProjectsRetrieve,
   workflowsRetrieve,
 } from './generated/sdk.gen.js';
@@ -26,7 +34,7 @@ import type {
   RasProjectUsersListData,
   RasProjectsListData,
 } from './generated/types.gen.js';
-import type { ModelMeta, Navigation, Workflows } from './types.js';
+import type { FormSchema, ModelMeta, Navigation, Workflows } from './types.js';
 
 type AllocationListQuery = NonNullable<RasAllocationsListData['query']>;
 type ProjectListQuery = NonNullable<RasProjectsListData['query']>;
@@ -167,6 +175,81 @@ export function installedPluginQuery(name: string) {
       return data;
     },
   });
+}
+
+/**
+ * The four calls a model's forms need, for each model whose forms the SPA renders.
+ *
+ * Separate from META_ENDPOINTS rather than merged into it: every model has `meta`, and a model
+ * without an SPA form should not be listed here with four holes in it. Adding a model to this
+ * table is what turns its create and edit pages on.
+ */
+const FORM_ENDPOINTS = {
+  'ras.allocation': {
+    schema: rasAllocationsFormSchemaRetrieve,
+    objectSchema: rasAllocationsObjectFormSchemaRetrieve,
+    submit: rasAllocationsFormSubmitCreate,
+    objectSubmit: rasAllocationsObjectFormSubmitUpdate,
+  },
+  'ras.project': {
+    schema: rasProjectsFormSchemaRetrieve,
+    objectSchema: rasProjectsObjectFormSchemaRetrieve,
+    submit: rasProjectsFormSubmitCreate,
+    objectSubmit: rasProjectsObjectFormSubmitUpdate,
+  },
+} as const;
+
+export type FormModel = keyof typeof FORM_ENDPOINTS;
+
+export interface FormSchemaRequest {
+  model: FormModel;
+  /** Which registered view's form. Defaults to `add`, or `edit` when an object is named. */
+  view?: string;
+  objectId?: number;
+  /**
+   * The form's current values, sent back so the server can rebuild the dynamic fields. This is
+   * the same round trip HTMX makes when a field that `reloads` changes.
+   */
+  values?: Record<string, string>;
+}
+
+export function formSchemaQuery({ model, view, objectId, values }: FormSchemaRequest) {
+  const query = { ...values, ...(view === undefined ? {} : { view }) };
+
+  return queryOptions({
+    // `values` is part of the key: a different resource selection is a different form, and
+    // serving the previous one from cache would show fields that no longer apply.
+    queryKey: ['form-schema', model, view ?? null, objectId ?? null, query],
+    // The answer depends on the deployment's custom fields and the user's permissions, neither of
+    // which changes mid-session, but the values do -- so this is cheap to refetch and never stale
+    // for the wrong reason.
+    staleTime: 60_000,
+    queryFn: async (): Promise<FormSchema> => {
+      const endpoints = FORM_ENDPOINTS[model];
+      const { data } =
+        objectId === undefined
+          ? await endpoints.schema({ query })
+          : await endpoints.objectSchema({ path: { id: objectId }, query });
+      return data as unknown as FormSchema;
+    },
+  });
+}
+
+/** Submit a form payload. Resolves to the saved object as every other endpoint returns it. */
+export async function submitForm(
+  model: FormModel,
+  body: Record<string, unknown>,
+  { view, objectId }: { view?: string; objectId?: number } = {},
+): Promise<Record<string, unknown>> {
+  const endpoints = FORM_ENDPOINTS[model];
+  const query = view === undefined ? {} : { view };
+
+  const { data } =
+    objectId === undefined
+      ? await endpoints.submit({ body, query })
+      : await endpoints.objectSubmit({ path: { id: objectId }, body, query });
+
+  return data as unknown as Record<string, unknown>;
 }
 
 /**

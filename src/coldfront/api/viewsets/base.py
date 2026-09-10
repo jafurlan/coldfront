@@ -20,7 +20,7 @@ from rest_framework.response import Response
 from rest_framework.viewsets import GenericViewSet
 
 from coldfront.api.filters import get_filter_descriptors
-from coldfront.api.forms import UnknownFormError, get_form_schema
+from coldfront.api.forms import FormInvalid, UnknownFormError, get_form_schema, submit_form
 from coldfront.api.meta import get_model_meta
 from coldfront.api.permissions import PERMITTED_ACTIONS_FIELD
 from coldfront.api.serializers.features import ChangeLogMessageSerializer
@@ -243,6 +243,60 @@ class BaseViewSet(GenericViewSet):
         The form for editing this object, bound to its current values.
         """
         return self._form_schema(request, instance=self.get_object())
+
+    def _submit_form(self, request, instance=None):
+        """
+        Run the named form over the request body and save what it produces.
+
+        The payload is the one `form-schema` described, field for field, which is what lets the
+        same form validate it as validates the server-rendered page. On success the object comes
+        back serialized the way every other endpoint returns it, so a client has the new record
+        without a second request.
+        """
+        view_name = request.query_params.get("view") or ("edit" if instance is not None else "add")
+
+        try:
+            with transaction.atomic(using=router.db_for_write(self.queryset.model)):
+                obj = submit_form(
+                    self.queryset.model,
+                    request.user,
+                    view_name,
+                    data=request.data,
+                    instance=instance,
+                    request=request,
+                )
+                # The same check `ObjectEditView.post` makes: a user may hold the global permission
+                # and still have an ObjectPermission that the saved values fall outside of, which
+                # is only knowable after the save.
+                if not self.queryset.filter(pk=obj.pk).exists():
+                    raise PermissionDenied("The saved object falls outside your permitted objects.")
+        except UnknownFormError as error:
+            raise ValidationError({"view": str(error)}) from error
+        except FormInvalid as error:
+            raise ValidationError(error.errors) from error
+
+        created = instance is None
+        serializer = self.get_serializer(obj)
+        return Response(serializer.data, status=status.HTTP_201_CREATED if created else status.HTTP_200_OK)
+
+    @extend_schema(parameters=[FORM_VIEW_PARAMETER], request=OpenApiTypes.OBJECT, responses={201: OpenApiTypes.OBJECT})
+    @action(detail=False, methods=["post"], url_path="form-submit")
+    def form_submit(self, request):
+        """
+        Create one of these from a payload shaped like the form that described it.
+        """
+        return self._submit_form(request)
+
+    @extend_schema(parameters=[FORM_VIEW_PARAMETER], request=OpenApiTypes.OBJECT, responses={200: OpenApiTypes.OBJECT})
+    @action(detail=True, methods=["put"], url_path="form-submit")
+    def object_form_submit(self, request, pk=None):
+        """
+        Apply a form payload to this object.
+
+        PUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,
+        and so `TokenPermissions` asks for `change_<model>`.
+        """
+        return self._submit_form(request, instance=self.get_object())
 
 
 class DocumentedIncludeMixin:

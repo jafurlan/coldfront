@@ -22,6 +22,7 @@ import type { Project } from '../api/generated/types.gen.js';
 import type { ObjectTab } from '../api/types.js';
 import { LegacyObjectLink, TagList, shortDate } from '../components/object-link.js';
 import { Field, TabBar, useActiveTab } from '../features/object-detail.js';
+import { editPath } from '../features/navigation/routes.js';
 import { ObjectTabOutlet, mergeTabs } from '../features/object-tabs.js';
 import { Slot } from '../plugins/slots.js';
 import { Route as rootRoute } from './root.js';
@@ -90,11 +91,7 @@ function ProjectDetail() {
         </div>
         <div className="flex-1" />
         <Slot name="object.detail.actions" model={MODEL} object={object} />
-        {permitted.change === true && (
-          <Button variant="outline" size="sm" asChild>
-            <a href={`${object.display_url}edit/`}>Edit</a>
-          </Button>
-        )}
+        {permitted.change === true && <EditButton id={projectId} url={object.display_url} />}
       </div>
 
       <Slot name="object.detail.alerts" model={MODEL} object={object} />
@@ -151,6 +148,23 @@ function ProjectDetail() {
         </button>
       </p>
     </div>
+  );
+}
+
+/** In-app once this model's form page has landed, a full page load into Django until then. */
+function EditButton({ id, url }: { id: number; url: string }) {
+  const path = editPath(MODEL);
+
+  return (
+    <Button variant="outline" size="sm" asChild>
+      {path === null ? (
+        <a href={`${url}edit/`}>Edit</a>
+      ) : (
+        <Link to={path} params={{ id: String(id) }}>
+          Edit
+        </Link>
+      )}
+    </Button>
   );
 }
 

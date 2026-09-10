@@ -30,5 +30,7 @@ export {
   CardTitle,
 } from './components/card.js';
 export { ErrorBoundary, type ErrorBoundaryProps } from './components/error-boundary.js';
+export { FormField, Label, type FormFieldProps } from './components/field.js';
+export { Checkbox, Input, Select, Textarea, controlClassName } from './components/input.js';
 export { Separator, type SeparatorProps } from './components/separator.js';
 export { Skeleton } from './components/skeleton.js';

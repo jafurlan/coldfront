@@ -608,6 +608,71 @@
                 }
             }
         },
+        "/api/billing/discounts/{id}/form-submit/": {
+            "put": {
+                "operationId": "billing_discounts_object_form_submit_update",
+                "description": "Apply a form payload to this object.\n\nPUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,\nand so `TokenPermissions` asks for `change_<model>`.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this discount.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "billing"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/billing/discounts/filters/": {
             "get": {
                 "operationId": "billing_discounts_filters_retrieve",
@@ -665,6 +730,62 @@
                 ],
                 "responses": {
                     "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/billing/discounts/form-submit/": {
+            "post": {
+                "operationId": "billing_discounts_form_submit_create",
+                "description": "Create one of these from a payload shaped like the form that described it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "billing"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -1265,6 +1386,71 @@
                 }
             }
         },
+        "/api/billing/free-allowances/{id}/form-submit/": {
+            "put": {
+                "operationId": "billing_free_allowances_object_form_submit_update",
+                "description": "Apply a form payload to this object.\n\nPUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,\nand so `TokenPermissions` asks for `change_<model>`.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this free allowance.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "billing"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/billing/free-allowances/filters/": {
             "get": {
                 "operationId": "billing_free_allowances_filters_retrieve",
@@ -1322,6 +1508,62 @@
                 ],
                 "responses": {
                     "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/billing/free-allowances/form-submit/": {
+            "post": {
+                "operationId": "billing_free_allowances_form_submit_create",
+                "description": "Create one of these from a payload shaped like the form that described it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "billing"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -1878,6 +2120,71 @@
                 }
             }
         },
+        "/api/billing/invoice-line-items/{id}/form-submit/": {
+            "put": {
+                "operationId": "billing_invoice_line_items_object_form_submit_update",
+                "description": "Apply a form payload to this object.\n\nPUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,\nand so `TokenPermissions` asks for `change_<model>`.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this invoice line item.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "billing"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/billing/invoice-line-items/filters/": {
             "get": {
                 "operationId": "billing_invoice_line_items_filters_retrieve",
@@ -1935,6 +2242,62 @@
                 ],
                 "responses": {
                     "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/billing/invoice-line-items/form-submit/": {
+            "post": {
+                "operationId": "billing_invoice_line_items_form_submit_create",
+                "description": "Create one of these from a payload shaped like the form that described it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "billing"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -2551,6 +2914,71 @@
                 }
             }
         },
+        "/api/billing/invoices/{id}/form-submit/": {
+            "put": {
+                "operationId": "billing_invoices_object_form_submit_update",
+                "description": "Apply a form payload to this object.\n\nPUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,\nand so `TokenPermissions` asks for `change_<model>`.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this invoice.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "billing"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/billing/invoices/filters/": {
             "get": {
                 "operationId": "billing_invoices_filters_retrieve",
@@ -2608,6 +3036,62 @@
                 ],
                 "responses": {
                     "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/billing/invoices/form-submit/": {
+            "post": {
+                "operationId": "billing_invoices_form_submit_create",
+                "description": "Create one of these from a payload shaped like the form that described it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "billing"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -3187,6 +3671,71 @@
                 }
             }
         },
+        "/api/billing/rates/{id}/form-submit/": {
+            "put": {
+                "operationId": "billing_rates_object_form_submit_update",
+                "description": "Apply a form payload to this object.\n\nPUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,\nand so `TokenPermissions` asks for `change_<model>`.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this rate.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "billing"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/billing/rates/filters/": {
             "get": {
                 "operationId": "billing_rates_filters_retrieve",
@@ -3244,6 +3793,62 @@
                 ],
                 "responses": {
                     "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/billing/rates/form-submit/": {
+            "post": {
+                "operationId": "billing_rates_form_submit_create",
+                "description": "Create one of these from a payload shaped like the form that described it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "billing"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -3846,6 +4451,71 @@
                 }
             }
         },
+        "/api/core/custom-field-choice-sets/{id}/form-submit/": {
+            "put": {
+                "operationId": "core_custom_field_choice_sets_object_form_submit_update",
+                "description": "Apply a form payload to this object.\n\nPUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,\nand so `TokenPermissions` asks for `change_<model>`.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this custom field choice set.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "core"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/core/custom-field-choice-sets/filters/": {
             "get": {
                 "operationId": "core_custom_field_choice_sets_filters_retrieve",
@@ -3903,6 +4573,62 @@
                 ],
                 "responses": {
                     "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/core/custom-field-choice-sets/form-submit/": {
+            "post": {
+                "operationId": "core_custom_field_choice_sets_form_submit_create",
+                "description": "Create one of these from a payload shaped like the form that described it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "core"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -4643,6 +5369,71 @@
                 }
             }
         },
+        "/api/core/custom-fields/{id}/form-submit/": {
+            "put": {
+                "operationId": "core_custom_fields_object_form_submit_update",
+                "description": "Apply a form payload to this object.\n\nPUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,\nand so `TokenPermissions` asks for `change_<model>`.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this custom field.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "core"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/core/custom-fields/filters/": {
             "get": {
                 "operationId": "core_custom_fields_filters_retrieve",
@@ -4700,6 +5491,62 @@
                 ],
                 "responses": {
                     "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/core/custom-fields/form-submit/": {
+            "post": {
+                "operationId": "core_custom_fields_form_submit_create",
+                "description": "Create one of these from a payload shaped like the form that described it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "core"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -5329,6 +6176,71 @@
                 }
             }
         },
+        "/api/core/saved-filters/{id}/form-submit/": {
+            "put": {
+                "operationId": "core_saved_filters_object_form_submit_update",
+                "description": "Apply a form payload to this object.\n\nPUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,\nand so `TokenPermissions` asks for `change_<model>`.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this saved filter.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "core"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/core/saved-filters/filters/": {
             "get": {
                 "operationId": "core_saved_filters_filters_retrieve",
@@ -5386,6 +6298,62 @@
                 ],
                 "responses": {
                     "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/core/saved-filters/form-submit/": {
+            "post": {
+                "operationId": "core_saved_filters_form_submit_create",
+                "description": "Create one of these from a payload shaped like the form that described it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "core"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -6015,6 +6983,71 @@
                 }
             }
         },
+        "/api/core/table-configs/{id}/form-submit/": {
+            "put": {
+                "operationId": "core_table_configs_object_form_submit_update",
+                "description": "Apply a form payload to this object.\n\nPUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,\nand so `TokenPermissions` asks for `change_<model>`.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this table config.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "core"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/core/table-configs/filters/": {
             "get": {
                 "operationId": "core_table_configs_filters_retrieve",
@@ -6072,6 +7105,62 @@
                 ],
                 "responses": {
                     "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/core/table-configs/form-submit/": {
+            "post": {
+                "operationId": "core_table_configs_form_submit_create",
+                "description": "Create one of these from a payload shaped like the form that described it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "core"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -6325,6 +7414,71 @@
                 }
             }
         },
+        "/api/core/tagged-objects/{id}/form-submit/": {
+            "put": {
+                "operationId": "core_tagged_objects_object_form_submit_update",
+                "description": "Apply a form payload to this object.\n\nPUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,\nand so `TokenPermissions` asks for `change_<model>`.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this tagged item.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "core"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/core/tagged-objects/filters/": {
             "get": {
                 "operationId": "core_tagged_objects_filters_retrieve",
@@ -6382,6 +7536,62 @@
                 ],
                 "responses": {
                     "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/core/tagged-objects/form-submit/": {
+            "post": {
+                "operationId": "core_tagged_objects_form_submit_create",
+                "description": "Create one of these from a payload shaped like the form that described it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "core"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -6984,6 +8194,71 @@
                 }
             }
         },
+        "/api/core/tags/{id}/form-submit/": {
+            "put": {
+                "operationId": "core_tags_object_form_submit_update",
+                "description": "Apply a form payload to this object.\n\nPUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,\nand so `TokenPermissions` asks for `change_<model>`.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this tag.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "core"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/core/tags/filters/": {
             "get": {
                 "operationId": "core_tags_filters_retrieve",
@@ -7041,6 +8316,62 @@
                 ],
                 "responses": {
                     "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/core/tags/form-submit/": {
+            "post": {
+                "operationId": "core_tags_form_submit_create",
+                "description": "Create one of these from a payload shaped like the form that described it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "core"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -8075,6 +9406,71 @@
                 }
             }
         },
+        "/api/ras/allocations/{id}/form-submit/": {
+            "put": {
+                "operationId": "ras_allocations_object_form_submit_update",
+                "description": "Apply a form payload to this object.\n\nPUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,\nand so `TokenPermissions` asks for `change_<model>`.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this allocation.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "ras"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/ras/allocations/{id}/renew/": {
             "post": {
                 "operationId": "ras_allocations_renew_create",
@@ -8242,6 +9638,62 @@
                 ],
                 "responses": {
                     "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/ras/allocations/form-submit/": {
+            "post": {
+                "operationId": "ras_allocations_form_submit_create",
+                "description": "Create one of these from a payload shaped like the form that described it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "ras"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -8842,6 +10294,71 @@
                 }
             }
         },
+        "/api/ras/change-requests/{id}/form-submit/": {
+            "put": {
+                "operationId": "ras_change_requests_object_form_submit_update",
+                "description": "Apply a form payload to this object.\n\nPUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,\nand so `TokenPermissions` asks for `change_<model>`.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this allocation change request.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "ras"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/ras/change-requests/filters/": {
             "get": {
                 "operationId": "ras_change_requests_filters_retrieve",
@@ -8899,6 +10416,62 @@
                 ],
                 "responses": {
                     "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/ras/change-requests/form-submit/": {
+            "post": {
+                "operationId": "ras_change_requests_form_submit_create",
+                "description": "Create one of these from a payload shaped like the form that described it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "ras"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -9454,6 +11027,71 @@
                 }
             }
         },
+        "/api/ras/project-invites/{id}/form-submit/": {
+            "put": {
+                "operationId": "ras_project_invites_object_form_submit_update",
+                "description": "Apply a form payload to this object.\n\nPUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,\nand so `TokenPermissions` asks for `change_<model>`.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this project invite.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "ras"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/ras/project-invites/filters/": {
             "get": {
                 "operationId": "ras_project_invites_filters_retrieve",
@@ -9511,6 +11149,62 @@
                 ],
                 "responses": {
                     "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/ras/project-invites/form-submit/": {
+            "post": {
+                "operationId": "ras_project_invites_form_submit_create",
+                "description": "Create one of these from a payload shaped like the form that described it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "ras"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -10084,6 +11778,71 @@
                 }
             }
         },
+        "/api/ras/project-users/{id}/form-submit/": {
+            "put": {
+                "operationId": "ras_project_users_object_form_submit_update",
+                "description": "Apply a form payload to this object.\n\nPUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,\nand so `TokenPermissions` asks for `change_<model>`.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this project user.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "ras"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/ras/project-users/filters/": {
             "get": {
                 "operationId": "ras_project_users_filters_retrieve",
@@ -10141,6 +11900,62 @@
                 ],
                 "responses": {
                     "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/ras/project-users/form-submit/": {
+            "post": {
+                "operationId": "ras_project_users_form_submit_create",
+                "description": "Create one of these from a payload shaped like the form that described it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "ras"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -10782,6 +12597,71 @@
                 }
             }
         },
+        "/api/ras/projects/{id}/form-submit/": {
+            "put": {
+                "operationId": "ras_projects_object_form_submit_update",
+                "description": "Apply a form payload to this object.\n\nPUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,\nand so `TokenPermissions` asks for `change_<model>`.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this project.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "ras"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/ras/projects/filters/": {
             "get": {
                 "operationId": "ras_projects_filters_retrieve",
@@ -10839,6 +12719,62 @@
                 ],
                 "responses": {
                     "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/ras/projects/form-submit/": {
+            "post": {
+                "operationId": "ras_projects_form_submit_create",
+                "description": "Create one of these from a payload shaped like the form that described it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "ras"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -11461,6 +13397,71 @@
                 }
             }
         },
+        "/api/ras/resource-types/{id}/form-submit/": {
+            "put": {
+                "operationId": "ras_resource_types_object_form_submit_update",
+                "description": "Apply a form payload to this object.\n\nPUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,\nand so `TokenPermissions` asks for `change_<model>`.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this resource type.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "ras"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/ras/resource-types/filters/": {
             "get": {
                 "operationId": "ras_resource_types_filters_retrieve",
@@ -11518,6 +13519,62 @@
                 ],
                 "responses": {
                     "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/ras/resource-types/form-submit/": {
+            "post": {
+                "operationId": "ras_resource_types_form_submit_create",
+                "description": "Create one of these from a payload shaped like the form that described it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "ras"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -12224,6 +14281,71 @@
                 }
             }
         },
+        "/api/ras/resources/{id}/form-submit/": {
+            "put": {
+                "operationId": "ras_resources_object_form_submit_update",
+                "description": "Apply a form payload to this object.\n\nPUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,\nand so `TokenPermissions` asks for `change_<model>`.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this generic resource.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "ras"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/ras/resources/filters/": {
             "get": {
                 "operationId": "ras_resources_filters_retrieve",
@@ -12281,6 +14403,62 @@
                 ],
                 "responses": {
                     "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/ras/resources/form-submit/": {
+            "post": {
+                "operationId": "ras_resources_form_submit_create",
+                "description": "Create one of these from a payload shaped like the form that described it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "ras"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -12860,6 +15038,71 @@
                 }
             }
         },
+        "/api/ris/funding/{id}/form-submit/": {
+            "put": {
+                "operationId": "ris_funding_object_form_submit_update",
+                "description": "Apply a form payload to this object.\n\nPUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,\nand so `TokenPermissions` asks for `change_<model>`.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this funding.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "ris"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/ris/funding/filters/": {
             "get": {
                 "operationId": "ris_funding_filters_retrieve",
@@ -12917,6 +15160,62 @@
                 ],
                 "responses": {
                     "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/ris/funding/form-submit/": {
+            "post": {
+                "operationId": "ris_funding_form_submit_create",
+                "description": "Create one of these from a payload shaped like the form that described it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "ris"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -13511,6 +15810,71 @@
                 }
             }
         },
+        "/api/ris/publications/{id}/form-submit/": {
+            "put": {
+                "operationId": "ris_publications_object_form_submit_update",
+                "description": "Apply a form payload to this object.\n\nPUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,\nand so `TokenPermissions` asks for `change_<model>`.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this publication.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "ris"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/ris/publications/filters/": {
             "get": {
                 "operationId": "ris_publications_filters_retrieve",
@@ -13568,6 +15932,62 @@
                 ],
                 "responses": {
                     "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/ris/publications/form-submit/": {
+            "post": {
+                "operationId": "ris_publications_form_submit_create",
+                "description": "Create one of these from a payload shaped like the form that described it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "ris"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -14238,6 +16658,71 @@
                 }
             }
         },
+        "/api/slurm/accounts/{id}/form-submit/": {
+            "put": {
+                "operationId": "slurm_accounts_object_form_submit_update",
+                "description": "Apply a form payload to this object.\n\nPUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,\nand so `TokenPermissions` asks for `change_<model>`.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this slurm account.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "slurm"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/slurm/accounts/filters/": {
             "get": {
                 "operationId": "slurm_accounts_filters_retrieve",
@@ -14295,6 +16780,62 @@
                 ],
                 "responses": {
                     "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/slurm/accounts/form-submit/": {
+            "post": {
+                "operationId": "slurm_accounts_form_submit_create",
+                "description": "Create one of these from a payload shaped like the form that described it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "slurm"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -14900,6 +17441,71 @@
                 }
             }
         },
+        "/api/slurm/associations/{id}/form-submit/": {
+            "put": {
+                "operationId": "slurm_associations_object_form_submit_update",
+                "description": "Apply a form payload to this object.\n\nPUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,\nand so `TokenPermissions` asks for `change_<model>`.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this slurm association.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "slurm"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/slurm/associations/filters/": {
             "get": {
                 "operationId": "slurm_associations_filters_retrieve",
@@ -14957,6 +17563,62 @@
                 ],
                 "responses": {
                     "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/slurm/associations/form-submit/": {
+            "post": {
+                "operationId": "slurm_associations_form_submit_create",
+                "description": "Create one of these from a payload shaped like the form that described it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "slurm"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -15646,6 +18308,71 @@
                 }
             }
         },
+        "/api/slurm/clusters/{id}/form-submit/": {
+            "put": {
+                "operationId": "slurm_clusters_object_form_submit_update",
+                "description": "Apply a form payload to this object.\n\nPUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,\nand so `TokenPermissions` asks for `change_<model>`.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this slurm cluster.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "slurm"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/slurm/clusters/filters/": {
             "get": {
                 "operationId": "slurm_clusters_filters_retrieve",
@@ -15703,6 +18430,62 @@
                 ],
                 "responses": {
                     "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/slurm/clusters/form-submit/": {
+            "post": {
+                "operationId": "slurm_clusters_form_submit_create",
+                "description": "Create one of these from a payload shaped like the form that described it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "slurm"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -16382,6 +19165,71 @@
                 }
             }
         },
+        "/api/slurm/partitions/{id}/form-submit/": {
+            "put": {
+                "operationId": "slurm_partitions_object_form_submit_update",
+                "description": "Apply a form payload to this object.\n\nPUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,\nand so `TokenPermissions` asks for `change_<model>`.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this slurm partition.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "slurm"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/slurm/partitions/filters/": {
             "get": {
                 "operationId": "slurm_partitions_filters_retrieve",
@@ -16439,6 +19287,62 @@
                 ],
                 "responses": {
                     "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/slurm/partitions/form-submit/": {
+            "post": {
+                "operationId": "slurm_partitions_form_submit_create",
+                "description": "Create one of these from a payload shaped like the form that described it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "slurm"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -17011,6 +19915,71 @@
                 }
             }
         },
+        "/api/slurm/qos/{id}/form-submit/": {
+            "put": {
+                "operationId": "slurm_qos_object_form_submit_update",
+                "description": "Apply a form payload to this object.\n\nPUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,\nand so `TokenPermissions` asks for `change_<model>`.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this slurm qos.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "slurm"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/slurm/qos/filters/": {
             "get": {
                 "operationId": "slurm_qos_filters_retrieve",
@@ -17068,6 +20037,62 @@
                 ],
                 "responses": {
                     "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/slurm/qos/form-submit/": {
+            "post": {
+                "operationId": "slurm_qos_form_submit_create",
+                "description": "Create one of these from a payload shaped like the form that described it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "slurm"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -17693,6 +20718,71 @@
                 }
             }
         },
+        "/api/slurm/users/{id}/form-submit/": {
+            "put": {
+                "operationId": "slurm_users_object_form_submit_update",
+                "description": "Apply a form payload to this object.\n\nPUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,\nand so `TokenPermissions` asks for `change_<model>`.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this slurm user.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "slurm"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/slurm/users/filters/": {
             "get": {
                 "operationId": "slurm_users_filters_retrieve",
@@ -17750,6 +20840,62 @@
                 ],
                 "responses": {
                     "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/slurm/users/form-submit/": {
+            "post": {
+                "operationId": "slurm_users_form_submit_create",
+                "description": "Create one of these from a payload shaped like the form that described it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "slurm"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -18368,6 +21514,71 @@
                 }
             }
         },
+        "/api/storage/clusters/{id}/form-submit/": {
+            "put": {
+                "operationId": "storage_clusters_object_form_submit_update",
+                "description": "Apply a form payload to this object.\n\nPUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,\nand so `TokenPermissions` asks for `change_<model>`.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this storage cluster.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "storage"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/storage/clusters/filters/": {
             "get": {
                 "operationId": "storage_clusters_filters_retrieve",
@@ -18425,6 +21636,62 @@
                 ],
                 "responses": {
                     "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/storage/clusters/form-submit/": {
+            "post": {
+                "operationId": "storage_clusters_form_submit_create",
+                "description": "Create one of these from a payload shaped like the form that described it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "storage"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -19062,6 +22329,71 @@
                 }
             }
         },
+        "/api/storage/quotas/{id}/form-submit/": {
+            "put": {
+                "operationId": "storage_quotas_object_form_submit_update",
+                "description": "Apply a form payload to this object.\n\nPUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,\nand so `TokenPermissions` asks for `change_<model>`.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this storage quota.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "storage"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/storage/quotas/filters/": {
             "get": {
                 "operationId": "storage_quotas_filters_retrieve",
@@ -19119,6 +22451,62 @@
                 ],
                 "responses": {
                     "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/storage/quotas/form-submit/": {
+            "post": {
+                "operationId": "storage_quotas_form_submit_create",
+                "description": "Create one of these from a payload shaped like the form that described it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "storage"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -19765,6 +23153,71 @@
                 }
             }
         },
+        "/api/storage/resources/{id}/form-submit/": {
+            "put": {
+                "operationId": "storage_resources_object_form_submit_update",
+                "description": "Apply a form payload to this object.\n\nPUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,\nand so `TokenPermissions` asks for `change_<model>`.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this storage resource.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "storage"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/storage/resources/filters/": {
             "get": {
                 "operationId": "storage_resources_filters_retrieve",
@@ -19822,6 +23275,62 @@
                 ],
                 "responses": {
                     "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/storage/resources/form-submit/": {
+            "post": {
+                "operationId": "storage_resources_form_submit_create",
+                "description": "Create one of these from a payload shaped like the form that described it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "storage"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -20437,6 +23946,71 @@
                 }
             }
         },
+        "/api/storage/snapshot-policies/{id}/form-submit/": {
+            "put": {
+                "operationId": "storage_snapshot_policies_object_form_submit_update",
+                "description": "Apply a form payload to this object.\n\nPUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,\nand so `TokenPermissions` asks for `change_<model>`.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this storage snapshot policy.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "storage"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/storage/snapshot-policies/filters/": {
             "get": {
                 "operationId": "storage_snapshot_policies_filters_retrieve",
@@ -20494,6 +24068,62 @@
                 ],
                 "responses": {
                     "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/storage/snapshot-policies/form-submit/": {
+            "post": {
+                "operationId": "storage_snapshot_policies_form_submit_create",
+                "description": "Create one of these from a payload shaped like the form that described it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "storage"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -21126,6 +24756,71 @@
                 }
             }
         },
+        "/api/tenancy/tenant-groups/{id}/form-submit/": {
+            "put": {
+                "operationId": "tenancy_tenant_groups_object_form_submit_update",
+                "description": "Apply a form payload to this object.\n\nPUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,\nand so `TokenPermissions` asks for `change_<model>`.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this tenant group.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "tenancy"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/tenancy/tenant-groups/filters/": {
             "get": {
                 "operationId": "tenancy_tenant_groups_filters_retrieve",
@@ -21183,6 +24878,62 @@
                 ],
                 "responses": {
                     "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/tenancy/tenant-groups/form-submit/": {
+            "post": {
+                "operationId": "tenancy_tenant_groups_form_submit_create",
+                "description": "Create one of these from a payload shaped like the form that described it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "tenancy"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -21788,6 +25539,71 @@
                 }
             }
         },
+        "/api/tenancy/tenants/{id}/form-submit/": {
+            "put": {
+                "operationId": "tenancy_tenants_object_form_submit_update",
+                "description": "Apply a form payload to this object.\n\nPUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,\nand so `TokenPermissions` asks for `change_<model>`.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this tenant.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "tenancy"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/tenancy/tenants/filters/": {
             "get": {
                 "operationId": "tenancy_tenants_filters_retrieve",
@@ -21845,6 +25661,62 @@
                 ],
                 "responses": {
                     "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/tenancy/tenants/form-submit/": {
+            "post": {
+                "operationId": "tenancy_tenants_form_submit_create",
+                "description": "Create one of these from a payload shaped like the form that described it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "tenancy"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -22501,6 +26373,71 @@
                 }
             }
         },
+        "/api/users/groups/{id}/form-submit/": {
+            "put": {
+                "operationId": "users_groups_object_form_submit_update",
+                "description": "Apply a form payload to this object.\n\nPUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,\nand so `TokenPermissions` asks for `change_<model>`.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this group.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "users"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/users/groups/filters/": {
             "get": {
                 "operationId": "users_groups_filters_retrieve",
@@ -22558,6 +26495,62 @@
                 ],
                 "responses": {
                     "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/users/groups/form-submit/": {
+            "post": {
+                "operationId": "users_groups_form_submit_create",
+                "description": "Create one of these from a payload shaped like the form that described it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "users"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -23184,6 +27177,71 @@
                 }
             }
         },
+        "/api/users/permissions/{id}/form-submit/": {
+            "put": {
+                "operationId": "users_permissions_object_form_submit_update",
+                "description": "Apply a form payload to this object.\n\nPUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,\nand so `TokenPermissions` asks for `change_<model>`.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this permission.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "users"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/users/permissions/filters/": {
             "get": {
                 "operationId": "users_permissions_filters_retrieve",
@@ -23241,6 +27299,62 @@
                 ],
                 "responses": {
                     "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/users/permissions/form-submit/": {
+            "post": {
+                "operationId": "users_permissions_form_submit_create",
+                "description": "Create one of these from a payload shaped like the form that described it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "users"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -23769,6 +27883,71 @@
                 }
             }
         },
+        "/api/users/roles/{id}/form-submit/": {
+            "put": {
+                "operationId": "users_roles_object_form_submit_update",
+                "description": "Apply a form payload to this object.\n\nPUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,\nand so `TokenPermissions` asks for `change_<model>`.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this role.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "users"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/users/roles/filters/": {
             "get": {
                 "operationId": "users_roles_filters_retrieve",
@@ -23826,6 +28005,62 @@
                 ],
                 "responses": {
                     "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/users/roles/form-submit/": {
+            "post": {
+                "operationId": "users_roles_form_submit_create",
+                "description": "Create one of these from a payload shaped like the form that described it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "users"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -24453,6 +28688,71 @@
                 }
             }
         },
+        "/api/users/tokens/{id}/form-submit/": {
+            "put": {
+                "operationId": "users_tokens_object_form_submit_update",
+                "description": "Apply a form payload to this object.\n\nPUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,\nand so `TokenPermissions` asks for `change_<model>`.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this token.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "users"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/users/tokens/filters/": {
             "get": {
                 "operationId": "users_tokens_filters_retrieve",
@@ -24510,6 +28810,62 @@
                 ],
                 "responses": {
                     "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/users/tokens/form-submit/": {
+            "post": {
+                "operationId": "users_tokens_form_submit_create",
+                "description": "Create one of these from a payload shaped like the form that described it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "users"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -25189,6 +29545,71 @@
                 }
             }
         },
+        "/api/users/users/{id}/form-submit/": {
+            "put": {
+                "operationId": "users_users_object_form_submit_update",
+                "description": "Apply a form payload to this object.\n\nPUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,\nand so `TokenPermissions` asks for `change_<model>`.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this user.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "users"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/users/users/filters/": {
             "get": {
                 "operationId": "users_users_filters_retrieve",
@@ -25246,6 +29667,62 @@
                 ],
                 "responses": {
                     "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/users/users/form-submit/": {
+            "post": {
+                "operationId": "users_users_form_submit_create",
+                "description": "Create one of these from a payload shaped like the form that described it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "users"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
                         "content": {
                             "application/json": {
                                 "schema": {

@@ -6570,6 +6570,34 @@ export type BillingDiscountsObjectFormSchemaRetrieveResponses = {
 export type BillingDiscountsObjectFormSchemaRetrieveResponse =
   BillingDiscountsObjectFormSchemaRetrieveResponses[keyof BillingDiscountsObjectFormSchemaRetrieveResponses];
 
+export type BillingDiscountsObjectFormSubmitUpdateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path: {
+    /**
+     * A unique integer value identifying this discount.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/billing/discounts/{id}/form-submit/';
+};
+
+export type BillingDiscountsObjectFormSubmitUpdateResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type BillingDiscountsObjectFormSubmitUpdateResponse =
+  BillingDiscountsObjectFormSubmitUpdateResponses[keyof BillingDiscountsObjectFormSubmitUpdateResponses];
+
 export type BillingDiscountsFiltersRetrieveData = {
   body?: never;
   path?: never;
@@ -6606,6 +6634,29 @@ export type BillingDiscountsFormSchemaRetrieveResponses = {
 
 export type BillingDiscountsFormSchemaRetrieveResponse =
   BillingDiscountsFormSchemaRetrieveResponses[keyof BillingDiscountsFormSchemaRetrieveResponses];
+
+export type BillingDiscountsFormSubmitCreateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/billing/discounts/form-submit/';
+};
+
+export type BillingDiscountsFormSubmitCreateResponses = {
+  201: {
+    [key: string]: unknown;
+  };
+};
+
+export type BillingDiscountsFormSubmitCreateResponse =
+  BillingDiscountsFormSubmitCreateResponses[keyof BillingDiscountsFormSubmitCreateResponses];
 
 export type BillingDiscountsMetaRetrieveData = {
   body?: never;
@@ -6843,6 +6894,34 @@ export type BillingFreeAllowancesObjectFormSchemaRetrieveResponses = {
 export type BillingFreeAllowancesObjectFormSchemaRetrieveResponse =
   BillingFreeAllowancesObjectFormSchemaRetrieveResponses[keyof BillingFreeAllowancesObjectFormSchemaRetrieveResponses];
 
+export type BillingFreeAllowancesObjectFormSubmitUpdateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path: {
+    /**
+     * A unique integer value identifying this free allowance.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/billing/free-allowances/{id}/form-submit/';
+};
+
+export type BillingFreeAllowancesObjectFormSubmitUpdateResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type BillingFreeAllowancesObjectFormSubmitUpdateResponse =
+  BillingFreeAllowancesObjectFormSubmitUpdateResponses[keyof BillingFreeAllowancesObjectFormSubmitUpdateResponses];
+
 export type BillingFreeAllowancesFiltersRetrieveData = {
   body?: never;
   path?: never;
@@ -6879,6 +6958,29 @@ export type BillingFreeAllowancesFormSchemaRetrieveResponses = {
 
 export type BillingFreeAllowancesFormSchemaRetrieveResponse =
   BillingFreeAllowancesFormSchemaRetrieveResponses[keyof BillingFreeAllowancesFormSchemaRetrieveResponses];
+
+export type BillingFreeAllowancesFormSubmitCreateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/billing/free-allowances/form-submit/';
+};
+
+export type BillingFreeAllowancesFormSubmitCreateResponses = {
+  201: {
+    [key: string]: unknown;
+  };
+};
+
+export type BillingFreeAllowancesFormSubmitCreateResponse =
+  BillingFreeAllowancesFormSubmitCreateResponses[keyof BillingFreeAllowancesFormSubmitCreateResponses];
 
 export type BillingFreeAllowancesMetaRetrieveData = {
   body?: never;
@@ -7106,6 +7208,34 @@ export type BillingInvoiceLineItemsObjectFormSchemaRetrieveResponses = {
 export type BillingInvoiceLineItemsObjectFormSchemaRetrieveResponse =
   BillingInvoiceLineItemsObjectFormSchemaRetrieveResponses[keyof BillingInvoiceLineItemsObjectFormSchemaRetrieveResponses];
 
+export type BillingInvoiceLineItemsObjectFormSubmitUpdateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path: {
+    /**
+     * A unique integer value identifying this invoice line item.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/billing/invoice-line-items/{id}/form-submit/';
+};
+
+export type BillingInvoiceLineItemsObjectFormSubmitUpdateResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type BillingInvoiceLineItemsObjectFormSubmitUpdateResponse =
+  BillingInvoiceLineItemsObjectFormSubmitUpdateResponses[keyof BillingInvoiceLineItemsObjectFormSubmitUpdateResponses];
+
 export type BillingInvoiceLineItemsFiltersRetrieveData = {
   body?: never;
   path?: never;
@@ -7142,6 +7272,29 @@ export type BillingInvoiceLineItemsFormSchemaRetrieveResponses = {
 
 export type BillingInvoiceLineItemsFormSchemaRetrieveResponse =
   BillingInvoiceLineItemsFormSchemaRetrieveResponses[keyof BillingInvoiceLineItemsFormSchemaRetrieveResponses];
+
+export type BillingInvoiceLineItemsFormSubmitCreateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/billing/invoice-line-items/form-submit/';
+};
+
+export type BillingInvoiceLineItemsFormSubmitCreateResponses = {
+  201: {
+    [key: string]: unknown;
+  };
+};
+
+export type BillingInvoiceLineItemsFormSubmitCreateResponse =
+  BillingInvoiceLineItemsFormSubmitCreateResponses[keyof BillingInvoiceLineItemsFormSubmitCreateResponses];
 
 export type BillingInvoiceLineItemsMetaRetrieveData = {
   body?: never;
@@ -7378,6 +7531,34 @@ export type BillingInvoicesObjectFormSchemaRetrieveResponses = {
 export type BillingInvoicesObjectFormSchemaRetrieveResponse =
   BillingInvoicesObjectFormSchemaRetrieveResponses[keyof BillingInvoicesObjectFormSchemaRetrieveResponses];
 
+export type BillingInvoicesObjectFormSubmitUpdateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path: {
+    /**
+     * A unique integer value identifying this invoice.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/billing/invoices/{id}/form-submit/';
+};
+
+export type BillingInvoicesObjectFormSubmitUpdateResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type BillingInvoicesObjectFormSubmitUpdateResponse =
+  BillingInvoicesObjectFormSubmitUpdateResponses[keyof BillingInvoicesObjectFormSubmitUpdateResponses];
+
 export type BillingInvoicesFiltersRetrieveData = {
   body?: never;
   path?: never;
@@ -7414,6 +7595,29 @@ export type BillingInvoicesFormSchemaRetrieveResponses = {
 
 export type BillingInvoicesFormSchemaRetrieveResponse =
   BillingInvoicesFormSchemaRetrieveResponses[keyof BillingInvoicesFormSchemaRetrieveResponses];
+
+export type BillingInvoicesFormSubmitCreateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/billing/invoices/form-submit/';
+};
+
+export type BillingInvoicesFormSubmitCreateResponses = {
+  201: {
+    [key: string]: unknown;
+  };
+};
+
+export type BillingInvoicesFormSubmitCreateResponse =
+  BillingInvoicesFormSubmitCreateResponses[keyof BillingInvoicesFormSubmitCreateResponses];
 
 export type BillingInvoicesMetaRetrieveData = {
   body?: never;
@@ -7643,6 +7847,34 @@ export type BillingRatesObjectFormSchemaRetrieveResponses = {
 export type BillingRatesObjectFormSchemaRetrieveResponse =
   BillingRatesObjectFormSchemaRetrieveResponses[keyof BillingRatesObjectFormSchemaRetrieveResponses];
 
+export type BillingRatesObjectFormSubmitUpdateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path: {
+    /**
+     * A unique integer value identifying this rate.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/billing/rates/{id}/form-submit/';
+};
+
+export type BillingRatesObjectFormSubmitUpdateResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type BillingRatesObjectFormSubmitUpdateResponse =
+  BillingRatesObjectFormSubmitUpdateResponses[keyof BillingRatesObjectFormSubmitUpdateResponses];
+
 export type BillingRatesFiltersRetrieveData = {
   body?: never;
   path?: never;
@@ -7679,6 +7911,29 @@ export type BillingRatesFormSchemaRetrieveResponses = {
 
 export type BillingRatesFormSchemaRetrieveResponse =
   BillingRatesFormSchemaRetrieveResponses[keyof BillingRatesFormSchemaRetrieveResponses];
+
+export type BillingRatesFormSubmitCreateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/billing/rates/form-submit/';
+};
+
+export type BillingRatesFormSubmitCreateResponses = {
+  201: {
+    [key: string]: unknown;
+  };
+};
+
+export type BillingRatesFormSubmitCreateResponse =
+  BillingRatesFormSubmitCreateResponses[keyof BillingRatesFormSubmitCreateResponses];
 
 export type BillingRatesMetaRetrieveData = {
   body?: never;
@@ -7924,6 +8179,34 @@ export type CoreCustomFieldChoiceSetsObjectFormSchemaRetrieveResponses = {
 export type CoreCustomFieldChoiceSetsObjectFormSchemaRetrieveResponse =
   CoreCustomFieldChoiceSetsObjectFormSchemaRetrieveResponses[keyof CoreCustomFieldChoiceSetsObjectFormSchemaRetrieveResponses];
 
+export type CoreCustomFieldChoiceSetsObjectFormSubmitUpdateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path: {
+    /**
+     * A unique integer value identifying this custom field choice set.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/core/custom-field-choice-sets/{id}/form-submit/';
+};
+
+export type CoreCustomFieldChoiceSetsObjectFormSubmitUpdateResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type CoreCustomFieldChoiceSetsObjectFormSubmitUpdateResponse =
+  CoreCustomFieldChoiceSetsObjectFormSubmitUpdateResponses[keyof CoreCustomFieldChoiceSetsObjectFormSubmitUpdateResponses];
+
 export type CoreCustomFieldChoiceSetsFiltersRetrieveData = {
   body?: never;
   path?: never;
@@ -7960,6 +8243,29 @@ export type CoreCustomFieldChoiceSetsFormSchemaRetrieveResponses = {
 
 export type CoreCustomFieldChoiceSetsFormSchemaRetrieveResponse =
   CoreCustomFieldChoiceSetsFormSchemaRetrieveResponses[keyof CoreCustomFieldChoiceSetsFormSchemaRetrieveResponses];
+
+export type CoreCustomFieldChoiceSetsFormSubmitCreateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/core/custom-field-choice-sets/form-submit/';
+};
+
+export type CoreCustomFieldChoiceSetsFormSubmitCreateResponses = {
+  201: {
+    [key: string]: unknown;
+  };
+};
+
+export type CoreCustomFieldChoiceSetsFormSubmitCreateResponse =
+  CoreCustomFieldChoiceSetsFormSubmitCreateResponses[keyof CoreCustomFieldChoiceSetsFormSubmitCreateResponses];
 
 export type CoreCustomFieldChoiceSetsMetaRetrieveData = {
   body?: never;
@@ -8228,6 +8534,34 @@ export type CoreCustomFieldsObjectFormSchemaRetrieveResponses = {
 export type CoreCustomFieldsObjectFormSchemaRetrieveResponse =
   CoreCustomFieldsObjectFormSchemaRetrieveResponses[keyof CoreCustomFieldsObjectFormSchemaRetrieveResponses];
 
+export type CoreCustomFieldsObjectFormSubmitUpdateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path: {
+    /**
+     * A unique integer value identifying this custom field.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/core/custom-fields/{id}/form-submit/';
+};
+
+export type CoreCustomFieldsObjectFormSubmitUpdateResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type CoreCustomFieldsObjectFormSubmitUpdateResponse =
+  CoreCustomFieldsObjectFormSubmitUpdateResponses[keyof CoreCustomFieldsObjectFormSubmitUpdateResponses];
+
 export type CoreCustomFieldsFiltersRetrieveData = {
   body?: never;
   path?: never;
@@ -8264,6 +8598,29 @@ export type CoreCustomFieldsFormSchemaRetrieveResponses = {
 
 export type CoreCustomFieldsFormSchemaRetrieveResponse =
   CoreCustomFieldsFormSchemaRetrieveResponses[keyof CoreCustomFieldsFormSchemaRetrieveResponses];
+
+export type CoreCustomFieldsFormSubmitCreateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/core/custom-fields/form-submit/';
+};
+
+export type CoreCustomFieldsFormSubmitCreateResponses = {
+  201: {
+    [key: string]: unknown;
+  };
+};
+
+export type CoreCustomFieldsFormSubmitCreateResponse =
+  CoreCustomFieldsFormSubmitCreateResponses[keyof CoreCustomFieldsFormSubmitCreateResponses];
 
 export type CoreCustomFieldsMetaRetrieveData = {
   body?: never;
@@ -8503,6 +8860,34 @@ export type CoreSavedFiltersObjectFormSchemaRetrieveResponses = {
 export type CoreSavedFiltersObjectFormSchemaRetrieveResponse =
   CoreSavedFiltersObjectFormSchemaRetrieveResponses[keyof CoreSavedFiltersObjectFormSchemaRetrieveResponses];
 
+export type CoreSavedFiltersObjectFormSubmitUpdateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path: {
+    /**
+     * A unique integer value identifying this saved filter.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/core/saved-filters/{id}/form-submit/';
+};
+
+export type CoreSavedFiltersObjectFormSubmitUpdateResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type CoreSavedFiltersObjectFormSubmitUpdateResponse =
+  CoreSavedFiltersObjectFormSubmitUpdateResponses[keyof CoreSavedFiltersObjectFormSubmitUpdateResponses];
+
 export type CoreSavedFiltersFiltersRetrieveData = {
   body?: never;
   path?: never;
@@ -8539,6 +8924,29 @@ export type CoreSavedFiltersFormSchemaRetrieveResponses = {
 
 export type CoreSavedFiltersFormSchemaRetrieveResponse =
   CoreSavedFiltersFormSchemaRetrieveResponses[keyof CoreSavedFiltersFormSchemaRetrieveResponses];
+
+export type CoreSavedFiltersFormSubmitCreateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/core/saved-filters/form-submit/';
+};
+
+export type CoreSavedFiltersFormSubmitCreateResponses = {
+  201: {
+    [key: string]: unknown;
+  };
+};
+
+export type CoreSavedFiltersFormSubmitCreateResponse =
+  CoreSavedFiltersFormSubmitCreateResponses[keyof CoreSavedFiltersFormSubmitCreateResponses];
 
 export type CoreSavedFiltersMetaRetrieveData = {
   body?: never;
@@ -8778,6 +9186,34 @@ export type CoreTableConfigsObjectFormSchemaRetrieveResponses = {
 export type CoreTableConfigsObjectFormSchemaRetrieveResponse =
   CoreTableConfigsObjectFormSchemaRetrieveResponses[keyof CoreTableConfigsObjectFormSchemaRetrieveResponses];
 
+export type CoreTableConfigsObjectFormSubmitUpdateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path: {
+    /**
+     * A unique integer value identifying this table config.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/core/table-configs/{id}/form-submit/';
+};
+
+export type CoreTableConfigsObjectFormSubmitUpdateResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type CoreTableConfigsObjectFormSubmitUpdateResponse =
+  CoreTableConfigsObjectFormSubmitUpdateResponses[keyof CoreTableConfigsObjectFormSubmitUpdateResponses];
+
 export type CoreTableConfigsFiltersRetrieveData = {
   body?: never;
   path?: never;
@@ -8814,6 +9250,29 @@ export type CoreTableConfigsFormSchemaRetrieveResponses = {
 
 export type CoreTableConfigsFormSchemaRetrieveResponse =
   CoreTableConfigsFormSchemaRetrieveResponses[keyof CoreTableConfigsFormSchemaRetrieveResponses];
+
+export type CoreTableConfigsFormSubmitCreateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/core/table-configs/form-submit/';
+};
+
+export type CoreTableConfigsFormSubmitCreateResponses = {
+  201: {
+    [key: string]: unknown;
+  };
+};
+
+export type CoreTableConfigsFormSubmitCreateResponse =
+  CoreTableConfigsFormSubmitCreateResponses[keyof CoreTableConfigsFormSubmitCreateResponses];
 
 export type CoreTableConfigsMetaRetrieveData = {
   body?: never;
@@ -8913,6 +9372,34 @@ export type CoreTaggedObjectsObjectFormSchemaRetrieveResponses = {
 export type CoreTaggedObjectsObjectFormSchemaRetrieveResponse =
   CoreTaggedObjectsObjectFormSchemaRetrieveResponses[keyof CoreTaggedObjectsObjectFormSchemaRetrieveResponses];
 
+export type CoreTaggedObjectsObjectFormSubmitUpdateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path: {
+    /**
+     * A unique integer value identifying this tagged item.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/core/tagged-objects/{id}/form-submit/';
+};
+
+export type CoreTaggedObjectsObjectFormSubmitUpdateResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type CoreTaggedObjectsObjectFormSubmitUpdateResponse =
+  CoreTaggedObjectsObjectFormSubmitUpdateResponses[keyof CoreTaggedObjectsObjectFormSubmitUpdateResponses];
+
 export type CoreTaggedObjectsFiltersRetrieveData = {
   body?: never;
   path?: never;
@@ -8949,6 +9436,29 @@ export type CoreTaggedObjectsFormSchemaRetrieveResponses = {
 
 export type CoreTaggedObjectsFormSchemaRetrieveResponse =
   CoreTaggedObjectsFormSchemaRetrieveResponses[keyof CoreTaggedObjectsFormSchemaRetrieveResponses];
+
+export type CoreTaggedObjectsFormSubmitCreateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/core/tagged-objects/form-submit/';
+};
+
+export type CoreTaggedObjectsFormSubmitCreateResponses = {
+  201: {
+    [key: string]: unknown;
+  };
+};
+
+export type CoreTaggedObjectsFormSubmitCreateResponse =
+  CoreTaggedObjectsFormSubmitCreateResponses[keyof CoreTaggedObjectsFormSubmitCreateResponses];
 
 export type CoreTaggedObjectsMetaRetrieveData = {
   body?: never;
@@ -9175,6 +9685,34 @@ export type CoreTagsObjectFormSchemaRetrieveResponses = {
 export type CoreTagsObjectFormSchemaRetrieveResponse =
   CoreTagsObjectFormSchemaRetrieveResponses[keyof CoreTagsObjectFormSchemaRetrieveResponses];
 
+export type CoreTagsObjectFormSubmitUpdateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path: {
+    /**
+     * A unique integer value identifying this tag.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/core/tags/{id}/form-submit/';
+};
+
+export type CoreTagsObjectFormSubmitUpdateResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type CoreTagsObjectFormSubmitUpdateResponse =
+  CoreTagsObjectFormSubmitUpdateResponses[keyof CoreTagsObjectFormSubmitUpdateResponses];
+
 export type CoreTagsFiltersRetrieveData = {
   body?: never;
   path?: never;
@@ -9211,6 +9749,29 @@ export type CoreTagsFormSchemaRetrieveResponses = {
 
 export type CoreTagsFormSchemaRetrieveResponse =
   CoreTagsFormSchemaRetrieveResponses[keyof CoreTagsFormSchemaRetrieveResponses];
+
+export type CoreTagsFormSubmitCreateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/core/tags/form-submit/';
+};
+
+export type CoreTagsFormSubmitCreateResponses = {
+  201: {
+    [key: string]: unknown;
+  };
+};
+
+export type CoreTagsFormSubmitCreateResponse =
+  CoreTagsFormSubmitCreateResponses[keyof CoreTagsFormSubmitCreateResponses];
 
 export type CoreTagsMetaRetrieveData = {
   body?: never;
@@ -9621,6 +10182,34 @@ export type RasAllocationsObjectFormSchemaRetrieveResponses = {
 export type RasAllocationsObjectFormSchemaRetrieveResponse =
   RasAllocationsObjectFormSchemaRetrieveResponses[keyof RasAllocationsObjectFormSchemaRetrieveResponses];
 
+export type RasAllocationsObjectFormSubmitUpdateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path: {
+    /**
+     * A unique integer value identifying this allocation.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/ras/allocations/{id}/form-submit/';
+};
+
+export type RasAllocationsObjectFormSubmitUpdateResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type RasAllocationsObjectFormSubmitUpdateResponse =
+  RasAllocationsObjectFormSubmitUpdateResponses[keyof RasAllocationsObjectFormSubmitUpdateResponses];
+
 export type RasAllocationsRenewCreateData = {
   body: AllocationRequest;
   path: {
@@ -9695,6 +10284,29 @@ export type RasAllocationsFormSchemaRetrieveResponses = {
 
 export type RasAllocationsFormSchemaRetrieveResponse =
   RasAllocationsFormSchemaRetrieveResponses[keyof RasAllocationsFormSchemaRetrieveResponses];
+
+export type RasAllocationsFormSubmitCreateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/ras/allocations/form-submit/';
+};
+
+export type RasAllocationsFormSubmitCreateResponses = {
+  201: {
+    [key: string]: unknown;
+  };
+};
+
+export type RasAllocationsFormSubmitCreateResponse =
+  RasAllocationsFormSubmitCreateResponses[keyof RasAllocationsFormSubmitCreateResponses];
 
 export type RasAllocationsMetaRetrieveData = {
   body?: never;
@@ -9934,6 +10546,34 @@ export type RasChangeRequestsObjectFormSchemaRetrieveResponses = {
 export type RasChangeRequestsObjectFormSchemaRetrieveResponse =
   RasChangeRequestsObjectFormSchemaRetrieveResponses[keyof RasChangeRequestsObjectFormSchemaRetrieveResponses];
 
+export type RasChangeRequestsObjectFormSubmitUpdateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path: {
+    /**
+     * A unique integer value identifying this allocation change request.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/ras/change-requests/{id}/form-submit/';
+};
+
+export type RasChangeRequestsObjectFormSubmitUpdateResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type RasChangeRequestsObjectFormSubmitUpdateResponse =
+  RasChangeRequestsObjectFormSubmitUpdateResponses[keyof RasChangeRequestsObjectFormSubmitUpdateResponses];
+
 export type RasChangeRequestsFiltersRetrieveData = {
   body?: never;
   path?: never;
@@ -9970,6 +10610,29 @@ export type RasChangeRequestsFormSchemaRetrieveResponses = {
 
 export type RasChangeRequestsFormSchemaRetrieveResponse =
   RasChangeRequestsFormSchemaRetrieveResponses[keyof RasChangeRequestsFormSchemaRetrieveResponses];
+
+export type RasChangeRequestsFormSubmitCreateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/ras/change-requests/form-submit/';
+};
+
+export type RasChangeRequestsFormSubmitCreateResponses = {
+  201: {
+    [key: string]: unknown;
+  };
+};
+
+export type RasChangeRequestsFormSubmitCreateResponse =
+  RasChangeRequestsFormSubmitCreateResponses[keyof RasChangeRequestsFormSubmitCreateResponses];
 
 export type RasChangeRequestsMetaRetrieveData = {
   body?: never;
@@ -10201,6 +10864,34 @@ export type RasProjectInvitesObjectFormSchemaRetrieveResponses = {
 export type RasProjectInvitesObjectFormSchemaRetrieveResponse =
   RasProjectInvitesObjectFormSchemaRetrieveResponses[keyof RasProjectInvitesObjectFormSchemaRetrieveResponses];
 
+export type RasProjectInvitesObjectFormSubmitUpdateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path: {
+    /**
+     * A unique integer value identifying this project invite.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/ras/project-invites/{id}/form-submit/';
+};
+
+export type RasProjectInvitesObjectFormSubmitUpdateResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type RasProjectInvitesObjectFormSubmitUpdateResponse =
+  RasProjectInvitesObjectFormSubmitUpdateResponses[keyof RasProjectInvitesObjectFormSubmitUpdateResponses];
+
 export type RasProjectInvitesFiltersRetrieveData = {
   body?: never;
   path?: never;
@@ -10237,6 +10928,29 @@ export type RasProjectInvitesFormSchemaRetrieveResponses = {
 
 export type RasProjectInvitesFormSchemaRetrieveResponse =
   RasProjectInvitesFormSchemaRetrieveResponses[keyof RasProjectInvitesFormSchemaRetrieveResponses];
+
+export type RasProjectInvitesFormSubmitCreateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/ras/project-invites/form-submit/';
+};
+
+export type RasProjectInvitesFormSubmitCreateResponses = {
+  201: {
+    [key: string]: unknown;
+  };
+};
+
+export type RasProjectInvitesFormSubmitCreateResponse =
+  RasProjectInvitesFormSubmitCreateResponses[keyof RasProjectInvitesFormSubmitCreateResponses];
 
 export type RasProjectInvitesMetaRetrieveData = {
   body?: never;
@@ -10466,6 +11180,34 @@ export type RasProjectUsersObjectFormSchemaRetrieveResponses = {
 export type RasProjectUsersObjectFormSchemaRetrieveResponse =
   RasProjectUsersObjectFormSchemaRetrieveResponses[keyof RasProjectUsersObjectFormSchemaRetrieveResponses];
 
+export type RasProjectUsersObjectFormSubmitUpdateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path: {
+    /**
+     * A unique integer value identifying this project user.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/ras/project-users/{id}/form-submit/';
+};
+
+export type RasProjectUsersObjectFormSubmitUpdateResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type RasProjectUsersObjectFormSubmitUpdateResponse =
+  RasProjectUsersObjectFormSubmitUpdateResponses[keyof RasProjectUsersObjectFormSubmitUpdateResponses];
+
 export type RasProjectUsersFiltersRetrieveData = {
   body?: never;
   path?: never;
@@ -10502,6 +11244,29 @@ export type RasProjectUsersFormSchemaRetrieveResponses = {
 
 export type RasProjectUsersFormSchemaRetrieveResponse =
   RasProjectUsersFormSchemaRetrieveResponses[keyof RasProjectUsersFormSchemaRetrieveResponses];
+
+export type RasProjectUsersFormSubmitCreateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/ras/project-users/form-submit/';
+};
+
+export type RasProjectUsersFormSubmitCreateResponses = {
+  201: {
+    [key: string]: unknown;
+  };
+};
+
+export type RasProjectUsersFormSubmitCreateResponse =
+  RasProjectUsersFormSubmitCreateResponses[keyof RasProjectUsersFormSubmitCreateResponses];
 
 export type RasProjectUsersMetaRetrieveData = {
   body?: never;
@@ -10748,6 +11513,34 @@ export type RasProjectsObjectFormSchemaRetrieveResponses = {
 export type RasProjectsObjectFormSchemaRetrieveResponse =
   RasProjectsObjectFormSchemaRetrieveResponses[keyof RasProjectsObjectFormSchemaRetrieveResponses];
 
+export type RasProjectsObjectFormSubmitUpdateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path: {
+    /**
+     * A unique integer value identifying this project.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/ras/projects/{id}/form-submit/';
+};
+
+export type RasProjectsObjectFormSubmitUpdateResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type RasProjectsObjectFormSubmitUpdateResponse =
+  RasProjectsObjectFormSubmitUpdateResponses[keyof RasProjectsObjectFormSubmitUpdateResponses];
+
 export type RasProjectsFiltersRetrieveData = {
   body?: never;
   path?: never;
@@ -10784,6 +11577,29 @@ export type RasProjectsFormSchemaRetrieveResponses = {
 
 export type RasProjectsFormSchemaRetrieveResponse =
   RasProjectsFormSchemaRetrieveResponses[keyof RasProjectsFormSchemaRetrieveResponses];
+
+export type RasProjectsFormSubmitCreateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/ras/projects/form-submit/';
+};
+
+export type RasProjectsFormSubmitCreateResponses = {
+  201: {
+    [key: string]: unknown;
+  };
+};
+
+export type RasProjectsFormSubmitCreateResponse =
+  RasProjectsFormSubmitCreateResponses[keyof RasProjectsFormSubmitCreateResponses];
 
 export type RasProjectsMetaRetrieveData = {
   body?: never;
@@ -11070,6 +11886,34 @@ export type RasResourceTypesObjectFormSchemaRetrieveResponses = {
 export type RasResourceTypesObjectFormSchemaRetrieveResponse =
   RasResourceTypesObjectFormSchemaRetrieveResponses[keyof RasResourceTypesObjectFormSchemaRetrieveResponses];
 
+export type RasResourceTypesObjectFormSubmitUpdateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path: {
+    /**
+     * A unique integer value identifying this resource type.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/ras/resource-types/{id}/form-submit/';
+};
+
+export type RasResourceTypesObjectFormSubmitUpdateResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type RasResourceTypesObjectFormSubmitUpdateResponse =
+  RasResourceTypesObjectFormSubmitUpdateResponses[keyof RasResourceTypesObjectFormSubmitUpdateResponses];
+
 export type RasResourceTypesFiltersRetrieveData = {
   body?: never;
   path?: never;
@@ -11106,6 +11950,29 @@ export type RasResourceTypesFormSchemaRetrieveResponses = {
 
 export type RasResourceTypesFormSchemaRetrieveResponse =
   RasResourceTypesFormSchemaRetrieveResponses[keyof RasResourceTypesFormSchemaRetrieveResponses];
+
+export type RasResourceTypesFormSubmitCreateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/ras/resource-types/form-submit/';
+};
+
+export type RasResourceTypesFormSubmitCreateResponses = {
+  201: {
+    [key: string]: unknown;
+  };
+};
+
+export type RasResourceTypesFormSubmitCreateResponse =
+  RasResourceTypesFormSubmitCreateResponses[keyof RasResourceTypesFormSubmitCreateResponses];
 
 export type RasResourceTypesMetaRetrieveData = {
   body?: never;
@@ -11366,6 +12233,34 @@ export type RasResourcesObjectFormSchemaRetrieveResponses = {
 export type RasResourcesObjectFormSchemaRetrieveResponse =
   RasResourcesObjectFormSchemaRetrieveResponses[keyof RasResourcesObjectFormSchemaRetrieveResponses];
 
+export type RasResourcesObjectFormSubmitUpdateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path: {
+    /**
+     * A unique integer value identifying this generic resource.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/ras/resources/{id}/form-submit/';
+};
+
+export type RasResourcesObjectFormSubmitUpdateResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type RasResourcesObjectFormSubmitUpdateResponse =
+  RasResourcesObjectFormSubmitUpdateResponses[keyof RasResourcesObjectFormSubmitUpdateResponses];
+
 export type RasResourcesFiltersRetrieveData = {
   body?: never;
   path?: never;
@@ -11402,6 +12297,29 @@ export type RasResourcesFormSchemaRetrieveResponses = {
 
 export type RasResourcesFormSchemaRetrieveResponse =
   RasResourcesFormSchemaRetrieveResponses[keyof RasResourcesFormSchemaRetrieveResponses];
+
+export type RasResourcesFormSubmitCreateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/ras/resources/form-submit/';
+};
+
+export type RasResourcesFormSubmitCreateResponses = {
+  201: {
+    [key: string]: unknown;
+  };
+};
+
+export type RasResourcesFormSubmitCreateResponse =
+  RasResourcesFormSubmitCreateResponses[keyof RasResourcesFormSubmitCreateResponses];
 
 export type RasResourcesMetaRetrieveData = {
   body?: never;
@@ -11626,6 +12544,34 @@ export type RisFundingObjectFormSchemaRetrieveResponses = {
 export type RisFundingObjectFormSchemaRetrieveResponse =
   RisFundingObjectFormSchemaRetrieveResponses[keyof RisFundingObjectFormSchemaRetrieveResponses];
 
+export type RisFundingObjectFormSubmitUpdateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path: {
+    /**
+     * A unique integer value identifying this funding.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/ris/funding/{id}/form-submit/';
+};
+
+export type RisFundingObjectFormSubmitUpdateResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type RisFundingObjectFormSubmitUpdateResponse =
+  RisFundingObjectFormSubmitUpdateResponses[keyof RisFundingObjectFormSubmitUpdateResponses];
+
 export type RisFundingFiltersRetrieveData = {
   body?: never;
   path?: never;
@@ -11662,6 +12608,29 @@ export type RisFundingFormSchemaRetrieveResponses = {
 
 export type RisFundingFormSchemaRetrieveResponse =
   RisFundingFormSchemaRetrieveResponses[keyof RisFundingFormSchemaRetrieveResponses];
+
+export type RisFundingFormSubmitCreateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/ris/funding/form-submit/';
+};
+
+export type RisFundingFormSubmitCreateResponses = {
+  201: {
+    [key: string]: unknown;
+  };
+};
+
+export type RisFundingFormSubmitCreateResponse =
+  RisFundingFormSubmitCreateResponses[keyof RisFundingFormSubmitCreateResponses];
 
 export type RisFundingMetaRetrieveData = {
   body?: never;
@@ -11894,6 +12863,34 @@ export type RisPublicationsObjectFormSchemaRetrieveResponses = {
 export type RisPublicationsObjectFormSchemaRetrieveResponse =
   RisPublicationsObjectFormSchemaRetrieveResponses[keyof RisPublicationsObjectFormSchemaRetrieveResponses];
 
+export type RisPublicationsObjectFormSubmitUpdateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path: {
+    /**
+     * A unique integer value identifying this publication.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/ris/publications/{id}/form-submit/';
+};
+
+export type RisPublicationsObjectFormSubmitUpdateResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type RisPublicationsObjectFormSubmitUpdateResponse =
+  RisPublicationsObjectFormSubmitUpdateResponses[keyof RisPublicationsObjectFormSubmitUpdateResponses];
+
 export type RisPublicationsFiltersRetrieveData = {
   body?: never;
   path?: never;
@@ -11930,6 +12927,29 @@ export type RisPublicationsFormSchemaRetrieveResponses = {
 
 export type RisPublicationsFormSchemaRetrieveResponse =
   RisPublicationsFormSchemaRetrieveResponses[keyof RisPublicationsFormSchemaRetrieveResponses];
+
+export type RisPublicationsFormSubmitCreateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/ris/publications/form-submit/';
+};
+
+export type RisPublicationsFormSubmitCreateResponses = {
+  201: {
+    [key: string]: unknown;
+  };
+};
+
+export type RisPublicationsFormSubmitCreateResponse =
+  RisPublicationsFormSubmitCreateResponses[keyof RisPublicationsFormSubmitCreateResponses];
 
 export type RisPublicationsMetaRetrieveData = {
   body?: never;
@@ -12182,6 +13202,34 @@ export type SlurmAccountsObjectFormSchemaRetrieveResponses = {
 export type SlurmAccountsObjectFormSchemaRetrieveResponse =
   SlurmAccountsObjectFormSchemaRetrieveResponses[keyof SlurmAccountsObjectFormSchemaRetrieveResponses];
 
+export type SlurmAccountsObjectFormSubmitUpdateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path: {
+    /**
+     * A unique integer value identifying this slurm account.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/slurm/accounts/{id}/form-submit/';
+};
+
+export type SlurmAccountsObjectFormSubmitUpdateResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type SlurmAccountsObjectFormSubmitUpdateResponse =
+  SlurmAccountsObjectFormSubmitUpdateResponses[keyof SlurmAccountsObjectFormSubmitUpdateResponses];
+
 export type SlurmAccountsFiltersRetrieveData = {
   body?: never;
   path?: never;
@@ -12218,6 +13266,29 @@ export type SlurmAccountsFormSchemaRetrieveResponses = {
 
 export type SlurmAccountsFormSchemaRetrieveResponse =
   SlurmAccountsFormSchemaRetrieveResponses[keyof SlurmAccountsFormSchemaRetrieveResponses];
+
+export type SlurmAccountsFormSubmitCreateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/slurm/accounts/form-submit/';
+};
+
+export type SlurmAccountsFormSubmitCreateResponses = {
+  201: {
+    [key: string]: unknown;
+  };
+};
+
+export type SlurmAccountsFormSubmitCreateResponse =
+  SlurmAccountsFormSubmitCreateResponses[keyof SlurmAccountsFormSubmitCreateResponses];
 
 export type SlurmAccountsMetaRetrieveData = {
   body?: never;
@@ -12460,6 +13531,34 @@ export type SlurmAssociationsObjectFormSchemaRetrieveResponses = {
 export type SlurmAssociationsObjectFormSchemaRetrieveResponse =
   SlurmAssociationsObjectFormSchemaRetrieveResponses[keyof SlurmAssociationsObjectFormSchemaRetrieveResponses];
 
+export type SlurmAssociationsObjectFormSubmitUpdateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path: {
+    /**
+     * A unique integer value identifying this slurm association.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/slurm/associations/{id}/form-submit/';
+};
+
+export type SlurmAssociationsObjectFormSubmitUpdateResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type SlurmAssociationsObjectFormSubmitUpdateResponse =
+  SlurmAssociationsObjectFormSubmitUpdateResponses[keyof SlurmAssociationsObjectFormSubmitUpdateResponses];
+
 export type SlurmAssociationsFiltersRetrieveData = {
   body?: never;
   path?: never;
@@ -12496,6 +13595,29 @@ export type SlurmAssociationsFormSchemaRetrieveResponses = {
 
 export type SlurmAssociationsFormSchemaRetrieveResponse =
   SlurmAssociationsFormSchemaRetrieveResponses[keyof SlurmAssociationsFormSchemaRetrieveResponses];
+
+export type SlurmAssociationsFormSubmitCreateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/slurm/associations/form-submit/';
+};
+
+export type SlurmAssociationsFormSubmitCreateResponses = {
+  201: {
+    [key: string]: unknown;
+  };
+};
+
+export type SlurmAssociationsFormSubmitCreateResponse =
+  SlurmAssociationsFormSubmitCreateResponses[keyof SlurmAssociationsFormSubmitCreateResponses];
 
 export type SlurmAssociationsMetaRetrieveData = {
   body?: never;
@@ -12769,6 +13891,34 @@ export type SlurmClustersObjectFormSchemaRetrieveResponses = {
 export type SlurmClustersObjectFormSchemaRetrieveResponse =
   SlurmClustersObjectFormSchemaRetrieveResponses[keyof SlurmClustersObjectFormSchemaRetrieveResponses];
 
+export type SlurmClustersObjectFormSubmitUpdateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path: {
+    /**
+     * A unique integer value identifying this slurm cluster.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/slurm/clusters/{id}/form-submit/';
+};
+
+export type SlurmClustersObjectFormSubmitUpdateResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type SlurmClustersObjectFormSubmitUpdateResponse =
+  SlurmClustersObjectFormSubmitUpdateResponses[keyof SlurmClustersObjectFormSubmitUpdateResponses];
+
 export type SlurmClustersFiltersRetrieveData = {
   body?: never;
   path?: never;
@@ -12805,6 +13955,29 @@ export type SlurmClustersFormSchemaRetrieveResponses = {
 
 export type SlurmClustersFormSchemaRetrieveResponse =
   SlurmClustersFormSchemaRetrieveResponses[keyof SlurmClustersFormSchemaRetrieveResponses];
+
+export type SlurmClustersFormSubmitCreateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/slurm/clusters/form-submit/';
+};
+
+export type SlurmClustersFormSubmitCreateResponses = {
+  201: {
+    [key: string]: unknown;
+  };
+};
+
+export type SlurmClustersFormSubmitCreateResponse =
+  SlurmClustersFormSubmitCreateResponses[keyof SlurmClustersFormSubmitCreateResponses];
 
 export type SlurmClustersMetaRetrieveData = {
   body?: never;
@@ -13073,6 +14246,34 @@ export type SlurmPartitionsObjectFormSchemaRetrieveResponses = {
 export type SlurmPartitionsObjectFormSchemaRetrieveResponse =
   SlurmPartitionsObjectFormSchemaRetrieveResponses[keyof SlurmPartitionsObjectFormSchemaRetrieveResponses];
 
+export type SlurmPartitionsObjectFormSubmitUpdateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path: {
+    /**
+     * A unique integer value identifying this slurm partition.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/slurm/partitions/{id}/form-submit/';
+};
+
+export type SlurmPartitionsObjectFormSubmitUpdateResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type SlurmPartitionsObjectFormSubmitUpdateResponse =
+  SlurmPartitionsObjectFormSubmitUpdateResponses[keyof SlurmPartitionsObjectFormSubmitUpdateResponses];
+
 export type SlurmPartitionsFiltersRetrieveData = {
   body?: never;
   path?: never;
@@ -13109,6 +14310,29 @@ export type SlurmPartitionsFormSchemaRetrieveResponses = {
 
 export type SlurmPartitionsFormSchemaRetrieveResponse =
   SlurmPartitionsFormSchemaRetrieveResponses[keyof SlurmPartitionsFormSchemaRetrieveResponses];
+
+export type SlurmPartitionsFormSubmitCreateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/slurm/partitions/form-submit/';
+};
+
+export type SlurmPartitionsFormSubmitCreateResponses = {
+  201: {
+    [key: string]: unknown;
+  };
+};
+
+export type SlurmPartitionsFormSubmitCreateResponse =
+  SlurmPartitionsFormSubmitCreateResponses[keyof SlurmPartitionsFormSubmitCreateResponses];
 
 export type SlurmPartitionsMetaRetrieveData = {
   body?: never;
@@ -13330,6 +14554,34 @@ export type SlurmQosObjectFormSchemaRetrieveResponses = {
 export type SlurmQosObjectFormSchemaRetrieveResponse =
   SlurmQosObjectFormSchemaRetrieveResponses[keyof SlurmQosObjectFormSchemaRetrieveResponses];
 
+export type SlurmQosObjectFormSubmitUpdateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path: {
+    /**
+     * A unique integer value identifying this slurm qos.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/slurm/qos/{id}/form-submit/';
+};
+
+export type SlurmQosObjectFormSubmitUpdateResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type SlurmQosObjectFormSubmitUpdateResponse =
+  SlurmQosObjectFormSubmitUpdateResponses[keyof SlurmQosObjectFormSubmitUpdateResponses];
+
 export type SlurmQosFiltersRetrieveData = {
   body?: never;
   path?: never;
@@ -13366,6 +14618,29 @@ export type SlurmQosFormSchemaRetrieveResponses = {
 
 export type SlurmQosFormSchemaRetrieveResponse =
   SlurmQosFormSchemaRetrieveResponses[keyof SlurmQosFormSchemaRetrieveResponses];
+
+export type SlurmQosFormSubmitCreateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/slurm/qos/form-submit/';
+};
+
+export type SlurmQosFormSubmitCreateResponses = {
+  201: {
+    [key: string]: unknown;
+  };
+};
+
+export type SlurmQosFormSubmitCreateResponse =
+  SlurmQosFormSubmitCreateResponses[keyof SlurmQosFormSubmitCreateResponses];
 
 export type SlurmQosMetaRetrieveData = {
   body?: never;
@@ -13616,6 +14891,34 @@ export type SlurmUsersObjectFormSchemaRetrieveResponses = {
 export type SlurmUsersObjectFormSchemaRetrieveResponse =
   SlurmUsersObjectFormSchemaRetrieveResponses[keyof SlurmUsersObjectFormSchemaRetrieveResponses];
 
+export type SlurmUsersObjectFormSubmitUpdateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path: {
+    /**
+     * A unique integer value identifying this slurm user.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/slurm/users/{id}/form-submit/';
+};
+
+export type SlurmUsersObjectFormSubmitUpdateResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type SlurmUsersObjectFormSubmitUpdateResponse =
+  SlurmUsersObjectFormSubmitUpdateResponses[keyof SlurmUsersObjectFormSubmitUpdateResponses];
+
 export type SlurmUsersFiltersRetrieveData = {
   body?: never;
   path?: never;
@@ -13652,6 +14955,29 @@ export type SlurmUsersFormSchemaRetrieveResponses = {
 
 export type SlurmUsersFormSchemaRetrieveResponse =
   SlurmUsersFormSchemaRetrieveResponses[keyof SlurmUsersFormSchemaRetrieveResponses];
+
+export type SlurmUsersFormSubmitCreateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/slurm/users/form-submit/';
+};
+
+export type SlurmUsersFormSubmitCreateResponses = {
+  201: {
+    [key: string]: unknown;
+  };
+};
+
+export type SlurmUsersFormSubmitCreateResponse =
+  SlurmUsersFormSubmitCreateResponses[keyof SlurmUsersFormSubmitCreateResponses];
 
 export type SlurmUsersMetaRetrieveData = {
   body?: never;
@@ -13901,6 +15227,34 @@ export type StorageClustersObjectFormSchemaRetrieveResponses = {
 export type StorageClustersObjectFormSchemaRetrieveResponse =
   StorageClustersObjectFormSchemaRetrieveResponses[keyof StorageClustersObjectFormSchemaRetrieveResponses];
 
+export type StorageClustersObjectFormSubmitUpdateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path: {
+    /**
+     * A unique integer value identifying this storage cluster.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/storage/clusters/{id}/form-submit/';
+};
+
+export type StorageClustersObjectFormSubmitUpdateResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type StorageClustersObjectFormSubmitUpdateResponse =
+  StorageClustersObjectFormSubmitUpdateResponses[keyof StorageClustersObjectFormSubmitUpdateResponses];
+
 export type StorageClustersFiltersRetrieveData = {
   body?: never;
   path?: never;
@@ -13937,6 +15291,29 @@ export type StorageClustersFormSchemaRetrieveResponses = {
 
 export type StorageClustersFormSchemaRetrieveResponse =
   StorageClustersFormSchemaRetrieveResponses[keyof StorageClustersFormSchemaRetrieveResponses];
+
+export type StorageClustersFormSubmitCreateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/storage/clusters/form-submit/';
+};
+
+export type StorageClustersFormSubmitCreateResponses = {
+  201: {
+    [key: string]: unknown;
+  };
+};
+
+export type StorageClustersFormSubmitCreateResponse =
+  StorageClustersFormSubmitCreateResponses[keyof StorageClustersFormSubmitCreateResponses];
 
 export type StorageClustersMetaRetrieveData = {
   body?: never;
@@ -14182,6 +15559,34 @@ export type StorageQuotasObjectFormSchemaRetrieveResponses = {
 export type StorageQuotasObjectFormSchemaRetrieveResponse =
   StorageQuotasObjectFormSchemaRetrieveResponses[keyof StorageQuotasObjectFormSchemaRetrieveResponses];
 
+export type StorageQuotasObjectFormSubmitUpdateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path: {
+    /**
+     * A unique integer value identifying this storage quota.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/storage/quotas/{id}/form-submit/';
+};
+
+export type StorageQuotasObjectFormSubmitUpdateResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type StorageQuotasObjectFormSubmitUpdateResponse =
+  StorageQuotasObjectFormSubmitUpdateResponses[keyof StorageQuotasObjectFormSubmitUpdateResponses];
+
 export type StorageQuotasFiltersRetrieveData = {
   body?: never;
   path?: never;
@@ -14218,6 +15623,29 @@ export type StorageQuotasFormSchemaRetrieveResponses = {
 
 export type StorageQuotasFormSchemaRetrieveResponse =
   StorageQuotasFormSchemaRetrieveResponses[keyof StorageQuotasFormSchemaRetrieveResponses];
+
+export type StorageQuotasFormSubmitCreateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/storage/quotas/form-submit/';
+};
+
+export type StorageQuotasFormSubmitCreateResponses = {
+  201: {
+    [key: string]: unknown;
+  };
+};
+
+export type StorageQuotasFormSubmitCreateResponse =
+  StorageQuotasFormSubmitCreateResponses[keyof StorageQuotasFormSubmitCreateResponses];
 
 export type StorageQuotasMetaRetrieveData = {
   body?: never;
@@ -14468,6 +15896,34 @@ export type StorageResourcesObjectFormSchemaRetrieveResponses = {
 export type StorageResourcesObjectFormSchemaRetrieveResponse =
   StorageResourcesObjectFormSchemaRetrieveResponses[keyof StorageResourcesObjectFormSchemaRetrieveResponses];
 
+export type StorageResourcesObjectFormSubmitUpdateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path: {
+    /**
+     * A unique integer value identifying this storage resource.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/storage/resources/{id}/form-submit/';
+};
+
+export type StorageResourcesObjectFormSubmitUpdateResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type StorageResourcesObjectFormSubmitUpdateResponse =
+  StorageResourcesObjectFormSubmitUpdateResponses[keyof StorageResourcesObjectFormSubmitUpdateResponses];
+
 export type StorageResourcesFiltersRetrieveData = {
   body?: never;
   path?: never;
@@ -14504,6 +15960,29 @@ export type StorageResourcesFormSchemaRetrieveResponses = {
 
 export type StorageResourcesFormSchemaRetrieveResponse =
   StorageResourcesFormSchemaRetrieveResponses[keyof StorageResourcesFormSchemaRetrieveResponses];
+
+export type StorageResourcesFormSubmitCreateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/storage/resources/form-submit/';
+};
+
+export type StorageResourcesFormSubmitCreateResponses = {
+  201: {
+    [key: string]: unknown;
+  };
+};
+
+export type StorageResourcesFormSubmitCreateResponse =
+  StorageResourcesFormSubmitCreateResponses[keyof StorageResourcesFormSubmitCreateResponses];
 
 export type StorageResourcesMetaRetrieveData = {
   body?: never;
@@ -14748,6 +16227,34 @@ export type StorageSnapshotPoliciesObjectFormSchemaRetrieveResponses = {
 export type StorageSnapshotPoliciesObjectFormSchemaRetrieveResponse =
   StorageSnapshotPoliciesObjectFormSchemaRetrieveResponses[keyof StorageSnapshotPoliciesObjectFormSchemaRetrieveResponses];
 
+export type StorageSnapshotPoliciesObjectFormSubmitUpdateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path: {
+    /**
+     * A unique integer value identifying this storage snapshot policy.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/storage/snapshot-policies/{id}/form-submit/';
+};
+
+export type StorageSnapshotPoliciesObjectFormSubmitUpdateResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type StorageSnapshotPoliciesObjectFormSubmitUpdateResponse =
+  StorageSnapshotPoliciesObjectFormSubmitUpdateResponses[keyof StorageSnapshotPoliciesObjectFormSubmitUpdateResponses];
+
 export type StorageSnapshotPoliciesFiltersRetrieveData = {
   body?: never;
   path?: never;
@@ -14784,6 +16291,29 @@ export type StorageSnapshotPoliciesFormSchemaRetrieveResponses = {
 
 export type StorageSnapshotPoliciesFormSchemaRetrieveResponse =
   StorageSnapshotPoliciesFormSchemaRetrieveResponses[keyof StorageSnapshotPoliciesFormSchemaRetrieveResponses];
+
+export type StorageSnapshotPoliciesFormSubmitCreateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/storage/snapshot-policies/form-submit/';
+};
+
+export type StorageSnapshotPoliciesFormSubmitCreateResponses = {
+  201: {
+    [key: string]: unknown;
+  };
+};
+
+export type StorageSnapshotPoliciesFormSubmitCreateResponse =
+  StorageSnapshotPoliciesFormSubmitCreateResponses[keyof StorageSnapshotPoliciesFormSubmitCreateResponses];
 
 export type StorageSnapshotPoliciesMetaRetrieveData = {
   body?: never;
@@ -15027,6 +16557,34 @@ export type TenancyTenantGroupsObjectFormSchemaRetrieveResponses = {
 export type TenancyTenantGroupsObjectFormSchemaRetrieveResponse =
   TenancyTenantGroupsObjectFormSchemaRetrieveResponses[keyof TenancyTenantGroupsObjectFormSchemaRetrieveResponses];
 
+export type TenancyTenantGroupsObjectFormSubmitUpdateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path: {
+    /**
+     * A unique integer value identifying this tenant group.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/tenancy/tenant-groups/{id}/form-submit/';
+};
+
+export type TenancyTenantGroupsObjectFormSubmitUpdateResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type TenancyTenantGroupsObjectFormSubmitUpdateResponse =
+  TenancyTenantGroupsObjectFormSubmitUpdateResponses[keyof TenancyTenantGroupsObjectFormSubmitUpdateResponses];
+
 export type TenancyTenantGroupsFiltersRetrieveData = {
   body?: never;
   path?: never;
@@ -15063,6 +16621,29 @@ export type TenancyTenantGroupsFormSchemaRetrieveResponses = {
 
 export type TenancyTenantGroupsFormSchemaRetrieveResponse =
   TenancyTenantGroupsFormSchemaRetrieveResponses[keyof TenancyTenantGroupsFormSchemaRetrieveResponses];
+
+export type TenancyTenantGroupsFormSubmitCreateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/tenancy/tenant-groups/form-submit/';
+};
+
+export type TenancyTenantGroupsFormSubmitCreateResponses = {
+  201: {
+    [key: string]: unknown;
+  };
+};
+
+export type TenancyTenantGroupsFormSubmitCreateResponse =
+  TenancyTenantGroupsFormSubmitCreateResponses[keyof TenancyTenantGroupsFormSubmitCreateResponses];
 
 export type TenancyTenantGroupsMetaRetrieveData = {
   body?: never;
@@ -15298,6 +16879,34 @@ export type TenancyTenantsObjectFormSchemaRetrieveResponses = {
 export type TenancyTenantsObjectFormSchemaRetrieveResponse =
   TenancyTenantsObjectFormSchemaRetrieveResponses[keyof TenancyTenantsObjectFormSchemaRetrieveResponses];
 
+export type TenancyTenantsObjectFormSubmitUpdateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path: {
+    /**
+     * A unique integer value identifying this tenant.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/tenancy/tenants/{id}/form-submit/';
+};
+
+export type TenancyTenantsObjectFormSubmitUpdateResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type TenancyTenantsObjectFormSubmitUpdateResponse =
+  TenancyTenantsObjectFormSubmitUpdateResponses[keyof TenancyTenantsObjectFormSubmitUpdateResponses];
+
 export type TenancyTenantsFiltersRetrieveData = {
   body?: never;
   path?: never;
@@ -15334,6 +16943,29 @@ export type TenancyTenantsFormSchemaRetrieveResponses = {
 
 export type TenancyTenantsFormSchemaRetrieveResponse =
   TenancyTenantsFormSchemaRetrieveResponses[keyof TenancyTenantsFormSchemaRetrieveResponses];
+
+export type TenancyTenantsFormSubmitCreateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/tenancy/tenants/form-submit/';
+};
+
+export type TenancyTenantsFormSubmitCreateResponses = {
+  201: {
+    [key: string]: unknown;
+  };
+};
+
+export type TenancyTenantsFormSubmitCreateResponse =
+  TenancyTenantsFormSubmitCreateResponses[keyof TenancyTenantsFormSubmitCreateResponses];
 
 export type TenancyTenantsMetaRetrieveData = {
   body?: never;
@@ -15620,6 +17252,34 @@ export type UsersGroupsObjectFormSchemaRetrieveResponses = {
 export type UsersGroupsObjectFormSchemaRetrieveResponse =
   UsersGroupsObjectFormSchemaRetrieveResponses[keyof UsersGroupsObjectFormSchemaRetrieveResponses];
 
+export type UsersGroupsObjectFormSubmitUpdateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path: {
+    /**
+     * A unique integer value identifying this group.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/users/groups/{id}/form-submit/';
+};
+
+export type UsersGroupsObjectFormSubmitUpdateResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type UsersGroupsObjectFormSubmitUpdateResponse =
+  UsersGroupsObjectFormSubmitUpdateResponses[keyof UsersGroupsObjectFormSubmitUpdateResponses];
+
 export type UsersGroupsFiltersRetrieveData = {
   body?: never;
   path?: never;
@@ -15656,6 +17316,29 @@ export type UsersGroupsFormSchemaRetrieveResponses = {
 
 export type UsersGroupsFormSchemaRetrieveResponse =
   UsersGroupsFormSchemaRetrieveResponses[keyof UsersGroupsFormSchemaRetrieveResponses];
+
+export type UsersGroupsFormSubmitCreateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/users/groups/form-submit/';
+};
+
+export type UsersGroupsFormSubmitCreateResponses = {
+  201: {
+    [key: string]: unknown;
+  };
+};
+
+export type UsersGroupsFormSubmitCreateResponse =
+  UsersGroupsFormSubmitCreateResponses[keyof UsersGroupsFormSubmitCreateResponses];
 
 export type UsersGroupsMetaRetrieveData = {
   body?: never;
@@ -15899,6 +17582,34 @@ export type UsersPermissionsObjectFormSchemaRetrieveResponses = {
 export type UsersPermissionsObjectFormSchemaRetrieveResponse =
   UsersPermissionsObjectFormSchemaRetrieveResponses[keyof UsersPermissionsObjectFormSchemaRetrieveResponses];
 
+export type UsersPermissionsObjectFormSubmitUpdateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path: {
+    /**
+     * A unique integer value identifying this permission.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/users/permissions/{id}/form-submit/';
+};
+
+export type UsersPermissionsObjectFormSubmitUpdateResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type UsersPermissionsObjectFormSubmitUpdateResponse =
+  UsersPermissionsObjectFormSubmitUpdateResponses[keyof UsersPermissionsObjectFormSubmitUpdateResponses];
+
 export type UsersPermissionsFiltersRetrieveData = {
   body?: never;
   path?: never;
@@ -15935,6 +17646,29 @@ export type UsersPermissionsFormSchemaRetrieveResponses = {
 
 export type UsersPermissionsFormSchemaRetrieveResponse =
   UsersPermissionsFormSchemaRetrieveResponses[keyof UsersPermissionsFormSchemaRetrieveResponses];
+
+export type UsersPermissionsFormSubmitCreateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/users/permissions/form-submit/';
+};
+
+export type UsersPermissionsFormSubmitCreateResponses = {
+  201: {
+    [key: string]: unknown;
+  };
+};
+
+export type UsersPermissionsFormSubmitCreateResponse =
+  UsersPermissionsFormSubmitCreateResponses[keyof UsersPermissionsFormSubmitCreateResponses];
 
 export type UsersPermissionsMetaRetrieveData = {
   body?: never;
@@ -16156,6 +17890,34 @@ export type UsersRolesObjectFormSchemaRetrieveResponses = {
 export type UsersRolesObjectFormSchemaRetrieveResponse =
   UsersRolesObjectFormSchemaRetrieveResponses[keyof UsersRolesObjectFormSchemaRetrieveResponses];
 
+export type UsersRolesObjectFormSubmitUpdateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path: {
+    /**
+     * A unique integer value identifying this role.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/users/roles/{id}/form-submit/';
+};
+
+export type UsersRolesObjectFormSubmitUpdateResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type UsersRolesObjectFormSubmitUpdateResponse =
+  UsersRolesObjectFormSubmitUpdateResponses[keyof UsersRolesObjectFormSubmitUpdateResponses];
+
 export type UsersRolesFiltersRetrieveData = {
   body?: never;
   path?: never;
@@ -16192,6 +17954,29 @@ export type UsersRolesFormSchemaRetrieveResponses = {
 
 export type UsersRolesFormSchemaRetrieveResponse =
   UsersRolesFormSchemaRetrieveResponses[keyof UsersRolesFormSchemaRetrieveResponses];
+
+export type UsersRolesFormSubmitCreateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/users/roles/form-submit/';
+};
+
+export type UsersRolesFormSubmitCreateResponses = {
+  201: {
+    [key: string]: unknown;
+  };
+};
+
+export type UsersRolesFormSubmitCreateResponse =
+  UsersRolesFormSubmitCreateResponses[keyof UsersRolesFormSubmitCreateResponses];
 
 export type UsersRolesMetaRetrieveData = {
   body?: never;
@@ -16430,6 +18215,34 @@ export type UsersTokensObjectFormSchemaRetrieveResponses = {
 export type UsersTokensObjectFormSchemaRetrieveResponse =
   UsersTokensObjectFormSchemaRetrieveResponses[keyof UsersTokensObjectFormSchemaRetrieveResponses];
 
+export type UsersTokensObjectFormSubmitUpdateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path: {
+    /**
+     * A unique integer value identifying this token.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/users/tokens/{id}/form-submit/';
+};
+
+export type UsersTokensObjectFormSubmitUpdateResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type UsersTokensObjectFormSubmitUpdateResponse =
+  UsersTokensObjectFormSubmitUpdateResponses[keyof UsersTokensObjectFormSubmitUpdateResponses];
+
 export type UsersTokensFiltersRetrieveData = {
   body?: never;
   path?: never;
@@ -16466,6 +18279,29 @@ export type UsersTokensFormSchemaRetrieveResponses = {
 
 export type UsersTokensFormSchemaRetrieveResponse =
   UsersTokensFormSchemaRetrieveResponses[keyof UsersTokensFormSchemaRetrieveResponses];
+
+export type UsersTokensFormSubmitCreateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/users/tokens/form-submit/';
+};
+
+export type UsersTokensFormSubmitCreateResponses = {
+  201: {
+    [key: string]: unknown;
+  };
+};
+
+export type UsersTokensFormSubmitCreateResponse =
+  UsersTokensFormSubmitCreateResponses[keyof UsersTokensFormSubmitCreateResponses];
 
 export type UsersTokensMetaRetrieveData = {
   body?: never;
@@ -16732,6 +18568,34 @@ export type UsersUsersObjectFormSchemaRetrieveResponses = {
 export type UsersUsersObjectFormSchemaRetrieveResponse =
   UsersUsersObjectFormSchemaRetrieveResponses[keyof UsersUsersObjectFormSchemaRetrieveResponses];
 
+export type UsersUsersObjectFormSubmitUpdateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path: {
+    /**
+     * A unique integer value identifying this user.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/users/users/{id}/form-submit/';
+};
+
+export type UsersUsersObjectFormSubmitUpdateResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type UsersUsersObjectFormSubmitUpdateResponse =
+  UsersUsersObjectFormSubmitUpdateResponses[keyof UsersUsersObjectFormSubmitUpdateResponses];
+
 export type UsersUsersFiltersRetrieveData = {
   body?: never;
   path?: never;
@@ -16768,6 +18632,29 @@ export type UsersUsersFormSchemaRetrieveResponses = {
 
 export type UsersUsersFormSchemaRetrieveResponse =
   UsersUsersFormSchemaRetrieveResponses[keyof UsersUsersFormSchemaRetrieveResponses];
+
+export type UsersUsersFormSubmitCreateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/users/users/form-submit/';
+};
+
+export type UsersUsersFormSubmitCreateResponses = {
+  201: {
+    [key: string]: unknown;
+  };
+};
+
+export type UsersUsersFormSubmitCreateResponse =
+  UsersUsersFormSubmitCreateResponses[keyof UsersUsersFormSubmitCreateResponses];
 
 export type UsersUsersMetaRetrieveData = {
   body?: never;

@@ -8,7 +8,10 @@ import type { RowData } from '@tanstack/react-table';
 import type { UseQueryResult } from '@tanstack/react-query';
 import { useQuery } from '@tanstack/react-query';
 
+import { Link } from '@tanstack/react-router';
+
 import { modelMetaQuery, type MetaModel } from '../api/queries.js';
+import { addPath } from './navigation/routes.js';
 import type { ModelColumnMeta, ModelMeta } from '../api/types.js';
 import { DataTable, createTableColumnHelper, type SortState } from '../components/data-table.js';
 import { renderCell } from './cells.js';
@@ -121,7 +124,7 @@ export function ObjectListPage<T extends RowData>({
         </div>
         <div className="flex-1" />
         <Slot name="object.list.actions" model={model} />
-        <AddButton meta={meta.data} />
+        <AddButton model={model} meta={meta.data} />
       </div>
 
       <form
@@ -188,9 +191,24 @@ export function ObjectListPage<T extends RowData>({
 }
 
 /** Add still goes to the Django form; the form-schema work that replaces it is a later stage. */
-function AddButton({ meta }: { meta: ModelMeta | undefined }) {
+function AddButton({ model, meta }: { model: string; meta: ModelMeta | undefined }) {
   const addAction = meta?.actions.find((action) => action.name === 'add');
-  if (addAction?.permitted !== true || meta?.legacy_list_url == null) {
+  if (addAction?.permitted !== true) {
+    return null;
+  }
+
+  // In-app once the model's form page has landed; until then the classic page, which is still the
+  // only way to create most models.
+  const inApp = addPath(model);
+  if (inApp !== null) {
+    return (
+      <Button asChild size="sm">
+        <Link to={inApp}>{addAction.label}</Link>
+      </Button>
+    );
+  }
+
+  if (meta?.legacy_list_url == null) {
     return null;
   }
   return (

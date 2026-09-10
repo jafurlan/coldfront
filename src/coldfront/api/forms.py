@@ -47,11 +47,25 @@ from coldfront.registry import registry
 from coldfront.utils.forms import restrict_form_fields
 from coldfront.views import get_action_url
 
-__all__ = ("UnknownFormError", "get_form_schema")
+__all__ = ("FormInvalid", "UnknownFormError", "get_form_schema", "submit_form")
 
 
 class UnknownFormError(LookupError):
     """No view is registered under that name for this model, or the one that is has no form."""
+
+
+class FormInvalid(Exception):
+    """
+    The form rejected the payload.
+
+    Carries `errors` in DRF's shape -- `{field: [message, ...]}`, with non-field errors under
+    `__all__` -- so a caller can raise it straight back at the client and a client can put each
+    message against the control it belongs to.
+    """
+
+    def __init__(self, errors):
+        super().__init__("The submitted form is not valid.")
+        self.errors = errors
 
 
 #: Django form field -> the JSON type its cleaned value serializes to.
@@ -267,6 +281,46 @@ def _describe(form, name, field, sources):
         descriptor.update(ui_schema)
 
     return descriptor
+
+
+def submit_form(model, user, view_name, data, instance=None, request=None):
+    """
+    Run one of a model's forms against `data` and save what it produces.
+
+    The other half of `get_form_schema`, and the reason the names in that description are the ones
+    the HTML form posts: the same form validates both frontends' payloads, so there is no second
+    implementation of `attr_`/`ext_`/`rel_` handling, of the `requiredAction` gate, or of the
+    concurrency check to drift out of step.
+
+    The caller is responsible for permissions. It has the restricted queryset and this does not,
+    which is why the saved object is handed back for the caller to check rather than committed
+    here.
+    """
+    view_class, form_class = _form_class(model, view_name)
+
+    obj = model() if instance is None else instance
+    # The hook the Django view uses to fill in what the form does not ask for -- `ProjectForm` has
+    # no owner field, so a project created without this has none and fails model validation.
+    obj = view_class().alter_object(obj, request, (), {})
+
+    if issubclass(form_class, ColdFrontModelForm):
+        form = form_class(data=data, instance=obj, user=user)
+    else:
+        form = form_class(data=data, instance=obj)
+
+    restrict_form_fields(form, user)
+
+    if not form.is_valid():
+        raise FormInvalid(
+            {
+                # `NON_FIELD_ERRORS` is Django's name for it, and a client needs somewhere to put
+                # a message that belongs to no control.
+                field: [force_str(message) for message in messages]
+                for field, messages in form.errors.items()
+            }
+        )
+
+    return form.save()
 
 
 def _form_class(model, view_name):

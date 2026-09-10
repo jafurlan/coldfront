@@ -19,12 +19,16 @@ import type {
   BillingDiscountsFiltersRetrieveResponses,
   BillingDiscountsFormSchemaRetrieveData,
   BillingDiscountsFormSchemaRetrieveResponses,
+  BillingDiscountsFormSubmitCreateData,
+  BillingDiscountsFormSubmitCreateResponses,
   BillingDiscountsListData,
   BillingDiscountsListResponses,
   BillingDiscountsMetaRetrieveData,
   BillingDiscountsMetaRetrieveResponses,
   BillingDiscountsObjectFormSchemaRetrieveData,
   BillingDiscountsObjectFormSchemaRetrieveResponses,
+  BillingDiscountsObjectFormSubmitUpdateData,
+  BillingDiscountsObjectFormSubmitUpdateResponses,
   BillingDiscountsPartialUpdateData,
   BillingDiscountsPartialUpdateResponses,
   BillingDiscountsRetrieveData,
@@ -45,12 +49,16 @@ import type {
   BillingFreeAllowancesFiltersRetrieveResponses,
   BillingFreeAllowancesFormSchemaRetrieveData,
   BillingFreeAllowancesFormSchemaRetrieveResponses,
+  BillingFreeAllowancesFormSubmitCreateData,
+  BillingFreeAllowancesFormSubmitCreateResponses,
   BillingFreeAllowancesListData,
   BillingFreeAllowancesListResponses,
   BillingFreeAllowancesMetaRetrieveData,
   BillingFreeAllowancesMetaRetrieveResponses,
   BillingFreeAllowancesObjectFormSchemaRetrieveData,
   BillingFreeAllowancesObjectFormSchemaRetrieveResponses,
+  BillingFreeAllowancesObjectFormSubmitUpdateData,
+  BillingFreeAllowancesObjectFormSubmitUpdateResponses,
   BillingFreeAllowancesPartialUpdateData,
   BillingFreeAllowancesPartialUpdateResponses,
   BillingFreeAllowancesRetrieveData,
@@ -71,12 +79,16 @@ import type {
   BillingInvoiceLineItemsFiltersRetrieveResponses,
   BillingInvoiceLineItemsFormSchemaRetrieveData,
   BillingInvoiceLineItemsFormSchemaRetrieveResponses,
+  BillingInvoiceLineItemsFormSubmitCreateData,
+  BillingInvoiceLineItemsFormSubmitCreateResponses,
   BillingInvoiceLineItemsListData,
   BillingInvoiceLineItemsListResponses,
   BillingInvoiceLineItemsMetaRetrieveData,
   BillingInvoiceLineItemsMetaRetrieveResponses,
   BillingInvoiceLineItemsObjectFormSchemaRetrieveData,
   BillingInvoiceLineItemsObjectFormSchemaRetrieveResponses,
+  BillingInvoiceLineItemsObjectFormSubmitUpdateData,
+  BillingInvoiceLineItemsObjectFormSubmitUpdateResponses,
   BillingInvoiceLineItemsPartialUpdateData,
   BillingInvoiceLineItemsPartialUpdateResponses,
   BillingInvoiceLineItemsRetrieveData,
@@ -97,12 +109,16 @@ import type {
   BillingInvoicesFiltersRetrieveResponses,
   BillingInvoicesFormSchemaRetrieveData,
   BillingInvoicesFormSchemaRetrieveResponses,
+  BillingInvoicesFormSubmitCreateData,
+  BillingInvoicesFormSubmitCreateResponses,
   BillingInvoicesListData,
   BillingInvoicesListResponses,
   BillingInvoicesMetaRetrieveData,
   BillingInvoicesMetaRetrieveResponses,
   BillingInvoicesObjectFormSchemaRetrieveData,
   BillingInvoicesObjectFormSchemaRetrieveResponses,
+  BillingInvoicesObjectFormSubmitUpdateData,
+  BillingInvoicesObjectFormSubmitUpdateResponses,
   BillingInvoicesPartialUpdateData,
   BillingInvoicesPartialUpdateResponses,
   BillingInvoicesRetrieveData,
@@ -123,12 +139,16 @@ import type {
   BillingRatesFiltersRetrieveResponses,
   BillingRatesFormSchemaRetrieveData,
   BillingRatesFormSchemaRetrieveResponses,
+  BillingRatesFormSubmitCreateData,
+  BillingRatesFormSubmitCreateResponses,
   BillingRatesListData,
   BillingRatesListResponses,
   BillingRatesMetaRetrieveData,
   BillingRatesMetaRetrieveResponses,
   BillingRatesObjectFormSchemaRetrieveData,
   BillingRatesObjectFormSchemaRetrieveResponses,
+  BillingRatesObjectFormSubmitUpdateData,
+  BillingRatesObjectFormSubmitUpdateResponses,
   BillingRatesPartialUpdateData,
   BillingRatesPartialUpdateResponses,
   BillingRatesRetrieveData,
@@ -151,12 +171,16 @@ import type {
   CoreCustomFieldChoiceSetsFiltersRetrieveResponses,
   CoreCustomFieldChoiceSetsFormSchemaRetrieveData,
   CoreCustomFieldChoiceSetsFormSchemaRetrieveResponses,
+  CoreCustomFieldChoiceSetsFormSubmitCreateData,
+  CoreCustomFieldChoiceSetsFormSubmitCreateResponses,
   CoreCustomFieldChoiceSetsListData,
   CoreCustomFieldChoiceSetsListResponses,
   CoreCustomFieldChoiceSetsMetaRetrieveData,
   CoreCustomFieldChoiceSetsMetaRetrieveResponses,
   CoreCustomFieldChoiceSetsObjectFormSchemaRetrieveData,
   CoreCustomFieldChoiceSetsObjectFormSchemaRetrieveResponses,
+  CoreCustomFieldChoiceSetsObjectFormSubmitUpdateData,
+  CoreCustomFieldChoiceSetsObjectFormSubmitUpdateResponses,
   CoreCustomFieldChoiceSetsPartialUpdateData,
   CoreCustomFieldChoiceSetsPartialUpdateResponses,
   CoreCustomFieldChoiceSetsRetrieveData,
@@ -177,12 +201,16 @@ import type {
   CoreCustomFieldsFiltersRetrieveResponses,
   CoreCustomFieldsFormSchemaRetrieveData,
   CoreCustomFieldsFormSchemaRetrieveResponses,
+  CoreCustomFieldsFormSubmitCreateData,
+  CoreCustomFieldsFormSubmitCreateResponses,
   CoreCustomFieldsListData,
   CoreCustomFieldsListResponses,
   CoreCustomFieldsMetaRetrieveData,
   CoreCustomFieldsMetaRetrieveResponses,
   CoreCustomFieldsObjectFormSchemaRetrieveData,
   CoreCustomFieldsObjectFormSchemaRetrieveResponses,
+  CoreCustomFieldsObjectFormSubmitUpdateData,
+  CoreCustomFieldsObjectFormSubmitUpdateResponses,
   CoreCustomFieldsPartialUpdateData,
   CoreCustomFieldsPartialUpdateResponses,
   CoreCustomFieldsRetrieveData,
@@ -203,12 +231,16 @@ import type {
   CoreSavedFiltersFiltersRetrieveResponses,
   CoreSavedFiltersFormSchemaRetrieveData,
   CoreSavedFiltersFormSchemaRetrieveResponses,
+  CoreSavedFiltersFormSubmitCreateData,
+  CoreSavedFiltersFormSubmitCreateResponses,
   CoreSavedFiltersListData,
   CoreSavedFiltersListResponses,
   CoreSavedFiltersMetaRetrieveData,
   CoreSavedFiltersMetaRetrieveResponses,
   CoreSavedFiltersObjectFormSchemaRetrieveData,
   CoreSavedFiltersObjectFormSchemaRetrieveResponses,
+  CoreSavedFiltersObjectFormSubmitUpdateData,
+  CoreSavedFiltersObjectFormSubmitUpdateResponses,
   CoreSavedFiltersPartialUpdateData,
   CoreSavedFiltersPartialUpdateResponses,
   CoreSavedFiltersRetrieveData,
@@ -229,12 +261,16 @@ import type {
   CoreTableConfigsFiltersRetrieveResponses,
   CoreTableConfigsFormSchemaRetrieveData,
   CoreTableConfigsFormSchemaRetrieveResponses,
+  CoreTableConfigsFormSubmitCreateData,
+  CoreTableConfigsFormSubmitCreateResponses,
   CoreTableConfigsListData,
   CoreTableConfigsListResponses,
   CoreTableConfigsMetaRetrieveData,
   CoreTableConfigsMetaRetrieveResponses,
   CoreTableConfigsObjectFormSchemaRetrieveData,
   CoreTableConfigsObjectFormSchemaRetrieveResponses,
+  CoreTableConfigsObjectFormSubmitUpdateData,
+  CoreTableConfigsObjectFormSubmitUpdateResponses,
   CoreTableConfigsPartialUpdateData,
   CoreTableConfigsPartialUpdateResponses,
   CoreTableConfigsRetrieveData,
@@ -245,12 +281,16 @@ import type {
   CoreTaggedObjectsFiltersRetrieveResponses,
   CoreTaggedObjectsFormSchemaRetrieveData,
   CoreTaggedObjectsFormSchemaRetrieveResponses,
+  CoreTaggedObjectsFormSubmitCreateData,
+  CoreTaggedObjectsFormSubmitCreateResponses,
   CoreTaggedObjectsListData,
   CoreTaggedObjectsListResponses,
   CoreTaggedObjectsMetaRetrieveData,
   CoreTaggedObjectsMetaRetrieveResponses,
   CoreTaggedObjectsObjectFormSchemaRetrieveData,
   CoreTaggedObjectsObjectFormSchemaRetrieveResponses,
+  CoreTaggedObjectsObjectFormSubmitUpdateData,
+  CoreTaggedObjectsObjectFormSubmitUpdateResponses,
   CoreTaggedObjectsRetrieveData,
   CoreTaggedObjectsRetrieveResponses,
   CoreTagsBulkDestroyData,
@@ -267,12 +307,16 @@ import type {
   CoreTagsFiltersRetrieveResponses,
   CoreTagsFormSchemaRetrieveData,
   CoreTagsFormSchemaRetrieveResponses,
+  CoreTagsFormSubmitCreateData,
+  CoreTagsFormSubmitCreateResponses,
   CoreTagsListData,
   CoreTagsListResponses,
   CoreTagsMetaRetrieveData,
   CoreTagsMetaRetrieveResponses,
   CoreTagsObjectFormSchemaRetrieveData,
   CoreTagsObjectFormSchemaRetrieveResponses,
+  CoreTagsObjectFormSubmitUpdateData,
+  CoreTagsObjectFormSubmitUpdateResponses,
   CoreTagsPartialUpdateData,
   CoreTagsPartialUpdateResponses,
   CoreTagsRetrieveData,
@@ -307,12 +351,16 @@ import type {
   RasAllocationsFiltersRetrieveResponses,
   RasAllocationsFormSchemaRetrieveData,
   RasAllocationsFormSchemaRetrieveResponses,
+  RasAllocationsFormSubmitCreateData,
+  RasAllocationsFormSubmitCreateResponses,
   RasAllocationsListData,
   RasAllocationsListResponses,
   RasAllocationsMetaRetrieveData,
   RasAllocationsMetaRetrieveResponses,
   RasAllocationsObjectFormSchemaRetrieveData,
   RasAllocationsObjectFormSchemaRetrieveResponses,
+  RasAllocationsObjectFormSubmitUpdateData,
+  RasAllocationsObjectFormSubmitUpdateResponses,
   RasAllocationsPartialUpdateData,
   RasAllocationsPartialUpdateResponses,
   RasAllocationsRenewCreateData,
@@ -337,12 +385,16 @@ import type {
   RasChangeRequestsFiltersRetrieveResponses,
   RasChangeRequestsFormSchemaRetrieveData,
   RasChangeRequestsFormSchemaRetrieveResponses,
+  RasChangeRequestsFormSubmitCreateData,
+  RasChangeRequestsFormSubmitCreateResponses,
   RasChangeRequestsListData,
   RasChangeRequestsListResponses,
   RasChangeRequestsMetaRetrieveData,
   RasChangeRequestsMetaRetrieveResponses,
   RasChangeRequestsObjectFormSchemaRetrieveData,
   RasChangeRequestsObjectFormSchemaRetrieveResponses,
+  RasChangeRequestsObjectFormSubmitUpdateData,
+  RasChangeRequestsObjectFormSubmitUpdateResponses,
   RasChangeRequestsPartialUpdateData,
   RasChangeRequestsPartialUpdateResponses,
   RasChangeRequestsRetrieveData,
@@ -363,12 +415,16 @@ import type {
   RasProjectInvitesFiltersRetrieveResponses,
   RasProjectInvitesFormSchemaRetrieveData,
   RasProjectInvitesFormSchemaRetrieveResponses,
+  RasProjectInvitesFormSubmitCreateData,
+  RasProjectInvitesFormSubmitCreateResponses,
   RasProjectInvitesListData,
   RasProjectInvitesListResponses,
   RasProjectInvitesMetaRetrieveData,
   RasProjectInvitesMetaRetrieveResponses,
   RasProjectInvitesObjectFormSchemaRetrieveData,
   RasProjectInvitesObjectFormSchemaRetrieveResponses,
+  RasProjectInvitesObjectFormSubmitUpdateData,
+  RasProjectInvitesObjectFormSubmitUpdateResponses,
   RasProjectInvitesPartialUpdateData,
   RasProjectInvitesPartialUpdateResponses,
   RasProjectInvitesRetrieveData,
@@ -389,12 +445,16 @@ import type {
   RasProjectsFiltersRetrieveResponses,
   RasProjectsFormSchemaRetrieveData,
   RasProjectsFormSchemaRetrieveResponses,
+  RasProjectsFormSubmitCreateData,
+  RasProjectsFormSubmitCreateResponses,
   RasProjectsListData,
   RasProjectsListResponses,
   RasProjectsMetaRetrieveData,
   RasProjectsMetaRetrieveResponses,
   RasProjectsObjectFormSchemaRetrieveData,
   RasProjectsObjectFormSchemaRetrieveResponses,
+  RasProjectsObjectFormSubmitUpdateData,
+  RasProjectsObjectFormSubmitUpdateResponses,
   RasProjectsPartialUpdateData,
   RasProjectsPartialUpdateResponses,
   RasProjectsRetrieveData,
@@ -415,12 +475,16 @@ import type {
   RasProjectUsersFiltersRetrieveResponses,
   RasProjectUsersFormSchemaRetrieveData,
   RasProjectUsersFormSchemaRetrieveResponses,
+  RasProjectUsersFormSubmitCreateData,
+  RasProjectUsersFormSubmitCreateResponses,
   RasProjectUsersListData,
   RasProjectUsersListResponses,
   RasProjectUsersMetaRetrieveData,
   RasProjectUsersMetaRetrieveResponses,
   RasProjectUsersObjectFormSchemaRetrieveData,
   RasProjectUsersObjectFormSchemaRetrieveResponses,
+  RasProjectUsersObjectFormSubmitUpdateData,
+  RasProjectUsersObjectFormSubmitUpdateResponses,
   RasProjectUsersPartialUpdateData,
   RasProjectUsersPartialUpdateResponses,
   RasProjectUsersRetrieveData,
@@ -441,12 +505,16 @@ import type {
   RasResourcesFiltersRetrieveResponses,
   RasResourcesFormSchemaRetrieveData,
   RasResourcesFormSchemaRetrieveResponses,
+  RasResourcesFormSubmitCreateData,
+  RasResourcesFormSubmitCreateResponses,
   RasResourcesListData,
   RasResourcesListResponses,
   RasResourcesMetaRetrieveData,
   RasResourcesMetaRetrieveResponses,
   RasResourcesObjectFormSchemaRetrieveData,
   RasResourcesObjectFormSchemaRetrieveResponses,
+  RasResourcesObjectFormSubmitUpdateData,
+  RasResourcesObjectFormSubmitUpdateResponses,
   RasResourcesPartialUpdateData,
   RasResourcesPartialUpdateResponses,
   RasResourcesRetrieveData,
@@ -467,12 +535,16 @@ import type {
   RasResourceTypesFiltersRetrieveResponses,
   RasResourceTypesFormSchemaRetrieveData,
   RasResourceTypesFormSchemaRetrieveResponses,
+  RasResourceTypesFormSubmitCreateData,
+  RasResourceTypesFormSubmitCreateResponses,
   RasResourceTypesListData,
   RasResourceTypesListResponses,
   RasResourceTypesMetaRetrieveData,
   RasResourceTypesMetaRetrieveResponses,
   RasResourceTypesObjectFormSchemaRetrieveData,
   RasResourceTypesObjectFormSchemaRetrieveResponses,
+  RasResourceTypesObjectFormSubmitUpdateData,
+  RasResourceTypesObjectFormSubmitUpdateResponses,
   RasResourceTypesPartialUpdateData,
   RasResourceTypesPartialUpdateResponses,
   RasResourceTypesRetrieveData,
@@ -493,12 +565,16 @@ import type {
   RisFundingFiltersRetrieveResponses,
   RisFundingFormSchemaRetrieveData,
   RisFundingFormSchemaRetrieveResponses,
+  RisFundingFormSubmitCreateData,
+  RisFundingFormSubmitCreateResponses,
   RisFundingListData,
   RisFundingListResponses,
   RisFundingMetaRetrieveData,
   RisFundingMetaRetrieveResponses,
   RisFundingObjectFormSchemaRetrieveData,
   RisFundingObjectFormSchemaRetrieveResponses,
+  RisFundingObjectFormSubmitUpdateData,
+  RisFundingObjectFormSubmitUpdateResponses,
   RisFundingPartialUpdateData,
   RisFundingPartialUpdateResponses,
   RisFundingRetrieveData,
@@ -519,12 +595,16 @@ import type {
   RisPublicationsFiltersRetrieveResponses,
   RisPublicationsFormSchemaRetrieveData,
   RisPublicationsFormSchemaRetrieveResponses,
+  RisPublicationsFormSubmitCreateData,
+  RisPublicationsFormSubmitCreateResponses,
   RisPublicationsListData,
   RisPublicationsListResponses,
   RisPublicationsMetaRetrieveData,
   RisPublicationsMetaRetrieveResponses,
   RisPublicationsObjectFormSchemaRetrieveData,
   RisPublicationsObjectFormSchemaRetrieveResponses,
+  RisPublicationsObjectFormSubmitUpdateData,
+  RisPublicationsObjectFormSubmitUpdateResponses,
   RisPublicationsPartialUpdateData,
   RisPublicationsPartialUpdateResponses,
   RisPublicationsRetrieveData,
@@ -547,12 +627,16 @@ import type {
   SlurmAccountsFiltersRetrieveResponses,
   SlurmAccountsFormSchemaRetrieveData,
   SlurmAccountsFormSchemaRetrieveResponses,
+  SlurmAccountsFormSubmitCreateData,
+  SlurmAccountsFormSubmitCreateResponses,
   SlurmAccountsListData,
   SlurmAccountsListResponses,
   SlurmAccountsMetaRetrieveData,
   SlurmAccountsMetaRetrieveResponses,
   SlurmAccountsObjectFormSchemaRetrieveData,
   SlurmAccountsObjectFormSchemaRetrieveResponses,
+  SlurmAccountsObjectFormSubmitUpdateData,
+  SlurmAccountsObjectFormSubmitUpdateResponses,
   SlurmAccountsPartialUpdateData,
   SlurmAccountsPartialUpdateResponses,
   SlurmAccountsRetrieveData,
@@ -573,12 +657,16 @@ import type {
   SlurmAssociationsFiltersRetrieveResponses,
   SlurmAssociationsFormSchemaRetrieveData,
   SlurmAssociationsFormSchemaRetrieveResponses,
+  SlurmAssociationsFormSubmitCreateData,
+  SlurmAssociationsFormSubmitCreateResponses,
   SlurmAssociationsListData,
   SlurmAssociationsListResponses,
   SlurmAssociationsMetaRetrieveData,
   SlurmAssociationsMetaRetrieveResponses,
   SlurmAssociationsObjectFormSchemaRetrieveData,
   SlurmAssociationsObjectFormSchemaRetrieveResponses,
+  SlurmAssociationsObjectFormSubmitUpdateData,
+  SlurmAssociationsObjectFormSubmitUpdateResponses,
   SlurmAssociationsPartialUpdateData,
   SlurmAssociationsPartialUpdateResponses,
   SlurmAssociationsRetrieveData,
@@ -601,12 +689,16 @@ import type {
   SlurmClustersFiltersRetrieveResponses,
   SlurmClustersFormSchemaRetrieveData,
   SlurmClustersFormSchemaRetrieveResponses,
+  SlurmClustersFormSubmitCreateData,
+  SlurmClustersFormSubmitCreateResponses,
   SlurmClustersListData,
   SlurmClustersListResponses,
   SlurmClustersMetaRetrieveData,
   SlurmClustersMetaRetrieveResponses,
   SlurmClustersObjectFormSchemaRetrieveData,
   SlurmClustersObjectFormSchemaRetrieveResponses,
+  SlurmClustersObjectFormSubmitUpdateData,
+  SlurmClustersObjectFormSubmitUpdateResponses,
   SlurmClustersPartialUpdateData,
   SlurmClustersPartialUpdateResponses,
   SlurmClustersRetrieveData,
@@ -627,12 +719,16 @@ import type {
   SlurmPartitionsFiltersRetrieveResponses,
   SlurmPartitionsFormSchemaRetrieveData,
   SlurmPartitionsFormSchemaRetrieveResponses,
+  SlurmPartitionsFormSubmitCreateData,
+  SlurmPartitionsFormSubmitCreateResponses,
   SlurmPartitionsListData,
   SlurmPartitionsListResponses,
   SlurmPartitionsMetaRetrieveData,
   SlurmPartitionsMetaRetrieveResponses,
   SlurmPartitionsObjectFormSchemaRetrieveData,
   SlurmPartitionsObjectFormSchemaRetrieveResponses,
+  SlurmPartitionsObjectFormSubmitUpdateData,
+  SlurmPartitionsObjectFormSubmitUpdateResponses,
   SlurmPartitionsPartialUpdateData,
   SlurmPartitionsPartialUpdateResponses,
   SlurmPartitionsRetrieveData,
@@ -653,12 +749,16 @@ import type {
   SlurmQosFiltersRetrieveResponses,
   SlurmQosFormSchemaRetrieveData,
   SlurmQosFormSchemaRetrieveResponses,
+  SlurmQosFormSubmitCreateData,
+  SlurmQosFormSubmitCreateResponses,
   SlurmQosListData,
   SlurmQosListResponses,
   SlurmQosMetaRetrieveData,
   SlurmQosMetaRetrieveResponses,
   SlurmQosObjectFormSchemaRetrieveData,
   SlurmQosObjectFormSchemaRetrieveResponses,
+  SlurmQosObjectFormSubmitUpdateData,
+  SlurmQosObjectFormSubmitUpdateResponses,
   SlurmQosPartialUpdateData,
   SlurmQosPartialUpdateResponses,
   SlurmQosRetrieveData,
@@ -679,12 +779,16 @@ import type {
   SlurmUsersFiltersRetrieveResponses,
   SlurmUsersFormSchemaRetrieveData,
   SlurmUsersFormSchemaRetrieveResponses,
+  SlurmUsersFormSubmitCreateData,
+  SlurmUsersFormSubmitCreateResponses,
   SlurmUsersListData,
   SlurmUsersListResponses,
   SlurmUsersMetaRetrieveData,
   SlurmUsersMetaRetrieveResponses,
   SlurmUsersObjectFormSchemaRetrieveData,
   SlurmUsersObjectFormSchemaRetrieveResponses,
+  SlurmUsersObjectFormSubmitUpdateData,
+  SlurmUsersObjectFormSubmitUpdateResponses,
   SlurmUsersPartialUpdateData,
   SlurmUsersPartialUpdateResponses,
   SlurmUsersRetrieveData,
@@ -707,12 +811,16 @@ import type {
   StorageClustersFiltersRetrieveResponses,
   StorageClustersFormSchemaRetrieveData,
   StorageClustersFormSchemaRetrieveResponses,
+  StorageClustersFormSubmitCreateData,
+  StorageClustersFormSubmitCreateResponses,
   StorageClustersListData,
   StorageClustersListResponses,
   StorageClustersMetaRetrieveData,
   StorageClustersMetaRetrieveResponses,
   StorageClustersObjectFormSchemaRetrieveData,
   StorageClustersObjectFormSchemaRetrieveResponses,
+  StorageClustersObjectFormSubmitUpdateData,
+  StorageClustersObjectFormSubmitUpdateResponses,
   StorageClustersPartialUpdateData,
   StorageClustersPartialUpdateResponses,
   StorageClustersRetrieveData,
@@ -733,12 +841,16 @@ import type {
   StorageQuotasFiltersRetrieveResponses,
   StorageQuotasFormSchemaRetrieveData,
   StorageQuotasFormSchemaRetrieveResponses,
+  StorageQuotasFormSubmitCreateData,
+  StorageQuotasFormSubmitCreateResponses,
   StorageQuotasListData,
   StorageQuotasListResponses,
   StorageQuotasMetaRetrieveData,
   StorageQuotasMetaRetrieveResponses,
   StorageQuotasObjectFormSchemaRetrieveData,
   StorageQuotasObjectFormSchemaRetrieveResponses,
+  StorageQuotasObjectFormSubmitUpdateData,
+  StorageQuotasObjectFormSubmitUpdateResponses,
   StorageQuotasPartialUpdateData,
   StorageQuotasPartialUpdateResponses,
   StorageQuotasRetrieveData,
@@ -759,12 +871,16 @@ import type {
   StorageResourcesFiltersRetrieveResponses,
   StorageResourcesFormSchemaRetrieveData,
   StorageResourcesFormSchemaRetrieveResponses,
+  StorageResourcesFormSubmitCreateData,
+  StorageResourcesFormSubmitCreateResponses,
   StorageResourcesListData,
   StorageResourcesListResponses,
   StorageResourcesMetaRetrieveData,
   StorageResourcesMetaRetrieveResponses,
   StorageResourcesObjectFormSchemaRetrieveData,
   StorageResourcesObjectFormSchemaRetrieveResponses,
+  StorageResourcesObjectFormSubmitUpdateData,
+  StorageResourcesObjectFormSubmitUpdateResponses,
   StorageResourcesPartialUpdateData,
   StorageResourcesPartialUpdateResponses,
   StorageResourcesRetrieveData,
@@ -785,12 +901,16 @@ import type {
   StorageSnapshotPoliciesFiltersRetrieveResponses,
   StorageSnapshotPoliciesFormSchemaRetrieveData,
   StorageSnapshotPoliciesFormSchemaRetrieveResponses,
+  StorageSnapshotPoliciesFormSubmitCreateData,
+  StorageSnapshotPoliciesFormSubmitCreateResponses,
   StorageSnapshotPoliciesListData,
   StorageSnapshotPoliciesListResponses,
   StorageSnapshotPoliciesMetaRetrieveData,
   StorageSnapshotPoliciesMetaRetrieveResponses,
   StorageSnapshotPoliciesObjectFormSchemaRetrieveData,
   StorageSnapshotPoliciesObjectFormSchemaRetrieveResponses,
+  StorageSnapshotPoliciesObjectFormSubmitUpdateData,
+  StorageSnapshotPoliciesObjectFormSubmitUpdateResponses,
   StorageSnapshotPoliciesPartialUpdateData,
   StorageSnapshotPoliciesPartialUpdateResponses,
   StorageSnapshotPoliciesRetrieveData,
@@ -811,12 +931,16 @@ import type {
   TenancyTenantGroupsFiltersRetrieveResponses,
   TenancyTenantGroupsFormSchemaRetrieveData,
   TenancyTenantGroupsFormSchemaRetrieveResponses,
+  TenancyTenantGroupsFormSubmitCreateData,
+  TenancyTenantGroupsFormSubmitCreateResponses,
   TenancyTenantGroupsListData,
   TenancyTenantGroupsListResponses,
   TenancyTenantGroupsMetaRetrieveData,
   TenancyTenantGroupsMetaRetrieveResponses,
   TenancyTenantGroupsObjectFormSchemaRetrieveData,
   TenancyTenantGroupsObjectFormSchemaRetrieveResponses,
+  TenancyTenantGroupsObjectFormSubmitUpdateData,
+  TenancyTenantGroupsObjectFormSubmitUpdateResponses,
   TenancyTenantGroupsPartialUpdateData,
   TenancyTenantGroupsPartialUpdateResponses,
   TenancyTenantGroupsRetrieveData,
@@ -837,12 +961,16 @@ import type {
   TenancyTenantsFiltersRetrieveResponses,
   TenancyTenantsFormSchemaRetrieveData,
   TenancyTenantsFormSchemaRetrieveResponses,
+  TenancyTenantsFormSubmitCreateData,
+  TenancyTenantsFormSubmitCreateResponses,
   TenancyTenantsListData,
   TenancyTenantsListResponses,
   TenancyTenantsMetaRetrieveData,
   TenancyTenantsMetaRetrieveResponses,
   TenancyTenantsObjectFormSchemaRetrieveData,
   TenancyTenantsObjectFormSchemaRetrieveResponses,
+  TenancyTenantsObjectFormSubmitUpdateData,
+  TenancyTenantsObjectFormSubmitUpdateResponses,
   TenancyTenantsPartialUpdateData,
   TenancyTenantsPartialUpdateResponses,
   TenancyTenantsRetrieveData,
@@ -869,12 +997,16 @@ import type {
   UsersGroupsFiltersRetrieveResponses,
   UsersGroupsFormSchemaRetrieveData,
   UsersGroupsFormSchemaRetrieveResponses,
+  UsersGroupsFormSubmitCreateData,
+  UsersGroupsFormSubmitCreateResponses,
   UsersGroupsListData,
   UsersGroupsListResponses,
   UsersGroupsMetaRetrieveData,
   UsersGroupsMetaRetrieveResponses,
   UsersGroupsObjectFormSchemaRetrieveData,
   UsersGroupsObjectFormSchemaRetrieveResponses,
+  UsersGroupsObjectFormSubmitUpdateData,
+  UsersGroupsObjectFormSubmitUpdateResponses,
   UsersGroupsPartialUpdateData,
   UsersGroupsPartialUpdateResponses,
   UsersGroupsRetrieveData,
@@ -895,12 +1027,16 @@ import type {
   UsersPermissionsFiltersRetrieveResponses,
   UsersPermissionsFormSchemaRetrieveData,
   UsersPermissionsFormSchemaRetrieveResponses,
+  UsersPermissionsFormSubmitCreateData,
+  UsersPermissionsFormSubmitCreateResponses,
   UsersPermissionsListData,
   UsersPermissionsListResponses,
   UsersPermissionsMetaRetrieveData,
   UsersPermissionsMetaRetrieveResponses,
   UsersPermissionsObjectFormSchemaRetrieveData,
   UsersPermissionsObjectFormSchemaRetrieveResponses,
+  UsersPermissionsObjectFormSubmitUpdateData,
+  UsersPermissionsObjectFormSubmitUpdateResponses,
   UsersPermissionsPartialUpdateData,
   UsersPermissionsPartialUpdateResponses,
   UsersPermissionsRetrieveData,
@@ -921,12 +1057,16 @@ import type {
   UsersRolesFiltersRetrieveResponses,
   UsersRolesFormSchemaRetrieveData,
   UsersRolesFormSchemaRetrieveResponses,
+  UsersRolesFormSubmitCreateData,
+  UsersRolesFormSubmitCreateResponses,
   UsersRolesListData,
   UsersRolesListResponses,
   UsersRolesMetaRetrieveData,
   UsersRolesMetaRetrieveResponses,
   UsersRolesObjectFormSchemaRetrieveData,
   UsersRolesObjectFormSchemaRetrieveResponses,
+  UsersRolesObjectFormSubmitUpdateData,
+  UsersRolesObjectFormSubmitUpdateResponses,
   UsersRolesPartialUpdateData,
   UsersRolesPartialUpdateResponses,
   UsersRolesRetrieveData,
@@ -947,12 +1087,16 @@ import type {
   UsersTokensFiltersRetrieveResponses,
   UsersTokensFormSchemaRetrieveData,
   UsersTokensFormSchemaRetrieveResponses,
+  UsersTokensFormSubmitCreateData,
+  UsersTokensFormSubmitCreateResponses,
   UsersTokensListData,
   UsersTokensListResponses,
   UsersTokensMetaRetrieveData,
   UsersTokensMetaRetrieveResponses,
   UsersTokensObjectFormSchemaRetrieveData,
   UsersTokensObjectFormSchemaRetrieveResponses,
+  UsersTokensObjectFormSubmitUpdateData,
+  UsersTokensObjectFormSubmitUpdateResponses,
   UsersTokensPartialUpdateData,
   UsersTokensPartialUpdateResponses,
   UsersTokensProvisionCreateData,
@@ -976,12 +1120,16 @@ import type {
   UsersUsersFiltersRetrieveResponses,
   UsersUsersFormSchemaRetrieveData,
   UsersUsersFormSchemaRetrieveResponses,
+  UsersUsersFormSubmitCreateData,
+  UsersUsersFormSubmitCreateResponses,
   UsersUsersListData,
   UsersUsersListResponses,
   UsersUsersMetaRetrieveData,
   UsersUsersMetaRetrieveResponses,
   UsersUsersObjectFormSchemaRetrieveData,
   UsersUsersObjectFormSchemaRetrieveResponses,
+  UsersUsersObjectFormSubmitUpdateData,
+  UsersUsersObjectFormSubmitUpdateResponses,
   UsersUsersPartialUpdateData,
   UsersUsersPartialUpdateResponses,
   UsersUsersRetrieveData,
@@ -1248,6 +1396,36 @@ export const billingDiscountsObjectFormSchemaRetrieve = <ThrowOnError extends bo
   });
 
 /**
+ * Apply a form payload to this object.
+ *
+ * PUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,
+ * and so `TokenPermissions` asks for `change_<model>`.
+ */
+export const billingDiscountsObjectFormSubmitUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<BillingDiscountsObjectFormSubmitUpdateData, ThrowOnError>,
+): RequestResult<BillingDiscountsObjectFormSubmitUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<
+    BillingDiscountsObjectFormSubmitUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/billing/discounts/{id}/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
  * The filters this list endpoint accepts, including the ones the schema cannot describe.
  *
  * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
@@ -1292,6 +1470,33 @@ export const billingDiscountsFormSchemaRetrieve = <ThrowOnError extends boolean 
     ],
     url: '/api/billing/discounts/form-schema/',
     ...options,
+  });
+
+/**
+ * Create one of these from a payload shaped like the form that described it.
+ */
+export const billingDiscountsFormSubmitCreate = <ThrowOnError extends boolean = false>(
+  options?: Options<BillingDiscountsFormSubmitCreateData, ThrowOnError>,
+): RequestResult<BillingDiscountsFormSubmitCreateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).post<
+    BillingDiscountsFormSubmitCreateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/billing/discounts/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
   });
 
 /**
@@ -1544,6 +1749,36 @@ export const billingFreeAllowancesObjectFormSchemaRetrieve = <ThrowOnError exten
   });
 
 /**
+ * Apply a form payload to this object.
+ *
+ * PUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,
+ * and so `TokenPermissions` asks for `change_<model>`.
+ */
+export const billingFreeAllowancesObjectFormSubmitUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<BillingFreeAllowancesObjectFormSubmitUpdateData, ThrowOnError>,
+): RequestResult<BillingFreeAllowancesObjectFormSubmitUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<
+    BillingFreeAllowancesObjectFormSubmitUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/billing/free-allowances/{id}/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
  * The filters this list endpoint accepts, including the ones the schema cannot describe.
  *
  * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
@@ -1592,6 +1827,33 @@ export const billingFreeAllowancesFormSchemaRetrieve = <ThrowOnError extends boo
     ],
     url: '/api/billing/free-allowances/form-schema/',
     ...options,
+  });
+
+/**
+ * Create one of these from a payload shaped like the form that described it.
+ */
+export const billingFreeAllowancesFormSubmitCreate = <ThrowOnError extends boolean = false>(
+  options?: Options<BillingFreeAllowancesFormSubmitCreateData, ThrowOnError>,
+): RequestResult<BillingFreeAllowancesFormSubmitCreateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).post<
+    BillingFreeAllowancesFormSubmitCreateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/billing/free-allowances/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
   });
 
 /**
@@ -1854,6 +2116,36 @@ export const billingInvoiceLineItemsObjectFormSchemaRetrieve = <
   });
 
 /**
+ * Apply a form payload to this object.
+ *
+ * PUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,
+ * and so `TokenPermissions` asks for `change_<model>`.
+ */
+export const billingInvoiceLineItemsObjectFormSubmitUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<BillingInvoiceLineItemsObjectFormSubmitUpdateData, ThrowOnError>,
+): RequestResult<BillingInvoiceLineItemsObjectFormSubmitUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<
+    BillingInvoiceLineItemsObjectFormSubmitUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/billing/invoice-line-items/{id}/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
  * The filters this list endpoint accepts, including the ones the schema cannot describe.
  *
  * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
@@ -1902,6 +2194,33 @@ export const billingInvoiceLineItemsFormSchemaRetrieve = <ThrowOnError extends b
     ],
     url: '/api/billing/invoice-line-items/form-schema/',
     ...options,
+  });
+
+/**
+ * Create one of these from a payload shaped like the form that described it.
+ */
+export const billingInvoiceLineItemsFormSubmitCreate = <ThrowOnError extends boolean = false>(
+  options?: Options<BillingInvoiceLineItemsFormSubmitCreateData, ThrowOnError>,
+): RequestResult<BillingInvoiceLineItemsFormSubmitCreateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).post<
+    BillingInvoiceLineItemsFormSubmitCreateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/billing/invoice-line-items/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
   });
 
 /**
@@ -2150,6 +2469,36 @@ export const billingInvoicesObjectFormSchemaRetrieve = <ThrowOnError extends boo
   });
 
 /**
+ * Apply a form payload to this object.
+ *
+ * PUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,
+ * and so `TokenPermissions` asks for `change_<model>`.
+ */
+export const billingInvoicesObjectFormSubmitUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<BillingInvoicesObjectFormSubmitUpdateData, ThrowOnError>,
+): RequestResult<BillingInvoicesObjectFormSubmitUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<
+    BillingInvoicesObjectFormSubmitUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/billing/invoices/{id}/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
  * The filters this list endpoint accepts, including the ones the schema cannot describe.
  *
  * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
@@ -2195,6 +2544,31 @@ export const billingInvoicesFormSchemaRetrieve = <ThrowOnError extends boolean =
     url: '/api/billing/invoices/form-schema/',
     ...options,
   });
+
+/**
+ * Create one of these from a payload shaped like the form that described it.
+ */
+export const billingInvoicesFormSubmitCreate = <ThrowOnError extends boolean = false>(
+  options?: Options<BillingInvoicesFormSubmitCreateData, ThrowOnError>,
+): RequestResult<BillingInvoicesFormSubmitCreateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).post<BillingInvoicesFormSubmitCreateResponses, unknown, ThrowOnError>(
+    {
+      security: [
+        {
+          in: 'cookie',
+          name: 'sessionid',
+          type: 'apiKey',
+        },
+        { name: 'Authorization', type: 'apiKey' },
+      ],
+      url: '/api/billing/invoices/form-submit/',
+      ...options,
+      headers: {
+        'Content-Type': 'application/json',
+        ...options?.headers,
+      },
+    },
+  );
 
 /**
  * Describe this model: its names, what the requesting user may do with it, the tabs on its
@@ -2434,6 +2808,36 @@ export const billingRatesObjectFormSchemaRetrieve = <ThrowOnError extends boolea
   });
 
 /**
+ * Apply a form payload to this object.
+ *
+ * PUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,
+ * and so `TokenPermissions` asks for `change_<model>`.
+ */
+export const billingRatesObjectFormSubmitUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<BillingRatesObjectFormSubmitUpdateData, ThrowOnError>,
+): RequestResult<BillingRatesObjectFormSubmitUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<
+    BillingRatesObjectFormSubmitUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/billing/rates/{id}/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
  * The filters this list endpoint accepts, including the ones the schema cannot describe.
  *
  * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
@@ -2474,6 +2878,29 @@ export const billingRatesFormSchemaRetrieve = <ThrowOnError extends boolean = fa
     ],
     url: '/api/billing/rates/form-schema/',
     ...options,
+  });
+
+/**
+ * Create one of these from a payload shaped like the form that described it.
+ */
+export const billingRatesFormSubmitCreate = <ThrowOnError extends boolean = false>(
+  options?: Options<BillingRatesFormSubmitCreateData, ThrowOnError>,
+): RequestResult<BillingRatesFormSubmitCreateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).post<BillingRatesFormSubmitCreateResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/billing/rates/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
   });
 
 /**
@@ -2765,6 +3192,38 @@ export const coreCustomFieldChoiceSetsObjectFormSchemaRetrieve = <
   });
 
 /**
+ * Apply a form payload to this object.
+ *
+ * PUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,
+ * and so `TokenPermissions` asks for `change_<model>`.
+ */
+export const coreCustomFieldChoiceSetsObjectFormSubmitUpdate = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<CoreCustomFieldChoiceSetsObjectFormSubmitUpdateData, ThrowOnError>,
+): RequestResult<CoreCustomFieldChoiceSetsObjectFormSubmitUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<
+    CoreCustomFieldChoiceSetsObjectFormSubmitUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/core/custom-field-choice-sets/{id}/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
  * The filters this list endpoint accepts, including the ones the schema cannot describe.
  *
  * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
@@ -2813,6 +3272,33 @@ export const coreCustomFieldChoiceSetsFormSchemaRetrieve = <ThrowOnError extends
     ],
     url: '/api/core/custom-field-choice-sets/form-schema/',
     ...options,
+  });
+
+/**
+ * Create one of these from a payload shaped like the form that described it.
+ */
+export const coreCustomFieldChoiceSetsFormSubmitCreate = <ThrowOnError extends boolean = false>(
+  options?: Options<CoreCustomFieldChoiceSetsFormSubmitCreateData, ThrowOnError>,
+): RequestResult<CoreCustomFieldChoiceSetsFormSubmitCreateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).post<
+    CoreCustomFieldChoiceSetsFormSubmitCreateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/core/custom-field-choice-sets/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
   });
 
 /**
@@ -3061,6 +3547,36 @@ export const coreCustomFieldsObjectFormSchemaRetrieve = <ThrowOnError extends bo
   });
 
 /**
+ * Apply a form payload to this object.
+ *
+ * PUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,
+ * and so `TokenPermissions` asks for `change_<model>`.
+ */
+export const coreCustomFieldsObjectFormSubmitUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<CoreCustomFieldsObjectFormSubmitUpdateData, ThrowOnError>,
+): RequestResult<CoreCustomFieldsObjectFormSubmitUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<
+    CoreCustomFieldsObjectFormSubmitUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/core/custom-fields/{id}/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
  * The filters this list endpoint accepts, including the ones the schema cannot describe.
  *
  * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
@@ -3105,6 +3621,33 @@ export const coreCustomFieldsFormSchemaRetrieve = <ThrowOnError extends boolean 
     ],
     url: '/api/core/custom-fields/form-schema/',
     ...options,
+  });
+
+/**
+ * Create one of these from a payload shaped like the form that described it.
+ */
+export const coreCustomFieldsFormSubmitCreate = <ThrowOnError extends boolean = false>(
+  options?: Options<CoreCustomFieldsFormSubmitCreateData, ThrowOnError>,
+): RequestResult<CoreCustomFieldsFormSubmitCreateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).post<
+    CoreCustomFieldsFormSubmitCreateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/core/custom-fields/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
   });
 
 /**
@@ -3349,6 +3892,36 @@ export const coreSavedFiltersObjectFormSchemaRetrieve = <ThrowOnError extends bo
   });
 
 /**
+ * Apply a form payload to this object.
+ *
+ * PUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,
+ * and so `TokenPermissions` asks for `change_<model>`.
+ */
+export const coreSavedFiltersObjectFormSubmitUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<CoreSavedFiltersObjectFormSubmitUpdateData, ThrowOnError>,
+): RequestResult<CoreSavedFiltersObjectFormSubmitUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<
+    CoreSavedFiltersObjectFormSubmitUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/core/saved-filters/{id}/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
  * The filters this list endpoint accepts, including the ones the schema cannot describe.
  *
  * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
@@ -3393,6 +3966,33 @@ export const coreSavedFiltersFormSchemaRetrieve = <ThrowOnError extends boolean 
     ],
     url: '/api/core/saved-filters/form-schema/',
     ...options,
+  });
+
+/**
+ * Create one of these from a payload shaped like the form that described it.
+ */
+export const coreSavedFiltersFormSubmitCreate = <ThrowOnError extends boolean = false>(
+  options?: Options<CoreSavedFiltersFormSubmitCreateData, ThrowOnError>,
+): RequestResult<CoreSavedFiltersFormSubmitCreateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).post<
+    CoreSavedFiltersFormSubmitCreateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/core/saved-filters/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
   });
 
 /**
@@ -3637,6 +4237,36 @@ export const coreTableConfigsObjectFormSchemaRetrieve = <ThrowOnError extends bo
   });
 
 /**
+ * Apply a form payload to this object.
+ *
+ * PUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,
+ * and so `TokenPermissions` asks for `change_<model>`.
+ */
+export const coreTableConfigsObjectFormSubmitUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<CoreTableConfigsObjectFormSubmitUpdateData, ThrowOnError>,
+): RequestResult<CoreTableConfigsObjectFormSubmitUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<
+    CoreTableConfigsObjectFormSubmitUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/core/table-configs/{id}/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
  * The filters this list endpoint accepts, including the ones the schema cannot describe.
  *
  * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
@@ -3681,6 +4311,33 @@ export const coreTableConfigsFormSchemaRetrieve = <ThrowOnError extends boolean 
     ],
     url: '/api/core/table-configs/form-schema/',
     ...options,
+  });
+
+/**
+ * Create one of these from a payload shaped like the form that described it.
+ */
+export const coreTableConfigsFormSubmitCreate = <ThrowOnError extends boolean = false>(
+  options?: Options<CoreTableConfigsFormSubmitCreateData, ThrowOnError>,
+): RequestResult<CoreTableConfigsFormSubmitCreateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).post<
+    CoreTableConfigsFormSubmitCreateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/core/table-configs/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
   });
 
 /**
@@ -3762,6 +4419,36 @@ export const coreTaggedObjectsObjectFormSchemaRetrieve = <ThrowOnError extends b
   });
 
 /**
+ * Apply a form payload to this object.
+ *
+ * PUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,
+ * and so `TokenPermissions` asks for `change_<model>`.
+ */
+export const coreTaggedObjectsObjectFormSubmitUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<CoreTaggedObjectsObjectFormSubmitUpdateData, ThrowOnError>,
+): RequestResult<CoreTaggedObjectsObjectFormSubmitUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<
+    CoreTaggedObjectsObjectFormSubmitUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/core/tagged-objects/{id}/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
  * The filters this list endpoint accepts, including the ones the schema cannot describe.
  *
  * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
@@ -3808,6 +4495,33 @@ export const coreTaggedObjectsFormSchemaRetrieve = <ThrowOnError extends boolean
     ],
     url: '/api/core/tagged-objects/form-schema/',
     ...options,
+  });
+
+/**
+ * Create one of these from a payload shaped like the form that described it.
+ */
+export const coreTaggedObjectsFormSubmitCreate = <ThrowOnError extends boolean = false>(
+  options?: Options<CoreTaggedObjectsFormSubmitCreateData, ThrowOnError>,
+): RequestResult<CoreTaggedObjectsFormSubmitCreateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).post<
+    CoreTaggedObjectsFormSubmitCreateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/core/tagged-objects/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
   });
 
 /**
@@ -4044,6 +4758,32 @@ export const coreTagsObjectFormSchemaRetrieve = <ThrowOnError extends boolean = 
   });
 
 /**
+ * Apply a form payload to this object.
+ *
+ * PUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,
+ * and so `TokenPermissions` asks for `change_<model>`.
+ */
+export const coreTagsObjectFormSubmitUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<CoreTagsObjectFormSubmitUpdateData, ThrowOnError>,
+): RequestResult<CoreTagsObjectFormSubmitUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<CoreTagsObjectFormSubmitUpdateResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/core/tags/{id}/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
  * The filters this list endpoint accepts, including the ones the schema cannot describe.
  *
  * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
@@ -4084,6 +4824,29 @@ export const coreTagsFormSchemaRetrieve = <ThrowOnError extends boolean = false>
     ],
     url: '/api/core/tags/form-schema/',
     ...options,
+  });
+
+/**
+ * Create one of these from a payload shaped like the form that described it.
+ */
+export const coreTagsFormSubmitCreate = <ThrowOnError extends boolean = false>(
+  options?: Options<CoreTagsFormSubmitCreateData, ThrowOnError>,
+): RequestResult<CoreTagsFormSubmitCreateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).post<CoreTagsFormSubmitCreateResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/core/tags/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
   });
 
 /**
@@ -4644,6 +5407,36 @@ export const rasAllocationsObjectFormSchemaRetrieve = <ThrowOnError extends bool
   });
 
 /**
+ * Apply a form payload to this object.
+ *
+ * PUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,
+ * and so `TokenPermissions` asks for `change_<model>`.
+ */
+export const rasAllocationsObjectFormSubmitUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<RasAllocationsObjectFormSubmitUpdateData, ThrowOnError>,
+): RequestResult<RasAllocationsObjectFormSubmitUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<
+    RasAllocationsObjectFormSubmitUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ras/allocations/{id}/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
  * Mixin for ViewSets that manage workflow-enabled models.
  *
  * Adds ``@action`` endpoints for each transition defined in ``flow_class.actions``.
@@ -4759,6 +5552,29 @@ export const rasAllocationsFormSchemaRetrieve = <ThrowOnError extends boolean = 
       ...options,
     },
   );
+
+/**
+ * Create one of these from a payload shaped like the form that described it.
+ */
+export const rasAllocationsFormSubmitCreate = <ThrowOnError extends boolean = false>(
+  options?: Options<RasAllocationsFormSubmitCreateData, ThrowOnError>,
+): RequestResult<RasAllocationsFormSubmitCreateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).post<RasAllocationsFormSubmitCreateResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ras/allocations/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
+  });
 
 /**
  * Describe this model: its names, what the requesting user may do with it, the tabs on its
@@ -5002,6 +5818,36 @@ export const rasChangeRequestsObjectFormSchemaRetrieve = <ThrowOnError extends b
   });
 
 /**
+ * Apply a form payload to this object.
+ *
+ * PUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,
+ * and so `TokenPermissions` asks for `change_<model>`.
+ */
+export const rasChangeRequestsObjectFormSubmitUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<RasChangeRequestsObjectFormSubmitUpdateData, ThrowOnError>,
+): RequestResult<RasChangeRequestsObjectFormSubmitUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<
+    RasChangeRequestsObjectFormSubmitUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ras/change-requests/{id}/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
  * The filters this list endpoint accepts, including the ones the schema cannot describe.
  *
  * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
@@ -5048,6 +5894,33 @@ export const rasChangeRequestsFormSchemaRetrieve = <ThrowOnError extends boolean
     ],
     url: '/api/ras/change-requests/form-schema/',
     ...options,
+  });
+
+/**
+ * Create one of these from a payload shaped like the form that described it.
+ */
+export const rasChangeRequestsFormSubmitCreate = <ThrowOnError extends boolean = false>(
+  options?: Options<RasChangeRequestsFormSubmitCreateData, ThrowOnError>,
+): RequestResult<RasChangeRequestsFormSubmitCreateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).post<
+    RasChangeRequestsFormSubmitCreateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ras/change-requests/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
   });
 
 /**
@@ -5292,6 +6165,36 @@ export const rasProjectInvitesObjectFormSchemaRetrieve = <ThrowOnError extends b
   });
 
 /**
+ * Apply a form payload to this object.
+ *
+ * PUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,
+ * and so `TokenPermissions` asks for `change_<model>`.
+ */
+export const rasProjectInvitesObjectFormSubmitUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<RasProjectInvitesObjectFormSubmitUpdateData, ThrowOnError>,
+): RequestResult<RasProjectInvitesObjectFormSubmitUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<
+    RasProjectInvitesObjectFormSubmitUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ras/project-invites/{id}/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
  * The filters this list endpoint accepts, including the ones the schema cannot describe.
  *
  * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
@@ -5338,6 +6241,33 @@ export const rasProjectInvitesFormSchemaRetrieve = <ThrowOnError extends boolean
     ],
     url: '/api/ras/project-invites/form-schema/',
     ...options,
+  });
+
+/**
+ * Create one of these from a payload shaped like the form that described it.
+ */
+export const rasProjectInvitesFormSubmitCreate = <ThrowOnError extends boolean = false>(
+  options?: Options<RasProjectInvitesFormSubmitCreateData, ThrowOnError>,
+): RequestResult<RasProjectInvitesFormSubmitCreateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).post<
+    RasProjectInvitesFormSubmitCreateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ras/project-invites/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
   });
 
 /**
@@ -5582,6 +6512,36 @@ export const rasProjectUsersObjectFormSchemaRetrieve = <ThrowOnError extends boo
   });
 
 /**
+ * Apply a form payload to this object.
+ *
+ * PUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,
+ * and so `TokenPermissions` asks for `change_<model>`.
+ */
+export const rasProjectUsersObjectFormSubmitUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<RasProjectUsersObjectFormSubmitUpdateData, ThrowOnError>,
+): RequestResult<RasProjectUsersObjectFormSubmitUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<
+    RasProjectUsersObjectFormSubmitUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ras/project-users/{id}/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
  * The filters this list endpoint accepts, including the ones the schema cannot describe.
  *
  * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
@@ -5627,6 +6587,31 @@ export const rasProjectUsersFormSchemaRetrieve = <ThrowOnError extends boolean =
     url: '/api/ras/project-users/form-schema/',
     ...options,
   });
+
+/**
+ * Create one of these from a payload shaped like the form that described it.
+ */
+export const rasProjectUsersFormSubmitCreate = <ThrowOnError extends boolean = false>(
+  options?: Options<RasProjectUsersFormSubmitCreateData, ThrowOnError>,
+): RequestResult<RasProjectUsersFormSubmitCreateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).post<RasProjectUsersFormSubmitCreateResponses, unknown, ThrowOnError>(
+    {
+      security: [
+        {
+          in: 'cookie',
+          name: 'sessionid',
+          type: 'apiKey',
+        },
+        { name: 'Authorization', type: 'apiKey' },
+      ],
+      url: '/api/ras/project-users/form-submit/',
+      ...options,
+      headers: {
+        'Content-Type': 'application/json',
+        ...options?.headers,
+      },
+    },
+  );
 
 /**
  * Describe this model: its names, what the requesting user may do with it, the tabs on its
@@ -5866,6 +6851,34 @@ export const rasProjectsObjectFormSchemaRetrieve = <ThrowOnError extends boolean
   });
 
 /**
+ * Apply a form payload to this object.
+ *
+ * PUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,
+ * and so `TokenPermissions` asks for `change_<model>`.
+ */
+export const rasProjectsObjectFormSubmitUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<RasProjectsObjectFormSubmitUpdateData, ThrowOnError>,
+): RequestResult<RasProjectsObjectFormSubmitUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<RasProjectsObjectFormSubmitUpdateResponses, unknown, ThrowOnError>(
+    {
+      security: [
+        {
+          in: 'cookie',
+          name: 'sessionid',
+          type: 'apiKey',
+        },
+        { name: 'Authorization', type: 'apiKey' },
+      ],
+      url: '/api/ras/projects/{id}/form-submit/',
+      ...options,
+      headers: {
+        'Content-Type': 'application/json',
+        ...options.headers,
+      },
+    },
+  );
+
+/**
  * The filters this list endpoint accepts, including the ones the schema cannot describe.
  *
  * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
@@ -5906,6 +6919,29 @@ export const rasProjectsFormSchemaRetrieve = <ThrowOnError extends boolean = fal
     ],
     url: '/api/ras/projects/form-schema/',
     ...options,
+  });
+
+/**
+ * Create one of these from a payload shaped like the form that described it.
+ */
+export const rasProjectsFormSubmitCreate = <ThrowOnError extends boolean = false>(
+  options?: Options<RasProjectsFormSubmitCreateData, ThrowOnError>,
+): RequestResult<RasProjectsFormSubmitCreateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).post<RasProjectsFormSubmitCreateResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ras/projects/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
   });
 
 /**
@@ -6150,6 +7186,36 @@ export const rasResourceTypesObjectFormSchemaRetrieve = <ThrowOnError extends bo
   });
 
 /**
+ * Apply a form payload to this object.
+ *
+ * PUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,
+ * and so `TokenPermissions` asks for `change_<model>`.
+ */
+export const rasResourceTypesObjectFormSubmitUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<RasResourceTypesObjectFormSubmitUpdateData, ThrowOnError>,
+): RequestResult<RasResourceTypesObjectFormSubmitUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<
+    RasResourceTypesObjectFormSubmitUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ras/resource-types/{id}/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
  * The filters this list endpoint accepts, including the ones the schema cannot describe.
  *
  * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
@@ -6194,6 +7260,33 @@ export const rasResourceTypesFormSchemaRetrieve = <ThrowOnError extends boolean 
     ],
     url: '/api/ras/resource-types/form-schema/',
     ...options,
+  });
+
+/**
+ * Create one of these from a payload shaped like the form that described it.
+ */
+export const rasResourceTypesFormSubmitCreate = <ThrowOnError extends boolean = false>(
+  options?: Options<RasResourceTypesFormSubmitCreateData, ThrowOnError>,
+): RequestResult<RasResourceTypesFormSubmitCreateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).post<
+    RasResourceTypesFormSubmitCreateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ras/resource-types/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
   });
 
 /**
@@ -6434,6 +7527,36 @@ export const rasResourcesObjectFormSchemaRetrieve = <ThrowOnError extends boolea
   });
 
 /**
+ * Apply a form payload to this object.
+ *
+ * PUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,
+ * and so `TokenPermissions` asks for `change_<model>`.
+ */
+export const rasResourcesObjectFormSubmitUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<RasResourcesObjectFormSubmitUpdateData, ThrowOnError>,
+): RequestResult<RasResourcesObjectFormSubmitUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<
+    RasResourcesObjectFormSubmitUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ras/resources/{id}/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
  * The filters this list endpoint accepts, including the ones the schema cannot describe.
  *
  * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
@@ -6474,6 +7597,29 @@ export const rasResourcesFormSchemaRetrieve = <ThrowOnError extends boolean = fa
     ],
     url: '/api/ras/resources/form-schema/',
     ...options,
+  });
+
+/**
+ * Create one of these from a payload shaped like the form that described it.
+ */
+export const rasResourcesFormSubmitCreate = <ThrowOnError extends boolean = false>(
+  options?: Options<RasResourcesFormSubmitCreateData, ThrowOnError>,
+): RequestResult<RasResourcesFormSubmitCreateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).post<RasResourcesFormSubmitCreateResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ras/resources/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
   });
 
 /**
@@ -6714,6 +7860,32 @@ export const risFundingObjectFormSchemaRetrieve = <ThrowOnError extends boolean 
   });
 
 /**
+ * Apply a form payload to this object.
+ *
+ * PUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,
+ * and so `TokenPermissions` asks for `change_<model>`.
+ */
+export const risFundingObjectFormSubmitUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<RisFundingObjectFormSubmitUpdateData, ThrowOnError>,
+): RequestResult<RisFundingObjectFormSubmitUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<RisFundingObjectFormSubmitUpdateResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ris/funding/{id}/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
  * The filters this list endpoint accepts, including the ones the schema cannot describe.
  *
  * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
@@ -6754,6 +7926,29 @@ export const risFundingFormSchemaRetrieve = <ThrowOnError extends boolean = fals
     ],
     url: '/api/ris/funding/form-schema/',
     ...options,
+  });
+
+/**
+ * Create one of these from a payload shaped like the form that described it.
+ */
+export const risFundingFormSubmitCreate = <ThrowOnError extends boolean = false>(
+  options?: Options<RisFundingFormSubmitCreateData, ThrowOnError>,
+): RequestResult<RisFundingFormSubmitCreateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).post<RisFundingFormSubmitCreateResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ris/funding/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
   });
 
 /**
@@ -6998,6 +8193,36 @@ export const risPublicationsObjectFormSchemaRetrieve = <ThrowOnError extends boo
   });
 
 /**
+ * Apply a form payload to this object.
+ *
+ * PUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,
+ * and so `TokenPermissions` asks for `change_<model>`.
+ */
+export const risPublicationsObjectFormSubmitUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<RisPublicationsObjectFormSubmitUpdateData, ThrowOnError>,
+): RequestResult<RisPublicationsObjectFormSubmitUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<
+    RisPublicationsObjectFormSubmitUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ris/publications/{id}/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
  * The filters this list endpoint accepts, including the ones the schema cannot describe.
  *
  * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
@@ -7043,6 +8268,31 @@ export const risPublicationsFormSchemaRetrieve = <ThrowOnError extends boolean =
     url: '/api/ris/publications/form-schema/',
     ...options,
   });
+
+/**
+ * Create one of these from a payload shaped like the form that described it.
+ */
+export const risPublicationsFormSubmitCreate = <ThrowOnError extends boolean = false>(
+  options?: Options<RisPublicationsFormSubmitCreateData, ThrowOnError>,
+): RequestResult<RisPublicationsFormSubmitCreateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).post<RisPublicationsFormSubmitCreateResponses, unknown, ThrowOnError>(
+    {
+      security: [
+        {
+          in: 'cookie',
+          name: 'sessionid',
+          type: 'apiKey',
+        },
+        { name: 'Authorization', type: 'apiKey' },
+      ],
+      url: '/api/ris/publications/form-submit/',
+      ...options,
+      headers: {
+        'Content-Type': 'application/json',
+        ...options?.headers,
+      },
+    },
+  );
 
 /**
  * Describe this model: its names, what the requesting user may do with it, the tabs on its
@@ -7306,6 +8556,36 @@ export const slurmAccountsObjectFormSchemaRetrieve = <ThrowOnError extends boole
   });
 
 /**
+ * Apply a form payload to this object.
+ *
+ * PUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,
+ * and so `TokenPermissions` asks for `change_<model>`.
+ */
+export const slurmAccountsObjectFormSubmitUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<SlurmAccountsObjectFormSubmitUpdateData, ThrowOnError>,
+): RequestResult<SlurmAccountsObjectFormSubmitUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<
+    SlurmAccountsObjectFormSubmitUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/slurm/accounts/{id}/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
  * The filters this list endpoint accepts, including the ones the schema cannot describe.
  *
  * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
@@ -7346,6 +8626,29 @@ export const slurmAccountsFormSchemaRetrieve = <ThrowOnError extends boolean = f
     ],
     url: '/api/slurm/accounts/form-schema/',
     ...options,
+  });
+
+/**
+ * Create one of these from a payload shaped like the form that described it.
+ */
+export const slurmAccountsFormSubmitCreate = <ThrowOnError extends boolean = false>(
+  options?: Options<SlurmAccountsFormSubmitCreateData, ThrowOnError>,
+): RequestResult<SlurmAccountsFormSubmitCreateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).post<SlurmAccountsFormSubmitCreateResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/slurm/accounts/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
   });
 
 /**
@@ -7590,6 +8893,36 @@ export const slurmAssociationsObjectFormSchemaRetrieve = <ThrowOnError extends b
   });
 
 /**
+ * Apply a form payload to this object.
+ *
+ * PUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,
+ * and so `TokenPermissions` asks for `change_<model>`.
+ */
+export const slurmAssociationsObjectFormSubmitUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<SlurmAssociationsObjectFormSubmitUpdateData, ThrowOnError>,
+): RequestResult<SlurmAssociationsObjectFormSubmitUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<
+    SlurmAssociationsObjectFormSubmitUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/slurm/associations/{id}/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
  * The filters this list endpoint accepts, including the ones the schema cannot describe.
  *
  * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
@@ -7636,6 +8969,33 @@ export const slurmAssociationsFormSchemaRetrieve = <ThrowOnError extends boolean
     ],
     url: '/api/slurm/associations/form-schema/',
     ...options,
+  });
+
+/**
+ * Create one of these from a payload shaped like the form that described it.
+ */
+export const slurmAssociationsFormSubmitCreate = <ThrowOnError extends boolean = false>(
+  options?: Options<SlurmAssociationsFormSubmitCreateData, ThrowOnError>,
+): RequestResult<SlurmAssociationsFormSubmitCreateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).post<
+    SlurmAssociationsFormSubmitCreateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/slurm/associations/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
   });
 
 /**
@@ -7897,6 +9257,36 @@ export const slurmClustersObjectFormSchemaRetrieve = <ThrowOnError extends boole
   });
 
 /**
+ * Apply a form payload to this object.
+ *
+ * PUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,
+ * and so `TokenPermissions` asks for `change_<model>`.
+ */
+export const slurmClustersObjectFormSubmitUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<SlurmClustersObjectFormSubmitUpdateData, ThrowOnError>,
+): RequestResult<SlurmClustersObjectFormSubmitUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<
+    SlurmClustersObjectFormSubmitUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/slurm/clusters/{id}/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
  * The filters this list endpoint accepts, including the ones the schema cannot describe.
  *
  * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
@@ -7937,6 +9327,29 @@ export const slurmClustersFormSchemaRetrieve = <ThrowOnError extends boolean = f
     ],
     url: '/api/slurm/clusters/form-schema/',
     ...options,
+  });
+
+/**
+ * Create one of these from a payload shaped like the form that described it.
+ */
+export const slurmClustersFormSubmitCreate = <ThrowOnError extends boolean = false>(
+  options?: Options<SlurmClustersFormSubmitCreateData, ThrowOnError>,
+): RequestResult<SlurmClustersFormSubmitCreateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).post<SlurmClustersFormSubmitCreateResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/slurm/clusters/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
   });
 
 /**
@@ -8181,6 +9594,36 @@ export const slurmPartitionsObjectFormSchemaRetrieve = <ThrowOnError extends boo
   });
 
 /**
+ * Apply a form payload to this object.
+ *
+ * PUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,
+ * and so `TokenPermissions` asks for `change_<model>`.
+ */
+export const slurmPartitionsObjectFormSubmitUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<SlurmPartitionsObjectFormSubmitUpdateData, ThrowOnError>,
+): RequestResult<SlurmPartitionsObjectFormSubmitUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<
+    SlurmPartitionsObjectFormSubmitUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/slurm/partitions/{id}/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
  * The filters this list endpoint accepts, including the ones the schema cannot describe.
  *
  * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
@@ -8226,6 +9669,31 @@ export const slurmPartitionsFormSchemaRetrieve = <ThrowOnError extends boolean =
     url: '/api/slurm/partitions/form-schema/',
     ...options,
   });
+
+/**
+ * Create one of these from a payload shaped like the form that described it.
+ */
+export const slurmPartitionsFormSubmitCreate = <ThrowOnError extends boolean = false>(
+  options?: Options<SlurmPartitionsFormSubmitCreateData, ThrowOnError>,
+): RequestResult<SlurmPartitionsFormSubmitCreateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).post<SlurmPartitionsFormSubmitCreateResponses, unknown, ThrowOnError>(
+    {
+      security: [
+        {
+          in: 'cookie',
+          name: 'sessionid',
+          type: 'apiKey',
+        },
+        { name: 'Authorization', type: 'apiKey' },
+      ],
+      url: '/api/slurm/partitions/form-submit/',
+      ...options,
+      headers: {
+        'Content-Type': 'application/json',
+        ...options?.headers,
+      },
+    },
+  );
 
 /**
  * Describe this model: its names, what the requesting user may do with it, the tabs on its
@@ -8461,6 +9929,32 @@ export const slurmQosObjectFormSchemaRetrieve = <ThrowOnError extends boolean = 
   });
 
 /**
+ * Apply a form payload to this object.
+ *
+ * PUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,
+ * and so `TokenPermissions` asks for `change_<model>`.
+ */
+export const slurmQosObjectFormSubmitUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<SlurmQosObjectFormSubmitUpdateData, ThrowOnError>,
+): RequestResult<SlurmQosObjectFormSubmitUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<SlurmQosObjectFormSubmitUpdateResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/slurm/qos/{id}/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
  * The filters this list endpoint accepts, including the ones the schema cannot describe.
  *
  * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
@@ -8501,6 +9995,29 @@ export const slurmQosFormSchemaRetrieve = <ThrowOnError extends boolean = false>
     ],
     url: '/api/slurm/qos/form-schema/',
     ...options,
+  });
+
+/**
+ * Create one of these from a payload shaped like the form that described it.
+ */
+export const slurmQosFormSubmitCreate = <ThrowOnError extends boolean = false>(
+  options?: Options<SlurmQosFormSubmitCreateData, ThrowOnError>,
+): RequestResult<SlurmQosFormSubmitCreateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).post<SlurmQosFormSubmitCreateResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/slurm/qos/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
   });
 
 /**
@@ -8741,6 +10258,32 @@ export const slurmUsersObjectFormSchemaRetrieve = <ThrowOnError extends boolean 
   });
 
 /**
+ * Apply a form payload to this object.
+ *
+ * PUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,
+ * and so `TokenPermissions` asks for `change_<model>`.
+ */
+export const slurmUsersObjectFormSubmitUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<SlurmUsersObjectFormSubmitUpdateData, ThrowOnError>,
+): RequestResult<SlurmUsersObjectFormSubmitUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<SlurmUsersObjectFormSubmitUpdateResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/slurm/users/{id}/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
  * The filters this list endpoint accepts, including the ones the schema cannot describe.
  *
  * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
@@ -8781,6 +10324,29 @@ export const slurmUsersFormSchemaRetrieve = <ThrowOnError extends boolean = fals
     ],
     url: '/api/slurm/users/form-schema/',
     ...options,
+  });
+
+/**
+ * Create one of these from a payload shaped like the form that described it.
+ */
+export const slurmUsersFormSubmitCreate = <ThrowOnError extends boolean = false>(
+  options?: Options<SlurmUsersFormSubmitCreateData, ThrowOnError>,
+): RequestResult<SlurmUsersFormSubmitCreateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).post<SlurmUsersFormSubmitCreateResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/slurm/users/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
   });
 
 /**
@@ -9044,6 +10610,36 @@ export const storageClustersObjectFormSchemaRetrieve = <ThrowOnError extends boo
   });
 
 /**
+ * Apply a form payload to this object.
+ *
+ * PUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,
+ * and so `TokenPermissions` asks for `change_<model>`.
+ */
+export const storageClustersObjectFormSubmitUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<StorageClustersObjectFormSubmitUpdateData, ThrowOnError>,
+): RequestResult<StorageClustersObjectFormSubmitUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<
+    StorageClustersObjectFormSubmitUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/storage/clusters/{id}/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
  * The filters this list endpoint accepts, including the ones the schema cannot describe.
  *
  * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
@@ -9089,6 +10685,31 @@ export const storageClustersFormSchemaRetrieve = <ThrowOnError extends boolean =
     url: '/api/storage/clusters/form-schema/',
     ...options,
   });
+
+/**
+ * Create one of these from a payload shaped like the form that described it.
+ */
+export const storageClustersFormSubmitCreate = <ThrowOnError extends boolean = false>(
+  options?: Options<StorageClustersFormSubmitCreateData, ThrowOnError>,
+): RequestResult<StorageClustersFormSubmitCreateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).post<StorageClustersFormSubmitCreateResponses, unknown, ThrowOnError>(
+    {
+      security: [
+        {
+          in: 'cookie',
+          name: 'sessionid',
+          type: 'apiKey',
+        },
+        { name: 'Authorization', type: 'apiKey' },
+      ],
+      url: '/api/storage/clusters/form-submit/',
+      ...options,
+      headers: {
+        'Content-Type': 'application/json',
+        ...options?.headers,
+      },
+    },
+  );
 
 /**
  * Describe this model: its names, what the requesting user may do with it, the tabs on its
@@ -9330,6 +10951,36 @@ export const storageQuotasObjectFormSchemaRetrieve = <ThrowOnError extends boole
   });
 
 /**
+ * Apply a form payload to this object.
+ *
+ * PUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,
+ * and so `TokenPermissions` asks for `change_<model>`.
+ */
+export const storageQuotasObjectFormSubmitUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<StorageQuotasObjectFormSubmitUpdateData, ThrowOnError>,
+): RequestResult<StorageQuotasObjectFormSubmitUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<
+    StorageQuotasObjectFormSubmitUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/storage/quotas/{id}/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
  * The filters this list endpoint accepts, including the ones the schema cannot describe.
  *
  * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
@@ -9370,6 +11021,29 @@ export const storageQuotasFormSchemaRetrieve = <ThrowOnError extends boolean = f
     ],
     url: '/api/storage/quotas/form-schema/',
     ...options,
+  });
+
+/**
+ * Create one of these from a payload shaped like the form that described it.
+ */
+export const storageQuotasFormSubmitCreate = <ThrowOnError extends boolean = false>(
+  options?: Options<StorageQuotasFormSubmitCreateData, ThrowOnError>,
+): RequestResult<StorageQuotasFormSubmitCreateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).post<StorageQuotasFormSubmitCreateResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/storage/quotas/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
   });
 
 /**
@@ -9614,6 +11288,36 @@ export const storageResourcesObjectFormSchemaRetrieve = <ThrowOnError extends bo
   });
 
 /**
+ * Apply a form payload to this object.
+ *
+ * PUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,
+ * and so `TokenPermissions` asks for `change_<model>`.
+ */
+export const storageResourcesObjectFormSubmitUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<StorageResourcesObjectFormSubmitUpdateData, ThrowOnError>,
+): RequestResult<StorageResourcesObjectFormSubmitUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<
+    StorageResourcesObjectFormSubmitUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/storage/resources/{id}/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
  * The filters this list endpoint accepts, including the ones the schema cannot describe.
  *
  * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
@@ -9658,6 +11362,33 @@ export const storageResourcesFormSchemaRetrieve = <ThrowOnError extends boolean 
     ],
     url: '/api/storage/resources/form-schema/',
     ...options,
+  });
+
+/**
+ * Create one of these from a payload shaped like the form that described it.
+ */
+export const storageResourcesFormSubmitCreate = <ThrowOnError extends boolean = false>(
+  options?: Options<StorageResourcesFormSubmitCreateData, ThrowOnError>,
+): RequestResult<StorageResourcesFormSubmitCreateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).post<
+    StorageResourcesFormSubmitCreateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/storage/resources/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
   });
 
 /**
@@ -9916,6 +11647,36 @@ export const storageSnapshotPoliciesObjectFormSchemaRetrieve = <
   });
 
 /**
+ * Apply a form payload to this object.
+ *
+ * PUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,
+ * and so `TokenPermissions` asks for `change_<model>`.
+ */
+export const storageSnapshotPoliciesObjectFormSubmitUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<StorageSnapshotPoliciesObjectFormSubmitUpdateData, ThrowOnError>,
+): RequestResult<StorageSnapshotPoliciesObjectFormSubmitUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<
+    StorageSnapshotPoliciesObjectFormSubmitUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/storage/snapshot-policies/{id}/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
  * The filters this list endpoint accepts, including the ones the schema cannot describe.
  *
  * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
@@ -9964,6 +11725,33 @@ export const storageSnapshotPoliciesFormSchemaRetrieve = <ThrowOnError extends b
     ],
     url: '/api/storage/snapshot-policies/form-schema/',
     ...options,
+  });
+
+/**
+ * Create one of these from a payload shaped like the form that described it.
+ */
+export const storageSnapshotPoliciesFormSubmitCreate = <ThrowOnError extends boolean = false>(
+  options?: Options<StorageSnapshotPoliciesFormSubmitCreateData, ThrowOnError>,
+): RequestResult<StorageSnapshotPoliciesFormSubmitCreateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).post<
+    StorageSnapshotPoliciesFormSubmitCreateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/storage/snapshot-policies/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
   });
 
 /**
@@ -10220,6 +12008,36 @@ export const tenancyTenantGroupsObjectFormSchemaRetrieve = <ThrowOnError extends
   });
 
 /**
+ * Apply a form payload to this object.
+ *
+ * PUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,
+ * and so `TokenPermissions` asks for `change_<model>`.
+ */
+export const tenancyTenantGroupsObjectFormSubmitUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<TenancyTenantGroupsObjectFormSubmitUpdateData, ThrowOnError>,
+): RequestResult<TenancyTenantGroupsObjectFormSubmitUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<
+    TenancyTenantGroupsObjectFormSubmitUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/tenancy/tenant-groups/{id}/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
  * The filters this list endpoint accepts, including the ones the schema cannot describe.
  *
  * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
@@ -10268,6 +12086,33 @@ export const tenancyTenantGroupsFormSchemaRetrieve = <ThrowOnError extends boole
     ],
     url: '/api/tenancy/tenant-groups/form-schema/',
     ...options,
+  });
+
+/**
+ * Create one of these from a payload shaped like the form that described it.
+ */
+export const tenancyTenantGroupsFormSubmitCreate = <ThrowOnError extends boolean = false>(
+  options?: Options<TenancyTenantGroupsFormSubmitCreateData, ThrowOnError>,
+): RequestResult<TenancyTenantGroupsFormSubmitCreateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).post<
+    TenancyTenantGroupsFormSubmitCreateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/tenancy/tenant-groups/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
   });
 
 /**
@@ -10512,6 +12357,36 @@ export const tenancyTenantsObjectFormSchemaRetrieve = <ThrowOnError extends bool
   });
 
 /**
+ * Apply a form payload to this object.
+ *
+ * PUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,
+ * and so `TokenPermissions` asks for `change_<model>`.
+ */
+export const tenancyTenantsObjectFormSubmitUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<TenancyTenantsObjectFormSubmitUpdateData, ThrowOnError>,
+): RequestResult<TenancyTenantsObjectFormSubmitUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<
+    TenancyTenantsObjectFormSubmitUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/tenancy/tenants/{id}/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
  * The filters this list endpoint accepts, including the ones the schema cannot describe.
  *
  * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
@@ -10555,6 +12430,29 @@ export const tenancyTenantsFormSchemaRetrieve = <ThrowOnError extends boolean = 
       ...options,
     },
   );
+
+/**
+ * Create one of these from a payload shaped like the form that described it.
+ */
+export const tenancyTenantsFormSubmitCreate = <ThrowOnError extends boolean = false>(
+  options?: Options<TenancyTenantsFormSubmitCreateData, ThrowOnError>,
+): RequestResult<TenancyTenantsFormSubmitCreateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).post<TenancyTenantsFormSubmitCreateResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/tenancy/tenants/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
+  });
 
 /**
  * Describe this model: its names, what the requesting user may do with it, the tabs on its
@@ -10870,6 +12768,34 @@ export const usersGroupsObjectFormSchemaRetrieve = <ThrowOnError extends boolean
   });
 
 /**
+ * Apply a form payload to this object.
+ *
+ * PUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,
+ * and so `TokenPermissions` asks for `change_<model>`.
+ */
+export const usersGroupsObjectFormSubmitUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<UsersGroupsObjectFormSubmitUpdateData, ThrowOnError>,
+): RequestResult<UsersGroupsObjectFormSubmitUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<UsersGroupsObjectFormSubmitUpdateResponses, unknown, ThrowOnError>(
+    {
+      security: [
+        {
+          in: 'cookie',
+          name: 'sessionid',
+          type: 'apiKey',
+        },
+        { name: 'Authorization', type: 'apiKey' },
+      ],
+      url: '/api/users/groups/{id}/form-submit/',
+      ...options,
+      headers: {
+        'Content-Type': 'application/json',
+        ...options.headers,
+      },
+    },
+  );
+
+/**
  * The filters this list endpoint accepts, including the ones the schema cannot describe.
  *
  * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
@@ -10910,6 +12836,29 @@ export const usersGroupsFormSchemaRetrieve = <ThrowOnError extends boolean = fal
     ],
     url: '/api/users/groups/form-schema/',
     ...options,
+  });
+
+/**
+ * Create one of these from a payload shaped like the form that described it.
+ */
+export const usersGroupsFormSubmitCreate = <ThrowOnError extends boolean = false>(
+  options?: Options<UsersGroupsFormSubmitCreateData, ThrowOnError>,
+): RequestResult<UsersGroupsFormSubmitCreateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).post<UsersGroupsFormSubmitCreateResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/users/groups/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
   });
 
 /**
@@ -11154,6 +13103,36 @@ export const usersPermissionsObjectFormSchemaRetrieve = <ThrowOnError extends bo
   });
 
 /**
+ * Apply a form payload to this object.
+ *
+ * PUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,
+ * and so `TokenPermissions` asks for `change_<model>`.
+ */
+export const usersPermissionsObjectFormSubmitUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<UsersPermissionsObjectFormSubmitUpdateData, ThrowOnError>,
+): RequestResult<UsersPermissionsObjectFormSubmitUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<
+    UsersPermissionsObjectFormSubmitUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/users/permissions/{id}/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
  * The filters this list endpoint accepts, including the ones the schema cannot describe.
  *
  * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
@@ -11198,6 +13177,33 @@ export const usersPermissionsFormSchemaRetrieve = <ThrowOnError extends boolean 
     ],
     url: '/api/users/permissions/form-schema/',
     ...options,
+  });
+
+/**
+ * Create one of these from a payload shaped like the form that described it.
+ */
+export const usersPermissionsFormSubmitCreate = <ThrowOnError extends boolean = false>(
+  options?: Options<UsersPermissionsFormSubmitCreateData, ThrowOnError>,
+): RequestResult<UsersPermissionsFormSubmitCreateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).post<
+    UsersPermissionsFormSubmitCreateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/users/permissions/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
   });
 
 /**
@@ -11438,6 +13444,32 @@ export const usersRolesObjectFormSchemaRetrieve = <ThrowOnError extends boolean 
   });
 
 /**
+ * Apply a form payload to this object.
+ *
+ * PUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,
+ * and so `TokenPermissions` asks for `change_<model>`.
+ */
+export const usersRolesObjectFormSubmitUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<UsersRolesObjectFormSubmitUpdateData, ThrowOnError>,
+): RequestResult<UsersRolesObjectFormSubmitUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<UsersRolesObjectFormSubmitUpdateResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/users/roles/{id}/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
  * The filters this list endpoint accepts, including the ones the schema cannot describe.
  *
  * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
@@ -11478,6 +13510,29 @@ export const usersRolesFormSchemaRetrieve = <ThrowOnError extends boolean = fals
     ],
     url: '/api/users/roles/form-schema/',
     ...options,
+  });
+
+/**
+ * Create one of these from a payload shaped like the form that described it.
+ */
+export const usersRolesFormSubmitCreate = <ThrowOnError extends boolean = false>(
+  options?: Options<UsersRolesFormSubmitCreateData, ThrowOnError>,
+): RequestResult<UsersRolesFormSubmitCreateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).post<UsersRolesFormSubmitCreateResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/users/roles/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
   });
 
 /**
@@ -11718,6 +13773,34 @@ export const usersTokensObjectFormSchemaRetrieve = <ThrowOnError extends boolean
   });
 
 /**
+ * Apply a form payload to this object.
+ *
+ * PUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,
+ * and so `TokenPermissions` asks for `change_<model>`.
+ */
+export const usersTokensObjectFormSubmitUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<UsersTokensObjectFormSubmitUpdateData, ThrowOnError>,
+): RequestResult<UsersTokensObjectFormSubmitUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<UsersTokensObjectFormSubmitUpdateResponses, unknown, ThrowOnError>(
+    {
+      security: [
+        {
+          in: 'cookie',
+          name: 'sessionid',
+          type: 'apiKey',
+        },
+        { name: 'Authorization', type: 'apiKey' },
+      ],
+      url: '/api/users/tokens/{id}/form-submit/',
+      ...options,
+      headers: {
+        'Content-Type': 'application/json',
+        ...options.headers,
+      },
+    },
+  );
+
+/**
  * The filters this list endpoint accepts, including the ones the schema cannot describe.
  *
  * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
@@ -11758,6 +13841,29 @@ export const usersTokensFormSchemaRetrieve = <ThrowOnError extends boolean = fal
     ],
     url: '/api/users/tokens/form-schema/',
     ...options,
+  });
+
+/**
+ * Create one of these from a payload shaped like the form that described it.
+ */
+export const usersTokensFormSubmitCreate = <ThrowOnError extends boolean = false>(
+  options?: Options<UsersTokensFormSubmitCreateData, ThrowOnError>,
+): RequestResult<UsersTokensFormSubmitCreateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).post<UsersTokensFormSubmitCreateResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/users/tokens/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
   });
 
 /**
@@ -12029,6 +14135,32 @@ export const usersUsersObjectFormSchemaRetrieve = <ThrowOnError extends boolean 
   });
 
 /**
+ * Apply a form payload to this object.
+ *
+ * PUT rather than POST so the viewset restricts the queryset for `change` rather than `add`,
+ * and so `TokenPermissions` asks for `change_<model>`.
+ */
+export const usersUsersObjectFormSubmitUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<UsersUsersObjectFormSubmitUpdateData, ThrowOnError>,
+): RequestResult<UsersUsersObjectFormSubmitUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<UsersUsersObjectFormSubmitUpdateResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/users/users/{id}/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
  * The filters this list endpoint accepts, including the ones the schema cannot describe.
  *
  * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
@@ -12069,6 +14201,29 @@ export const usersUsersFormSchemaRetrieve = <ThrowOnError extends boolean = fals
     ],
     url: '/api/users/users/form-schema/',
     ...options,
+  });
+
+/**
+ * Create one of these from a payload shaped like the form that described it.
+ */
+export const usersUsersFormSubmitCreate = <ThrowOnError extends boolean = false>(
+  options?: Options<UsersUsersFormSubmitCreateData, ThrowOnError>,
+): RequestResult<UsersUsersFormSubmitCreateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).post<UsersUsersFormSubmitCreateResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/users/users/form-submit/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
   });
 
 /**
