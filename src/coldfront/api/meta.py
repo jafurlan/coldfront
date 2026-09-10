@@ -171,9 +171,14 @@ def _columns(model, serializer_class=None):
     """
     The columns this model's table offers, which are shown by default, and which can be sorted.
 
-    Read from the django-tables2 class rather than from the model's fields, because that class is
-    what ``tables.<TableName>.columns`` in the user's preferences refers to -- the SPA has to speak
-    the same column ids for saved preferences to survive the port.
+    Read from an *instance* of the django-tables2 class, not from the class. The class carries
+    only its declared columns; a plugin's ``register_table_column`` column and one column per
+    custom field defined on the model are added in ``BaseTable.__init__`` as ``extra_columns``.
+    Reading ``base_columns`` therefore reported neither, so a plugin could add a column to the
+    Django table and it would silently never reach the SPA -- and no custom field ever did.
+
+    The table class is also what ``tables.<TableName>.columns`` in the user's preferences refers
+    to, so the SPA has to speak the same column ids for saved preferences to survive the port.
     """
     from coldfront.tables.utils import get_table_for_model
 
@@ -183,27 +188,32 @@ def _columns(model, serializer_class=None):
 
     meta = table_class.Meta
     declared = tuple(getattr(meta, "fields", None) or ())
+    # What `configure()` falls back to when the user has expressed no column preference. A column
+    # added at instantiation is never in it, and should not be: the Django UI starts those hidden
+    # and offers them in its column picker.
     default_columns = set(getattr(meta, "default_columns", None) or declared)
     exempt = set(getattr(table_class, "exempt_columns", ()))
     orderable = _orderable_fields(serializer_class)
 
-    # Meta.fields is the table's intended sequence; anything registered afterwards -- mixin
-    # columns, plugin columns, custom fields -- follows in registration order.
-    names = [name for name in declared if name in table_class.base_columns]
-    names += [name for name in table_class.base_columns if name not in names]
+    # Built over no rows: this describes the table rather than rendering one, and a queryset here
+    # would cost a query per request to reach exactly the same columns.
+    table = table_class([])
 
     columns = []
-    for name in names:
+    # `.items()` yields every column in the table's own sequence, hidden ones included -- which is
+    # what a client needs to offer a column picker. Iterating the container itself would yield
+    # only the visible ones.
+    for name, column in table.columns.items():
         if name in exempt:
             continue
-        column = table_class.base_columns[name]
         columns.append(
             {
                 "id": name,
                 "label": force_str(column.verbose_name or name),
                 "default": name in default_columns,
-                # `orderable` is None when the column defers to the table, which is orderable.
-                "ordering": name if column.orderable is not False and name in orderable else None,
+                # Resolved against the table, so a table declared non-orderable reports no
+                # sortable columns rather than advertising controls that do nothing.
+                "ordering": name if column.orderable and name in orderable else None,
             }
         )
 

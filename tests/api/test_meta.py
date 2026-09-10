@@ -2,10 +2,12 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
+from django.apps import apps
 from django.contrib.contenttypes.models import ContentType
 from django.test import TestCase
 
 from coldfront.api.meta import spa_ported_models
+from coldfront.core.models import CustomField
 from coldfront.ras.models import Allocation, Project, Resource, ResourceType
 from coldfront.users.models import ObjectPermission, User
 
@@ -185,3 +187,73 @@ class ColumnOrderingTest(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertEqual(len(response.json()["results"]), 3)
+
+
+class ExtraColumnsTest(TestCase):
+    """
+    Columns a table only gains once it is built.
+
+    `register_table_column` and the model's custom fields are both applied in
+    `BaseTable.__init__` as `extra_columns`, so they exist on a table instance and not on the
+    class. Reading the class reported neither, which meant a plugin could add a column to the
+    Django table and it would never reach the SPA, and no custom field ever did.
+    """
+
+    PROJECT_META_URL = "/api/ras/projects/meta/"
+
+    @classmethod
+    def setUpTestData(cls):
+        cls.admin = User.objects.create_superuser(username="extra-columns-admin")
+
+    def columns(self):
+        self.client.force_login(self.admin)
+        response = self.client.get(self.PROJECT_META_URL)
+        self.assertEqual(response.status_code, 200)
+        return {column["id"]: column for column in response.json()["columns"]}
+
+    def test_a_plugin_registered_column_is_reported(self):
+        """`tests.dummy_plugin` registers `foo` on ProjectTable."""
+        column = self.columns()["foo"]
+
+        self.assertEqual(column["label"], "My column")
+
+    def test_a_custom_field_gets_a_column(self):
+        field = CustomField.objects.create(name="grant_code", label="Grant code", type="text")
+        field.object_types.add(ContentType.objects.get_for_model(Project))
+
+        column = self.columns()["cf_grant_code"]
+
+        self.assertEqual(column["label"], "Grant code")
+
+    def test_neither_is_shown_by_default(self):
+        """
+        They are absent from `Meta.default_columns`, so `configure()` starts them hidden in the
+        Django UI. Reporting them as defaults would put the SPA's table out of step with it.
+        """
+        field = CustomField.objects.create(name="grant_code", label="Grant code", type="text")
+        field.object_types.add(ContentType.objects.get_for_model(Project))
+
+        columns = self.columns()
+
+        self.assertFalse(columns["foo"]["default"])
+        self.assertFalse(columns["cf_grant_code"]["default"])
+
+    def test_neither_is_advertised_as_sortable(self):
+        """Neither is a serializer field, so `?ordering=` would drop the term silently."""
+        self.assertIsNone(self.columns()["foo"]["ordering"])
+
+    def test_every_model_with_a_table_can_be_described(self):
+        """
+        Building the table is what makes the extra columns visible, so every table has to survive
+        being built with no rows -- a table that does not would 500 its model's meta endpoint.
+        """
+        from coldfront.api.meta import _columns
+
+        described = 0
+        for model in apps.get_models():
+            columns, table_name = _columns(model)
+            if table_name is not None:
+                described += 1
+                self.assertTrue(columns, msg=f"{table_name} reported no columns")
+
+        self.assertGreater(described, 20)
