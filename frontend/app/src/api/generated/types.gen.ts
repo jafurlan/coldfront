@@ -744,6 +744,23 @@ export type GroupRequest = {
   roles?: Array<number>;
 };
 
+export type InstalledPlugin = {
+  name: string;
+  title: string;
+  summary: string;
+  description: string;
+  author: PluginAuthor | null;
+  homepage_url: string;
+  installed_version: string;
+  coldfront_min_version: string;
+  coldfront_max_version: string;
+  is_local: boolean;
+  is_loaded: boolean;
+  is_certified: boolean;
+  ui: Array<PluginUiEntry>;
+  releases: Array<PluginRelease>;
+};
+
 /**
  * Base serializer class for models inheriting from PrimaryModel.
  */
@@ -2484,6 +2501,37 @@ export type PatchedUserRequest = {
   groups?: Array<number>;
   roles?: Array<number>;
   permissions?: Array<number>;
+};
+
+export type PluginAuthor = {
+  name: string;
+  url: string;
+};
+
+/**
+ * One published release. Empty for a plugin ColdFront only knows about because it is installed.
+ */
+export type PluginRelease = {
+  version: string;
+  date: string | null;
+  coldfront_min_version: string;
+  coldfront_max_version: string;
+};
+
+/**
+ * One React bundle the plugin offers the SPA.
+ *
+ * ``compatible`` is the check that decides whether the host ever issues ``import()`` for the
+ * bundle, and ``reason`` is why it did not -- which is the question this page exists to answer
+ * when a plugin is installed and its UI is nowhere to be seen.
+ */
+export type PluginUiEntry = {
+  id: string;
+  module: string;
+  css: Array<string>;
+  sdk: string;
+  compatible: boolean;
+  reason: string | null;
 };
 
 /**
@@ -8500,6 +8548,36 @@ export type NavigationRetrieveResponses = {
 
 export type NavigationRetrieveResponse =
   NavigationRetrieveResponses[keyof NavigationRetrieveResponses];
+
+export type PluginsInstalledListData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/plugins/installed-plugins/';
+};
+
+export type PluginsInstalledListResponses = {
+  200: Array<InstalledPlugin>;
+};
+
+export type PluginsInstalledListResponse =
+  PluginsInstalledListResponses[keyof PluginsInstalledListResponses];
+
+export type PluginsInstalledRetrieveData = {
+  body?: never;
+  path: {
+    name: string;
+  };
+  query?: never;
+  url: '/api/plugins/installed-plugins/{name}/';
+};
+
+export type PluginsInstalledRetrieveResponses = {
+  200: InstalledPlugin;
+};
+
+export type PluginsInstalledRetrieveResponse =
+  PluginsInstalledRetrieveResponses[keyof PluginsInstalledRetrieveResponses];
 
 export type PluginsUiRetrieveData = {
   body?: never;

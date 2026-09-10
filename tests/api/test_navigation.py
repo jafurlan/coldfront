@@ -5,7 +5,7 @@
 from django.contrib.contenttypes.models import ContentType
 from django.test import TestCase
 
-from coldfront.api.meta import spa_ported_models
+from coldfront.api.meta import spa_ported_models, spa_ported_views
 from coldfront.ras.models import Allocation, Project
 from coldfront.users.models import ObjectPermission, User
 
@@ -75,11 +75,43 @@ class NavigationTest(TestCase):
         """
         items = items_by_label(self.get_nav(self.admin))
         unported = next(
-            item for item in items.values() if not item["target"]["ported"] and item["target"]["legacy_url"]
+            item
+            for item in items.values()
+            # Only a model target has `legacy_url`; a url target carries `url`. Without the kind
+            # check this walks off the end of the model items into a KeyError.
+            if item["target"]["kind"] == "model" and not item["target"]["ported"] and item["target"]["legacy_url"]
         )
 
         self.assertFalse(unported["target"]["ported"])
         self.assertTrue(unported["target"]["legacy_url"].startswith("/"))
+
+    def test_a_page_that_belongs_to_no_model_names_the_view_behind_it(self):
+        """
+        The handful of pages that are not one of the eight generic views over a model.
+
+        There is no app/model pair to match on, so the SPA matches on the Django view name -- and
+        the URL cannot stand in for it, being the one string BASE_PATH and the strangler are both
+        in the business of rewriting.
+        """
+        item = items_by_label(self.get_nav(self.admin))["Plugins"]
+
+        self.assertEqual(item["target"]["kind"], "url")
+        self.assertEqual(item["target"]["view"], "core:plugin_list")
+        self.assertEqual(item["target"]["url"], "/core/plugins/")
+        self.assertTrue(item["target"]["ported"])
+
+    def test_a_page_without_an_spa_route_still_links_out(self):
+        item = items_by_label(self.get_nav(self.admin))["Notifications"]
+
+        self.assertEqual(item["target"]["kind"], "url")
+        self.assertFalse(item["target"]["ported"])
+        self.assertEqual(item["target"]["url"], "/core/notifications/send/")
+
+    def test_ported_says_which_link_to_use_for_a_view_too(self):
+        spa_ported_views().discard("core:plugin_list")
+        self.addCleanup(spa_ported_views().add, "core:plugin_list")
+
+        self.assertFalse(items_by_label(self.get_nav(self.admin))["Plugins"]["target"]["ported"])
 
     def test_filtered_per_user(self):
         admin_items = items_by_label(self.get_nav(self.admin))

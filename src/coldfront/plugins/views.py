@@ -3,10 +3,12 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-from collections import OrderedDict
+from collections import OrderedDict, defaultdict
 
 from django.apps import apps
+from django.http import Http404
 from django.urls.exceptions import NoReverseMatch
+from django.utils.translation import gettext_lazy as _
 from drf_spectacular.utils import extend_schema
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
@@ -14,39 +16,76 @@ from rest_framework.reverse import reverse
 from rest_framework.views import APIView
 
 from coldfront.api.utils import IsSuperuser
+from coldfront.core.plugins import get_local_plugins
+from coldfront.plugins.serializers import InstalledPluginSerializer
 from coldfront.plugins.ui import SDK_VERSION, get_ui_entries
 from coldfront.registry import registry
 
 
-@extend_schema(exclude=True)
+def get_plugin_catalog():
+    """
+    Every configured plugin, with the React bundles it offers attached.
+
+    Built from ``settings.PLUGINS`` rather than from the app registry, because the interesting
+    case is a plugin that is configured and *not* running: a version mismatch leaves it out of
+    ``registry["plugins"]["installed"]`` and out of ``INSTALLED_APPS``, so it has no app config to
+    walk -- and an admin page that silently omitted it would hide the one fact worth showing.
+
+    ``get_ui_entries`` covers only plugins that did load, which is why the join is by package name
+    and a missing entry means no bundle rather than no plugin.
+    """
+    bundles = defaultdict(list)
+    for entry in get_ui_entries():
+        bundles[entry["package"]].append(entry)
+
+    plugins = get_local_plugins()
+    for name, plugin in plugins.items():
+        plugin.ui = bundles[name]
+
+    return plugins
+
+
 class InstalledPluginsAPIView(APIView):
     """
-    API view for listing all installed plugins
+    The plugins this deployment is configured with, whether or not they are running.
+
+    Backs the admin plugins page. Superuser-only, matching the page: which plugins a deployment
+    runs, at which versions, is deployment detail rather than something every user needs.
     """
 
     permission_classes = [IsSuperuser]
     _ignore_model_permissions = True
-    schema = None
 
     def get_view_name(self):
         return "Installed Plugins"
 
-    @staticmethod
-    def _get_plugin_data(plugin_app_config):
-        return {
-            "name": plugin_app_config.verbose_name,
-            "package": plugin_app_config.name,
-            "author": plugin_app_config.author,
-            "author_email": plugin_app_config.author_email,
-            "description": plugin_app_config.description,
-            "version": plugin_app_config.version,
-            "release_track": plugin_app_config.release_track,
-        }
-
+    @extend_schema(responses=InstalledPluginSerializer(many=True), operation_id="plugins_installed_list")
     def get(self, request, format=None):
-        return Response(
-            [self._get_plugin_data(apps.get_app_config(plugin)) for plugin in registry["plugins"]["installed"]]
-        )
+        # Hidden plugins are dropped from the listing but stay reachable by name, as on the Django
+        # page: PLUGINS_CATALOG_CONFIG hides them from browsing, it does not make them secret.
+        plugins = [plugin for plugin in get_plugin_catalog().values() if not plugin.hidden]
+
+        return Response(InstalledPluginSerializer(plugins, many=True).data)
+
+
+class InstalledPluginAPIView(APIView):
+    """
+    One configured plugin, addressed by the dotted import path it is listed under in ``PLUGINS``.
+    """
+
+    permission_classes = [IsSuperuser]
+    _ignore_model_permissions = True
+
+    def get_view_name(self):
+        return "Installed Plugin"
+
+    @extend_schema(responses=InstalledPluginSerializer, operation_id="plugins_installed_retrieve")
+    def get(self, request, name, format=None):
+        plugins = get_plugin_catalog()
+        if name not in plugins:
+            raise Http404(_("Plugin {name} not found").format(name=name))
+
+        return Response(InstalledPluginSerializer(plugins[name]).data)
 
 
 @extend_schema(exclude=True)

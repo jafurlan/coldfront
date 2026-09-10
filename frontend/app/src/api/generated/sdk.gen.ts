@@ -215,6 +215,10 @@ import type {
   CoreTagsUpdateResponses,
   NavigationRetrieveData,
   NavigationRetrieveResponses,
+  PluginsInstalledListData,
+  PluginsInstalledListResponses,
+  PluginsInstalledRetrieveData,
+  PluginsInstalledRetrieveResponses,
   PluginsUiRetrieveData,
   PluginsUiRetrieveResponses,
   RasAllocationsActivateCreateData,
@@ -3091,6 +3095,47 @@ export const navigationRetrieve = <ThrowOnError extends boolean = false>(
       { name: 'Authorization', type: 'apiKey' },
     ],
     url: '/api/navigation/',
+    ...options,
+  });
+
+/**
+ * The plugins this deployment is configured with, whether or not they are running.
+ *
+ * Backs the admin plugins page. Superuser-only, matching the page: which plugins a deployment
+ * runs, at which versions, is deployment detail rather than something every user needs.
+ */
+export const pluginsInstalledList = <ThrowOnError extends boolean = false>(
+  options?: Options<PluginsInstalledListData, ThrowOnError>,
+): RequestResult<PluginsInstalledListResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<PluginsInstalledListResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/plugins/installed-plugins/',
+    ...options,
+  });
+
+/**
+ * One configured plugin, addressed by the dotted import path it is listed under in ``PLUGINS``.
+ */
+export const pluginsInstalledRetrieve = <ThrowOnError extends boolean = false>(
+  options: Options<PluginsInstalledRetrieveData, ThrowOnError>,
+): RequestResult<PluginsInstalledRetrieveResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<PluginsInstalledRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/plugins/installed-plugins/{name}/',
     ...options,
   });
 

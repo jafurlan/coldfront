@@ -23,7 +23,14 @@ from coldfront.users.constants import RESERVED_ACTIONS
 from coldfront.users.permissions import get_permission_for_model
 from coldfront.views import get_action_url
 
-__all__ = ("get_model_meta", "is_ported", "model_actions", "spa_ported_models")
+__all__ = (
+    "get_model_meta",
+    "is_ported",
+    "is_view_ported",
+    "model_actions",
+    "spa_ported_models",
+    "spa_ported_views",
+)
 
 
 def spa_ported_models():
@@ -39,6 +46,21 @@ def spa_ported_models():
 
 def is_ported(model):
     return model._meta.label_lower in spa_ported_models()
+
+
+def spa_ported_views():
+    """
+    The same switch, for the pages that are not a model's.
+
+    Most of the UI is one of the eight generic views over a model, and ``spa_ported_models`` covers
+    all of it. A handful of pages are not -- the plugins listing, notification sending -- and they
+    are identified the only way they can be: by the Django URL name the menu already points at.
+    """
+    return registry["plugins"].setdefault("spa_ported_views", set())
+
+
+def is_view_ported(link):
+    return bool(link) and link in spa_ported_views()
 
 
 def model_actions(model):

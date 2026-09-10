@@ -103,7 +103,13 @@ export type NavigationTarget =
       legacy_url: string | null;
       ported: boolean;
     }
-  | { kind: 'url'; url: string | null; ported: boolean };
+  | {
+      kind: 'url';
+      /** The Django view name behind the link, which is how a ported non-model page is matched. */
+      view: string | null;
+      url: string | null;
+      ported: boolean;
+    };
 
 export interface NavigationButton {
   label: string;

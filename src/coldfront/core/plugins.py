@@ -69,6 +69,10 @@ class Plugin:
     installed_version: str = ""
     coldfront_min_version: str = ""
     coldfront_max_version: str = ""
+    hidden: bool = False  # Suppressed from the catalog listing by PLUGINS_CATALOG_CONFIG
+    static: bool = False  # Cannot be enabled or disabled at runtime, per PLUGINS_CATALOG_CONFIG
+    #: The React bundles this plugin contributes to the SPA, as ``get_ui_entries`` serializes them.
+    ui: list = field(default_factory=list)
 
 
 def get_local_plugins(plugins=None):

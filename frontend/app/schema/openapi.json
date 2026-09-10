@@ -5805,6 +5805,77 @@
                 }
             }
         },
+        "/api/plugins/installed-plugins/": {
+            "get": {
+                "operationId": "plugins_installed_list",
+                "description": "The plugins this deployment is configured with, whether or not they are running.\n\nBacks the admin plugins page. Superuser-only, matching the page: which plugins a deployment\nruns, at which versions, is deployment detail rather than something every user needs.",
+                "tags": [
+                    "plugins"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/InstalledPlugin"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/plugins/installed-plugins/{name}/": {
+            "get": {
+                "operationId": "plugins_installed_retrieve",
+                "description": "One configured plugin, addressed by the dotted import path it is listed under in ``PLUGINS``.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "name",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "plugins"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InstalledPlugin"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/plugins/ui/": {
             "get": {
                 "operationId": "plugins_ui_retrieve",
@@ -22623,6 +22694,80 @@
                     "name"
                 ]
             },
+            "InstalledPlugin": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "summary": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "author": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/PluginAuthor"
+                            }
+                        ],
+                        "nullable": true
+                    },
+                    "homepage_url": {
+                        "type": "string"
+                    },
+                    "installed_version": {
+                        "type": "string"
+                    },
+                    "coldfront_min_version": {
+                        "type": "string"
+                    },
+                    "coldfront_max_version": {
+                        "type": "string"
+                    },
+                    "is_local": {
+                        "type": "boolean"
+                    },
+                    "is_loaded": {
+                        "type": "boolean"
+                    },
+                    "is_certified": {
+                        "type": "boolean"
+                    },
+                    "ui": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/PluginUIEntry"
+                        }
+                    },
+                    "releases": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/PluginRelease"
+                        }
+                    }
+                },
+                "required": [
+                    "author",
+                    "coldfront_max_version",
+                    "coldfront_min_version",
+                    "description",
+                    "homepage_url",
+                    "installed_version",
+                    "is_certified",
+                    "is_loaded",
+                    "is_local",
+                    "name",
+                    "releases",
+                    "summary",
+                    "title",
+                    "ui"
+                ]
+            },
             "Invoice": {
                 "type": "object",
                 "description": "Base serializer class for models inheriting from PrimaryModel.",
@@ -27115,6 +27260,83 @@
                         }
                     }
                 }
+            },
+            "PluginAuthor": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    },
+                    "url": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "name",
+                    "url"
+                ]
+            },
+            "PluginRelease": {
+                "type": "object",
+                "description": "One published release. Empty for a plugin ColdFront only knows about because it is installed.",
+                "properties": {
+                    "version": {
+                        "type": "string"
+                    },
+                    "date": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "coldfront_min_version": {
+                        "type": "string"
+                    },
+                    "coldfront_max_version": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "coldfront_max_version",
+                    "coldfront_min_version",
+                    "date",
+                    "version"
+                ]
+            },
+            "PluginUIEntry": {
+                "type": "object",
+                "description": "One React bundle the plugin offers the SPA.\n\n``compatible`` is the check that decides whether the host ever issues ``import()`` for the\nbundle, and ``reason`` is why it did not -- which is the question this page exists to answer\nwhen a plugin is installed and its UI is nowhere to be seen.",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "module": {
+                        "type": "string"
+                    },
+                    "css": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "sdk": {
+                        "type": "string"
+                    },
+                    "compatible": {
+                        "type": "boolean"
+                    },
+                    "reason": {
+                        "type": "string",
+                        "nullable": true
+                    }
+                },
+                "required": [
+                    "compatible",
+                    "css",
+                    "id",
+                    "module",
+                    "reason",
+                    "sdk"
+                ]
             },
             "Project": {
                 "type": "object",

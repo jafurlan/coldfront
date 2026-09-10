@@ -17,7 +17,7 @@ are emitted as plain URLs.
 from django.apps import apps
 from django.utils.encoding import force_str
 
-from coldfront.api.meta import is_ported
+from coldfront.api.meta import is_ported, is_view_ported
 from coldfront.navigation.menu import get_menus
 
 __all__ = ("get_navigation",)
@@ -47,13 +47,22 @@ def _target(link, url):
     """
     Describe where an item points.
 
-    A `model` target lets the SPA build its own route; a `url` target is a Django page the SPA can
-    only link out to. `ported` says which of the two the client should actually use, and is the
-    per-model switch that gets flipped as each page lands.
+    A `model` target lets the SPA build its own route; a `url` target names the Django view behind
+    it, which for the few pages that belong to no model is the only durable way to identify one.
+    `ported` says which of the two links the client should actually use, and is the switch that
+    gets flipped as each page lands.
     """
     resolved = _model_for_url_name(link) if link else None
     if resolved is None:
-        return {"kind": "url", "url": force_str(url) if url else None, "ported": False}
+        # `view` is to a url target what app/model is to a model one: the thing the SPA matches on
+        # to find its own route. Without it a ported page could only be recognised by its URL,
+        # which is the string BASE_PATH and the strangler are both in the business of changing.
+        return {
+            "kind": "url",
+            "view": link or None,
+            "url": force_str(url) if url else None,
+            "ported": is_view_ported(link),
+        }
 
     model, action = resolved
     return {

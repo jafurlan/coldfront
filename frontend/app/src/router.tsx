@@ -14,6 +14,8 @@ import {
 } from './routes/allocation-detail.js';
 import { Route as allocationsRoute } from './routes/allocations.js';
 import { Route as indexRoute } from './routes/index.js';
+import { Route as pluginDetailRoute } from './routes/plugin-detail.js';
+import { Route as pluginsRoute } from './routes/plugins.js';
 import {
   detailRoute as projectDetailRoute,
   detailTabRoute as projectDetailTabRoute,
@@ -44,6 +46,8 @@ export function createAppRouter() {
     allocationDetailRoute.addChildren([allocationDetailTabRoute]),
     projectsRoute,
     projectDetailRoute.addChildren([projectDetailTabRoute]),
+    pluginsRoute,
+    pluginDetailRoute,
     buildPluginAnchor(),
   ]);
 

@@ -22,32 +22,63 @@ export const PORTED_ROUTES = {
   'ras.project': '/ras/projects',
 } as const;
 
+/**
+ * The same, for the pages that belong to no model, keyed by their Django URL name.
+ *
+ * Almost every page is one of the eight generic views over a model, and the table above covers
+ * all of those. What is left is assembled in a view rather than driven by a queryset, so there is
+ * no model to key on -- the URL name is what the menu already carries and what the server matches
+ * against `SpaConfig.ported_views`.
+ */
+export const PORTED_VIEWS = {
+  'core:plugin_list': '/core/plugins',
+} as const;
+
 export type PortedModel = keyof typeof PORTED_ROUTES;
+export type PortedView = keyof typeof PORTED_VIEWS;
 /** The literal paths, so a link built from one still typechecks against the route tree. */
-export type PortedPath = (typeof PORTED_ROUTES)[PortedModel];
+export type PortedPath = (typeof PORTED_ROUTES)[PortedModel] | (typeof PORTED_VIEWS)[PortedView];
 
 const warned = new Set<string>();
+
+/**
+ * A deployment claiming a page this bundle does not have.
+ *
+ * The server and the browser are versioned separately -- a partial deploy, or a `collectstatic`
+ * that did not run -- so this is a condition rather than a bug. Falling back to the Django page
+ * keeps the link working; the warning is how a developer who forgot a table entry finds out.
+ */
+function missing(key: string, table: string): null {
+  if (import.meta.env.DEV && !warned.has(key)) {
+    warned.add(key);
+    console.warn(
+      `[coldfront] ${key} is registered in SpaConfig but this bundle has no route for it. ` +
+        `Falling back to the Django page. Add it to ${table}.`,
+    );
+  }
+  return null;
+}
 
 /**
  * The in-app route this target points at, or null if following it means leaving the SPA.
  */
 export function spaPath(target: NavigationTarget): PortedPath | null {
-  if (target.kind !== 'model' || !target.ported) {
+  if (!target.ported) {
     return null;
+  }
+
+  if (target.kind === 'url') {
+    const view = target.view;
+    if (view === null) {
+      return null;
+    }
+    return PORTED_VIEWS[view as PortedView] ?? missing(view, 'PORTED_VIEWS');
   }
 
   const key = `${target.app}.${target.model}`;
   const path: PortedPath | undefined = PORTED_ROUTES[key as PortedModel];
-
   if (path === undefined) {
-    if (import.meta.env.DEV && !warned.has(key)) {
-      warned.add(key);
-      console.warn(
-        `[coldfront] ${key} is registered in SpaConfig.ported_models but this bundle has no ` +
-          `route for it. Falling back to the Django page. Add it to PORTED_ROUTES.`,
-      );
-    }
-    return null;
+    return missing(key, 'PORTED_ROUTES');
   }
 
   // Only list pages are routable so far; a detail or add action still belongs to Django.

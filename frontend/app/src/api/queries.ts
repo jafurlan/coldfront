@@ -6,6 +6,8 @@ import { queryOptions } from '@tanstack/react-query';
 
 import {
   navigationRetrieve,
+  pluginsInstalledList,
+  pluginsInstalledRetrieve,
   rasAllocationsList,
   rasAllocationsMetaRetrieve,
   rasAllocationsRetrieve,
@@ -132,6 +134,36 @@ export function projectInviteListQuery(query: ProjectInviteListQuery) {
     queryKey: ['ras.projectinvite', 'list', query],
     queryFn: async () => {
       const { data } = await rasProjectInvitesList({ query });
+      return data;
+    },
+  });
+}
+
+/**
+ * Every plugin this deployment is configured with, running or not.
+ *
+ * Not paginated and not filtered server-side: the list is bounded by `settings.PLUGINS` and
+ * cannot grow at runtime, so the whole of it arrives at once and the page's filter box narrows
+ * what is already here.
+ */
+export function installedPluginsQuery() {
+  return queryOptions({
+    queryKey: ['plugins', 'installed'],
+    // Fixed at startup -- a plugin cannot be added, removed or repaired without a restart.
+    staleTime: Infinity,
+    queryFn: async () => {
+      const { data } = await pluginsInstalledList();
+      return data;
+    },
+  });
+}
+
+export function installedPluginQuery(name: string) {
+  return queryOptions({
+    queryKey: ['plugins', 'installed', name],
+    staleTime: Infinity,
+    queryFn: async () => {
+      const { data } = await pluginsInstalledRetrieve({ path: { name } });
       return data;
     },
   });

@@ -29,9 +29,18 @@ class SpaConfig(AppConfig):
         "ras.project",
     )
 
+    #: The same, for pages that belong to no model, named by their Django URL name.
+    #:
+    #: Almost everything in the UI is one of the eight generic views over a model, which is why
+    #: the list above is the usual answer. These are the exceptions -- pages assembled in a view
+    #: rather than driven by a queryset -- and the menu points at them by URL name, so that is what
+    #: identifies them.
+    ported_views = ("core:plugin_list",)
+
     def ready(self):
         # Imported here rather than at module scope: apps.py is loaded before the app registry is
         # populated, and coldfront.api.meta reaches models through coldfront.views.
-        from coldfront.api.meta import spa_ported_models
+        from coldfront.api.meta import spa_ported_models, spa_ported_views
 
         spa_ported_models().update(self.ported_models)
+        spa_ported_views().update(self.ported_views)
