@@ -55,7 +55,7 @@ export default defineConfig(({ mode }) => ({
   },
 
   server: {
-    port: Number(process.env.SPA_DEV_PORT ?? 5273),
+    port: Number(process.env.SPA_DEV_PORT ?? 5173),
     strictPort: true,
   },
 }));
