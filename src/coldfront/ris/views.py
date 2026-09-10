@@ -19,17 +19,7 @@ __all__ = (
 
 
 #
-# Publications
-#
-
-
-#
-# Funding
-#
-
-
-#
-# Project tabs: publications & funding linked to a project
+# Project tabs: publications and funding linked to a project
 #
 
 
@@ -41,7 +31,6 @@ class ProjectPublicationTabView(ProjectTabMixin, generic.ObjectChildrenView):
     table = tables.PublicationTable
     filterset = filtersets.PublicationFilterSet
     filterset_form = forms.PublicationFilterSetForm
-    template_name = "ras/project/publications.html"
     tab = ViewTab(
         label=_("Publications"),
         badge=lambda obj: obj.publications.count(),
@@ -61,7 +50,6 @@ class ProjectFundingTabView(ProjectTabMixin, generic.ObjectChildrenView):
     table = tables.FundingTable
     filterset = filtersets.FundingFilterSet
     filterset_form = forms.FundingFilterSetForm
-    template_name = "ras/project/funding.html"
     tab = ViewTab(
         label=_("Funding"),
         badge=lambda obj: obj.funding.count(),
@@ -71,73 +59,3 @@ class ProjectFundingTabView(ProjectTabMixin, generic.ObjectChildrenView):
 
     def get_children(self, request, parent):
         return Funding.objects.restrict(request.user, "view").filter(projects=parent)
-
-
-#
-# Project bulk-unlink views: remove child records' links to the current project.
-#
-# The generic base view lives in ``coldfront.ras.views.projects``; the concrete
-# subclasses here wire in the ris-specific queryset/filterset/table for each model.
-#
-
-
-#
-# Project link views: add publications/funding from local records + providers
-#
-
-
-def _get_or_create_publication(fetched, source, external_id):
-    """
-    Persist a re-fetched publication, updating its fields in place if it
-    already exists. Returns (obj, created).
-    """
-    obj, created = Publication.objects.get_or_create(
-        doi=fetched.doi,
-        defaults={
-            "title": fetched.title,
-            "authors": fetched.authors,
-            "year": fetched.year,
-            "journal": fetched.journal,
-            "source": source,
-            "external_id": external_id,
-        },
-    )
-    if not created:
-        obj.title = fetched.title
-        obj.authors = fetched.authors
-        obj.year = fetched.year
-        obj.journal = fetched.journal
-        obj.source = source
-        obj.external_id = external_id
-        obj.save()
-    return obj, created
-
-
-def _get_or_create_funding(fetched, source, external_id):
-    """
-    Persist a re-fetched funding record, updating its fields in place if it
-    already exists. Returns (obj, created).
-    """
-    obj, created = Funding.objects.get_or_create(
-        award_number=fetched.award_number,
-        funding_agency=fetched.funding_agency,
-        defaults={
-            "title": fetched.title,
-            "amount_awarded": fetched.amount_awarded,
-            "start_date": fetched.start_date,
-            "end_date": fetched.end_date,
-            "status": fetched.status,
-            "source": source,
-            "external_id": external_id,
-        },
-    )
-    if not created:
-        obj.title = fetched.title
-        obj.amount_awarded = fetched.amount_awarded
-        obj.start_date = fetched.start_date
-        obj.end_date = fetched.end_date
-        obj.status = fetched.status
-        obj.source = source
-        obj.external_id = external_id
-        obj.save()
-    return obj, created

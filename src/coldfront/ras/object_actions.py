@@ -18,7 +18,6 @@ class RequestObject(ObjectAction):
     transition = "request"
     url_kwargs = ["pk"]
     permissions_required = {"request"}
-    template_name = "button.request"
 
 
 class ApproveObject(ObjectAction):
@@ -32,7 +31,6 @@ class ApproveObject(ObjectAction):
     transition = "approve"
     url_kwargs = ["pk"]
     permissions_required = {"approve"}
-    template_name = "button.approve"
 
 
 class DenyObject(ObjectAction):
@@ -46,7 +44,6 @@ class DenyObject(ObjectAction):
     transition = "deny"
     url_kwargs = ["pk"]
     permissions_required = {"deny"}
-    template_name = "button.deny"
 
 
 class ActivateObject(ObjectAction):
@@ -60,7 +57,6 @@ class ActivateObject(ObjectAction):
     transition = "activate"
     url_kwargs = ["pk"]
     permissions_required = {"activate"}
-    template_name = "button.activate"
 
 
 class RenewObject(ObjectAction):
@@ -74,7 +70,6 @@ class RenewObject(ObjectAction):
     transition = "renew"
     url_kwargs = ["pk"]
     permissions_required = {"renew"}
-    template_name = "button.renew"
 
 
 class RevokeObject(ObjectAction):
@@ -88,7 +83,6 @@ class RevokeObject(ObjectAction):
     transition = "revoke"
     url_kwargs = ["pk"]
     permissions_required = {"revoke"}
-    template_name = "button.revoke"
 
 
 class ReviewObject(ObjectAction):
@@ -102,7 +96,6 @@ class ReviewObject(ObjectAction):
     transition = "review"
     url_kwargs = ["pk"]
     permissions_required = {"change"}
-    template_name = "button.review"
 
 
 class ApproveChange(ObjectAction):
@@ -116,7 +109,6 @@ class ApproveChange(ObjectAction):
     transition = "approve"
     url_kwargs = ["pk"]
     permissions_required = {"approve"}
-    template_name = "button.approve"
 
 
 class DenyChange(ObjectAction):
@@ -130,7 +122,6 @@ class DenyChange(ObjectAction):
     transition = "deny"
     url_kwargs = ["pk"]
     permissions_required = {"deny"}
-    template_name = "button.deny"
 
 
 class ApplyChange(ObjectAction):
@@ -144,4 +135,3 @@ class ApplyChange(ObjectAction):
     transition = "apply"
     url_kwargs = ["pk"]
     permissions_required = {"apply"}
-    template_name = "button.apply"

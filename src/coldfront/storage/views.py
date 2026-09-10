@@ -47,7 +47,6 @@ class AllocationStorageQuotaView(generic.ObjectView):
     inertia = True
     component_model = StorageQuota
     queryset = Allocation.objects.all()
-    template_name = "storage/allocation/storage_quota.html"
     tab = ViewTab(
         label=_("Storage Quota"),
         visible=lambda obj: obj.storage_storagequota_extensions.exists(),

@@ -87,7 +87,6 @@ class ProjectUserTabView(ProjectTabMixin, generic.ObjectChildrenView):
     table = tables.ProjectUserTable
     filterset = filtersets.ProjectUserFilterSet
     filterset_form = forms.ProjectUserFilterSetForm
-    template_name = "ras/project/users.html"
     tab = ViewTab(
         label=_("Users"),
         badge=lambda obj: obj.users.count(),
@@ -114,7 +113,6 @@ class ProjectAllocationTabView(ProjectTabMixin, generic.ObjectChildrenView):
     table = tables.AllocationTable
     filterset = filtersets.AllocationFilterSet
     filterset_form = forms.AllocationFilterSetForm
-    template_name = "ras/project/allocations.html"
     tab = ViewTab(
         label=_("Allocations"),
         badge=lambda obj: obj.allocations.count(),

@@ -30,7 +30,6 @@ class ProjectInviteTabView(ProjectTabMixin, generic.ObjectChildrenView):
     table = tables.ProjectInviteTable
     filterset = filtersets.ProjectInviteFilterSet
     filterset_form = forms.ProjectInviteFilterSetForm
-    template_name = "ras/project/invites.html"
     tab = ViewTab(
         label=_("Invites"),
         visible=lambda obj: obj.invites.pending().exists(),

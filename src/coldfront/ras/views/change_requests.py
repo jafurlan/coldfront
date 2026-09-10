@@ -12,16 +12,6 @@ from coldfront.registry import register_model_view
 from coldfront.views import ViewTab, generic
 
 #
-# AllocationChangeRequest list + detail
-#
-
-
-#
-# AllocationChangeRequest flow views
-#
-
-
-#
 # Allocation tab: show change requests for a given allocation
 #
 
@@ -35,7 +25,6 @@ class AllocationChangeRequestTabView(generic.ObjectChildrenView):
     table = tables.AllocationChangeRequestTable
     filterset = filtersets.AllocationChangeRequestFilterSet
     filterset_form = forms.AllocationChangeRequestFilterSetForm
-    template_name = "ras/allocation/change_requests.html"
     tab = ViewTab(
         label=_("Change Requests"),
         badge=lambda obj: obj.change_requests.count(),

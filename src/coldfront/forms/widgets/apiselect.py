@@ -17,17 +17,8 @@ class APISelectWidget(forms.Select):
     :param api_url: API endpoint URL. Required if not set automatically by the parent field.
     """
 
-    template_name = "widgets/apiselect.html"
-    option_template_name = "widgets/select_option.html"
     dynamic_params: dict[str, str]
     static_params: dict[str, list[str]]
-
-    def get_context(self, name, value, attrs):
-        context = super().get_context(name, value, attrs)
-
-        # Add quick-add context data, if enabled for the widget
-
-        return context
 
     def __init__(self, api_url=None, full=False, *args, **kwargs):
         super().__init__(*args, **kwargs)

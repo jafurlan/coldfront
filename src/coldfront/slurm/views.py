@@ -63,7 +63,6 @@ class AllocationSlurmAssociationView(generic.ObjectView):
     inertia = True
     component_model = SlurmAssociation
     queryset = Allocation.objects.all()
-    template_name = "slurm/allocation/slurm_association.html"
     tab = ViewTab(
         label=_("Slurm Association"),
         visible=lambda obj: obj.slurm_slurmassociation_extensions.exists(),

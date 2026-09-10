@@ -12,8 +12,6 @@ class MarkdownWidget(forms.Textarea):
     Provide a live preview for Markdown-formatted content.
     """
 
-    template_name = "widgets/markdown_input.html"
-
     def __init__(self, attrs=None):
         # Markdown fields should use monospace font
         default_attrs = {
@@ -33,8 +31,6 @@ class MoneyWidget(MoneyWidget):
     single ``.input-group`` so they sit side-by-side in one row. The amount
     input receives ``form-control`` and the currency select ``form-select``.
     """
-
-    template_name = "widgets/money_input.html"
 
     # Render with a normal <label> like the other form fields instead of
     # Django's default <fieldset>/<legend> wrapper for MultiWidgets.

@@ -93,7 +93,6 @@ class ObjectEditView(GetReturnURLMixin, BaseObjectView):
         form: The form used to create or edit the object
     """
 
-    template_name = "generic/object_edit.html"
     form = None
     form_component_name = "form"
     component_kind = "Edit"
@@ -300,7 +299,6 @@ class ObjectChildrenView(ObjectView, ActionsMixin, TableMixin):
     filterset = None
     filterset_form = None
     actions = (EditObject,)
-    template_name = "generic/object_children.html"
     component_kind = "Children"
 
     def get_children(self, request, parent):
