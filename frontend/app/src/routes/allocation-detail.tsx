@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { Link, createRoute, useNavigate } from '@tanstack/react-router';
+import { Link, createRoute } from '@tanstack/react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   Alert,
@@ -20,7 +20,6 @@ import {
 import { apiRequest } from '../lib/api.js';
 import { allocationQuery, modelMetaQuery, workflowsQuery } from '../api/queries.js';
 import type { Allocation } from '../api/generated/types.gen.js';
-import type { ObjectTab } from '../api/types.js';
 import { GenericObjectLink } from '../components/generic-object-link.js';
 import { ProjectRef, TagList } from '../components/object-link.js';
 import { StatusBadge } from '../components/status-badge.js';
@@ -81,7 +80,6 @@ function TransitionButtons({ allocation }: { allocation: Allocation }) {
 function AllocationDetail() {
   const { id } = detailRoute.useParams();
   const activeTab = useActiveTab();
-  const navigate = useNavigate();
   const allocationId = Number(id);
 
   const meta = useQuery(modelMetaQuery(MODEL));
@@ -111,11 +109,7 @@ function AllocationDetail() {
   const object = allocation.data;
   const flow = workflows.data?.workflows.find((item) => item.name === 'AllocationStatusFlow');
   const state = flow?.states.find((item) => item.value === object.status);
-  const tabs = mergeTabs(
-    MODEL,
-    (object.tabs ?? []) as unknown as ObjectTab[],
-    (meta.data?.views ?? []).map((view) => view.name),
-  );
+  const tabs = mergeTabs(MODEL, meta.data?.views ?? []);
   const current = activeTab === undefined ? undefined : tabs.find((tab) => tab.id === activeTab);
   const permitted = object.permitted_actions ?? {};
 
@@ -137,9 +131,7 @@ function AllocationDetail() {
         <div className="flex-1" />
         {state !== undefined && <StatusBadge label={state.label} color={state.color} />}
         <Slot name="object.detail.actions" model={MODEL} object={object} />
-        {permitted.change === true && (
-          <EditButton model={MODEL} id={allocationId} legacyUrl={object.display_url} />
-        )}
+        {permitted.change === true && <EditButton model={MODEL} id={allocationId} />}
       </div>
 
       <Slot name="object.detail.alerts" model={MODEL} object={object} />
@@ -184,19 +176,6 @@ function AllocationDetail() {
       )}
 
       {/* Keeping the classic page one click away for the length of the strangler window. */}
-      <p className="text-xs text-muted-foreground">
-        <a href={object.display_url} className="hover:underline">
-          Open in the classic interface ↗
-        </a>
-        {' · '}
-        <button
-          type="button"
-          className="hover:underline"
-          onClick={() => void navigate({ to: '/ras/allocations' })}
-        >
-          Back to the list
-        </button>
-      </p>
     </div>
   );
 }

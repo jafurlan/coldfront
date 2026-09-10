@@ -1,82 +1,60 @@
-{% extends 'base/base.html' %}
-{% load i18n %}
-{% block title %}
-    Login
-{% endblock title %}
-
-{% block head %}
+{% load i18n %}<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% trans "Sign in" %} · ColdFront</title>
     <style>
-        .bd-placeholder-img {
-            font-size: 1.125rem;
-            text-anchor: middle;
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            user-select: none;
-        }
-
-        @media (min-width: 768px) {
-            .bd-placeholder-img-lg {
-                font-size: 3.5rem;
-            }
-        }
-        html,
-        body {
-            height: 100%;
-        }
-
-        body {
-            display: flex;
-            align-items: center;
-            padding-top: 40px;
-            padding-bottom: 40px;
-        }
-
-        .form-signin {
-            width: 100%;
-            max-width: 430px;
-            margin: auto;
-            padding: 15px;
-        }
+      :root { color-scheme: light dark; --fg: #18181b; --muted: #71717a; --bg: #fafafa;
+              --card: #fff; --border: #e4e4e7; --accent: #2563eb; }
+      @media (prefers-color-scheme: dark) {
+        :root { --fg: #fafafa; --muted: #a1a1aa; --bg: #09090b; --card: #18181b;
+                --border: #27272a; --accent: #60a5fa; }
+      }
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--bg);
+             color: var(--fg); font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+      main { width: min(23rem, 92vw); background: var(--card); border: 1px solid var(--border);
+             border-radius: .75rem; padding: 2rem; }
+      h1 { margin: 0 0 1.5rem; font-size: 1.25rem; }
+      label { display: block; margin-bottom: .35rem; font-weight: 500; }
+      input { width: 100%; box-sizing: border-box; padding: .5rem .75rem; margin-bottom: 1rem;
+              border: 1px solid var(--border); border-radius: .375rem; background: var(--bg);
+              color: inherit; font: inherit; }
+      button { width: 100%; padding: .55rem; border: 0; border-radius: .375rem;
+               background: var(--accent); color: #fff; font: inherit; font-weight: 500; cursor: pointer; }
+      .errors { margin: 0 0 1rem; padding: .6rem .75rem; border-radius: .375rem;
+                background: color-mix(in srgb, #dc2626 12%, transparent); color: #dc2626; }
+      .backends { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+      .backends a { display: block; margin-bottom: .5rem; color: var(--accent); }
+      .muted { color: var(--muted); font-size: .8125rem; }
     </style>
-{% endblock head %}
+  </head>
+  <body>
+    <main>
+      <h1>{% trans "Sign in to ColdFront" %}</h1>
 
-{% block layout %}
-    <main class="form-signin">
-        <div class="text-center">
-            <h1 class="h3 mb-3 fw-normal">
-                <i class="fa-solid fa-snowflake fa-xl fa-fw me-2" style="color: #f39c12"></i>ColdFront
-            </h1>
-        </div>
-        <div class="card">
-            <div class="card-header text-center">
-                <h2 class="h5"><i class="fas fa-lock" aria-hidden="true"></i> Log In</h2>
-            </div>
-            <div class="card-body">
-                {% include "auth/login_form.html" %}
-            </div>
+      {% if form.errors %}
+        <p class="errors">{% trans "That username and password did not match." %}</p>
+      {% endif %}
 
-            {# SSO login #}
-            {% if auth_backends %}
-                {% if not login_form_hidden %}
-                    <div class="text-center">{% trans "Or" context "Denotes an alternative option" %}</div>
-                {% endif %}
-                <div class="card-body">
-                    {% if login_form_hidden %}
-                        <h2 class="text-center mb-4">{% trans "Log In" %}</h2>
-                    {% endif %}
-                    <div class="row">
-                        {% for backend in auth_backends %}
-                            <div class="d-grid gap-2">
-                                <a
-                                    href="{{ backend.url }}"
-                                    class="btn btn-primary"
-                                    role="button"
-                                >{{ backend.display_name }}</a>
-                            </div>
-                        {% endfor %}
-                    </div>
-                </div>
-            {% endif %}
+      <form method="post">
+        {% csrf_token %}
+        <label for="id_username">{% trans "Username" %}</label>
+        <input id="id_username" name="username" autocomplete="username" autofocus required />
+        <label for="id_password">{% trans "Password" %}</label>
+        <input id="id_password" name="password" type="password" autocomplete="current-password" required />
+        <input type="hidden" name="next" value="{{ next }}" />
+        <button type="submit">{% trans "Sign in" %}</button>
+      </form>
+
+      {% if auth_backends %}
+        <div class="backends">
+          <p class="muted">{% trans "Or continue with" %}</p>
+          {% for backend in auth_backends %}
+            <a href="{{ backend.url }}">{{ backend.display_name }}</a>
+          {% endfor %}
         </div>
+      {% endif %}
     </main>
-{% endblock layout %}
+  </body>
+</html>

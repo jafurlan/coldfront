@@ -19,21 +19,21 @@ __all__ = (
 class NestedGroupSerializer(WritableNestedSerializer):
     class Meta:
         model = models.Group
-        fields = ["id", "url", "display_url", "display", "name"]
+        fields = ["id", "url", "display", "name"]
         brief_fields = ("id", "url", "display", "name")
 
 
 class NestedRoleSerializer(WritableNestedSerializer):
     class Meta:
         model = models.Role
-        fields = ["id", "url", "display_url", "display", "name", "weight"]
+        fields = ["id", "url", "display", "name", "weight"]
         brief_fields = ("id", "url", "display", "name", "weight")
 
 
 class NestedUserSerializer(WritableNestedSerializer):
     class Meta:
         model = models.User
-        fields = ["id", "url", "display_url", "display", "username"]
+        fields = ["id", "url", "display", "username"]
         brief_fields = ("id", "url", "display", "username")
 
     @extend_schema_field(OpenApiTypes.STR)

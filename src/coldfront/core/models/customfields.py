@@ -13,7 +13,6 @@ from django.core.validators import RegexValidator, ValidationError
 from django.db import models
 from django.db.models import F, Func, Value
 from django.db.models.expressions import RawSQL
-from django.urls import reverse
 from django.utils.html import escape
 from django.utils.safestring import mark_safe
 from django.utils.translation import gettext_lazy as _
@@ -26,12 +25,12 @@ from coldfront.core.choices import (
     CustomFieldUIEditableChoices,
     CustomFieldUIVisibleChoices,
 )
-from coldfront.core.templatetags.builtins.filters import render_markdown
 from coldfront.models import ChangeLoggedModel
 from coldfront.models.features import CloningMixin
 from coldfront.users.querysets import RestrictedQuerySet
 from coldfront.utils.data import datetime_from_timestamp
 from coldfront.utils.forms import add_blank_choice
+from coldfront.utils.markdown import render_markdown
 from coldfront.utils.validators import validate_regex
 
 from .object_types import ObjectType
@@ -80,9 +79,6 @@ class CustomFieldChoiceSet(CloningMixin, ChangeLoggedModel):
 
         # Cache the initial set of choices for comparison under clean()
         self._original_choices = self.__dict__.get("choices")
-
-    def get_absolute_url(self):
-        return reverse("core:customfieldchoiceset", args=[self.pk])
 
     @property
     def choices_count(self):
@@ -380,9 +376,6 @@ class CustomField(CloningMixin, ChangeLoggedModel):
 
     def __str__(self):
         return self.label or self.name.replace("_", " ").capitalize()
-
-    def get_absolute_url(self):
-        return reverse("core:customfield", args=[self.pk])
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

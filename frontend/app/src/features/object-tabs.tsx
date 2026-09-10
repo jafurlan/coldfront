@@ -5,7 +5,7 @@
 import { ErrorBoundary } from '@coldfront/ui';
 import type { ComponentType, ReactNode } from 'react';
 
-import type { ObjectTab } from '../api/types.js';
+import type { ModelViewMeta } from '../api/types.js';
 
 /**
  * Where detail-page tabs live.
@@ -53,72 +53,35 @@ export function findObjectTab(model: string, id: string): RegisteredTab | undefi
 }
 
 /**
- * Merge the tabs the server resolved for this object with the ones registered here.
+ * Merge the tabs this build registers with the ones the server says the model has.
  *
- * A React tab wins over a Python view of the same name: that is the per-tab strangler switch, and
- * it lets a plugin ship both halves and have the React one take over once the SPA is serving the
- * page. A server tab with no React counterpart stays reachable as a full page load.
+ * The server contributes only the tabs that follow from a model's declared features -- changelog,
+ * comments. Everything else is registered here, by the app for its own models or by a plugin
+ * through `host.objectTabs.add`, and the two are deliberately indistinguishable once merged: the
+ * mechanism a plugin depends on is the one the host uses itself.
+ *
+ * A tab registered here under a name the server also reports replaces it, which is how a richer
+ * React changelog would take over from the generic one.
  */
 export interface MergedTab {
   id: string;
   label: string;
-  badge: string | null;
-  /** Rendered in-app when present; otherwise the client links out to `legacyUrl`. */
   component?: ComponentType<ObjectTabContext>;
-  legacyUrl: string | null;
   source?: string;
 }
 
-/**
- * @param serverTabs Tabs the server resolved for this one object -- permissions and per-object
- *   `visible`/`hide_if_empty` already applied.
- * @param serverKnownTabs Every tab the server *could* have returned for this model, from
- *   `meta.views`. The difference between the two lists is what the server decided to hide, which
- *   `serverTabs` alone cannot express.
- */
-export function mergeTabs(
-  model: string,
-  serverTabs: ObjectTab[],
-  serverKnownTabs: readonly string[] = [],
-): MergedTab[] {
+export function mergeTabs(model: string, serverTabs: readonly ModelViewMeta[] = []): MergedTab[] {
   const registered = getObjectTabs(model);
   const byId = new Map(registered.map((tab) => [tab.id, tab]));
-  const knownToServer = new Set(serverKnownTabs);
 
   const merged: MergedTab[] = serverTabs.map((tab) => {
     const local = byId.get(tab.name);
     byId.delete(tab.name);
-    return {
-      id: tab.name,
-      label: tab.label,
-      badge: tab.badge,
-      component: local?.component,
-      legacyUrl: tab.legacy_url,
-      source: local?.source,
-    };
+    return { id: tab.name, label: tab.label, component: local?.component, source: local?.source };
   });
 
   for (const tab of byId.values()) {
-    // Whatever is left registered here was not resolved for this object. Two different reasons,
-    // and only one of them means "show it":
-    //
-    //   - The server knows this tab and left it out. It evaluated ViewTab.visible against this
-    //     object and this user and said no -- a React tab replacing that view inherits the answer.
-    //     Storage Quota is the case that matters: it is only visible on an allocation that has
-    //     one, and that question costs a query the browser should not repeat per tab.
-    //   - The server has never heard of it. Then it is a tab the SPA adds outright, and there is
-    //     nothing to inherit.
-    if (knownToServer.has(tab.id)) {
-      continue;
-    }
-    merged.push({
-      id: tab.id,
-      label: tab.label,
-      badge: null,
-      component: tab.component,
-      legacyUrl: null,
-      source: tab.source,
-    });
+    merged.push({ id: tab.id, label: tab.label, component: tab.component, source: tab.source });
   }
 
   return merged;

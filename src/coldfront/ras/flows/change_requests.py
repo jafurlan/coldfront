@@ -17,8 +17,8 @@ from viewflow import fsm, this
 
 from coldfront.exceptions import AbortRequest
 from coldfront.flows import ColdFrontFlow
-from coldfront.ras import object_actions as actions
 from coldfront.ras.choices import AllocationChangeRequestStatusChoices
+from coldfront.ras.flows import actions
 from coldfront.ras.signals import allocation_change_request_status_change
 
 logger = logging.getLogger(__name__)

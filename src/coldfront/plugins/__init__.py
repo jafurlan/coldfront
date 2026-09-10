@@ -3,7 +3,6 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-import collections
 from importlib import import_module
 
 from django.apps import AppConfig
@@ -14,26 +13,17 @@ from packaging import version
 from coldfront.exceptions import IncompatiblePluginError
 from coldfront.registry import registry
 
-from .registration import register_menu, register_menu_items, register_template_extensions
-from .templates import PluginTemplateExtension
 from .ui import PluginUIEntry, register_ui_entries
 
 # Initialize plugin registry
 registry["plugins"].update(
     {
         "installed": [],
-        "menus": [],
-        "menu_items": {},
-        "template_extensions": collections.defaultdict(list),
         "ui_entries": {},
     }
 )
 
-DEFAULT_RESOURCE_PATHS = {
-    "menu": "navigation.menu",
-    "menu_items": "navigation.menu_items",
-    "template_extensions": "template_content.template_extensions",
-}
+DEFAULT_RESOURCE_PATHS = {}
 
 
 class PluginConfig(AppConfig):
@@ -68,10 +58,6 @@ class PluginConfig(AppConfig):
     django_apps = []
 
     # Optional plugin resources
-    menu = None
-    menu_items = None
-    template_extensions = None
-
     # React bundles this plugin contributes to the SPA, as PluginUIEntry instances.
     ui = []
 
@@ -99,17 +85,9 @@ class PluginConfig(AppConfig):
         # Register models
         register_models(*self.get_models())
 
-        # Register template content (if defined)
-        if template_extensions := self._load_resource("template_extensions"):
-            register_template_extensions(template_extensions)
-
-        # Register navigation menu and/or menu items (if defined)
-        if menu := self._load_resource("menu"):
-            register_menu(menu)
-        if menu_items := self._load_resource("menu_items"):
-            register_menu_items(self.verbose_name, menu_items)
-
-        # Register React UI entries (if defined)
+        # Register React UI entries (if defined). The only extension surface left: a plugin
+        # contributes UI as a bundle the browser loads, not as templates and menus the server
+        # renders. Its React equivalents are `host.slots.add` and `host.nav.addMenu`.
         register_ui_entries(self)
 
     @classmethod
@@ -148,6 +126,5 @@ class PluginConfig(AppConfig):
 
 __all__ = (
     "PluginConfig",
-    "PluginTemplateExtension",
     "PluginUIEntry",
 )

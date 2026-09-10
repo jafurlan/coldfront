@@ -95,29 +95,6 @@ class ProjectPageDataTest(TestCase):
         self.assertEqual(project["allocation_count"], 1)
         self.assertIsInstance(project["user_count"], int)
 
-    def test_tabs_are_resolved_for_the_object(self):
-        tabs = {tab["name"] for tab in self.detail()["tabs"]}
-
-        self.assertIn("users", tabs)
-        self.assertIn("allocations", tabs)
-
-    def test_a_tab_the_object_does_not_qualify_for_is_left_out(self):
-        """
-        `ProjectInviteTabView` is only visible when there is a pending invite.
-
-        The SPA registers a React Invites tab unconditionally, and `mergeTabs` drops a registered
-        tab the server knows about but did not resolve. That is the same rule that stopped the
-        Storage Quota tab appearing on allocations without one.
-        """
-        self.assertNotIn("invites", {tab["name"] for tab in self.detail()["tabs"]})
-
-        ProjectInvite.objects.create(project=self.project, email="invitee@example.org", invited_by=self.admin)
-
-        tabs = {tab["name"]: tab for tab in self.detail()["tabs"]}
-        self.assertIn("invites", tabs)
-        # Stringified: a badge callable may return a count or a label, so the field reports text.
-        self.assertEqual(tabs["invites"]["badge"], "1")
-
     def test_permitted_actions_are_resolved(self):
         self.assertIsNotNone(self.detail()["permitted_actions"])
 
@@ -159,27 +136,6 @@ class ProjectPageDataTest(TestCase):
     #
     # Metadata the page is built from
     #
-
-    def test_meta_says_the_model_is_ported(self):
-        self.assertTrue(self.get("/api/ras/projects/meta/")["ported"])
-
-    def test_meta_offers_the_columns_the_table_renders(self):
-        columns = {column["id"]: column for column in self.get("/api/ras/projects/meta/")["columns"]}
-
-        self.assertTrue(columns["name"]["default"])
-        self.assertTrue(columns["user_count"]["default"])
-        self.assertTrue(columns["allocation_count"]["default"])
-        # The count columns are annotations, and the API can order by them.
-        self.assertEqual(columns["user_count"]["ordering"], "user_count")
-
-    def test_meta_lists_every_tab_including_ones_this_object_hides(self):
-        """
-        `mergeTabs` needs the full set to tell "the server hid this" from "the server has never
-        heard of it". Without it, a React tab shadowing a hidden Python view is shown anyway.
-        """
-        names = {view["name"] for view in self.get("/api/ras/projects/meta/")["views"]}
-
-        self.assertLessEqual({"users", "invites", "allocations", "changelog"}, names)
 
     def test_object_level_permissions_still_scope_the_child_tabs(self):
         """

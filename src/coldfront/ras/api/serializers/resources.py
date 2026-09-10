@@ -22,7 +22,6 @@ class ResourceTypeSerializer(OrganizationalModelSerializer):
         fields = [
             "id",
             "url",
-            "display_url",
             "display",
             "name",
             "slug",
@@ -47,7 +46,6 @@ class ResourceSerializer(AllocatableResourceModelSerializer, NestedGroupModelSer
         fields = [
             "id",
             "url",
-            "display_url",
             "display",
             "name",
             "slug",

@@ -6,13 +6,11 @@
 from django.conf import settings
 from django.core.validators import ValidationError
 from django.db import models
-from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 
 from coldfront.core.models import ObjectType
 from coldfront.models import ChangeLoggedModel
 from coldfront.models.features import CloningMixin
-from coldfront.tables.utils import get_table_for_model
 
 __all__ = ("TableConfig",)
 
@@ -84,13 +82,6 @@ class TableConfig(CloningMixin, ChangeLoggedModel):
 
     def __str__(self):
         return self.name
-
-    def get_absolute_url(self):
-        return reverse("core:tableconfig", args=[self.pk])
-
-    @property
-    def table_class(self):
-        return get_table_for_model(self.object_type.model_class(), name=self.table)
 
     @property
     def ordering_items(self):

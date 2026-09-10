@@ -59,7 +59,6 @@ function PluginDetail() {
   const object = plugin.data;
   const status = pluginStatus(object);
   const problems = pluginProblems(object);
-  const legacyUrl = `${getBootstrap().basePath}core/plugins/${encodeURIComponent(object.name)}/`;
 
   return (
     <div className="flex flex-col gap-6">
@@ -181,12 +180,6 @@ function PluginDetail() {
           </CardContent>
         </Card>
       )}
-
-      <p className="text-xs text-muted-foreground">
-        <a href={legacyUrl} className="hover:underline">
-          Open in the classic interface ↗
-        </a>
-      </p>
     </div>
   );
 }

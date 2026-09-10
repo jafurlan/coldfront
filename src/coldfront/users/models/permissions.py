@@ -5,7 +5,6 @@
 
 from django.apps import apps
 from django.db import models
-from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 
 from coldfront.registry import registry
@@ -149,6 +148,3 @@ class ObjectPermission(models.Model):
         if type(self.constraints) is not list:
             return [self.constraints]
         return self.constraints
-
-    def get_absolute_url(self):
-        return reverse("users:objectpermission", args=[self.pk])

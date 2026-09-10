@@ -7,12 +7,10 @@ from django.contrib.contenttypes.fields import GenericForeignKey
 from django.core.exceptions import ObjectDoesNotExist
 from django.core.validators import ValidationError
 from django.db import models
-from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 from mptt.models import MPTTModel, TreeForeignKey
 
 from coldfront.users.querysets import RestrictedQuerySet, TreeManager
-from coldfront.views import get_viewname
 
 from .features import ChangeLoggingMixin, CloningMixin, CustomFieldsMixin, CustomLinksMixin, TagsMixin
 
@@ -28,7 +26,16 @@ class ColdFrontFeatureSet(
         abstract = True
 
     def get_absolute_url(self):
-        return reverse(get_viewname(self), args=[self.pk])
+        """
+        Where a person goes to see this object, which is a client-side route.
+
+        Kept because Django uses it -- the admin's "view on site", and the change log, which stores
+        it so an entry still points somewhere after the object is deleted. None when the client has
+        no page for this model yet, rather than a path that would 404.
+        """
+        from coldfront.spa.routes import spa_url
+
+        return spa_url(self)
 
 
 class BaseModel(models.Model):

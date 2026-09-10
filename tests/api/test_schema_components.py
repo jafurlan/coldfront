@@ -58,7 +58,6 @@ class SchemaComponentTest(TestCase):
                 self.assertIn(name, properties)
 
         self.assertIn("permitted_actions", properties)
-        self.assertIn("tabs", properties)
 
     def test_the_brief_component_is_the_brief_fields(self):
         self.assertEqual(
@@ -87,8 +86,8 @@ class SchemaComponentTest(TestCase):
         A ``WritableNestedSerializer`` subclass exists only to be embedded, so it has no second
         form to be confused with. Suffixing it would rename every existing component for nothing.
         """
-        self.assertIn("NestedGroup", self.components)
-        self.assertNotIn("NestedGroupBrief", self.components)
+        self.assertIn("NestedTag", self.components)
+        self.assertNotIn("NestedTagBrief", self.components)
 
     def test_no_two_serializers_claim_one_component_name(self):
         """

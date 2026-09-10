@@ -138,7 +138,6 @@ class WorkflowsEndpointTest(TestCase):
         workflows = {flow["name"]: flow for flow in self.client.get("/api/workflows/").json()["workflows"]}
 
         self.assertIn("AllocationStatusFlow", workflows)
-        self.assertIn("InvoiceStatusFlow", workflows)
         self.assertIn("AllocationChangeRequestFlow", workflows)
 
     def test_states_carry_labels_and_colours(self):

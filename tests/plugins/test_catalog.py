@@ -18,7 +18,7 @@ from coldfront.users.models import User
 
 CATALOG_URL = "/api/plugins/installed-plugins/"
 DUMMY = "tests.dummy_plugin"
-ORCID = "coldfront.ris.plugins.orcid"
+SUMMARY = "tests.project_summary_plugin"
 
 
 class InstalledPluginsAPITest(TestCase):
@@ -93,18 +93,12 @@ class InstalledPluginsAPITest(TestCase):
         self.assertTrue(bundle["compatible"])
         self.assertIsNone(bundle["reason"])
 
-    def test_a_plugin_with_no_react_bundle_says_so_rather_than_being_left_out(self):
-        entry = self.catalog()[ORCID]
-
-        self.assertEqual(entry["ui"], [])
-        self.assertTrue(entry["is_loaded"])
-
     def test_a_hidden_plugin_is_left_out_of_the_listing(self):
         with override_settings(PLUGINS_CATALOG_CONFIG={"hidden": [DUMMY]}):
             catalog = self.catalog()
 
         self.assertNotIn(DUMMY, catalog)
-        self.assertIn(ORCID, catalog)
+        self.assertIn(SUMMARY, catalog)
 
 
 class InstalledPluginDetailAPITest(TestCase):

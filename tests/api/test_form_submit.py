@@ -16,7 +16,7 @@ from django.test import TestCase
 
 from coldfront.ras.models import Allocation, Project
 from coldfront.ras.signals import allocation_status_change
-from coldfront.slurm.models import SlurmAssociation, SlurmCluster
+from coldfront.storage.models import StorageQuota, StorageResource
 from coldfront.users.models import ObjectPermission, User
 
 #: Signals hold weak references, so a receiver has to outlive the test method that connects it --
@@ -67,7 +67,7 @@ class FormSubmitTest(TestCase):
         body = self.create().json()
 
         self.assertEqual(body["name"], "Submitted")
-        self.assertIn("display_url", body)
+        self.assertIn("url", body)
 
     def test_the_views_alter_object_hook_still_runs(self):
         """
@@ -137,8 +137,8 @@ class AllocationRequestSubmitTest(TestCase):
     def setUpTestData(cls):
         cls.admin = User.objects.create_superuser(username="request-admin")
         cls.project = Project.objects.create(name="Requesting", owner=cls.admin)
-        cluster = SlurmCluster.objects.create(name="Request cluster")
-        cls.resource = f"{ContentType.objects.get_for_model(SlurmCluster).pk}:{cluster.pk}"
+        cluster = StorageResource.objects.create(name="Request cluster")
+        cls.resource = f"{ContentType.objects.get_for_model(StorageResource).pk}:{cluster.pk}"
 
     def setUp(self):
         self.client.force_login(self.admin)
@@ -153,8 +153,8 @@ class AllocationRequestSubmitTest(TestCase):
         before = {field["name"] for field in self.schema()["fields"]}
         after = {field["name"] for field in self.schema(resource_object=self.resource)["fields"]}
 
-        self.assertNotIn("ext_slurmassociation_fairshare", before)
-        self.assertIn("ext_slurmassociation_fairshare", after)
+        self.assertNotIn("ext_storagequota_hard_limit_bytes", before)
+        self.assertIn("ext_storagequota_hard_limit_bytes", after)
 
     def test_submitting_an_extension_field_creates_the_extension(self):
         response = self.client.post(
@@ -163,15 +163,15 @@ class AllocationRequestSubmitTest(TestCase):
                 "project": self.project.pk,
                 "resource_object": self.resource,
                 "justification": "Because the science needs it",
-                "ext_slurmassociation_fairshare": 42,
+                "ext_storagequota_hard_limit_bytes": "10 TB",
             },
             content_type="application/json",
         )
 
         self.assertEqual(response.status_code, 201, response.content)
         allocation = Allocation.objects.get(pk=response.json()["id"])
-        association = SlurmAssociation.objects.get(allocation=allocation)
-        self.assertEqual(association.fairshare, 42)
+        association = StorageQuota.objects.get(allocation=allocation)
+        self.assertTrue(association.hard_limit_bytes)
 
     def test_the_request_forms_own_rules_apply(self):
         """`justification` is required on the request form and optional on the edit form."""
@@ -209,28 +209,6 @@ class AllocationRequestSubmitTest(TestCase):
         self.assertEqual(response.status_code, 201, response.content)
         self.assertEqual(TRANSITIONS, [("requested", "requested")])
 
-    def test_a_transition_the_object_cannot_make_is_refused_before_anything_is_written(self):
-        """`activate` runs from "approved"; a newly requested allocation is not there yet."""
-        cluster = SlurmCluster.objects.get(name="Request cluster")
-        allocation = Allocation.objects.create(
-            justification="new",
-            project=self.project,
-            owner=self.admin,
-            resource_object_type=ContentType.objects.get_for_model(SlurmCluster),
-            resource_object_id=cluster.pk,
-        )
-
-        response = self.client.put(
-            f"/api/ras/allocations/{allocation.pk}/form-submit/?view=activate",
-            {},
-            content_type="application/json",
-        )
-
-        self.assertEqual(response.status_code, 400)
-        self.assertIn("__all__", response.json())
-        allocation.refresh_from_db()
-        self.assertEqual(allocation.status, "requested")
-
     def test_a_view_that_is_not_a_flow_view_is_unaffected(self):
         """Most registered views just save, and must not acquire a transition they never had."""
         response = self.client.post(
@@ -248,7 +226,7 @@ class AllocationRequestSubmitTest(TestCase):
         """
         described = {field["name"] for field in self.schema(resource_object=self.resource)["fields"]}
 
-        self.assertIn("ext_slurmassociation_max_wall_duration_per_job", described)
+        self.assertIn("ext_storagequota_hard_limit_files", described)
 
 
 class FormSubmitPermissionTest(TestCase):

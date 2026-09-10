@@ -30,7 +30,6 @@ class TokenSerializer(ValidatedModelSerializer):
         fields = (
             "id",
             "url",
-            "display_url",
             "display",
             "key",
             "user",
@@ -78,7 +77,6 @@ class TokenProvisionSerializer(TokenSerializer):
         fields = (
             "id",
             "url",
-            "display_url",
             "display",
             "user",
             "key",

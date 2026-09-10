@@ -24,7 +24,7 @@ stale by the time it was rendered -- so it gets a `reference` the client fetches
 import django_filters
 from django.utils.encoding import force_str
 
-from coldfront.views import get_action_url
+from coldfront.api.routes import get_action_url
 
 __all__ = ("get_filter_descriptors",)
 
@@ -94,7 +94,7 @@ def _reference(filter_instance):
         "value_field": filter_instance.extra.get("to_field_name") or "id",
     }
     try:
-        reference["api"] = get_action_url(model, action="list", rest_api=True)
+        reference["api"] = get_action_url(model, action="list")
     except Exception:  # noqa: BLE001 - a model with no REST route has nowhere to point.
         reference["api"] = None
     return reference

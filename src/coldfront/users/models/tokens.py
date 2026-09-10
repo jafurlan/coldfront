@@ -12,7 +12,6 @@ from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.validators import MinLengthValidator
 from django.db import models
-from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
@@ -100,9 +99,6 @@ class Token(models.Model):
 
     def __str__(self):
         return self.key
-
-    def get_absolute_url(self):
-        return reverse("users:token", args=[self.pk])
 
     @property
     def token(self):

@@ -7,30 +7,34 @@ import { Badge } from '@coldfront/ui';
 import type { ReactNode } from 'react';
 
 import type { NestedTag } from '../api/generated/types.gen.js';
+import { detailPath } from '../features/navigation/routes.js';
 
 /**
- * A reference to an object whose own page has not been ported yet.
+ * A reference to another object, linked when this build has a page for its model.
  *
- * The brief serializers carry `display_url`, the object's canonical UI page, which today is a
- * Django page and after cutover is an SPA one. A plain anchor is correct for as long as the first
- * is true; when a model is ported, its references move to `<Link>` one at a time -- see how
- * `ProjectRef` below does it now that the project page exists.
+ * There is no URL in the payload to follow -- the client owns its URL space, so a reference is a
+ * model and an id and this turns that into a route. A model with no page renders as text, which is
+ * the honest rendering of "you cannot go there from here".
  */
-export function LegacyObjectLink({
+export function ObjectRef({
+  model,
   value,
 }: {
-  value: { display: string; display_url?: string } | null | undefined;
+  model: string;
+  value: { id: number; display: string } | null | undefined;
 }): ReactNode {
   if (value === null || value === undefined) {
     return '—';
   }
-  if (!value.display_url) {
+
+  const path = detailPath(model);
+  if (path === null) {
     return value.display;
   }
   return (
-    <a href={value.display_url} className="text-primary hover:underline">
+    <Link to={path} params={{ id: String(value.id) }} className="text-primary hover:underline">
       {value.display}
-    </a>
+    </Link>
   );
 }
 

@@ -193,27 +193,14 @@ export function ObjectListPage<T extends RowData>({
 /** Add still goes to the Django form; the form-schema work that replaces it is a later stage. */
 function AddButton({ model, meta }: { model: string; meta: ModelMeta | undefined }) {
   const addAction = meta?.actions.find((action) => action.name === 'add');
-  if (addAction?.permitted !== true) {
+  const path = addPath(model);
+  if (addAction?.permitted !== true || path === null) {
     return null;
   }
 
-  // In-app once the model's form page has landed; until then the classic page, which is still the
-  // only way to create most models.
-  const inApp = addPath(model);
-  if (inApp !== null) {
-    return (
-      <Button asChild size="sm">
-        <Link to={inApp}>{addAction.label}</Link>
-      </Button>
-    );
-  }
-
-  if (meta?.legacy_list_url == null) {
-    return null;
-  }
   return (
     <Button asChild size="sm">
-      <a href={`${meta.legacy_list_url}add/`}>{addAction.label}</a>
+      <Link to={path}>{addAction.label}</Link>
     </Button>
   );
 }

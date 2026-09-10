@@ -32,22 +32,19 @@ from django import forms
 from django.core.exceptions import NON_FIELD_ERRORS, PermissionDenied
 from django.urls.exceptions import NoReverseMatch
 from django.utils.encoding import force_str
-from django.utils.module_loading import import_string
 from django.utils.translation import gettext_lazy as _
 
+from coldfront.api.routes import get_action_url
 from coldfront.forms.fields import (
     CommentField,
     ContentTypeChoiceField,
     DynamicModelChoiceField,
     DynamicModelMultipleChoiceField,
-    MoneyField,
 )
 from coldfront.forms.fields.bytes import BytesField
 from coldfront.forms.model_forms import ColdFrontModelForm
 from coldfront.forms.widgets import HTMXSelectWidget
-from coldfront.registry import registry
 from coldfront.utils.forms import restrict_form_fields
-from coldfront.views import get_action_url
 
 __all__ = ("FormInvalid", "UnknownFormError", "get_form_schema", "submit_form")
 
@@ -95,7 +92,6 @@ FIELD_TYPES = (
 FIELD_WIDGETS = (
     (CommentField, "markdown"),
     (BytesField, "bytes"),
-    (MoneyField, "money"),
     (ContentTypeChoiceField, "content-type"),
     (DynamicModelMultipleChoiceField, "reference-multiple"),
     (DynamicModelChoiceField, "reference"),
@@ -195,7 +191,7 @@ def _reference(field):
     # fetches options from the endpoint the server-rendered form would have used -- BASE_PATH and
     # the plugin namespace included.
     try:
-        reference["api"] = get_action_url(model, action="list", rest_api=True)
+        reference["api"] = get_action_url(model, action="list")
     except NoReverseMatch:
         # A model with no REST route: the client has nowhere to fetch from and should say so
         # rather than guess a URL.
@@ -298,21 +294,21 @@ def submit_form(model, user, view_name, data, instance=None, request=None):
     which is why the saved object is handed back for the caller to check rather than committed
     here.
     """
-    view_class, form_class = _form_class(model, view_name)
-    view = view_class()
+    spec = _spec(model, view_name)
+    form_class = spec.form
 
     obj = model() if instance is None else instance
-    # The hook the Django view uses to fill in what the form does not ask for -- `ProjectForm` has
-    # no owner field, so a project created without this has none and fails model validation.
-    obj = view.alter_object(obj, request, (), {})
+    # Fills in what the form does not ask for: `ProjectForm` has no owner field, so a project
+    # created without this has none and fails model validation.
+    if spec.prepare is not None:
+        obj = spec.prepare(obj, request)
 
-    # Some registered views are workflow transitions rather than plain saves: `request`, `approve`
-    # and `activate` on an allocation are all `ObjectFlowView`s. Saving their form without running
-    # the transition produces a row that looks right -- `Allocation.status` already defaults to
+    # Some forms are workflow transitions rather than plain saves. Saving one without running its
+    # transition produces a row that looks right -- `Allocation.status` already defaults to
     # "requested" -- while `allocation_status_change` never fires and no plugin callback runs.
     # Checked before the save and against the pre-save object, as `ObjectFlowView.post` does, so a
     # transition the user may not perform is refused rather than rolled back.
-    transition = _transition(view, obj, user)
+    transition = _transition(spec, obj, user)
 
     if issubclass(form_class, ColdFrontModelForm):
         form = form_class(data=data, instance=obj, user=user)
@@ -338,28 +334,26 @@ def submit_form(model, user, view_name, data, instance=None, request=None):
         # pre-save instance is not the thing being transitioned. The Django view runs this after
         # its transaction commits; here it is inside the caller's, because an allocation that was
         # created and not requested is precisely the state worth not having.
-        getattr(view.flow(saved), view.action.transition)()
+        getattr(spec.flow(saved), spec.transition)()
 
     return saved
 
 
-def _transition(view, obj, user):
+def _transition(spec, obj, user):
     """
-    The workflow transition this view performs, or None when it just saves.
+    The workflow transition this form performs, or None when it just saves.
 
     Returns the bound transition so the caller can see there is one; the permission and
     can-proceed checks happen here, before anything is written.
     """
-    flow_class = getattr(view, "flow", None)
-    action = getattr(view, "action", None)
-    if flow_class is None or action is None or not getattr(action, "transition", None):
+    if spec.flow is None or spec.transition is None:
         return None
 
-    bound = getattr(flow_class(obj), action.transition, None)
+    bound = getattr(spec.flow(obj), spec.transition, None)
     if bound is None:
         raise UnknownFormError(
-            f"{view.__class__.__name__} names the transition '{action.transition}', "
-            f"which {flow_class.__name__} does not define."
+            f"The '{spec.name}' form names the transition '{spec.transition}', "
+            f"which {spec.flow.__name__} does not define."
         )
 
     if not bound.can_proceed():
@@ -372,26 +366,20 @@ def _transition(view, obj, user):
     return bound
 
 
-def _form_class(model, view_name):
+def _spec(model, view_name):
     """
-    The form the named registered view uses, resolved the way the Django URL conf resolves it.
+    The form the client asked for.
 
-    Reading `registry["views"]` rather than taking a dotted path from the client: the registry is
-    what the Django UI is driven from, so a plugin that registers a view with a form gets this
-    endpoint for free, and a client cannot name an arbitrary importable class.
+    Read from the SPA's own registry rather than from a view class: the server has no pages, so a
+    form is registered as a form, and a client cannot name an arbitrary importable class.
     """
-    views = registry["views"].get(model._meta.app_label, {}).get(model._meta.model_name, [])
-    for config in views:
-        if config["name"] != view_name:
-            continue
-        view = config["view"]
-        view_class = import_string(view) if isinstance(view, str) else view
-        form = getattr(view_class, "form", None)
-        if form is None:
-            raise UnknownFormError(f"The '{view_name}' view of {model._meta.label_lower} has no form.")
-        return view_class, form
+    from coldfront.spa.forms import get_form_spec, registered_forms
 
-    raise UnknownFormError(f"{model._meta.label_lower} has no view named '{view_name}'.")
+    spec = get_form_spec(model, view_name)
+    if spec is None:
+        offered = ", ".join(registered_forms(model)) or "none"
+        raise UnknownFormError(f"{model._meta.label_lower} has no form named '{view_name}'. It offers: {offered}.")
+    return spec
 
 
 def get_form_schema(model, user, view_name, instance=None, initial=None):
@@ -405,10 +393,10 @@ def get_form_schema(model, user, view_name, instance=None, initial=None):
     as query parameters, so an unbound form with initial data is the state this is describing.
     Nothing here validates anything: the question is "what would you ask me", not "is this right".
     """
-    __, form_class = _form_class(model, view_name)
+    form_class = _spec(model, view_name).form
 
-    # Mirrors `ObjectEditView.get`: a plain ModelForm does not take `user`, and passing it anyway
-    # is a TypeError rather than anything useful.
+    # A plain ModelForm does not take `user`, and passing it anyway is a TypeError rather than
+    # anything useful.
     if issubclass(form_class, ColdFrontModelForm):
         form = form_class(instance=instance, initial=initial or {}, user=user)
     else:

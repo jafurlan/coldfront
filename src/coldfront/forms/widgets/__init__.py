@@ -4,7 +4,7 @@
 
 from .apiselect import APISelectMultipleWidget, APISelectWidget
 from .select import BulkEditNullBooleanSelect, HTMXSelectWidget
-from .widgets import MarkdownWidget, MoneyWidget
+from .widgets import MarkdownWidget
 
 __all__ = (
     "HTMXSelectWidget",
@@ -12,5 +12,4 @@ __all__ = (
     "APISelectWidget",
     "APISelectMultipleWidget",
     "MarkdownWidget",
-    "MoneyWidget",
 )

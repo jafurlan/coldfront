@@ -19,7 +19,7 @@ from coldfront.constants import CUSTOMFIELD_EMPTY_VALUES
 from coldfront.core.choices import CustomFieldUIVisibleChoices, ObjectChangeActionChoices
 from coldfront.core.models.change_logging import ObjectChange
 from coldfront.core.utils import CustomFieldJSONEncoder, is_taggable
-from coldfront.registry import register_model_feature, register_model_view
+from coldfront.registry import register_model_feature
 from coldfront.users.permissions import ModelAction, register_model_actions
 from coldfront.utils.jsonschema import validate_schema
 from coldfront.utils.serialization import serialize_object
@@ -406,14 +406,6 @@ def register_models(*models):
     """
     for model in models:
         app_label, model_name = model._meta.label_lower.split(".")
-
-        # Register applicable feature views for the model
-        if issubclass(model, ChangeLoggingMixin):
-            register_model_view(model, "changelog", kwargs={"model": model})(
-                "coldfront.views.generic.ObjectChangeLogView"
-            )
-        if issubclass(model, CommentingMixin):
-            register_model_view(model, "comments", kwargs={"model": model})("coldfront.core.views.ObjectCommentsView")
 
         # Auto-register custom permission actions declared in Meta.permissions
         if meta_permissions := getattr(model._meta, "permissions", None):

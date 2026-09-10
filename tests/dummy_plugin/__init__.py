@@ -26,7 +26,6 @@ class DummyPluginConfig(PluginConfig):
 
     def ready(self):
         super().ready()
-        from . import tables  # noqa: F401
 
 
 config = DummyPluginConfig

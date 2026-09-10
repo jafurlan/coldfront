@@ -7,8 +7,6 @@ from functools import cache
 
 from django.utils.translation import gettext_lazy as _
 
-from coldfront.registry import registry
-
 from . import Menu, MenuGroup, MenuItem, get_model_item
 
 #
@@ -123,16 +121,7 @@ ADMIN_MENU = Menu(
         MenuGroup(
             label=_("System"),
             items=(
-                MenuItem(
-                    link="core:plugin_list",
-                    link_text=_("Plugins"),
-                    staff_only=True,
-                ),
-                MenuItem(
-                    link="core:notification_send",
-                    link_text=_("Notifications"),
-                    staff_only=True,
-                ),
+                MenuItem(label=_("Plugins"), page="plugins", staff_only=True),
                 get_model_item("core", "job", _("Jobs"), actions=[]),
             ),
         ),
@@ -179,16 +168,8 @@ def get_menus():
         BILLING_MENU,
     ]
 
-    # Add top-level plugin menus
-    for menu in registry["plugins"]["menus"]:
-        menus.append(menu)
-
-    # Add the default "plugins" menu
-    if registry["plugins"]["menu_items"]:
-        # Build the default plugins menu
-        groups = [MenuGroup(label=label, items=items) for label, items in registry["plugins"]["menu_items"].items()]
-        plugins_menu = Menu(label=_("Plugins"), icon_class="fa-solid fa-puzzle-piece", groups=groups)
-        menus.append(plugins_menu)
+    # A plugin's menu is registered in the browser now, through `host.nav.addMenu` and
+    # `host.nav.addItem`, so the server has none to contribute.
 
     # Add the admin menu last
     menus.append(ADMIN_MENU)

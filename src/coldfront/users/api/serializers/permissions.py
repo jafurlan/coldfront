@@ -25,7 +25,6 @@ class ObjectPermissionSerializer(ValidatedModelSerializer):
         fields = (
             "id",
             "url",
-            "display_url",
             "display",
             "name",
             "description",

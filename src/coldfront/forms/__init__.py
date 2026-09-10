@@ -2,72 +2,27 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-from .bulk_edit import (
-    AllocatableResourceBulkEditForm,
-    BulkEditForm,
-    ColdFrontModelBulkEditForm,
-    NestedGroupModelBulkEditForm,
-    OrganizationalModelBulkEditForm,
-    PrimaryModelBulkEditForm,
-    TenancyBulkEditForm,
-)
-from .bulk_import import (
-    ColdFrontModelImportForm,
-    NestedGroupModelImportForm,
-    OrganizationalModelImportForm,
-    PrimaryModelImportForm,
-)
-from .filterset_forms import (
-    ColdFrontModelFilterSetForm,
-    NestedGroupModelFilterSetForm,
-    OrganizationalModelFilterSetForm,
-    PrimaryModelFilterSetForm,
-)
-from .forms import (
-    BulkDeleteForm,
-    BulkImportForm,
-    ConfirmationForm,
-    DeleteForm,
-    FilterForm,
-    TableConfigForm,
-    TenancyForm,
-    TenancyImportForm,
-)
+"""
+The model forms the SPA renders through `form-schema`.
+
+What is left after the pages went: the base `ModelForm`s and the one non-model form a model form
+composes (`TenancyForm`). The bulk-edit, bulk-import and filter forms are gone with the screens
+that submitted them -- the API has bulk PATCH and DELETE of its own, and filtering is query
+parameters described by `/filters/`.
+"""
+
+from .forms import TenancyForm
 from .model_forms import (
     ColdFrontModelForm,
-    CSVModelForm,
     NestedGroupModelForm,
     OrganizationalModelForm,
     PrimaryModelForm,
 )
 
 __all__ = (
-    "AllocatableResourceBulkEditForm",
-    "BulkEditForm",
-    "ColdFrontModelBulkEditForm",
-    "CSVModelForm",
     "ColdFrontModelForm",
-    "ColdFrontModelFilterSetForm",
-    "NestedGroupModelBulkEditForm",
     "NestedGroupModelForm",
-    "NestedGroupModelFilterSetForm",
-    "OrganizationalModelBulkEditForm",
     "OrganizationalModelForm",
-    "OrganizationalModelFilterSetForm",
-    "PrimaryModelBulkEditForm",
     "PrimaryModelForm",
-    "PrimaryModelFilterSetForm",
-    "ConfirmationForm",
-    "DeleteForm",
-    "TableConfigForm",
-    "FilterForm",
-    "BulkImportForm",
-    "NestedGroupModelImportForm",
-    "ColdFrontModelImportForm",
-    "OrganizationalModelImportForm",
-    "PrimaryModelImportForm",
-    "BulkDeleteForm",
-    "TenancyBulkEditForm",
     "TenancyForm",
-    "TenancyImportForm",
 )

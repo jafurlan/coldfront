@@ -8,7 +8,6 @@ from datetime import timedelta
 
 from django.conf import settings
 from django.db import models
-from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
@@ -94,9 +93,6 @@ class ProjectInvite(ChangeLoggedModel):
 
     def __str__(self):
         return f"{self.email} -> {self.project.name}"
-
-    def get_absolute_url(self):
-        return reverse("ras:projectinvite", args=[self.pk])
 
     @staticmethod
     def hash_code(code):

@@ -24,7 +24,6 @@ from coldfront.api.forms import FormInvalid, UnknownFormError, get_form_schema, 
 from coldfront.api.meta import get_model_meta
 from coldfront.api.permissions import PERMITTED_ACTIONS_FIELD
 from coldfront.api.serializers.features import ChangeLogMessageSerializer
-from coldfront.api.tabs import TABS_FIELD
 from coldfront.api.transitions import TRANSITIONS_FIELD
 from coldfront.api.utils import get_annotations_for_serializer, get_prefetches_for_serializer
 from coldfront.exceptions import AbortRequest
@@ -66,7 +65,7 @@ INCLUDE_PARAMETER = OpenApiParameter(
         "Comma-separated optional data to compute for each object. Supported: "
         "`permitted_actions`, and `transitions` on workflow models. Always present on a "
         "single-object response; on a list they must be requested, and the page limit must be at "
-        "most 100. `tabs` is resolved on single objects only."
+        "most 100."
     ),
 )
 
@@ -83,7 +82,7 @@ class BaseViewSet(GenericViewSet):
 
     #: Optional data resolved only for a single object, never across a page. A badge callable may
     #: query, and core and plugin tabs alike are free to make them arbitrarily expensive.
-    detail_only_includes = frozenset({TABS_FIELD})
+    detail_only_includes = frozenset()
 
     def initial(self, request, *args, **kwargs):
         super().initial(request, *args, **kwargs)
@@ -120,7 +119,6 @@ class BaseViewSet(GenericViewSet):
         # Kept out of field_kwargs, which is also consumed by the prefetch and annotation helpers.
         kwargs.setdefault("include_permissions", PERMITTED_ACTIONS_FIELD in self.includes)
         kwargs.setdefault("include_transitions", TRANSITIONS_FIELD in self.includes)
-        kwargs.setdefault("include_tabs", TABS_FIELD in self.includes)
         return super().get_serializer(*args, **kwargs)
 
     @cached_property

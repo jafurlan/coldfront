@@ -33,7 +33,6 @@ class CustomFieldChoiceSetSerializer(ChangeLogMessageSerializer, ValidatedModelS
         fields = [
             "id",
             "url",
-            "display_url",
             "display",
             "name",
             "description",
@@ -61,7 +60,6 @@ class CustomFieldSerializer(ChangeLogMessageSerializer, ValidatedModelSerializer
         fields = [
             "id",
             "url",
-            "display_url",
             "display",
             "object_types",
             "type",

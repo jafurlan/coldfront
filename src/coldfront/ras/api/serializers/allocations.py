@@ -29,7 +29,6 @@ class AllocationSerializer(WorkflowSerializerMixin, CustomAttributeModelSerializ
         fields = [
             "id",
             "url",
-            "display_url",
             "display",
             "slug",
             "description",

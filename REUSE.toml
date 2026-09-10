@@ -42,12 +42,6 @@ SPDX-License-Identifier = "CC-BY-NC-ND-4.0"
 path = [
     "NOTICE",
     "uv.lock",
-    "src/coldfront/static/package-lock.json",
-    "src/coldfront/static/bundles/manifest.json",
-    "src/coldfront/static/package.json",
-    "src/coldfront/static/tsconfig.json",
-    "src/coldfront/static/.prettierignore",
-    "src/coldfront/static/.prettierrc",
     "frontend/package-lock.json",
     "frontend/**/package.json",
     "frontend/**/tsconfig*.json",
@@ -65,16 +59,3 @@ path = [
 SPDX-FileCopyrightText = "NONE"
 SPDX-License-Identifier = "CC0-1.0"
 
-[[annotations]]
-path = [
-    "src/coldfront/static/bundles/fa-*.woff2",
-]
-SPDX-FileCopyrightText = "Copyright (c) 2011-2025 The Bootstrap Authors"
-SPDX-License-Identifier = "MIT"
-
-[[annotations]]
-path = [
-    "tests/slurm/specs/openapi_spec*",
-]
-SPDX-FileCopyrightText = "Copyright (C) SchedMD LLC"
-SPDX-License-Identifier = "GPL-2.0-or-later"

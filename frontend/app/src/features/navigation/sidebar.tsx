@@ -5,12 +5,12 @@
 import { Link, useRouterState } from '@tanstack/react-router';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
-import { ChevronIcon, LeavesAppIcon, PlusIcon, SearchIcon, Skeleton, cn } from '@coldfront/ui';
+import { ChevronIcon, PlusIcon, SearchIcon, Skeleton, cn } from '@coldfront/ui';
 
 import { navigationQuery } from '../../api/queries.js';
 
 import { fromNavigation, fromPlugins, type SidebarItem, type SidebarMenu } from './menus.js';
-import { type PortedPath } from './routes.js';
+import { type AppPath } from './routes.js';
 
 const OPEN_SECTIONS_KEY = 'coldfront.nav.open';
 
@@ -54,14 +54,19 @@ function ItemLink({
   return (
     <li className="group/item flex items-center gap-0.5">
       {path === null ? (
-        <a href={item.href} className={className} onClick={onNavigate}>
+        // No page in this build. Shown rather than hidden, because a menu that silently omits what
+        // it cannot reach is harder to reason about than one that says so.
+        <span
+          className={cn(className, 'cursor-default text-muted-foreground/60')}
+          title="No page yet"
+        >
           {item.label}
-        </a>
+        </span>
       ) : (
         <Link
           // Core routes are typed; a plugin's are only known once its bundle has registered, so
           // they are deliberately absent from the route tree's type. See plugins/routes.tsx.
-          to={path as PortedPath}
+          to={path as AppPath}
           className={className}
           onClick={onNavigate}
           aria-current={isActive ? 'page' : undefined}
@@ -70,22 +75,10 @@ function ItemLink({
         </Link>
       )}
 
-      {/*
-        The strangler, made visible. Most destinations still leave the SPA for a server-rendered
-        page, and a full page load with no warning reads as a bug. This mark and everything that
-        computes it are deleted at cutover, when nothing leaves any more.
-      */}
-      {path === null && (
-        <>
-          <LeavesAppIcon className="size-3 shrink-0 text-muted-foreground/50" />
-          <span className="sr-only">Opens the classic interface</span>
-        </>
-      )}
-
       {item.buttons.map((button) => (
-        <a
+        <Link
           key={button.label}
-          href={button.href}
+          to={button.path}
           title={button.label}
           onClick={onNavigate}
           className={cn(
@@ -100,7 +93,7 @@ function ItemLink({
         >
           <PlusIcon className="size-3.5" />
           <span className="sr-only">{button.label}</span>
-        </a>
+        </Link>
       ))}
     </li>
   );

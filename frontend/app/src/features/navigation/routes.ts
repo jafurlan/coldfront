@@ -2,110 +2,76 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
+/**
+ * Where each model's pages live.
+ *
+ * The client owns its URL space. The server sends intent -- a model and an action -- and this is
+ * the only place that turns intent into a path, so a link is typed against the route tree rather
+ * than assembled from a string the server built.
+ *
+ * A model absent from this table has no pages. That is a statement about this build, and the
+ * things that link to objects consult it rather than assuming: a reference to a model with no page
+ * renders as text, not as a link to nowhere.
+ */
+
 import type { NavigationTarget } from '../../api/types.js';
 
-/**
- * The SPA route for each model whose page has landed.
- *
- * The server already says which models are ported, so this looks like a second source of truth --
- * and it is, deliberately. TanStack Router types `to` against the declared route tree, so a path
- * assembled from a server string cannot be a typed link; and the two disagreeing is a real
- * failure mode worth catching. `ported` without an entry here means the deployment claims a page
- * the bundle does not have, which would 404 on click. `spaPath` treats that as legacy and says so
- * in dev, which is the recoverable behaviour.
- *
- * Routes mirror the Django paths under /app, so each entry is its legacy URL minus the trailing
- * slash. Keep it that way: it is what makes the final cutover a prefix change.
- */
-export const PORTED_ROUTES = {
-  'ras.allocation': '/ras/allocations',
-  'ras.project': '/ras/projects',
+export const ROUTES = {
+  'ras.allocation': {
+    list: '/ras/allocations',
+    detail: '/ras/allocations/$id',
+    add: '/ras/allocations/add',
+    edit: '/ras/allocations/$id/edit',
+  },
+  'ras.project': {
+    list: '/ras/projects',
+    detail: '/ras/projects/$id',
+    add: '/ras/projects/add',
+    edit: '/ras/projects/$id/edit',
+  },
 } as const;
 
-/**
- * The same, for the pages that belong to no model, keyed by their Django URL name.
- *
- * Almost every page is one of the eight generic views over a model, and the table above covers
- * all of those. What is left is assembled in a view rather than driven by a queryset, so there is
- * no model to key on -- the URL name is what the menu already carries and what the server matches
- * against `SpaConfig.ported_views`.
- */
-export const PORTED_VIEWS = {
-  'core:plugin_list': '/core/plugins',
+/** Screens that belong to no model, named by the page name the server sends. */
+export const PAGES = {
+  plugins: '/core/plugins',
 } as const;
 
-/**
- * The create and edit pages that have landed, per model.
- *
- * Separate from PORTED_ROUTES because they are flipped separately: a model's list and detail can
- * be in the SPA while its form is still Django's, which is the state most models will be in for
- * a while. An "Add" button consults this to decide between a route and a full page load.
- */
-export const FORM_ROUTES = {
-  'ras.allocation': { add: '/ras/allocations/add', edit: '/ras/allocations/$id/edit' },
-  'ras.project': { add: '/ras/projects/add', edit: '/ras/projects/$id/edit' },
-} as const;
+export type RoutedModel = keyof typeof ROUTES;
+export type PageName = keyof typeof PAGES;
 
-export type FormRouteModel = keyof typeof FORM_ROUTES;
-export type AddPath = (typeof FORM_ROUTES)[FormRouteModel]['add'];
-export type EditPath = (typeof FORM_ROUTES)[FormRouteModel]['edit'];
+export type ListPath = (typeof ROUTES)[RoutedModel]['list'];
+export type DetailPath = (typeof ROUTES)[RoutedModel]['detail'];
+export type AddPath = (typeof ROUTES)[RoutedModel]['add'];
+export type EditPath = (typeof ROUTES)[RoutedModel]['edit'];
+export type PagePath = (typeof PAGES)[PageName];
 
-/** The in-app path for a model's create page, or null while it is still Django's. */
+/** Any path this table can produce. Kept as literals so `<Link to>` stays typed. */
+export type AppPath = ListPath | DetailPath | AddPath | EditPath | PagePath;
+
+function routes(model: string) {
+  return ROUTES[model as RoutedModel] as (typeof ROUTES)[RoutedModel] | undefined;
+}
+
+export function listPath(model: string): ListPath | null {
+  return routes(model)?.list ?? null;
+}
+
+export function detailPath(model: string): DetailPath | null {
+  return routes(model)?.detail ?? null;
+}
+
 export function addPath(model: string): AddPath | null {
-  return FORM_ROUTES[model as FormRouteModel]?.add ?? null;
+  return routes(model)?.add ?? null;
 }
 
 export function editPath(model: string): EditPath | null {
-  return FORM_ROUTES[model as FormRouteModel]?.edit ?? null;
+  return routes(model)?.edit ?? null;
 }
 
-export type PortedModel = keyof typeof PORTED_ROUTES;
-export type PortedView = keyof typeof PORTED_VIEWS;
-/** The literal paths, so a link built from one still typechecks against the route tree. */
-export type PortedPath = (typeof PORTED_ROUTES)[PortedModel] | (typeof PORTED_VIEWS)[PortedView];
-
-const warned = new Set<string>();
-
-/**
- * A deployment claiming a page this bundle does not have.
- *
- * The server and the browser are versioned separately -- a partial deploy, or a `collectstatic`
- * that did not run -- so this is a condition rather than a bug. Falling back to the Django page
- * keeps the link working; the warning is how a developer who forgot a table entry finds out.
- */
-function missing(key: string, table: string): null {
-  if (import.meta.env.DEV && !warned.has(key)) {
-    warned.add(key);
-    console.warn(
-      `[coldfront] ${key} is registered in SpaConfig but this bundle has no route for it. ` +
-        `Falling back to the Django page. Add it to ${table}.`,
-    );
+/** The route a navigation item points at, or null when this build has no page for it. */
+export function targetPath(target: NavigationTarget): AppPath | null {
+  if (target.kind === 'page') {
+    return target.page === null ? null : (PAGES[target.page as PageName] ?? null);
   }
-  return null;
-}
-
-/**
- * The in-app route this target points at, or null if following it means leaving the SPA.
- */
-export function spaPath(target: NavigationTarget): PortedPath | null {
-  if (!target.ported) {
-    return null;
-  }
-
-  if (target.kind === 'url') {
-    const view = target.view;
-    if (view === null) {
-      return null;
-    }
-    return PORTED_VIEWS[view as PortedView] ?? missing(view, 'PORTED_VIEWS');
-  }
-
-  const key = `${target.app}.${target.model}`;
-  const path: PortedPath | undefined = PORTED_ROUTES[key as PortedModel];
-  if (path === undefined) {
-    return missing(key, 'PORTED_ROUTES');
-  }
-
-  // Only list pages are routable so far; a detail or add action still belongs to Django.
-  return target.action === 'list' ? path : null;
+  return target.action === 'list' ? listPath(`${target.app}.${target.model}`) : null;
 }

@@ -16,4 +16,4 @@ class NestedResourceSerializer(WritableNestedSerializer):
 
     class Meta:
         model = models.Resource
-        fields = ["id", "url", "display_url", "display", "name", "slug", "_depth"]
+        fields = ["id", "url", "display", "name", "slug", "_depth"]

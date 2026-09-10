@@ -7,13 +7,11 @@ from unittest import skipIf
 
 from django.conf import settings
 from django.core.exceptions import ImproperlyConfigured
-from django.test import Client, TestCase, override_settings
+from django.test import TestCase, override_settings
 from django.urls import reverse
 
 from coldfront.core.models import ObjectType
-from coldfront.plugins.navigation import PluginMenu, PluginMenuButton, PluginMenuItem
 from coldfront.plugins.utils import get_plugin_config
-from coldfront.registry import registry
 from coldfront.utils.testing import APITestCase
 from tests.dummy_plugin import config as dummy_config
 
@@ -27,14 +25,6 @@ class PluginTest(TestCase):
     def test_model_registration(self):
         self.assertTrue(ObjectType.objects.filter(app_label="dummy_plugin", model="dummymodel").exists())
 
-    def test_get_absolute_url_plugin(self):
-        from tests.dummy_plugin.models import DummyColdFrontModel
-
-        m = DummyColdFrontModel()
-        m.pk = 123
-
-        self.assertEqual(m.get_absolute_url(), f"/plugins/dummy-plugin/coldfrontmodel/{m.pk}/")
-
     def test_models(self):
         from tests.dummy_plugin.models import DummyModel
 
@@ -46,66 +36,6 @@ class PluginTest(TestCase):
         # Test deleting an instance
         instance.delete()
         self.assertIsNone(instance.pk)
-
-    def test_registered_columns(self):
-        """
-        Check that a plugin can register a custom column on a core model table.
-        """
-        from coldfront.ras.models import Project
-        from coldfront.ras.tables import ProjectTable
-
-        table = ProjectTable(Project.objects.all())
-        self.assertIn("foo", table.columns.names())
-
-    @override_settings(LOGIN_REQUIRED=True)
-    def test_views(self):
-
-        # Test URL resolution
-        url = reverse("plugins:dummy_plugin:dummy_model_list")
-        self.assertEqual(url, "/plugins/dummy-plugin/models/")
-
-        # Test GET request
-        client = Client()
-        response = client.get(url)
-        self.assertEqual(response.status_code, 200)
-
-    @override_settings(LOGIN_REQUIRED=False)
-    def test_registered_views(self):
-
-        # Test URL resolution
-        url = reverse("ras:project_extra", kwargs={"pk": 1})
-        self.assertEqual(url, "/ras/projects/1/other-stuff/")
-
-        # Test GET request
-        client = Client()
-        response = client.get(url)
-        self.assertEqual(response.status_code, 200)
-
-    def test_menu(self):
-        """
-        Check menu registration.
-        """
-        menu = registry["plugins"]["menus"][0]
-        self.assertIsInstance(menu, PluginMenu)
-        self.assertEqual(menu.label, "Dummy Plugin")
-
-    def test_menu_items(self):
-        """
-        Check menu_items registration.
-        """
-        self.assertIn("Dummy plugin", registry["plugins"]["menu_items"])
-        menu_items = registry["plugins"]["menu_items"]["Dummy plugin"]
-        self.assertEqual(len(menu_items), 2)
-        self.assertEqual(len(menu_items[0].buttons), 2)
-
-    def test_template_extensions(self):
-        """
-        Check that plugin TemplateExtensions are registered.
-        """
-        from tests.dummy_plugin.template_content import GlobalContent, ProjectContent
-
-        self.assertIn(GlobalContent, registry["plugins"]["template_extensions"][None])
-        self.assertIn(ProjectContent, registry["plugins"]["template_extensions"]["ras.project"])
 
     def test_middleware(self):
         """
@@ -184,45 +114,3 @@ class PluginAPITest(APITestCase):
         # Test GET request
         response = self.client.get(url, **self.header)
         self.assertEqual(response.status_code, 200)
-
-
-class PluginNavigationTest(TestCase):
-    def test_plugin_menu_item_independent_permissions(self):
-        item1 = PluginMenuItem(link="test1", link_text="Test 1")
-        item1.permissions.append("leaked_permission")
-
-        item2 = PluginMenuItem(link="test2", link_text="Test 2")
-
-        self.assertIsNot(item1.permissions, item2.permissions)
-        self.assertEqual(item1.permissions, ["leaked_permission"])
-        self.assertEqual(item2.permissions, [])
-
-    def test_plugin_menu_item_independent_buttons(self):
-        item1 = PluginMenuItem(link="test1", link_text="Test 1")
-        button = PluginMenuButton(link="button1", title="Button 1", icon_class="fa-solid fa-test")
-        item1.buttons.append(button)
-
-        item2 = PluginMenuItem(link="test2", link_text="Test 2")
-
-        self.assertIsNot(item1.buttons, item2.buttons)
-        self.assertEqual(len(item1.buttons), 1)
-        self.assertEqual(item1.buttons[0], button)
-        self.assertEqual(item2.buttons, [])
-
-    def test_plugin_menu_button_independent_permissions(self):
-        button1 = PluginMenuButton(link="button1", title="Button 1", icon_class="fa-solid fa-test")
-        button1.permissions.append("leaked_permission")
-
-        button2 = PluginMenuButton(link="button2", title="Button 2", icon_class="fa-solid fa-test")
-
-        self.assertIsNot(button1.permissions, button2.permissions)
-        self.assertEqual(button1.permissions, ["leaked_permission"])
-        self.assertEqual(button2.permissions, [])
-
-    def test_explicit_permissions_remain_independent(self):
-        item1 = PluginMenuItem(link="test1", link_text="Test 1", permissions=["explicit_permission"])
-        item2 = PluginMenuItem(link="test2", link_text="Test 2", permissions=["different_permission"])
-
-        self.assertIsNot(item1.permissions, item2.permissions)
-        self.assertEqual(item1.permissions, ["explicit_permission"])
-        self.assertEqual(item2.permissions, ["different_permission"])

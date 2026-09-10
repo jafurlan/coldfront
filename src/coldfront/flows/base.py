@@ -102,7 +102,7 @@ class ColdFrontFlow(object):
 
                 # Notify admins about the callback failure
                 cb_name = callback.__name__ if hasattr(callback, "__name__") else repr(callback)
-                url = getattr(obj, "get_absolute_url", lambda: None)()
+                url = getattr(obj, "get_absolute_url", lambda: None)() or ""
                 send_system_notification(
                     target=obj,
                     subject=f"Callback failed: {cb_name}",

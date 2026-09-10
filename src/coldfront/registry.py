@@ -8,10 +8,7 @@ import warnings
 from contextlib import ExitStack, contextmanager
 
 from django.core.exceptions import ImproperlyConfigured
-from django.urls import path
-from django.utils.module_loading import import_string
 from django.utils.translation import gettext as _
-from django.views.generic import View
 
 
 class Registry(dict):
@@ -41,7 +38,6 @@ registry = Registry(
         "request_processors": list(),
         "plugins": dict(),
         "tables": collections.defaultdict(dict),
-        "views": collections.defaultdict(dict),
         "allocation_extensions": collections.defaultdict(list),
         "billing_sources": dict(),
         "third_party_accounts": dict(),
@@ -276,85 +272,6 @@ def register_model_feature(name, func=None):
     if func is None:
         return decorator
     return decorator(func)
-
-
-def register_model_view(model, name="", path=None, detail=True, kwargs=None):
-    """
-    This decorator can be used to "attach" a view to any model in ColdFront. This is typically used to inject
-    additional tabs within a model's detail view. For example, to add a custom tab to ColdFront's ras.Allocation model:
-
-        @register_model_view(Allocation, 'myview', path='my-custom-view')
-        class MyView(ObjectView):
-            ...
-
-    This will automatically create a URL path for MyView at `/ras/allocations/<id>/my-custom-view/` which can be
-    resolved using the view name `ras:allocation_myview'.
-
-    Args:
-        model: The Django model class with which this view will be associated.
-        name: The string used to form the view's name for URL resolution (e.g. via `reverse()`). This will be appended
-            to the name of the base view for the model using an underscore. If blank, the model name will be used.
-        path: The URL path by which the view can be reached (optional). If not provided, `name` will be used.
-        detail: True if the path applied to an individual object; False if it attaches to the base (list) path.
-        kwargs: A dictionary of keyword arguments for the view to include when registering its URL path (optional).
-    """
-
-    def _wrapper(cls):
-        app_label = model._meta.app_label
-        model_name = model._meta.model_name
-
-        if model_name not in registry["views"][app_label]:
-            registry["views"][app_label][model_name] = []
-
-        registry["views"][app_label][model_name].append(
-            {
-                "name": name,
-                "view": cls,
-                "path": path if path is not None else name,
-                "detail": detail,
-                "kwargs": kwargs or {},
-            }
-        )
-
-        return cls
-
-    return _wrapper
-
-
-def get_model_urls(app_label, model_name, detail=True):
-    """
-    Return a list of URL paths for detail views registered to the given model.
-
-    Args:
-        app_label: App/plugin name
-        model_name: Model name
-        detail: If True (default), return only URL views for an individual object.
-            Otherwise, return only list views.
-    """
-    paths = []
-
-    # Retrieve registered views for this model
-    try:
-        views = [view for view in registry["views"][app_label][model_name] if view["detail"] == detail]
-    except KeyError:
-        # No views have been registered for this model
-        return []
-
-    for config in views:
-        # Import the view class or function
-        if type(config["view"]) is str:
-            view_ = import_string(config["view"])
-        else:
-            view_ = config["view"]
-        if issubclass(view_, View):
-            view_ = view_.as_view()
-
-        # Create a path to the view
-        name = f"{model_name}_{config['name']}" if config["name"] else model_name
-        url_path = f"{config['path']}/" if config["path"] else ""
-        paths.append(path(url_path, view_, name=name, kwargs=config["kwargs"]))
-
-    return paths
 
 
 def register_request_processor(func):

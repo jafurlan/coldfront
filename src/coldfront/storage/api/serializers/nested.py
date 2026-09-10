@@ -16,26 +16,26 @@ __all__ = (
 class NestedStorageClusterSerializer(WritableNestedSerializer):
     class Meta:
         model = models.StorageCluster
-        fields = ["id", "url", "display_url", "display", "name"]
+        fields = ["id", "url", "display", "name"]
         brief_fields = ("id", "url", "display", "name")
 
 
 class NestedStorageResourceSerializer(WritableNestedSerializer):
     class Meta:
         model = models.StorageResource
-        fields = ["id", "url", "display_url", "display", "name"]
+        fields = ["id", "url", "display", "name"]
         brief_fields = ("id", "url", "display", "name")
 
 
 class NestedStorageQuotaSerializer(WritableNestedSerializer):
     class Meta:
         model = models.StorageQuota
-        fields = ["id", "url", "display_url", "display", "path"]
+        fields = ["id", "url", "display", "path"]
         brief_fields = ("id", "url", "display", "path")
 
 
 class NestedStorageSnapshotPolicySerializer(WritableNestedSerializer):
     class Meta:
         model = models.StorageSnapshotPolicy
-        fields = ["id", "url", "display_url", "display", "name"]
+        fields = ["id", "url", "display", "name"]
         brief_fields = ("id", "url", "display", "name")

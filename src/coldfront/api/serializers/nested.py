@@ -35,4 +35,4 @@ class WritableNestedSerializer(BaseModelSerializer):
 class NestedTagSerializer(WritableNestedSerializer):
     class Meta:
         model = Tag
-        fields = ["id", "url", "display_url", "display", "name", "slug", "color"]
+        fields = ["id", "url", "display", "name", "slug", "color"]

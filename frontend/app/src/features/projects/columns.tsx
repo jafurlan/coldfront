@@ -6,7 +6,7 @@ import { Link } from '@tanstack/react-router';
 import { Badge } from '@coldfront/ui';
 
 import type { Project, ProjectInvite, ProjectUser } from '../../api/generated/types.gen.js';
-import { LegacyObjectLink, ProjectRef, TagList, shortDate } from '../../components/object-link.js';
+import { ObjectRef, ProjectRef, TagList, shortDate } from '../../components/object-link.js';
 import { registerCells } from '../cells.js';
 
 /** Matches the colours `ProjectInviteStatusColumn` renders in the Django table. */
@@ -49,9 +49,9 @@ export function registerProjectCells(): void {
         {row.name}
       </Link>
     ),
-    owner: (row) => <LegacyObjectLink value={row.owner} />,
-    group: (row) => <LegacyObjectLink value={row.group} />,
-    tenant: (row) => <LegacyObjectLink value={row.tenant} />,
+    owner: (row) => <ObjectRef model="users.user" value={row.owner} />,
+    group: (row) => <ObjectRef model="users.group" value={row.group} />,
+    tenant: (row) => <ObjectRef model="tenancy.tenant" value={row.tenant} />,
     user_count: (row) => <CountLink project={row.id} tab="users" value={row.user_count} />,
     allocation_count: (row) => (
       <CountLink project={row.id} tab="allocations" value={row.allocation_count} />
@@ -63,7 +63,7 @@ export function registerProjectCells(): void {
 
   registerCells<ProjectUser>('ras.projectuser', {
     id: (row) => <span className="tabular-nums text-muted-foreground">{row.id}</span>,
-    user: (row) => <LegacyObjectLink value={row} />,
+    user: (row) => <ObjectRef model="users.user" value={row.user} />,
     project: (row) => <ProjectRef value={row.project} />,
     created: (row) => shortDate(row.created),
     last_updated: (row) => shortDate(row.last_updated),
@@ -71,11 +71,9 @@ export function registerProjectCells(): void {
 
   registerCells<ProjectInvite>('ras.projectinvite', {
     id: (row) => <span className="tabular-nums text-muted-foreground">{row.id}</span>,
-    email: (row) => (
-      <LegacyObjectLink value={{ display: row.email, display_url: row.display_url }} />
-    ),
+    email: (row) => row.email,
     project: (row) => <ProjectRef value={row.project} />,
-    invited_by: (row) => <LegacyObjectLink value={row.invited_by} />,
+    invited_by: (row) => <ObjectRef model="users.user" value={row.invited_by} />,
     status: (row) => <Badge variant={INVITE_VARIANTS[row.status] ?? 'outline'}>{row.status}</Badge>,
     created: (row) => shortDate(row.created),
     last_updated: (row) => shortDate(row.last_updated),

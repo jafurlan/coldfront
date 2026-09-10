@@ -24,7 +24,6 @@ class ProjectInviteSerializer(ChangeLogMessageSerializer, ValidatedModelSerializ
         fields = [
             "id",
             "url",
-            "display_url",
             "display",
             "email",
             "project",

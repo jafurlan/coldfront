@@ -29,7 +29,6 @@ class TagSerializer(ChangeLogMessageSerializer, ValidatedModelSerializer):
         fields = [
             "id",
             "url",
-            "display_url",
             "display",
             "name",
             "slug",

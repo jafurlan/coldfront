@@ -18,7 +18,6 @@ from django.core.validators import MinValueValidator
 from django.db import models
 from django.db.models import Q
 from django.tasks import Task
-from django.urls import reverse
 from django.utils import timezone
 from django.utils.module_loading import import_string
 from django.utils.translation import gettext_lazy as _
@@ -257,9 +256,6 @@ class Job(models.Model):
 
     def __str__(self):
         return self.name
-
-    def get_absolute_url(self):
-        return reverse("core:job", args=[self.pk])
 
     def get_status_color(self):
         return JobStatusChoices.colors.get(self.status)

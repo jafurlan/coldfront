@@ -4,7 +4,6 @@
 # SPDX-License-Identifier: Apache-2.0
 
 from django.db import models
-from django.urls import reverse
 from django.utils.text import slugify
 from django.utils.translation import gettext_lazy as _
 from taggit.models import GenericTaggedItemBase, TagBase
@@ -50,9 +49,6 @@ class Tag(CloningMixin, ChangeLoggedModel, TagBase):
         ordering = ("weight", "name")
         verbose_name = _("tag")
         verbose_name_plural = _("tags")
-
-    def get_absolute_url(self):
-        return reverse("core:tag", args=[self.pk])
 
     def slugify(self, tag, i=None):
         # Allow Unicode in Tag slugs (avoids empty slugs for Tags with all-Unicode names)

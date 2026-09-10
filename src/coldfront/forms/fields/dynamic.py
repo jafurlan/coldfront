@@ -8,8 +8,8 @@ from django import forms
 from django.conf import settings
 from django.forms import BoundField
 
+from coldfront.api.routes import get_action_url
 from coldfront.forms import widgets
-from coldfront.views import get_action_url
 
 __all__ = (
     "DynamicChoiceField",
@@ -171,21 +171,10 @@ class DynamicModelChoiceMixin:
 
         # Set the data URL on the APISelect widget (if not already set)
         if not widget.attrs.get("data-url"):
-            widget.attrs["data-url"] = get_action_url(self.queryset.model, action="list", rest_api=True)
+            widget.attrs["data-url"] = get_action_url(self.queryset.model, action="list")
 
-        # Include quick add?
-        if self.quick_add:
-            widget.quick_add_context = {
-                "url": get_action_url(self.model, action="add"),
-                "params": {},
-            }
-            for k, v in self.quick_add_params.items():
-                if v == "$pk":
-                    # Replace "$pk" token with the primary key of the form's instance (if any)
-                    if getattr(form.instance, "pk", None):
-                        widget.quick_add_context["params"][k] = form.instance.pk
-                else:
-                    widget.quick_add_context["params"][k] = v
+        # Quick-add was a modal the server rendered into the page. The client owns its own create
+        # pages now, so a field that wants one links to a route rather than asking here.
 
         return bound_field
 

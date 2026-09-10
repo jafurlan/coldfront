@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { Link, createRoute, useNavigate } from '@tanstack/react-router';
+import { Link, createRoute } from '@tanstack/react-router';
 import { useQuery } from '@tanstack/react-query';
 import {
   Alert,
@@ -18,8 +18,7 @@ import {
 
 import { modelMetaQuery, projectQuery } from '../api/queries.js';
 import type { Project } from '../api/generated/types.gen.js';
-import type { ObjectTab } from '../api/types.js';
-import { LegacyObjectLink, TagList, shortDate } from '../components/object-link.js';
+import { ObjectRef, TagList, shortDate } from '../components/object-link.js';
 import { EditButton, Field, TabBar, useActiveTab } from '../features/object-detail.js';
 import { ObjectTabOutlet, mergeTabs } from '../features/object-tabs.js';
 import { Slot } from '../plugins/slots.js';
@@ -37,7 +36,6 @@ const MODEL = 'ras.project';
 function ProjectDetail() {
   const { id } = detailRoute.useParams();
   const activeTab = useActiveTab();
-  const navigate = useNavigate();
   const projectId = Number(id);
 
   const meta = useQuery(modelMetaQuery(MODEL));
@@ -64,11 +62,7 @@ function ProjectDetail() {
   }
 
   const object = project.data;
-  const tabs = mergeTabs(
-    MODEL,
-    (object.tabs ?? []) as unknown as ObjectTab[],
-    (meta.data?.views ?? []).map((view) => view.name),
-  );
+  const tabs = mergeTabs(MODEL, meta.data?.views ?? []);
   const current = activeTab === undefined ? undefined : tabs.find((tab) => tab.id === activeTab);
   const permitted = object.permitted_actions ?? {};
 
@@ -89,9 +83,7 @@ function ProjectDetail() {
         </div>
         <div className="flex-1" />
         <Slot name="object.detail.actions" model={MODEL} object={object} />
-        {permitted.change === true && (
-          <EditButton model={MODEL} id={projectId} legacyUrl={object.display_url} />
-        )}
+        {permitted.change === true && <EditButton model={MODEL} id={projectId} />}
       </div>
 
       <Slot name="object.detail.alerts" model={MODEL} object={object} />
@@ -134,19 +126,6 @@ function ProjectDetail() {
       )}
 
       {/* Keeping the classic page one click away for the length of the strangler window. */}
-      <p className="text-xs text-muted-foreground">
-        <a href={object.display_url} className="hover:underline">
-          Open in the classic interface ↗
-        </a>
-        {' · '}
-        <button
-          type="button"
-          className="hover:underline"
-          onClick={() => void navigate({ to: '/ras/projects' })}
-        >
-          Back to the list
-        </button>
-      </p>
     </div>
   );
 }
@@ -162,13 +141,13 @@ function DetailCard({ object }: { object: Project }) {
         <dl className="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
           <Field label="Slug">{object.slug}</Field>
           <Field label="Owner">
-            <LegacyObjectLink value={object.owner} />
+            <ObjectRef model="users.user" value={object.owner} />
           </Field>
           <Field label="Group">
-            <LegacyObjectLink value={object.group} />
+            <ObjectRef model="users.group" value={object.group} />
           </Field>
           <Field label="Tenant">
-            <LegacyObjectLink value={object.tenant} />
+            <ObjectRef model="tenancy.tenant" value={object.tenant} />
           </Field>
           <Field label="Users">{object.user_count}</Field>
           <Field label="Allocations">{object.allocation_count}</Field>

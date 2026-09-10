@@ -86,17 +86,12 @@ class AllocationListContractTest(TestCase):
     def test_every_field_the_cells_read_is_present(self):
         row = self.client.get(f"{LIST_URL}?limit=50&include=permitted_actions").json()["results"][0]
 
-        for field in ("id", "slug", "display", "display_url", "status", "permitted_actions"):
+        for field in ("id", "slug", "display", "url", "status", "permitted_actions"):
             with self.subTest(field=field):
                 self.assertIn(field, row)
         # Nested objects are rendered by their `display`, which is what the API returns for them.
         self.assertIn("display", row["owner"])
         self.assertIn("display", row["project"])
-
-    def test_the_row_links_to_the_django_page_until_the_detail_route_lands(self):
-        row = self.client.get(f"{LIST_URL}?limit=50").json()["results"][0]
-
-        self.assertTrue(row["display_url"].endswith(f"/ras/allocations/{row['id']}/"))
 
     def test_search_narrows_the_result(self):
         response = self.client.get(f"{LIST_URL}?limit=50&q=alpha")

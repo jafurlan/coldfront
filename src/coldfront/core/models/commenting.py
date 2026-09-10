@@ -6,7 +6,6 @@ from django.conf import settings
 from django.contrib.contenttypes.fields import GenericForeignKey
 from django.core.validators import ValidationError
 from django.db import models
-from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
@@ -62,9 +61,6 @@ class CommentEntry(CustomFieldsMixin, TagsMixin, ChangeLoggedModel):
         return (
             f"{created.date().isoformat()} {created.time().isoformat(timespec='minutes')} ({self.get_kind_display()})"
         )
-
-    def get_absolute_url(self):
-        return reverse("core:commententry", args=[self.pk])
 
     def clean(self):
         super().clean()

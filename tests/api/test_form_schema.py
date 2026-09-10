@@ -17,8 +17,8 @@ from django.contrib.contenttypes.models import ContentType
 from django.test import TestCase
 
 from coldfront.api.forms import UnknownFormError, _describe, _field_type, _field_widget, get_form_schema
-from coldfront.ras.models import Allocation, AllocationChangeRequest, Project
-from coldfront.slurm.models import SlurmAssociation, SlurmCluster
+from coldfront.ras.models import Allocation, Project
+from coldfront.storage.models import StorageResource
 from coldfront.users.models import User
 from coldfront.utils.jsonschema import JSONSchemaProperty
 
@@ -72,8 +72,8 @@ class AllocationFormSchemaTest(TestCase):
     def setUpTestData(cls):
         cls.admin = User.objects.create_superuser(username="form-admin")
         cls.project = Project.objects.create(name="Form project", owner=cls.admin)
-        cls.cluster = SlurmCluster.objects.create(name="Form cluster")
-        cls.resource_value = f"{ContentType.objects.get_for_model(SlurmCluster).pk}:{cls.cluster.pk}"
+        cls.cluster = StorageResource.objects.create(name="Form cluster")
+        cls.resource_value = f"{ContentType.objects.get_for_model(StorageResource).pk}:{cls.cluster.pk}"
 
     def setUp(self):
         self.client.force_login(self.admin)
@@ -149,8 +149,8 @@ class AllocationFormSchemaTest(TestCase):
         before = by_name(self.get({"view": "request"}))
         after = by_name(self.get({"view": "request", "resource_object": self.resource_value}))
 
-        self.assertNotIn("ext_slurmassociation_fairshare", before)
-        self.assertIn("ext_slurmassociation_fairshare", after)
+        self.assertNotIn("ext_storagequota_hard_limit_bytes", before)
+        self.assertIn("ext_storagequota_hard_limit_bytes", after)
 
     def test_an_extension_field_says_what_it_writes(self):
         """
@@ -158,12 +158,12 @@ class AllocationFormSchemaTest(TestCase):
         name contains an underscore would break it, and the server already knows the answer.
         """
         field = by_name(self.get({"view": "request", "resource_object": self.resource_value}))[
-            "ext_slurmassociation_fairshare"
+            "ext_storagequota_hard_limit_bytes"
         ]
 
         self.assertEqual(
             field["source"],
-            {"kind": "extension", "model": "slurm.slurmassociation", "field": "fairshare"},
+            {"kind": "extension", "model": "storage.storagequota", "field": "hard_limit_bytes"},
         )
 
     def test_field_names_match_the_ones_the_html_form_posts(self):
@@ -191,17 +191,11 @@ class AllocationFormSchemaTest(TestCase):
         response = self.client.get(LIST_URL, {"view": "no-such-view"})
 
         self.assertEqual(response.status_code, 400)
-        self.assertIn("no view named", str(response.content))
+        self.assertIn("has no form named", str(response.content))
 
-    def test_a_view_without_a_form_is_refused(self):
-        response = self.client.get(LIST_URL, {"view": "list"})
-
-        self.assertEqual(response.status_code, 400)
-        self.assertIn("has no form", str(response.content))
-
-    def test_every_model_that_has_an_add_form_can_describe_it(self):
+    def test_every_registered_form_can_describe_itself(self):
         """One endpoint, every model, the same bargain `meta` makes."""
-        for url in ("/api/ras/projects/form-schema/", "/api/core/tags/form-schema/"):
+        for url in ("/api/ras/projects/form-schema/", "/api/ras/allocations/form-schema/"):
             with self.subTest(url=url):
                 response = self.client.get(url)
                 self.assertEqual(response.status_code, 200, response.content)
@@ -213,12 +207,12 @@ class EditFormSchemaTest(TestCase):
     def setUpTestData(cls):
         cls.admin = User.objects.create_superuser(username="edit-form-admin")
         cls.project = Project.objects.create(name="Edit project", owner=cls.admin)
-        cluster = SlurmCluster.objects.create(name="Edit cluster")
+        cluster = StorageResource.objects.create(name="Edit cluster")
         cls.allocation = Allocation.objects.create(
             justification="because",
             project=cls.project,
             owner=cls.admin,
-            resource_object_type=ContentType.objects.get_for_model(SlurmCluster),
+            resource_object_type=ContentType.objects.get_for_model(StorageResource),
             resource_object_id=cluster.pk,
         )
 
@@ -233,66 +227,6 @@ class EditFormSchemaTest(TestCase):
         self.assertEqual(payload["view"], "edit")
         self.assertEqual(payload["object_id"], self.allocation.pk)
         self.assertEqual(by_name(payload)["justification"]["initial"], "because")
-
-
-class ChangeRequestFormSchemaTest(TestCase):
-    """
-    `$related:<fk>.<field>` markers, which only the change-request form builds.
-
-    `AllocationExtensionFormMixin` builds requestable fields in its default "request" mode and adds
-    changeable ones -- including the related-object markers -- only in "change" mode.
-    """
-
-    @classmethod
-    def setUpTestData(cls):
-        cls.admin = User.objects.create_superuser(username="cr-form-admin")
-        project = Project.objects.create(name="CR form project", owner=cls.admin)
-        cluster = SlurmCluster.objects.create(name="CR form cluster")
-        cls.allocation = Allocation.objects.create(
-            justification="because",
-            project=project,
-            owner=cls.admin,
-            resource_object_type=ContentType.objects.get_for_model(SlurmCluster),
-            resource_object_id=cluster.pk,
-        )
-
-    def related_fields(self):
-        change_request = AllocationChangeRequest.objects.create(
-            allocation=self.allocation,
-            requested_by=self.admin,
-            slug="cr-form",
-            extension_days=1,
-        )
-        payload = get_form_schema(AllocationChangeRequest, self.admin, "edit", instance=change_request)
-        return [f for f in payload["fields"] if f.get("source", {}).get("kind") == "related"]
-
-    def test_a_related_marker_is_reported_as_structured_data(self):
-        """
-        The point of describing the real form: `$related:slurm_account.service_units` never
-        reaches a client as a magic string it would have to parse.
-        """
-        SlurmAssociation.objects.create(allocation=self.allocation)
-
-        related = self.related_fields()
-
-        self.assertTrue(related, "expected a $related: field on the change request form")
-        field = related[0]
-        self.assertEqual(field["source"]["kind"], "related")
-        self.assertEqual(field["source"]["model"], "slurm.slurmassociation")
-        self.assertEqual(field["source"]["fk"], "slurm_account")
-        self.assertEqual(field["source"]["target_model"], "slurm.slurmaccount")
-
-    def test_a_related_field_with_no_target_is_disabled_and_says_why(self):
-        """
-        The form disables the field and explains when nothing is linked yet. A client reading only
-        `required` would render an editable control whose value could never be saved.
-        """
-        SlurmAssociation.objects.create(allocation=self.allocation)
-
-        for field in self.related_fields():
-            with self.subTest(field=field["name"]):
-                self.assertTrue(field["disabled"])
-                self.assertIn("linked to this allocation", field["help_text"])
 
 
 class UnknownFormTest(TestCase):

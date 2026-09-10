@@ -7,7 +7,7 @@ import { Badge } from '@coldfront/ui';
 
 import type { Allocation } from '../../api/generated/types.gen.js';
 import { GenericObjectLink } from '../../components/generic-object-link.js';
-import { LegacyObjectLink, ProjectRef, TagList, shortDate } from '../../components/object-link.js';
+import { ObjectRef, ProjectRef, TagList, shortDate } from '../../components/object-link.js';
 import { registerCells } from '../cells.js';
 
 /** Status colours mirror the ChoiceSet the Django table renders from. */
@@ -41,7 +41,7 @@ export function registerAllocationCells(): void {
       </Link>
     ),
     project: (row) => <ProjectRef value={row.project} />,
-    owner: (row) => <LegacyObjectLink value={row.owner} />,
+    owner: (row) => <ObjectRef model="users.user" value={row.owner} />,
     resource_object: (row) => <GenericObjectLink value={row.resource_object} />,
     status: (row) => <Badge variant={statusVariant(row.status)}>{row.status ?? '—'}</Badge>,
     tags: (row) => <TagList tags={row.tags} />,

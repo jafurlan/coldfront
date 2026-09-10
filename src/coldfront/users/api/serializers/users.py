@@ -36,7 +36,7 @@ class GroupSerializer(ValidatedModelSerializer):
 
     class Meta:
         model = Group
-        fields = ("id", "url", "display_url", "display", "name", "description", "permissions", "roles", "user_count")
+        fields = ("id", "url", "display", "name", "description", "permissions", "roles", "user_count")
         brief_fields = ("id", "url", "display", "name", "description")
 
 
@@ -69,7 +69,6 @@ class UserSerializer(ValidatedModelSerializer):
         fields = (
             "id",
             "url",
-            "display_url",
             "display",
             "username",
             "password",

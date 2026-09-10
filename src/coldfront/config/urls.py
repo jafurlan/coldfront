@@ -10,14 +10,14 @@ import environ
 import split_settings
 from django.conf import settings
 from django.contrib import admin
+from django.contrib.auth.views import LogoutView
 from django.core import serializers
 from django.http import HttpResponse
 from django.urls import include, path
 from django.views.decorators.cache import cache_page
-from django.views.generic import TemplateView
+from django.views.generic import RedirectView, TemplateView
 from drf_spectacular.views import SpectacularAPIView, SpectacularRedocView, SpectacularSwaggerView
 
-from coldfront.account.views import ColdFrontLoginView, HtmxLogoutView
 from coldfront.api.views import (
     APIRootView,
     AuthenticationCheckView,
@@ -25,9 +25,9 @@ from coldfront.api.views import (
     StatusView,
     WorkflowsView,
 )
+from coldfront.auth.views import ColdFrontLoginView
 from coldfront.config.env import ENV, PROJECT_ROOT
 from coldfront.plugins.urls import plugin_api_patterns, plugin_patterns
-from coldfront.views import HomeView, ObjectSelectorView
 
 admin.site.site_header = "ColdFront Administration"
 admin.site.site_title = "ColdFront Administration"
@@ -35,32 +35,20 @@ admin.site.site_title = "ColdFront Administration"
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("robots.txt", TemplateView.as_view(template_name="robots.txt", content_type="text/plain"), name="robots"),
-    # Base views
-    path("", HomeView.as_view(), name="home"),
+    # There is one interface, and it is the SPA. The root exists so a bookmark, a login redirect
+    # or a link from an email lands somewhere rather than 404ing.
+    path("", RedirectView.as_view(pattern_name="spa:root", permanent=False), name="home"),
     # Login/logout
     path(
         "login",
         ColdFrontLoginView.as_view(),
         name="login",
     ),
-    path("logout/", HtmxLogoutView.as_view(), name="logout"),
+    path("logout/", LogoutView.as_view(), name="logout"),
     path("oauth/", include("social_django.urls", namespace="social")),
-    # User profile views
-    # HTMX views
-    path("htmx/object-selector/", ObjectSelectorView.as_view(), name="htmx_object_selector"),
-    path("user/", include("coldfront.account.urls")),
-    # React single-page interface. Registered before the per-app includes so that "app" can
-    # never be shadowed by a model URL.
+    # React single-page interface. Everything a person sees is under here: the server serves one
+    # shell and the client routes within it.
     path("app/", include("coldfront.spa.urls")),
-    # ColdFront core apps
-    path("users/", include("coldfront.users.urls")),
-    path("core/", include("coldfront.core.urls")),
-    path("tenancy/", include("coldfront.tenancy.urls")),
-    path("ras/", include("coldfront.ras.urls")),
-    path("slurm/", include("coldfront.slurm.urls")),
-    path("storage/", include("coldfront.storage.urls")),
-    path("ris/", include("coldfront.ris.urls")),
-    path("billing/", include("coldfront.billing.urls")),
     # REST API
     path("api/", APIRootView.as_view(), name="api-root"),
     path("api/status/", StatusView.as_view(), name="api-status"),
@@ -70,11 +58,8 @@ urlpatterns = [
     path("api/users/", include("coldfront.users.api.urls")),
     path("api/tenancy/", include("coldfront.tenancy.api.urls")),
     path("api/core/", include("coldfront.core.api.urls")),
-    path("api/ras/", include("coldfront.ras.api.urls")),
-    path("api/ris/", include("coldfront.ris.api.urls")),
-    path("api/slurm/", include("coldfront.slurm.api.urls")),
     path("api/storage/", include("coldfront.storage.api.urls")),
-    path("api/billing/", include("coldfront.billing.api.urls")),
+    path("api/ras/", include("coldfront.ras.api.urls")),
     # REST API schema
     path(
         "api/schema/",

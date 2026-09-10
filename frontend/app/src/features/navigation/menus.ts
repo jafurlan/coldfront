@@ -5,33 +5,34 @@
 /**
  * What the sidebar renders, and the two sources that feed it.
  *
- * A plugin has two ways to reach the sidebar and they are not the same thing. A Django-side
- * `PluginMenu` arrives inside `/api/navigation/`, already permission-filtered by the server, and
- * points at server-rendered pages. A `host.nav.addMenu` from a React bundle points at that
- * plugin's own SPA routes, which the server knows nothing about. Normalising both into one shape
- * here is what lets a single component render them identically.
+ * A server menu arrives in `/api/navigation/`, already permission-filtered, naming models and
+ * actions. A plugin's menu is registered in the browser and names that plugin's own routes.
+ * Normalising both into one shape here is what lets a single component render them identically.
  *
  * The asymmetry worth knowing about is permissions: the server filters its own menus before
- * sending them, so nothing there can leak. A plugin's React menu is filtered in the browser,
- * which hides a link but does not protect the page behind it -- as on the Django side, the API is
- * what enforces access.
+ * sending them, so nothing there can leak. A plugin's menu is filtered in the browser, which hides
+ * a link but does not protect the page behind it -- the API is what enforces access.
  */
 
-import type { NavigationItem, NavigationMenu, NavigationTarget } from '../../api/types.js';
+import type { NavigationItem, NavigationMenu } from '../../api/types.js';
 import { getPluginNavItems, getPluginNavMenus, getPluginRoutes } from '../../plugins/registry.js';
-import { spaPath } from './routes.js';
+import { addPath, targetPath, type AppPath } from './routes.js';
 
 export interface SidebarButton {
   label: string;
-  href: string | undefined;
+  path: AppPath;
 }
 
 export interface SidebarItem {
   label: string;
-  /** An in-app route, when the destination is inside the SPA. */
+  /**
+   * Null when this build has no page for the item.
+   *
+   * Typed as a string rather than as `AppPath` because a plugin's routes are only known once its
+   * bundle has registered, so they cannot be in the route tree's type. The sidebar casts at the
+   * one place it renders them.
+   */
   path: string | null;
-  /** A full page load, when it is not. */
-  href: string | undefined;
   buttons: SidebarButton[];
 }
 
@@ -46,22 +47,17 @@ export interface SidebarMenu {
   groups: SidebarGroup[];
 }
 
-function targetHref(target: NavigationTarget): string | undefined {
-  if (target.kind === 'url') {
-    return target.url ?? undefined;
-  }
-  return target.legacy_url ?? undefined;
-}
-
 function fromNavigationItem(item: NavigationItem): SidebarItem {
+  const model = item.target.kind === 'model' ? `${item.target.app}.${item.target.model}` : null;
+
   return {
     label: item.label,
-    path: spaPath(item.target),
-    href: targetHref(item.target),
-    buttons: item.buttons.map((button) => ({
-      label: button.label,
-      href: targetHref(button.target),
-    })),
+    path: targetPath(item.target),
+    buttons: item.buttons.flatMap((button) => {
+      // Only `add` has a page; a button for anything else would have nowhere to go.
+      const path = button.action === 'add' && model !== null ? addPath(model) : null;
+      return path === null ? [] : [{ label: button.label, path }];
+    }),
   };
 }
 
@@ -95,9 +91,7 @@ export function fromPlugins(): SidebarMenu[] {
       label: group.label,
       items: group.items.map((item) => ({
         label: item.label,
-        // Always in-app: these point at routes the plugin registered under its own anchor.
         path: pluginPath(menu.source, item.path),
-        href: undefined,
         buttons: [],
       })),
     })),
@@ -110,10 +104,8 @@ export function fromPlugins(): SidebarMenu[] {
 /**
  * The one "Plugins" menu that `host.nav.addItem` entries land in, grouped by heading.
  *
- * The mirror of `get_menus()` building a single Plugins menu out of
- * `registry["plugins"]["menu_items"]`. A plugin contributing one page should show up as one line
- * in a shared section rather than claiming a sidebar section of its own, and without this the
- * only way in was `addMenu`, which is the other shape.
+ * A plugin contributing one page should show up as one line in a shared section rather than
+ * claiming a sidebar section of its own.
  */
 function sharedPluginsMenu(): SidebarMenu | null {
   const entries = getPluginNavItems();
@@ -127,7 +119,6 @@ function sharedPluginsMenu(): SidebarMenu | null {
     items.push({
       label: entry.item.label,
       path: pluginPath(entry.source, entry.item.path),
-      href: undefined,
       buttons: [],
     });
     groups.set(entry.group, items);

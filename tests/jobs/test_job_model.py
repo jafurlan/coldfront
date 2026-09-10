@@ -3,7 +3,6 @@
 # SPDX-License-Identifier: Apache-2.0
 
 import logging
-from unittest.mock import patch
 
 from django.test import TestCase
 from django.utils import timezone
@@ -190,20 +189,6 @@ class JobModelTestCase(TestCase):
             job_id="22222222-2222-2222-2222-222222222221",
         )
         self.assertIsNone(job.get_event_type())
-
-    def test_get_absolute_url(self):
-        job = Job.objects.create(
-            name="Test Job",
-            job_id="33333333-3333-3333-3333-333333333331",
-        )
-        # URL pattern is not registered yet (Phase 3), so we test the
-        # method returns the expected format by patching reverse.
-        expected_url = "/core/jobs/1/"
-        with patch("coldfront.core.models.jobs.reverse") as mock_reverse:
-            mock_reverse.return_value = expected_url
-            url = job.get_absolute_url()
-            self.assertEqual(url, expected_url)
-            mock_reverse.assert_called_once_with("core:job", args=[job.pk])
 
     def test_interval_validation(self):
         job = Job.objects.create(

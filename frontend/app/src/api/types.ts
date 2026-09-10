@@ -27,11 +27,6 @@ export interface ModelViewMeta {
   path: string;
   label: string;
   weight: number;
-  permission: string | null;
-  legacy_url: string;
-  hide_if_empty: boolean;
-  /** Visibility or badge is computed per object, so this tab cannot be resolved from meta alone. */
-  dynamic: boolean;
 }
 
 export interface ModelColumnMeta {
@@ -52,20 +47,7 @@ export interface ModelMeta {
   actions: ModelActionMeta[];
   views: ModelViewMeta[];
   columns: ModelColumnMeta[];
-  table_name: string | null;
   features: string[];
-  legacy_list_url: string | null;
-  ported: boolean;
-}
-
-/** A detail-page tab, resolved by the server against one specific object. */
-export interface ObjectTab {
-  name: string;
-  path: string;
-  label: string;
-  badge: string | null;
-  weight: number;
-  legacy_url: string | null;
 }
 
 export interface WorkflowState {
@@ -95,27 +77,13 @@ export interface Workflows {
 }
 
 export type NavigationTarget =
-  | {
-      kind: 'model';
-      app: string;
-      model: string;
-      action: string;
-      legacy_url: string | null;
-      ported: boolean;
-    }
-  | {
-      kind: 'url';
-      /** The Django view name behind the link, which is how a ported non-model page is matched. */
-      view: string | null;
-      url: string | null;
-      ported: boolean;
-    };
+  | { kind: 'model'; app: string; model: string; action: string }
+  | { kind: 'page'; page: string | null };
 
 export interface NavigationButton {
   label: string;
-  icon: string | null;
-  color: string | null;
-  target: NavigationTarget;
+  /** The action the button performs on the item's model, e.g. `add`. */
+  action: string;
 }
 
 export interface NavigationItem {

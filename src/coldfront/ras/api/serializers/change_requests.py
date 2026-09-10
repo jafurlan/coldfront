@@ -28,7 +28,6 @@ class AllocationChangeRequestSerializer(PrimaryModelSerializer):
         fields = [
             "id",
             "url",
-            "display_url",
             "display",
             "slug",
             "allocation",

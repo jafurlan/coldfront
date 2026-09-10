@@ -17,7 +17,7 @@ from django.utils.encoding import force_str
 from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
-from coldfront.views import get_action_url
+from coldfront.api.routes import get_action_url
 
 __all__ = ("TRANSITIONS_FIELD", "TransitionsField", "WorkflowSerializerMixin")
 
@@ -110,7 +110,7 @@ def _transition_url(instance, action_name):
     a reverse of a route that already exists rather than a URL assembled by hand.
     """
     try:
-        return get_action_url(instance, action=action_name, rest_api=True, kwargs={"pk": instance.pk})
+        return get_action_url(instance, action=action_name, kwargs={"pk": instance.pk})
     except NoReverseMatch:
         return None
 

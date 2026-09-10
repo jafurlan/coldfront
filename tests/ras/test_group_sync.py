@@ -86,26 +86,6 @@ class GroupSyncTest(TestCase):
     # What the views used to do, which must keep working
     #
 
-    def test_a_membership_created_through_the_html_view_joins_the_group(self):
-        """
-        Wider than it looks: this never worked either.
-
-        The old sync ran in `post()` against `self.get_object(**kwargs)`, which returns an unsaved
-        instance when there are no URL kwargs, so `obj.pk` was None on every add and the sync was
-        skipped. Only editing an existing membership through the HTML form ever synced a group.
-        """
-        response = self.client.post(
-            "/ras/project-users/add/",
-            {"project": self.project.pk, "user": self.member.pk},
-        )
-
-        self.assertIn(response.status_code, (200, 302), response.content)
-        self.assertIn("member", self.members(self.group))
-
-    #
-    # Two projects sharing one group: where a per-caller delta goes wrong
-    #
-
     def test_a_user_in_two_projects_sharing_a_group_keeps_it(self):
         shared = Project.objects.create(name="Shared", owner=self.admin, group=self.group)
         ProjectUser.objects.create(project=self.project, user=self.member)

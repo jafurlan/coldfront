@@ -20,7 +20,6 @@ class TableConfigSerializer(ChangeLogMessageSerializer, ValidatedModelSerializer
         fields = [
             "id",
             "url",
-            "display_url",
             "display",
             "object_type",
             "table",

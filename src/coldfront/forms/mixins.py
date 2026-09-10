@@ -6,8 +6,6 @@
 import logging
 import time
 
-from crispy_forms.helper import FormHelper
-from crispy_forms.layout import Layout
 from django import forms
 from django.core.validators import EMPTY_VALUES
 from django.db import models as dj_models
@@ -290,31 +288,6 @@ class AllocationExtensionFormMixin:
                     rdict = result.setdefault(f"{path}.{rel['fk_name']}", {})
                     rdict[rel["target_field"]] = value
         return result
-
-
-class HorizontalFormMixin:
-    """
-    Mixin for horizontal form layouts with crispy
-    """
-
-    @property
-    def helper(self):
-        """
-        crispy forms helper which defines the form rendering behavior.
-        """
-        helper = FormHelper()
-        helper.form_tag = False
-        helper.form_class = "form-horizontal"
-        helper.label_class = "col-lg-3 text-end"
-        helper.field_class = "col-lg-6"
-        helper.layout = self.get_layout()
-        return helper
-
-    def get_layout(self):
-        """
-        The crispy layout for the form. Sub-classes can override for custom layout
-        """
-        return Layout(*self.fieldsets)
 
 
 class TagsMixin(forms.Form):

@@ -5,7 +5,6 @@
 
 from django.core.validators import ValidationError
 from django.db import models
-from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 
 from coldfront.core.models import ObjectType
@@ -80,9 +79,6 @@ class SavedFilter(CloningMixin, ChangeLoggedModel):
 
     def __str__(self):
         return self.name
-
-    def get_absolute_url(self):
-        return reverse("core:savedfilter", args=[self.pk])
 
     def clean(self):
         super().clean()

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { Link, useParams } from '@tanstack/react-router';
-import { Badge, Button, cn } from '@coldfront/ui';
+import { Button, cn } from '@coldfront/ui';
 import type { ReactNode } from 'react';
 
 import { editPath } from './navigation/routes.js';
@@ -30,34 +30,27 @@ export function useActiveTab(): string | undefined {
 }
 
 /**
- * The button onto a model's edit form.
- *
- * In-app once that form's page has landed, a full page load into Django until then -- the same
- * per-model switch the sidebar and the Add button use, so the three cannot disagree about whether
- * a model's form is ported.
+ * The button onto a model's edit form, when this build has one.
  */
 export function EditButton({
   model,
   id,
-  legacyUrl,
   label = 'Edit',
 }: {
   model: string;
   id: number;
-  legacyUrl: string;
   label?: string;
 }) {
   const path = editPath(model);
+  if (path === null) {
+    return null;
+  }
 
   return (
     <Button variant="outline" size="sm" asChild>
-      {path === null ? (
-        <a href={`${legacyUrl}edit/`}>{label}</a>
-      ) : (
-        <Link to={path} params={{ id: String(id) }}>
-          {label}
-        </Link>
-      )}
+      <Link to={path} params={{ id: String(id) }}>
+        {label}
+      </Link>
     </Button>
   );
 }
@@ -97,19 +90,19 @@ export function TabBar({ tabs, activeTab, detailTo, tabTo, id }: TabBarProps) {
       >
         Overview
       </Link>
+      {/*
+        A tab with no component is one the server named and this build has not implemented, so it
+        is shown disabled rather than hidden -- the model has it, this interface does not yet.
+      */}
       {tabs.map((tab) =>
         tab.component === undefined ? (
-          <a
+          <span
             key={tab.id}
-            href={tab.legacyUrl ?? '#'}
-            className="rounded-t-md px-3 py-2 text-sm text-muted-foreground hover:text-foreground"
+            title="Not implemented yet"
+            className="cursor-default rounded-t-md px-3 py-2 text-sm text-muted-foreground/50"
           >
             {tab.label}
-            <TabBadge badge={tab.badge} />
-            <span aria-hidden className="ml-1 text-xs opacity-60">
-              ↗
-            </span>
-          </a>
+          </span>
         ) : (
           <Link
             key={tab.id}
@@ -123,21 +116,9 @@ export function TabBar({ tabs, activeTab, detailTo, tabTo, id }: TabBarProps) {
             )}
           >
             {tab.label}
-            <TabBadge badge={tab.badge} />
           </Link>
         ),
       )}
     </div>
-  );
-}
-
-function TabBadge({ badge }: { badge: string | null }) {
-  if (badge === null) {
-    return null;
-  }
-  return (
-    <Badge variant="secondary" className="ml-2">
-      {badge}
-    </Badge>
   );
 }

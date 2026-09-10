@@ -21,4 +21,4 @@ class NestedTenantGroupSerializer(WritableNestedSerializer):
 
     class Meta:
         model = models.TenantGroup
-        fields = ["id", "url", "display_url", "display", "name", "slug", "tenant_count", "_depth"]
+        fields = ["id", "url", "display", "name", "slug", "tenant_count", "_depth"]

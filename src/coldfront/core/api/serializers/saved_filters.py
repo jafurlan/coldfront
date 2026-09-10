@@ -21,7 +21,6 @@ class SavedFilterSerializer(ChangeLogMessageSerializer, ValidatedModelSerializer
         fields = [
             "id",
             "url",
-            "display_url",
             "display",
             "object_types",
             "name",

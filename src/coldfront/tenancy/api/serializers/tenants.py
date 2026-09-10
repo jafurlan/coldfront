@@ -26,7 +26,6 @@ class TenantGroupSerializer(NestedGroupModelSerializer):
         fields = [
             "id",
             "url",
-            "display_url",
             "display",
             "name",
             "slug",
@@ -53,7 +52,6 @@ class TenantSerializer(PrimaryModelSerializer):
         fields = [
             "id",
             "url",
-            "display_url",
             "display",
             "name",
             "slug",

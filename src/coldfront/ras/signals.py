@@ -8,11 +8,11 @@ from datetime import timedelta
 from django.conf import settings
 from django.db.models.signals import post_delete, post_save, pre_save
 from django.dispatch import Signal, receiver
-from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 
 from coldfront.context import current_request
 from coldfront.ras.models import Project, ProjectInvite, ProjectUser
+from coldfront.spa.routes import spa_path
 from coldfront.utils.email import send_email_template
 
 logger = logging.getLogger(__name__)
@@ -133,7 +133,8 @@ def on_project_invite_created(sender, instance, created, **kwargs):
         return
 
     subject = _("You have been invited to join a project")
-    invite_path = reverse("ras:accept_invite", kwargs={"code": token})
+    # The client owns this URL. The page behind it is not built yet -- see the architecture note.
+    invite_path = spa_path("invites", "accept", token)
     accept_url = request.build_absolute_uri(invite_path)
     context = {
         "project": instance.project,

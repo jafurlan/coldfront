@@ -26,7 +26,6 @@ class StorageSnapshotPolicySerializer(PrimaryModelSerializer):
         fields = [
             "id",
             "url",
-            "display_url",
             "display",
             "cluster",
             "name",
@@ -51,7 +50,6 @@ class StorageClusterSerializer(AllocatableResourceModelSerializer, PrimaryModelS
         fields = [
             "id",
             "url",
-            "display_url",
             "display",
             "name",
             "description",
@@ -81,7 +79,6 @@ class StorageResourceSerializer(AllocatableResourceModelSerializer, PrimaryModel
         fields = [
             "id",
             "url",
-            "display_url",
             "display",
             "name",
             "tenant",
@@ -128,7 +125,6 @@ class StorageQuotaSerializer(PrimaryModelSerializer):
         fields = [
             "id",
             "url",
-            "display_url",
             "display",
             "allocation",
             "storage",

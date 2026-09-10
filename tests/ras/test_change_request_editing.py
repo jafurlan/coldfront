@@ -16,7 +16,7 @@ from django.test import TestCase
 
 from coldfront.ras.choices import AllocationChangeRequestStatusChoices
 from coldfront.ras.models import Allocation, AllocationChangeRequest, Project
-from coldfront.slurm.models import SlurmCluster
+from coldfront.storage.models import StorageResource
 from coldfront.users.models import User
 
 
@@ -25,12 +25,12 @@ class AppliedChangeRequestTest(TestCase):
     def setUpTestData(cls):
         cls.admin = User.objects.create_superuser(username="cr-admin")
         cls.project = Project.objects.create(name="CR project", owner=cls.admin)
-        cluster = SlurmCluster.objects.create(name="CR cluster")
+        cluster = StorageResource.objects.create(name="CR cluster")
         cls.allocation = Allocation.objects.create(
             justification="need it",
             project=cls.project,
             owner=cls.admin,
-            resource_object_type=ContentType.objects.get_for_model(SlurmCluster),
+            resource_object_type=ContentType.objects.get_for_model(StorageResource),
             resource_object_id=cluster.pk,
         )
 
@@ -98,17 +98,6 @@ class AppliedChangeRequestTest(TestCase):
         self.change_request.refresh_from_db()
         self.assertEqual(self.change_request.status, AllocationChangeRequestStatusChoices.STATUS_APPLIED)
         self.assertEqual(self.change_request.extension_days, 30)
-
-    def test_the_html_edit_view_still_refuses(self):
-        """It refuses earlier and more bluntly than the model does, and should go on doing so."""
-        self.apply_it()
-
-        response = self.client.post(
-            f"/ras/change-requests/{self.change_request.pk}/edit/",
-            {"allocation": self.allocation.pk, "extension_days": 9999},
-        )
-
-        self.assertEqual(response.status_code, 403)
 
     def test_creating_a_request_is_unaffected(self):
         response = self.client.post(
