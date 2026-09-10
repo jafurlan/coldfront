@@ -8,9 +8,11 @@ import {
   navigationRetrieve,
   rasAllocationsList,
   rasAllocationsMetaRetrieve,
+  rasAllocationsRetrieve,
+  workflowsRetrieve,
 } from './generated/sdk.gen.js';
 import type { RasAllocationsListData } from './generated/types.gen.js';
-import type { ModelMeta, Navigation } from './types.js';
+import type { ModelMeta, Navigation, Workflows } from './types.js';
 
 type AllocationListQuery = NonNullable<RasAllocationsListData['query']>;
 
@@ -47,6 +49,31 @@ export function allocationListQuery(query: AllocationListQuery) {
     queryFn: async () => {
       const { data } = await rasAllocationsList({ query });
       return data;
+    },
+  });
+}
+
+export function allocationQuery(id: number) {
+  return queryOptions({
+    queryKey: ['ras.allocation', 'detail', id],
+    queryFn: async () => {
+      const { data } = await rasAllocationsRetrieve({ path: { id } });
+      return data;
+    },
+  });
+}
+
+/**
+ * The shape of every workflow: states, their labels and colours, and the transitions between
+ * them. It varies with neither object nor user, so it is fetched once and kept.
+ */
+export function workflowsQuery() {
+  return queryOptions({
+    queryKey: ['workflows'],
+    staleTime: Infinity,
+    queryFn: async (): Promise<Workflows> => {
+      const { data } = await workflowsRetrieve();
+      return data as unknown as Workflows;
     },
   });
 }

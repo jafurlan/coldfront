@@ -58,6 +58,42 @@ export interface ModelMeta {
   ported: boolean;
 }
 
+/** A detail-page tab, resolved by the server against one specific object. */
+export interface ObjectTab {
+  name: string;
+  path: string;
+  label: string;
+  badge: string | null;
+  weight: number;
+  legacy_url: string | null;
+}
+
+export interface WorkflowState {
+  value: string;
+  label: string;
+  color: string | null;
+}
+
+export interface WorkflowTransition {
+  name: string;
+  label: string;
+  source: string | null;
+  target: string | null;
+  permissions_required: string[];
+}
+
+export interface Workflow {
+  name: string;
+  label: string;
+  state_field: string;
+  states: WorkflowState[];
+  transitions: WorkflowTransition[];
+}
+
+export interface Workflows {
+  workflows: Workflow[];
+}
+
 export type NavigationTarget =
   | {
       kind: 'model';

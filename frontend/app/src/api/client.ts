@@ -3,26 +3,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { getBootstrap } from '../lib/bootstrap.js';
+import { UNSAFE_METHODS, csrfToken, redirectToLogin } from '../lib/session.js';
 import { client } from './generated/client.gen.js';
-
-const UNSAFE_METHODS = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
-
-/**
- * Read the CSRF cookie rather than the bootstrap value where possible: the inlined token is
- * correct when the page renders, but a login in another tab rotates the cookie, and reading it
- * per request keeps a long-lived tab working.
- */
-function csrfToken(): string {
-  const match = /(?:^|;\s*)csrftoken=([^;]*)/.exec(document.cookie);
-  return match !== null ? decodeURIComponent(match[1]) : getBootstrap().csrfToken;
-}
-
-/** Send the browser to the login page, preserving where the user was going. */
-export function redirectToLogin(): void {
-  const { basePath } = getBootstrap();
-  const next = encodeURIComponent(window.location.pathname + window.location.search);
-  window.location.assign(`${basePath}login?next=${next}`);
-}
 
 /**
  * Point the generated client at this deployment and make it authenticate the way the rest of

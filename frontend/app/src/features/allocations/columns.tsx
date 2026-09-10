@@ -2,6 +2,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
+import { Link } from '@tanstack/react-router';
 import { Badge } from '@coldfront/ui';
 import type { ReactNode } from 'react';
 
@@ -34,13 +35,14 @@ function statusVariant(status: string | undefined) {
  */
 export const ALLOCATION_CELLS: Record<string, (row: Allocation) => ReactNode> = {
   id: (row) => <span className="tabular-nums text-muted-foreground">{row.id}</span>,
-  // Until the detail page is ported, the row links out to the Django page. `display_url` is the
-  // canonical UI URL the API already publishes for every object, so this needs no local mapping
-  // and will become an in-app <Link> when the detail route lands.
   slug: (row) => (
-    <a href={row.display_url} className="font-medium text-primary hover:underline">
+    <Link
+      to="/ras/allocations/$id"
+      params={{ id: String(row.id) }}
+      className="font-medium text-primary hover:underline"
+    >
       {row.slug || row.display}
-    </a>
+    </Link>
   ),
   project: (row) => row.project?.display ?? '',
   owner: (row) => row.owner?.display ?? '',

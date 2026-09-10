@@ -10,6 +10,7 @@ from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
 from coldfront.api.permissions import PERMITTED_ACTIONS_FIELD, ObjectPermissionsField
+from coldfront.api.tabs import TABS_FIELD, ObjectTabsField
 from coldfront.api.utils import get_related_object_by_attrs
 
 from .fields import ColdFrontAPIHyperlinkedIdentityField, ColdFrontURLHyperlinkedIdentityField
@@ -25,12 +26,23 @@ class BaseModelSerializer(serializers.ModelSerializer):
     display_url = ColdFrontURLHyperlinkedIdentityField()
     display = serializers.SerializerMethodField(read_only=True)
     permitted_actions = ObjectPermissionsField()
+    tabs = ObjectTabsField()
 
     #: Set to False on serializers that only ever appear inside another object, so that they are
-    #: not described as carrying a `permitted_actions` key they never render.
+    #: not described as carrying keys they never render.
     reports_permitted_actions = True
 
-    def __init__(self, *args, nested=False, fields=None, omit=None, include_permissions=False, **kwargs):
+    def __init__(
+        self,
+        *args,
+        nested=False,
+        fields=None,
+        omit=None,
+        include_permissions=False,
+        include_transitions=False,
+        include_tabs=False,
+        **kwargs,
+    ):
         """
         Extends the base __init__() method to support dynamic fields.
 
@@ -40,11 +52,15 @@ class BaseModelSerializer(serializers.ModelSerializer):
         :param omit: An iterable of fields to omit from the serialized object
         :param include_permissions: Add a ``permitted_actions`` object saying what the requesting
             user may do with each returned object. Opt-in on lists; see ObjectPermissionsField.
+        :param include_transitions: Resolve the workflow transitions available on each object.
+        :param include_tabs: Resolve each object's detail-page tabs. Single objects only.
         """
         self.nested = nested
         self._include_fields = fields or []
         self._omit_fields = omit or []
         self._include_permissions = include_permissions and not nested
+        self._include_transitions = include_transitions and not nested
+        self._include_tabs = include_tabs and not nested
 
         # Disable validators for nested objects (which already exist)
         if self.nested:
@@ -87,7 +103,7 @@ class BaseModelSerializer(serializers.ModelSerializer):
 
     def get_field_names(self, declared_fields, info):
         """
-        Append ``permitted_actions`` to every non-nested serializer's fields.
+        Append ``permitted_actions`` and ``tabs`` to every non-nested serializer's fields.
 
         Doing it here rather than in each ``Meta.fields`` keeps forty serializers from having to
         list it, and keeps it in the OpenAPI schema unconditionally so the generated client has a
@@ -98,9 +114,10 @@ class BaseModelSerializer(serializers.ModelSerializer):
         own ObjectPermission relation.
         """
         names = super().get_field_names(declared_fields, info)
-        if self.nested or not self.reports_permitted_actions or PERMITTED_ACTIONS_FIELD in names:
+        if self.nested or not self.reports_permitted_actions:
             return names
-        return [*names, PERMITTED_ACTIONS_FIELD]
+        extra = [name for name in (PERMITTED_ACTIONS_FIELD, TABS_FIELD) if name not in names]
+        return [*names, *extra]
 
     @extend_schema_field(OpenApiTypes.STR)
     def get_display(self, obj):

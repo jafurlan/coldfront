@@ -80,7 +80,7 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100."
+                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only."
                     },
                     {
                         "name": "limit",
@@ -623,7 +623,7 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100."
+                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only."
                     },
                     {
                         "name": "limit",
@@ -1161,7 +1161,7 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100."
+                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only."
                     },
                     {
                         "in": "query",
@@ -1671,7 +1671,7 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100."
+                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only."
                     },
                     {
                         "name": "limit",
@@ -2217,7 +2217,7 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100."
+                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only."
                     },
                     {
                         "name": "limit",
@@ -2740,7 +2740,7 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100."
+                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only."
                     },
                     {
                         "name": "limit",
@@ -3320,7 +3320,7 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100."
+                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only."
                     },
                     {
                         "in": "query",
@@ -3958,7 +3958,7 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100."
+                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only."
                     },
                     {
                         "name": "limit",
@@ -4525,7 +4525,7 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100."
+                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only."
                     },
                     {
                         "name": "limit",
@@ -5304,7 +5304,7 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100."
+                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only."
                     },
                     {
                         "name": "limit",
@@ -5848,7 +5848,7 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100."
+                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only."
                     },
                     {
                         "name": "limit",
@@ -6397,6 +6397,281 @@
                 }
             }
         },
+        "/api/ras/allocations/{id}/activate/": {
+            "post": {
+                "operationId": "ras_allocations_activate_create",
+                "description": "Mixin for ViewSets that manage workflow-enabled models.\n\nAdds ``@action`` endpoints for each transition defined in ``flow_class.actions``.\nEach endpoint accepts POST and runs the transition, returning the updated object.\n\nUsage::\n\n    class AllocationViewSet(WorkflowViewSetMixin, ColdFrontModelViewSet):\n        queryset = Allocation.objects.all()\n        serializer_class = AllocationSerializer\n        flow_class = AllocationStatusFlow\n\nThe mixin automatically registers POST /{pk}/{transition_name}/ for each\ntransition (e.g., approve, deny, activate).",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this allocation.",
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "ras"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AllocationRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AllocationRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Allocation"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/ras/allocations/{id}/approve/": {
+            "post": {
+                "operationId": "ras_allocations_approve_create",
+                "description": "Mixin for ViewSets that manage workflow-enabled models.\n\nAdds ``@action`` endpoints for each transition defined in ``flow_class.actions``.\nEach endpoint accepts POST and runs the transition, returning the updated object.\n\nUsage::\n\n    class AllocationViewSet(WorkflowViewSetMixin, ColdFrontModelViewSet):\n        queryset = Allocation.objects.all()\n        serializer_class = AllocationSerializer\n        flow_class = AllocationStatusFlow\n\nThe mixin automatically registers POST /{pk}/{transition_name}/ for each\ntransition (e.g., approve, deny, activate).",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this allocation.",
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "ras"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AllocationRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AllocationRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Allocation"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/ras/allocations/{id}/deny/": {
+            "post": {
+                "operationId": "ras_allocations_deny_create",
+                "description": "Mixin for ViewSets that manage workflow-enabled models.\n\nAdds ``@action`` endpoints for each transition defined in ``flow_class.actions``.\nEach endpoint accepts POST and runs the transition, returning the updated object.\n\nUsage::\n\n    class AllocationViewSet(WorkflowViewSetMixin, ColdFrontModelViewSet):\n        queryset = Allocation.objects.all()\n        serializer_class = AllocationSerializer\n        flow_class = AllocationStatusFlow\n\nThe mixin automatically registers POST /{pk}/{transition_name}/ for each\ntransition (e.g., approve, deny, activate).",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this allocation.",
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "ras"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AllocationRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AllocationRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Allocation"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/ras/allocations/{id}/renew/": {
+            "post": {
+                "operationId": "ras_allocations_renew_create",
+                "description": "Mixin for ViewSets that manage workflow-enabled models.\n\nAdds ``@action`` endpoints for each transition defined in ``flow_class.actions``.\nEach endpoint accepts POST and runs the transition, returning the updated object.\n\nUsage::\n\n    class AllocationViewSet(WorkflowViewSetMixin, ColdFrontModelViewSet):\n        queryset = Allocation.objects.all()\n        serializer_class = AllocationSerializer\n        flow_class = AllocationStatusFlow\n\nThe mixin automatically registers POST /{pk}/{transition_name}/ for each\ntransition (e.g., approve, deny, activate).",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this allocation.",
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "ras"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AllocationRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AllocationRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Allocation"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/ras/allocations/{id}/revoke/": {
+            "post": {
+                "operationId": "ras_allocations_revoke_create",
+                "description": "Mixin for ViewSets that manage workflow-enabled models.\n\nAdds ``@action`` endpoints for each transition defined in ``flow_class.actions``.\nEach endpoint accepts POST and runs the transition, returning the updated object.\n\nUsage::\n\n    class AllocationViewSet(WorkflowViewSetMixin, ColdFrontModelViewSet):\n        queryset = Allocation.objects.all()\n        serializer_class = AllocationSerializer\n        flow_class = AllocationStatusFlow\n\nThe mixin automatically registers POST /{pk}/{transition_name}/ for each\ntransition (e.g., approve, deny, activate).",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this allocation.",
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "ras"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AllocationRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AllocationRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Allocation"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/ras/allocations/meta/": {
             "get": {
                 "operationId": "ras_allocations_meta_retrieve",
@@ -6474,7 +6749,7 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100."
+                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only."
                     },
                     {
                         "name": "limit",
@@ -7006,7 +7281,7 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100."
+                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only."
                     },
                     {
                         "name": "limit",
@@ -7492,7 +7767,7 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100."
+                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only."
                     },
                     {
                         "name": "limit",
@@ -8019,7 +8294,7 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100."
+                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only."
                     },
                     {
                         "name": "limit",
@@ -8632,7 +8907,7 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100."
+                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only."
                     },
                     {
                         "name": "limit",
@@ -9149,7 +9424,7 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100."
+                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only."
                     },
                     {
                         "name": "limit",
@@ -9793,7 +10068,7 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100."
+                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only."
                     },
                     {
                         "name": "limit",
@@ -10311,7 +10586,7 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100."
+                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only."
                     },
                     {
                         "in": "query",
@@ -10940,7 +11215,7 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100."
+                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only."
                     },
                     {
                         "name": "limit",
@@ -11466,7 +11741,7 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100."
+                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only."
                     },
                     {
                         "name": "limit",
@@ -12009,7 +12284,7 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100."
+                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only."
                     },
                     {
                         "name": "limit",
@@ -12646,7 +12921,7 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100."
+                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only."
                     },
                     {
                         "in": "query",
@@ -13237,7 +13512,7 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100."
+                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only."
                     },
                     {
                         "name": "limit",
@@ -13799,7 +14074,7 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100."
+                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only."
                     },
                     {
                         "name": "limit",
@@ -14356,7 +14631,7 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100."
+                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only."
                     },
                     {
                         "name": "limit",
@@ -14867,7 +15142,7 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100."
+                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only."
                     },
                     {
                         "name": "limit",
@@ -15454,7 +15729,7 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100."
+                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only."
                     },
                     {
                         "name": "limit",
@@ -16044,7 +16319,7 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100."
+                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only."
                     },
                     {
                         "in": "query",
@@ -16604,7 +16879,7 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100."
+                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only."
                     },
                     {
                         "name": "limit",
@@ -17174,7 +17449,7 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100."
+                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only."
                     },
                     {
                         "name": "limit",
@@ -17705,7 +17980,7 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100."
+                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only."
                     },
                     {
                         "name": "limit",
@@ -18238,7 +18513,7 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100."
+                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only."
                     },
                     {
                         "name": "limit",
@@ -18741,7 +19016,7 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100."
+                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only."
                     },
                     {
                         "name": "limit",
@@ -19262,7 +19537,7 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100."
+                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only."
                     },
                     {
                         "in": "query",
@@ -19888,7 +20163,7 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100."
+                        "description": "Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only."
                     },
                     {
                         "in": "query",
@@ -20363,13 +20638,43 @@
                     }
                 }
             }
+        },
+        "/api/workflows/": {
+            "get": {
+                "operationId": "workflows_retrieve",
+                "description": "The states and transitions of every workflow ColdFront defines.\n\nStatic: it depends on neither the object nor the user, so a client can fetch it once and use it\nto label and colour status badges without paying for per-object transition resolution.",
+                "tags": [
+                    "workflows"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
         }
     },
     "components": {
         "schemas": {
             "Allocation": {
                 "type": "object",
-                "description": "Base serializer class for models inheriting from PrimaryModel.",
+                "description": "Adds ``transitions`` to a serializer whose model is driven by a workflow.\n\nOpting in explicitly, rather than detecting it, keeps the field out of the schema for the\nmodels that have no workflow -- a `transitions` key that is always null would be worse than no\nkey at all.",
                 "properties": {
                     "id": {
                         "type": "integer",
@@ -20485,6 +20790,72 @@
                             "type": "boolean"
                         },
                         "description": "What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`."
+                    },
+                    "tabs": {
+                        "type": "array",
+                        "nullable": true,
+                        "readOnly": true,
+                        "description": "Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "path": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "badge": {
+                                    "nullable": true
+                                },
+                                "weight": {
+                                    "type": "integer"
+                                },
+                                "legacy_url": {
+                                    "type": "string",
+                                    "nullable": true
+                                }
+                            }
+                        }
+                    },
+                    "transitions": {
+                        "type": "array",
+                        "nullable": true,
+                        "readOnly": true,
+                        "description": "Workflow transitions the requesting user may perform on this object, given its current state. Null unless asked for: always present on a single object, and on a list only with `?include=transitions`.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "transition": {
+                                    "type": "string"
+                                },
+                                "target": {
+                                    "type": "string",
+                                    "nullable": true
+                                },
+                                "target_label": {
+                                    "type": "string",
+                                    "nullable": true
+                                },
+                                "target_color": {
+                                    "type": "string",
+                                    "nullable": true
+                                },
+                                "url": {
+                                    "type": "string",
+                                    "nullable": true
+                                }
+                            }
+                        }
                     }
                 },
                 "required": [
@@ -20497,6 +20868,8 @@
                     "permitted_actions",
                     "project",
                     "resource_object",
+                    "tabs",
+                    "transitions",
                     "url"
                 ]
             },
@@ -20602,6 +20975,36 @@
                             "type": "boolean"
                         },
                         "description": "What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`."
+                    },
+                    "tabs": {
+                        "type": "array",
+                        "nullable": true,
+                        "readOnly": true,
+                        "description": "Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "path": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "badge": {
+                                    "nullable": true
+                                },
+                                "weight": {
+                                    "type": "integer"
+                                },
+                                "legacy_url": {
+                                    "type": "string",
+                                    "nullable": true
+                                }
+                            }
+                        }
                     }
                 },
                 "required": [
@@ -20613,6 +21016,7 @@
                     "last_updated",
                     "permitted_actions",
                     "requested_by",
+                    "tabs",
                     "url"
                 ]
             },
@@ -20688,7 +21092,7 @@
             },
             "AllocationRequest": {
                 "type": "object",
-                "description": "Base serializer class for models inheriting from PrimaryModel.",
+                "description": "Adds ``transitions`` to a serializer whose model is driven by a workflow.\n\nOpting in explicitly, rather than detecting it, keeps the field out of the schema for the\nmodels that have no workflow -- a `transitions` key that is always null would be worse than no\nkey at all.",
                 "properties": {
                     "slug": {
                         "description": "Unique slug. Leave blank and one will be auto generated.",
@@ -20927,6 +21331,36 @@
                             "type": "boolean"
                         },
                         "description": "What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`."
+                    },
+                    "tabs": {
+                        "type": "array",
+                        "nullable": true,
+                        "readOnly": true,
+                        "description": "Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "path": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "badge": {
+                                    "nullable": true
+                                },
+                                "weight": {
+                                    "type": "integer"
+                                },
+                                "legacy_url": {
+                                    "type": "string",
+                                    "nullable": true
+                                }
+                            }
+                        }
                     }
                 },
                 "required": [
@@ -20939,6 +21373,7 @@
                     "name",
                     "object_types",
                     "permitted_actions",
+                    "tabs",
                     "type",
                     "url"
                 ]
@@ -21007,6 +21442,36 @@
                             "type": "boolean"
                         },
                         "description": "What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`."
+                    },
+                    "tabs": {
+                        "type": "array",
+                        "nullable": true,
+                        "readOnly": true,
+                        "description": "Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "path": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "badge": {
+                                    "nullable": true
+                                },
+                                "weight": {
+                                    "type": "integer"
+                                },
+                                "legacy_url": {
+                                    "type": "string",
+                                    "nullable": true
+                                }
+                            }
+                        }
                     }
                 },
                 "required": [
@@ -21019,6 +21484,7 @@
                     "last_updated",
                     "name",
                     "permitted_actions",
+                    "tabs",
                     "url"
                 ]
             },
@@ -21268,6 +21734,36 @@
                             "type": "boolean"
                         },
                         "description": "What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`."
+                    },
+                    "tabs": {
+                        "type": "array",
+                        "nullable": true,
+                        "readOnly": true,
+                        "description": "Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "path": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "badge": {
+                                    "nullable": true
+                                },
+                                "weight": {
+                                    "type": "integer"
+                                },
+                                "legacy_url": {
+                                    "type": "string",
+                                    "nullable": true
+                                }
+                            }
+                        }
                     }
                 },
                 "required": [
@@ -21278,6 +21774,7 @@
                     "last_updated",
                     "permitted_actions",
                     "scope_object",
+                    "tabs",
                     "url"
                 ]
             },
@@ -21434,6 +21931,36 @@
                             "type": "boolean"
                         },
                         "description": "What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`."
+                    },
+                    "tabs": {
+                        "type": "array",
+                        "nullable": true,
+                        "readOnly": true,
+                        "description": "Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "path": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "badge": {
+                                    "nullable": true
+                                },
+                                "weight": {
+                                    "type": "integer"
+                                },
+                                "legacy_url": {
+                                    "type": "string",
+                                    "nullable": true
+                                }
+                            }
+                        }
                     }
                 },
                 "required": [
@@ -21446,6 +21973,7 @@
                     "permitted_actions",
                     "quantity_total",
                     "scope_object",
+                    "tabs",
                     "unit_format",
                     "url"
                 ]
@@ -21619,6 +22147,36 @@
                             "type": "boolean"
                         },
                         "description": "What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`."
+                    },
+                    "tabs": {
+                        "type": "array",
+                        "nullable": true,
+                        "readOnly": true,
+                        "description": "Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "path": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "badge": {
+                                    "nullable": true
+                                },
+                                "weight": {
+                                    "type": "integer"
+                                },
+                                "legacy_url": {
+                                    "type": "string",
+                                    "nullable": true
+                                }
+                            }
+                        }
                     }
                 },
                 "required": [
@@ -21633,6 +22191,7 @@
                     "permitted_actions",
                     "projects",
                     "source",
+                    "tabs",
                     "title",
                     "url"
                 ]
@@ -21891,6 +22450,36 @@
                             "type": "boolean"
                         },
                         "description": "What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`."
+                    },
+                    "tabs": {
+                        "type": "array",
+                        "nullable": true,
+                        "readOnly": true,
+                        "description": "Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "path": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "badge": {
+                                    "nullable": true
+                                },
+                                "weight": {
+                                    "type": "integer"
+                                },
+                                "legacy_url": {
+                                    "type": "string",
+                                    "nullable": true
+                                }
+                            }
+                        }
                     }
                 },
                 "required": [
@@ -21907,6 +22496,7 @@
                     "permitted_actions",
                     "source_types",
                     "subtotal_currency",
+                    "tabs",
                     "url"
                 ]
             },
@@ -22005,6 +22595,36 @@
                             "type": "boolean"
                         },
                         "description": "What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`."
+                    },
+                    "tabs": {
+                        "type": "array",
+                        "nullable": true,
+                        "readOnly": true,
+                        "description": "Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "path": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "badge": {
+                                    "nullable": true
+                                },
+                                "weight": {
+                                    "type": "integer"
+                                },
+                                "legacy_url": {
+                                    "type": "string",
+                                    "nullable": true
+                                }
+                            }
+                        }
                     }
                 },
                 "required": [
@@ -22017,6 +22637,7 @@
                     "last_updated",
                     "permitted_actions",
                     "source_object",
+                    "tabs",
                     "unit_price_currency",
                     "url"
                 ]
@@ -22787,6 +23408,36 @@
                             "type": "boolean"
                         },
                         "description": "What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`."
+                    },
+                    "tabs": {
+                        "type": "array",
+                        "nullable": true,
+                        "readOnly": true,
+                        "description": "Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "path": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "badge": {
+                                    "nullable": true
+                                },
+                                "weight": {
+                                    "type": "integer"
+                                },
+                                "legacy_url": {
+                                    "type": "string",
+                                    "nullable": true
+                                }
+                            }
+                        }
                     }
                 },
                 "required": [
@@ -22796,6 +23447,7 @@
                     "name",
                     "object_types",
                     "permitted_actions",
+                    "tabs",
                     "url"
                 ]
             },
@@ -24062,7 +24714,7 @@
             },
             "PatchedAllocationRequest": {
                 "type": "object",
-                "description": "Base serializer class for models inheriting from PrimaryModel.",
+                "description": "Adds ``transitions`` to a serializer whose model is driven by a workflow.\n\nOpting in explicitly, rather than detecting it, keeps the field out of the schema for the\nmodels that have no workflow -- a `transitions` key that is always null would be worse than no\nkey at all.",
                 "properties": {
                     "slug": {
                         "description": "Unique slug. Leave blank and one will be auto generated.",
@@ -26257,6 +26909,36 @@
                             "type": "boolean"
                         },
                         "description": "What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`."
+                    },
+                    "tabs": {
+                        "type": "array",
+                        "nullable": true,
+                        "readOnly": true,
+                        "description": "Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "path": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "badge": {
+                                    "nullable": true
+                                },
+                                "weight": {
+                                    "type": "integer"
+                                },
+                                "legacy_url": {
+                                    "type": "string",
+                                    "nullable": true
+                                }
+                            }
+                        }
                     }
                 },
                 "required": [
@@ -26268,6 +26950,7 @@
                     "last_updated",
                     "permitted_actions",
                     "project",
+                    "tabs",
                     "url"
                 ]
             },
@@ -26389,6 +27072,36 @@
                             "type": "boolean"
                         },
                         "description": "What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`."
+                    },
+                    "tabs": {
+                        "type": "array",
+                        "nullable": true,
+                        "readOnly": true,
+                        "description": "Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "path": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "badge": {
+                                    "nullable": true
+                                },
+                                "weight": {
+                                    "type": "integer"
+                                },
+                                "legacy_url": {
+                                    "type": "string",
+                                    "nullable": true
+                                }
+                            }
+                        }
                     }
                 },
                 "required": [
@@ -26399,6 +27112,7 @@
                     "last_updated",
                     "permitted_actions",
                     "project",
+                    "tabs",
                     "url",
                     "user"
                 ]
@@ -26515,6 +27229,36 @@
                             "type": "boolean"
                         },
                         "description": "What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`."
+                    },
+                    "tabs": {
+                        "type": "array",
+                        "nullable": true,
+                        "readOnly": true,
+                        "description": "Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "path": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "badge": {
+                                    "nullable": true
+                                },
+                                "weight": {
+                                    "type": "integer"
+                                },
+                                "legacy_url": {
+                                    "type": "string",
+                                    "nullable": true
+                                }
+                            }
+                        }
                     }
                 },
                 "required": [
@@ -26527,6 +27271,7 @@
                     "permitted_actions",
                     "projects",
                     "source",
+                    "tabs",
                     "title",
                     "url"
                 ]
@@ -26684,6 +27429,36 @@
                             "type": "boolean"
                         },
                         "description": "What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`."
+                    },
+                    "tabs": {
+                        "type": "array",
+                        "nullable": true,
+                        "readOnly": true,
+                        "description": "Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "path": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "badge": {
+                                    "nullable": true
+                                },
+                                "weight": {
+                                    "type": "integer"
+                                },
+                                "legacy_url": {
+                                    "type": "string",
+                                    "nullable": true
+                                }
+                            }
+                        }
                     }
                 },
                 "required": [
@@ -26695,6 +27470,7 @@
                     "last_updated",
                     "permitted_actions",
                     "scope_object",
+                    "tabs",
                     "url"
                 ]
             },
@@ -26855,6 +27631,36 @@
                             "type": "boolean"
                         },
                         "description": "What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`."
+                    },
+                    "tabs": {
+                        "type": "array",
+                        "nullable": true,
+                        "readOnly": true,
+                        "description": "Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "path": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "badge": {
+                                    "nullable": true
+                                },
+                                "weight": {
+                                    "type": "integer"
+                                },
+                                "legacy_url": {
+                                    "type": "string",
+                                    "nullable": true
+                                }
+                            }
+                        }
                     }
                 },
                 "required": [
@@ -26869,6 +27675,7 @@
                     "permitted_actions",
                     "resource_type",
                     "slug",
+                    "tabs",
                     "url"
                 ]
             },
@@ -27012,6 +27819,36 @@
                             "type": "boolean"
                         },
                         "description": "What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`."
+                    },
+                    "tabs": {
+                        "type": "array",
+                        "nullable": true,
+                        "readOnly": true,
+                        "description": "Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "path": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "badge": {
+                                    "nullable": true
+                                },
+                                "weight": {
+                                    "type": "integer"
+                                },
+                                "legacy_url": {
+                                    "type": "string",
+                                    "nullable": true
+                                }
+                            }
+                        }
                     }
                 },
                 "required": [
@@ -27024,6 +27861,7 @@
                     "permitted_actions",
                     "resource_count",
                     "slug",
+                    "tabs",
                     "url"
                 ]
             },
@@ -27131,6 +27969,36 @@
                             "type": "boolean"
                         },
                         "description": "What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`."
+                    },
+                    "tabs": {
+                        "type": "array",
+                        "nullable": true,
+                        "readOnly": true,
+                        "description": "Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "path": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "badge": {
+                                    "nullable": true
+                                },
+                                "weight": {
+                                    "type": "integer"
+                                },
+                                "legacy_url": {
+                                    "type": "string",
+                                    "nullable": true
+                                }
+                            }
+                        }
                     }
                 },
                 "required": [
@@ -27139,6 +28007,7 @@
                     "id",
                     "name",
                     "permitted_actions",
+                    "tabs",
                     "url"
                 ]
             },
@@ -27263,6 +28132,36 @@
                             "type": "boolean"
                         },
                         "description": "What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`."
+                    },
+                    "tabs": {
+                        "type": "array",
+                        "nullable": true,
+                        "readOnly": true,
+                        "description": "Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "path": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "badge": {
+                                    "nullable": true
+                                },
+                                "weight": {
+                                    "type": "integer"
+                                },
+                                "legacy_url": {
+                                    "type": "string",
+                                    "nullable": true
+                                }
+                            }
+                        }
                     }
                 },
                 "required": [
@@ -27276,6 +28175,7 @@
                     "parameters",
                     "permitted_actions",
                     "slug",
+                    "tabs",
                     "url"
                 ]
             },
@@ -27420,6 +28320,36 @@
                             "type": "boolean"
                         },
                         "description": "What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`."
+                    },
+                    "tabs": {
+                        "type": "array",
+                        "nullable": true,
+                        "readOnly": true,
+                        "description": "Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "path": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "badge": {
+                                    "nullable": true
+                                },
+                                "weight": {
+                                    "type": "integer"
+                                },
+                                "legacy_url": {
+                                    "type": "string",
+                                    "nullable": true
+                                }
+                            }
+                        }
                     }
                 },
                 "required": [
@@ -27431,6 +28361,7 @@
                     "last_updated",
                     "name",
                     "permitted_actions",
+                    "tabs",
                     "url"
                 ]
             },
@@ -27626,6 +28557,36 @@
                             "type": "boolean"
                         },
                         "description": "What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`."
+                    },
+                    "tabs": {
+                        "type": "array",
+                        "nullable": true,
+                        "readOnly": true,
+                        "description": "Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "path": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "badge": {
+                                    "nullable": true
+                                },
+                                "weight": {
+                                    "type": "integer"
+                                },
+                                "legacy_url": {
+                                    "type": "string",
+                                    "nullable": true
+                                }
+                            }
+                        }
                     }
                 },
                 "required": [
@@ -27636,6 +28597,7 @@
                     "id",
                     "last_updated",
                     "permitted_actions",
+                    "tabs",
                     "url"
                 ]
             },
@@ -27848,6 +28810,36 @@
                             "type": "boolean"
                         },
                         "description": "What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`."
+                    },
+                    "tabs": {
+                        "type": "array",
+                        "nullable": true,
+                        "readOnly": true,
+                        "description": "Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "path": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "badge": {
+                                    "nullable": true
+                                },
+                                "weight": {
+                                    "type": "integer"
+                                },
+                                "legacy_url": {
+                                    "type": "string",
+                                    "nullable": true
+                                }
+                            }
+                        }
                     }
                 },
                 "required": [
@@ -27859,6 +28851,7 @@
                     "name",
                     "partition_count",
                     "permitted_actions",
+                    "tabs",
                     "url"
                 ]
             },
@@ -28148,6 +29141,36 @@
                             "type": "boolean"
                         },
                         "description": "What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`."
+                    },
+                    "tabs": {
+                        "type": "array",
+                        "nullable": true,
+                        "readOnly": true,
+                        "description": "Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "path": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "badge": {
+                                    "nullable": true
+                                },
+                                "weight": {
+                                    "type": "integer"
+                                },
+                                "legacy_url": {
+                                    "type": "string",
+                                    "nullable": true
+                                }
+                            }
+                        }
                     }
                 },
                 "required": [
@@ -28159,6 +29182,7 @@
                     "last_updated",
                     "name",
                     "permitted_actions",
+                    "tabs",
                     "url"
                 ]
             },
@@ -28462,6 +29486,36 @@
                             "type": "boolean"
                         },
                         "description": "What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`."
+                    },
+                    "tabs": {
+                        "type": "array",
+                        "nullable": true,
+                        "readOnly": true,
+                        "description": "Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "path": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "badge": {
+                                    "nullable": true
+                                },
+                                "weight": {
+                                    "type": "integer"
+                                },
+                                "legacy_url": {
+                                    "type": "string",
+                                    "nullable": true
+                                }
+                            }
+                        }
                     }
                 },
                 "required": [
@@ -28472,6 +29526,7 @@
                     "last_updated",
                     "name",
                     "permitted_actions",
+                    "tabs",
                     "url"
                 ]
             },
@@ -28657,6 +29712,36 @@
                             "type": "boolean"
                         },
                         "description": "What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`."
+                    },
+                    "tabs": {
+                        "type": "array",
+                        "nullable": true,
+                        "readOnly": true,
+                        "description": "Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "path": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "badge": {
+                                    "nullable": true
+                                },
+                                "weight": {
+                                    "type": "integer"
+                                },
+                                "legacy_url": {
+                                    "type": "string",
+                                    "nullable": true
+                                }
+                            }
+                        }
                     }
                 },
                 "required": [
@@ -28667,6 +29752,7 @@
                     "id",
                     "last_updated",
                     "permitted_actions",
+                    "tabs",
                     "url",
                     "user"
                 ]
@@ -28838,6 +29924,36 @@
                             "type": "boolean"
                         },
                         "description": "What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`."
+                    },
+                    "tabs": {
+                        "type": "array",
+                        "nullable": true,
+                        "readOnly": true,
+                        "description": "Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "path": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "badge": {
+                                    "nullable": true
+                                },
+                                "weight": {
+                                    "type": "integer"
+                                },
+                                "legacy_url": {
+                                    "type": "string",
+                                    "nullable": true
+                                }
+                            }
+                        }
                     }
                 },
                 "required": [
@@ -28851,6 +29967,7 @@
                     "permitted_actions",
                     "quota_count",
                     "snapshot_policy_count",
+                    "tabs",
                     "url",
                     "used_bytes"
                 ]
@@ -29063,6 +30180,36 @@
                             "type": "boolean"
                         },
                         "description": "What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`."
+                    },
+                    "tabs": {
+                        "type": "array",
+                        "nullable": true,
+                        "readOnly": true,
+                        "description": "Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "path": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "badge": {
+                                    "nullable": true
+                                },
+                                "weight": {
+                                    "type": "integer"
+                                },
+                                "legacy_url": {
+                                    "type": "string",
+                                    "nullable": true
+                                }
+                            }
+                        }
                     }
                 },
                 "required": [
@@ -29077,6 +30224,7 @@
                     "path",
                     "permitted_actions",
                     "storage",
+                    "tabs",
                     "url"
                 ]
             },
@@ -29319,6 +30467,36 @@
                             "type": "boolean"
                         },
                         "description": "What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`."
+                    },
+                    "tabs": {
+                        "type": "array",
+                        "nullable": true,
+                        "readOnly": true,
+                        "description": "Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "path": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "badge": {
+                                    "nullable": true
+                                },
+                                "weight": {
+                                    "type": "integer"
+                                },
+                                "legacy_url": {
+                                    "type": "string",
+                                    "nullable": true
+                                }
+                            }
+                        }
                     }
                 },
                 "required": [
@@ -29331,6 +30509,7 @@
                     "name",
                     "permitted_actions",
                     "quota_count",
+                    "tabs",
                     "url",
                     "used_bytes"
                 ]
@@ -29483,6 +30662,36 @@
                             "type": "boolean"
                         },
                         "description": "What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`."
+                    },
+                    "tabs": {
+                        "type": "array",
+                        "nullable": true,
+                        "readOnly": true,
+                        "description": "Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "path": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "badge": {
+                                    "nullable": true
+                                },
+                                "weight": {
+                                    "type": "integer"
+                                },
+                                "legacy_url": {
+                                    "type": "string",
+                                    "nullable": true
+                                }
+                            }
+                        }
                     }
                 },
                 "required": [
@@ -29496,6 +30705,7 @@
                     "name",
                     "permitted_actions",
                     "retention_days",
+                    "tabs",
                     "url"
                 ]
             },
@@ -29633,6 +30843,36 @@
                             "type": "boolean"
                         },
                         "description": "What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`."
+                    },
+                    "tabs": {
+                        "type": "array",
+                        "nullable": true,
+                        "readOnly": true,
+                        "description": "Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "path": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "badge": {
+                                    "nullable": true
+                                },
+                                "weight": {
+                                    "type": "integer"
+                                },
+                                "legacy_url": {
+                                    "type": "string",
+                                    "nullable": true
+                                }
+                            }
+                        }
                     }
                 },
                 "required": [
@@ -29645,6 +30885,7 @@
                     "object_type",
                     "permitted_actions",
                     "table",
+                    "tabs",
                     "url"
                 ]
             },
@@ -29830,6 +31071,36 @@
                             "type": "boolean"
                         },
                         "description": "What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`."
+                    },
+                    "tabs": {
+                        "type": "array",
+                        "nullable": true,
+                        "readOnly": true,
+                        "description": "Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "path": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "badge": {
+                                    "nullable": true
+                                },
+                                "weight": {
+                                    "type": "integer"
+                                },
+                                "legacy_url": {
+                                    "type": "string",
+                                    "nullable": true
+                                }
+                            }
+                        }
                     }
                 },
                 "required": [
@@ -29839,6 +31110,7 @@
                     "object_id",
                     "object_type",
                     "permitted_actions",
+                    "tabs",
                     "tag",
                     "url"
                 ]
@@ -29965,6 +31237,36 @@
                             "type": "boolean"
                         },
                         "description": "What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`."
+                    },
+                    "tabs": {
+                        "type": "array",
+                        "nullable": true,
+                        "readOnly": true,
+                        "description": "Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "path": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "badge": {
+                                    "nullable": true
+                                },
+                                "weight": {
+                                    "type": "integer"
+                                },
+                                "legacy_url": {
+                                    "type": "string",
+                                    "nullable": true
+                                }
+                            }
+                        }
                     }
                 },
                 "required": [
@@ -29977,6 +31279,7 @@
                     "name",
                     "permitted_actions",
                     "slug",
+                    "tabs",
                     "tenant_count",
                     "url"
                 ]
@@ -30125,6 +31428,36 @@
                             "type": "boolean"
                         },
                         "description": "What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`."
+                    },
+                    "tabs": {
+                        "type": "array",
+                        "nullable": true,
+                        "readOnly": true,
+                        "description": "Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "path": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "badge": {
+                                    "nullable": true
+                                },
+                                "weight": {
+                                    "type": "integer"
+                                },
+                                "legacy_url": {
+                                    "type": "string",
+                                    "nullable": true
+                                }
+                            }
+                        }
                     }
                 },
                 "required": [
@@ -30134,6 +31467,7 @@
                     "id",
                     "key",
                     "permitted_actions",
+                    "tabs",
                     "url",
                     "user"
                 ]
@@ -30210,6 +31544,36 @@
                             "type": "boolean"
                         },
                         "description": "What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`."
+                    },
+                    "tabs": {
+                        "type": "array",
+                        "nullable": true,
+                        "readOnly": true,
+                        "description": "Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "path": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "badge": {
+                                    "nullable": true
+                                },
+                                "weight": {
+                                    "type": "integer"
+                                },
+                                "legacy_url": {
+                                    "type": "string",
+                                    "nullable": true
+                                }
+                            }
+                        }
                     }
                 },
                 "required": [
@@ -30220,6 +31584,7 @@
                     "key",
                     "last_used",
                     "permitted_actions",
+                    "tabs",
                     "url",
                     "user"
                 ]

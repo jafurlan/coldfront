@@ -15,6 +15,7 @@ from rest_framework.reverse import reverse
 from rest_framework.views import APIView
 
 from coldfront.api.navigation import get_navigation
+from coldfront.api.workflows import get_workflows
 from coldfront.plugins.utils import get_installed_plugins
 from coldfront.users.api.serializers import UserSerializer
 
@@ -93,3 +94,18 @@ class NavigationView(APIView):
     @extend_schema(responses={200: OpenApiTypes.OBJECT})
     def get(self, request):
         return Response(get_navigation(request.user))
+
+
+class WorkflowsView(APIView):
+    """
+    The states and transitions of every workflow ColdFront defines.
+
+    Static: it depends on neither the object nor the user, so a client can fetch it once and use it
+    to label and colour status badges without paying for per-object transition resolution.
+    """
+
+    permission_classes = [IsAuthenticated]
+
+    @extend_schema(responses={200: OpenApiTypes.OBJECT})
+    def get(self, request):
+        return Response(get_workflows())

@@ -3,8 +3,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { getBootstrap } from './bootstrap.js';
-
-const UNSAFE_METHODS = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
+import { UNSAFE_METHODS, csrfToken, redirectToLogin } from './session.js';
 
 export class ApiError extends Error {
   readonly status: number;
@@ -16,24 +15,6 @@ export class ApiError extends Error {
     this.status = status;
     this.body = body;
   }
-}
-
-/**
- * Read the CSRF cookie rather than the bootstrap value where possible.
- *
- * The inlined token is correct when the page is rendered, but a login in another tab rotates the
- * cookie; reading it at request time keeps long-lived tabs working.
- */
-function csrfToken(): string {
-  const match = /(?:^|;\s*)csrftoken=([^;]*)/.exec(document.cookie);
-  return match !== null ? decodeURIComponent(match[1]) : getBootstrap().csrfToken;
-}
-
-/** Send the browser to the login page, preserving where the user was going. */
-export function redirectToLogin(): void {
-  const { basePath } = getBootstrap();
-  const next = encodeURIComponent(window.location.pathname + window.location.search);
-  window.location.assign(`${basePath}login?next=${next}`);
 }
 
 export interface RequestOptions extends Omit<RequestInit, 'body'> {
@@ -48,13 +29,16 @@ export interface RequestOptions extends Omit<RequestInit, 'body'> {
  * Authentication is the session cookie, so there is no token to manage; writes carry
  * `X-CSRFToken`. A 401 means the session expired underneath us, which is a full-page concern
  * rather than something an individual caller can handle, so it redirects.
+ *
+ * A path beginning with `/` is used as given. That is how server-supplied URLs are followed --
+ * a workflow transition endpoint, say -- without this having to know how they were built.
  */
 export async function apiRequest<T>(path: string, options: RequestOptions = {}): Promise<T> {
   const { apiRoot } = getBootstrap();
   const { body, params, headers, ...rest } = options;
   const method = (rest.method ?? 'GET').toUpperCase();
 
-  const url = new URL(`${apiRoot}${path.replace(/^\//, '')}`, window.location.origin);
+  const url = new URL(path.startsWith('/') ? path : `${apiRoot}${path}`, window.location.origin);
   for (const [key, value] of Object.entries(params ?? {})) {
     if (value !== undefined && value !== null) {
       url.searchParams.set(key, String(value));

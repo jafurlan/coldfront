@@ -5,7 +5,11 @@ export type ClientOptions = {
 };
 
 /**
- * Base serializer class for models inheriting from PrimaryModel.
+ * Adds ``transitions`` to a serializer whose model is driven by a workflow.
+ *
+ * Opting in explicitly, rather than detecting it, keeps the field out of the schema for the
+ * models that have no workflow -- a `transitions` key that is always null would be worse than no
+ * key at all.
  */
 export type Allocation = {
   readonly id: number;
@@ -48,6 +52,29 @@ export type Allocation = {
   readonly permitted_actions: {
     [key: string]: boolean;
   } | null;
+  /**
+   * Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.
+   */
+  readonly tabs: Array<{
+    name?: string;
+    path?: string;
+    label?: string;
+    badge?: unknown;
+    weight?: number;
+    legacy_url?: string | null;
+  }> | null;
+  /**
+   * Workflow transitions the requesting user may perform on this object, given its current state. Null unless asked for: always present on a single object, and on a list only with `?include=transitions`.
+   */
+  readonly transitions: Array<{
+    name?: string;
+    label?: string;
+    transition?: string;
+    target?: string | null;
+    target_label?: string | null;
+    target_color?: string | null;
+    url?: string | null;
+  }> | null;
 };
 
 /**
@@ -88,6 +115,17 @@ export type AllocationChangeRequest = {
   readonly permitted_actions: {
     [key: string]: boolean;
   } | null;
+  /**
+   * Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.
+   */
+  readonly tabs: Array<{
+    name?: string;
+    path?: string;
+    label?: string;
+    badge?: unknown;
+    weight?: number;
+    legacy_url?: string | null;
+  }> | null;
 };
 
 /**
@@ -119,7 +157,11 @@ export type AllocationChangeRequestRequest = {
 };
 
 /**
- * Base serializer class for models inheriting from PrimaryModel.
+ * Adds ``transitions`` to a serializer whose model is driven by a workflow.
+ *
+ * Opting in explicitly, rather than detecting it, keeps the field out of the schema for the
+ * models that have no workflow -- a `transitions` key that is always null would be worse than no
+ * key at all.
  */
 export type AllocationRequest = {
   /**
@@ -237,6 +279,17 @@ export type CustomField = {
   readonly permitted_actions: {
     [key: string]: boolean;
   } | null;
+  /**
+   * Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.
+   */
+  readonly tabs: Array<{
+    name?: string;
+    path?: string;
+    label?: string;
+    badge?: unknown;
+    weight?: number;
+    legacy_url?: string | null;
+  }> | null;
 };
 
 /**
@@ -264,6 +317,17 @@ export type CustomFieldChoiceSet = {
   readonly permitted_actions: {
     [key: string]: boolean;
   } | null;
+  /**
+   * Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.
+   */
+  readonly tabs: Array<{
+    name?: string;
+    path?: string;
+    label?: string;
+    badge?: unknown;
+    weight?: number;
+    legacy_url?: string | null;
+  }> | null;
 };
 
 /**
@@ -386,6 +450,17 @@ export type Discount = {
   readonly permitted_actions: {
     [key: string]: boolean;
   } | null;
+  /**
+   * Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.
+   */
+  readonly tabs: Array<{
+    name?: string;
+    path?: string;
+    label?: string;
+    badge?: unknown;
+    weight?: number;
+    legacy_url?: string | null;
+  }> | null;
 };
 
 /**
@@ -447,6 +522,17 @@ export type FreeAllowance = {
   readonly permitted_actions: {
     [key: string]: boolean;
   } | null;
+  /**
+   * Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.
+   */
+  readonly tabs: Array<{
+    name?: string;
+    path?: string;
+    label?: string;
+    badge?: unknown;
+    weight?: number;
+    legacy_url?: string | null;
+  }> | null;
 };
 
 /**
@@ -514,6 +600,17 @@ export type Funding = {
   readonly permitted_actions: {
     [key: string]: boolean;
   } | null;
+  /**
+   * Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.
+   */
+  readonly tabs: Array<{
+    name?: string;
+    path?: string;
+    label?: string;
+    badge?: unknown;
+    weight?: number;
+    legacy_url?: string | null;
+  }> | null;
 };
 
 /**
@@ -605,6 +702,17 @@ export type Invoice = {
   readonly permitted_actions: {
     [key: string]: boolean;
   } | null;
+  /**
+   * Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.
+   */
+  readonly tabs: Array<{
+    name?: string;
+    path?: string;
+    label?: string;
+    badge?: unknown;
+    weight?: number;
+    legacy_url?: string | null;
+  }> | null;
 };
 
 /**
@@ -646,6 +754,17 @@ export type InvoiceLineItem = {
   readonly permitted_actions: {
     [key: string]: boolean;
   } | null;
+  /**
+   * Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.
+   */
+  readonly tabs: Array<{
+    name?: string;
+    path?: string;
+    label?: string;
+    badge?: unknown;
+    weight?: number;
+    legacy_url?: string | null;
+  }> | null;
 };
 
 /**
@@ -986,6 +1105,17 @@ export type ObjectPermission = {
   readonly permitted_actions: {
     [key: string]: boolean;
   } | null;
+  /**
+   * Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.
+   */
+  readonly tabs: Array<{
+    name?: string;
+    path?: string;
+    label?: string;
+    badge?: unknown;
+    weight?: number;
+    legacy_url?: string | null;
+  }> | null;
 };
 
 /**
@@ -1297,7 +1427,11 @@ export type PatchedAllocationChangeRequestRequest = {
 };
 
 /**
- * Base serializer class for models inheriting from PrimaryModel.
+ * Adds ``transitions`` to a serializer whose model is driven by a workflow.
+ *
+ * Opting in explicitly, rather than detecting it, keeps the field out of the schema for the
+ * models that have no workflow -- a `transitions` key that is always null would be worse than no
+ * key at all.
  */
 export type PatchedAllocationRequest = {
   /**
@@ -2309,6 +2443,17 @@ export type ProjectInvite = {
   readonly permitted_actions: {
     [key: string]: boolean;
   } | null;
+  /**
+   * Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.
+   */
+  readonly tabs: Array<{
+    name?: string;
+    path?: string;
+    label?: string;
+    badge?: unknown;
+    weight?: number;
+    legacy_url?: string | null;
+  }> | null;
 };
 
 /**
@@ -2361,6 +2506,17 @@ export type ProjectUser = {
   readonly permitted_actions: {
     [key: string]: boolean;
   } | null;
+  /**
+   * Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.
+   */
+  readonly tabs: Array<{
+    name?: string;
+    path?: string;
+    label?: string;
+    badge?: unknown;
+    weight?: number;
+    legacy_url?: string | null;
+  }> | null;
 };
 
 /**
@@ -2414,6 +2570,17 @@ export type Publication = {
   readonly permitted_actions: {
     [key: string]: boolean;
   } | null;
+  /**
+   * Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.
+   */
+  readonly tabs: Array<{
+    name?: string;
+    path?: string;
+    label?: string;
+    badge?: unknown;
+    weight?: number;
+    legacy_url?: string | null;
+  }> | null;
 };
 
 /**
@@ -2477,6 +2644,17 @@ export type Rate = {
   readonly permitted_actions: {
     [key: string]: boolean;
   } | null;
+  /**
+   * Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.
+   */
+  readonly tabs: Array<{
+    name?: string;
+    path?: string;
+    label?: string;
+    badge?: unknown;
+    weight?: number;
+    legacy_url?: string | null;
+  }> | null;
 };
 
 /**
@@ -2542,6 +2720,17 @@ export type Resource = {
   readonly permitted_actions: {
     [key: string]: boolean;
   } | null;
+  /**
+   * Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.
+   */
+  readonly tabs: Array<{
+    name?: string;
+    path?: string;
+    label?: string;
+    badge?: unknown;
+    weight?: number;
+    legacy_url?: string | null;
+  }> | null;
 };
 
 /**
@@ -2597,6 +2786,17 @@ export type ResourceType = {
   readonly permitted_actions: {
     [key: string]: boolean;
   } | null;
+  /**
+   * Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.
+   */
+  readonly tabs: Array<{
+    name?: string;
+    path?: string;
+    label?: string;
+    badge?: unknown;
+    weight?: number;
+    legacy_url?: string | null;
+  }> | null;
 };
 
 /**
@@ -2637,6 +2837,17 @@ export type Role = {
   readonly permitted_actions: {
     [key: string]: boolean;
   } | null;
+  /**
+   * Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.
+   */
+  readonly tabs: Array<{
+    name?: string;
+    path?: string;
+    label?: string;
+    badge?: unknown;
+    weight?: number;
+    legacy_url?: string | null;
+  }> | null;
 };
 
 /**
@@ -2681,6 +2892,17 @@ export type SavedFilter = {
   readonly permitted_actions: {
     [key: string]: boolean;
   } | null;
+  /**
+   * Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.
+   */
+  readonly tabs: Array<{
+    name?: string;
+    path?: string;
+    label?: string;
+    badge?: unknown;
+    weight?: number;
+    legacy_url?: string | null;
+  }> | null;
 };
 
 /**
@@ -2732,6 +2954,17 @@ export type SlurmAccount = {
   readonly permitted_actions: {
     [key: string]: boolean;
   } | null;
+  /**
+   * Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.
+   */
+  readonly tabs: Array<{
+    name?: string;
+    path?: string;
+    label?: string;
+    badge?: unknown;
+    weight?: number;
+    legacy_url?: string | null;
+  }> | null;
 };
 
 /**
@@ -2815,6 +3048,17 @@ export type SlurmAssociation = {
   readonly permitted_actions: {
     [key: string]: boolean;
   } | null;
+  /**
+   * Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.
+   */
+  readonly tabs: Array<{
+    name?: string;
+    path?: string;
+    label?: string;
+    badge?: unknown;
+    weight?: number;
+    legacy_url?: string | null;
+  }> | null;
 };
 
 /**
@@ -2908,6 +3152,17 @@ export type SlurmCluster = {
   readonly permitted_actions: {
     [key: string]: boolean;
   } | null;
+  /**
+   * Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.
+   */
+  readonly tabs: Array<{
+    name?: string;
+    path?: string;
+    label?: string;
+    badge?: unknown;
+    weight?: number;
+    legacy_url?: string | null;
+  }> | null;
 };
 
 /**
@@ -3051,6 +3306,17 @@ export type SlurmPartition = {
   readonly permitted_actions: {
     [key: string]: boolean;
   } | null;
+  /**
+   * Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.
+   */
+  readonly tabs: Array<{
+    name?: string;
+    path?: string;
+    label?: string;
+    badge?: unknown;
+    weight?: number;
+    legacy_url?: string | null;
+  }> | null;
 };
 
 /**
@@ -3206,6 +3472,17 @@ export type SlurmQos = {
   readonly permitted_actions: {
     [key: string]: boolean;
   } | null;
+  /**
+   * Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.
+   */
+  readonly tabs: Array<{
+    name?: string;
+    path?: string;
+    label?: string;
+    badge?: unknown;
+    weight?: number;
+    legacy_url?: string | null;
+  }> | null;
 };
 
 /**
@@ -3289,6 +3566,17 @@ export type SlurmUser = {
   readonly permitted_actions: {
     [key: string]: boolean;
   } | null;
+  /**
+   * Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.
+   */
+  readonly tabs: Array<{
+    name?: string;
+    path?: string;
+    label?: string;
+    badge?: unknown;
+    weight?: number;
+    legacy_url?: string | null;
+  }> | null;
 };
 
 /**
@@ -3369,6 +3657,17 @@ export type StorageCluster = {
   readonly permitted_actions: {
     [key: string]: boolean;
   } | null;
+  /**
+   * Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.
+   */
+  readonly tabs: Array<{
+    name?: string;
+    path?: string;
+    label?: string;
+    badge?: unknown;
+    weight?: number;
+    legacy_url?: string | null;
+  }> | null;
 };
 
 /**
@@ -3462,6 +3761,17 @@ export type StorageQuota = {
   readonly permitted_actions: {
     [key: string]: boolean;
   } | null;
+  /**
+   * Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.
+   */
+  readonly tabs: Array<{
+    name?: string;
+    path?: string;
+    label?: string;
+    badge?: unknown;
+    weight?: number;
+    legacy_url?: string | null;
+  }> | null;
 };
 
 /**
@@ -3570,6 +3880,17 @@ export type StorageResource = {
   readonly permitted_actions: {
     [key: string]: boolean;
   } | null;
+  /**
+   * Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.
+   */
+  readonly tabs: Array<{
+    name?: string;
+    path?: string;
+    label?: string;
+    badge?: unknown;
+    weight?: number;
+    legacy_url?: string | null;
+  }> | null;
 };
 
 /**
@@ -3639,6 +3960,17 @@ export type StorageSnapshotPolicy = {
   readonly permitted_actions: {
     [key: string]: boolean;
   } | null;
+  /**
+   * Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.
+   */
+  readonly tabs: Array<{
+    name?: string;
+    path?: string;
+    label?: string;
+    badge?: unknown;
+    weight?: number;
+    legacy_url?: string | null;
+  }> | null;
 };
 
 /**
@@ -3696,6 +4028,17 @@ export type TableConfig = {
   readonly permitted_actions: {
     [key: string]: boolean;
   } | null;
+  /**
+   * Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.
+   */
+  readonly tabs: Array<{
+    name?: string;
+    path?: string;
+    label?: string;
+    badge?: unknown;
+    weight?: number;
+    legacy_url?: string | null;
+  }> | null;
 };
 
 /**
@@ -3756,6 +4099,17 @@ export type TaggedItem = {
   readonly permitted_actions: {
     [key: string]: boolean;
   } | null;
+  /**
+   * Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.
+   */
+  readonly tabs: Array<{
+    name?: string;
+    path?: string;
+    label?: string;
+    badge?: unknown;
+    weight?: number;
+    legacy_url?: string | null;
+  }> | null;
 };
 
 /**
@@ -3799,6 +4153,17 @@ export type TenantGroup = {
   readonly permitted_actions: {
     [key: string]: boolean;
   } | null;
+  /**
+   * Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.
+   */
+  readonly tabs: Array<{
+    name?: string;
+    path?: string;
+    label?: string;
+    badge?: unknown;
+    weight?: number;
+    legacy_url?: string | null;
+  }> | null;
 };
 
 /**
@@ -3861,6 +4226,17 @@ export type Token = {
   readonly permitted_actions: {
     [key: string]: boolean;
   } | null;
+  /**
+   * Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.
+   */
+  readonly tabs: Array<{
+    name?: string;
+    path?: string;
+    label?: string;
+    badge?: unknown;
+    weight?: number;
+    legacy_url?: string | null;
+  }> | null;
 };
 
 /**
@@ -3893,6 +4269,17 @@ export type TokenProvision = {
   readonly permitted_actions: {
     [key: string]: boolean;
   } | null;
+  /**
+   * Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.
+   */
+  readonly tabs: Array<{
+    name?: string;
+    path?: string;
+    label?: string;
+    badge?: unknown;
+    weight?: number;
+    legacy_url?: string | null;
+  }> | null;
 };
 
 /**
@@ -3975,7 +4362,11 @@ export type UserRequest = {
 };
 
 /**
- * Base serializer class for models inheriting from PrimaryModel.
+ * Adds ``transitions`` to a serializer whose model is driven by a workflow.
+ *
+ * Opting in explicitly, rather than detecting it, keeps the field out of the schema for the
+ * models that have no workflow -- a `transitions` key that is always null would be worse than no
+ * key at all.
  */
 export type AllocationWritable = {
   /**
@@ -5427,7 +5818,7 @@ export type BillingDiscountsListData = {
     global_discount?: boolean;
     id?: number;
     /**
-     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100.
+     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only.
      */
     include?: string;
     /**
@@ -5638,7 +6029,7 @@ export type BillingFreeAllowancesListData = {
     created_by_request?: string;
     id?: number;
     /**
-     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100.
+     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only.
      */
     include?: string;
     /**
@@ -5848,7 +6239,7 @@ export type BillingInvoiceLineItemsListData = {
     created_by_request?: string;
     id?: number;
     /**
-     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100.
+     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only.
      */
     include?: string;
     /**
@@ -6050,7 +6441,7 @@ export type BillingInvoicesListData = {
     end_date?: string;
     id?: number;
     /**
-     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100.
+     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only.
      */
     include?: string;
     /**
@@ -6258,7 +6649,7 @@ export type BillingRatesListData = {
     created_by_request?: string;
     id?: number;
     /**
-     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100.
+     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only.
      */
     include?: string;
     /**
@@ -6461,7 +6852,7 @@ export type CoreCustomFieldChoiceSetsListData = {
     description?: string;
     id?: number;
     /**
-     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100.
+     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only.
      */
     include?: string;
     /**
@@ -6689,7 +7080,7 @@ export type CoreCustomFieldsListData = {
     group_name?: string;
     id?: number;
     /**
-     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100.
+     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only.
      */
     include?: string;
     is_cloneable?: boolean;
@@ -6920,7 +7311,7 @@ export type CoreSavedFiltersListData = {
     enabled?: boolean;
     id?: number;
     /**
-     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100.
+     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only.
      */
     include?: string;
     /**
@@ -7132,7 +7523,7 @@ export type CoreTableConfigsListData = {
     enabled?: boolean;
     id?: number;
     /**
-     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100.
+     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only.
      */
     include?: string;
     /**
@@ -7418,7 +7809,7 @@ export type CoreTagsListData = {
     for_object_type_id?: number;
     id?: number;
     /**
-     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100.
+     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only.
      */
     include?: string;
     /**
@@ -7631,7 +8022,7 @@ export type RasAllocationsListData = {
     end_date?: string;
     id?: number;
     /**
-     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100.
+     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only.
      */
     include?: string;
     /**
@@ -7831,6 +8222,101 @@ export type RasAllocationsUpdate2Responses = {
 export type RasAllocationsUpdate2Response =
   RasAllocationsUpdate2Responses[keyof RasAllocationsUpdate2Responses];
 
+export type RasAllocationsActivateCreateData = {
+  body: AllocationRequest;
+  path: {
+    /**
+     * A unique integer value identifying this allocation.
+     */
+    id: number;
+  };
+  query?: never;
+  url: '/api/ras/allocations/{id}/activate/';
+};
+
+export type RasAllocationsActivateCreateResponses = {
+  200: Allocation;
+};
+
+export type RasAllocationsActivateCreateResponse =
+  RasAllocationsActivateCreateResponses[keyof RasAllocationsActivateCreateResponses];
+
+export type RasAllocationsApproveCreateData = {
+  body: AllocationRequest;
+  path: {
+    /**
+     * A unique integer value identifying this allocation.
+     */
+    id: number;
+  };
+  query?: never;
+  url: '/api/ras/allocations/{id}/approve/';
+};
+
+export type RasAllocationsApproveCreateResponses = {
+  200: Allocation;
+};
+
+export type RasAllocationsApproveCreateResponse =
+  RasAllocationsApproveCreateResponses[keyof RasAllocationsApproveCreateResponses];
+
+export type RasAllocationsDenyCreateData = {
+  body: AllocationRequest;
+  path: {
+    /**
+     * A unique integer value identifying this allocation.
+     */
+    id: number;
+  };
+  query?: never;
+  url: '/api/ras/allocations/{id}/deny/';
+};
+
+export type RasAllocationsDenyCreateResponses = {
+  200: Allocation;
+};
+
+export type RasAllocationsDenyCreateResponse =
+  RasAllocationsDenyCreateResponses[keyof RasAllocationsDenyCreateResponses];
+
+export type RasAllocationsRenewCreateData = {
+  body: AllocationRequest;
+  path: {
+    /**
+     * A unique integer value identifying this allocation.
+     */
+    id: number;
+  };
+  query?: never;
+  url: '/api/ras/allocations/{id}/renew/';
+};
+
+export type RasAllocationsRenewCreateResponses = {
+  200: Allocation;
+};
+
+export type RasAllocationsRenewCreateResponse =
+  RasAllocationsRenewCreateResponses[keyof RasAllocationsRenewCreateResponses];
+
+export type RasAllocationsRevokeCreateData = {
+  body: AllocationRequest;
+  path: {
+    /**
+     * A unique integer value identifying this allocation.
+     */
+    id: number;
+  };
+  query?: never;
+  url: '/api/ras/allocations/{id}/revoke/';
+};
+
+export type RasAllocationsRevokeCreateResponses = {
+  200: Allocation;
+};
+
+export type RasAllocationsRevokeCreateResponse =
+  RasAllocationsRevokeCreateResponses[keyof RasAllocationsRevokeCreateResponses];
+
 export type RasAllocationsMetaRetrieveData = {
   body?: never;
   path?: never;
@@ -7876,7 +8362,7 @@ export type RasChangeRequestsListData = {
     created_by_request?: string;
     id?: number;
     /**
-     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100.
+     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only.
      */
     include?: string;
     /**
@@ -8085,7 +8571,7 @@ export type RasProjectInvitesListData = {
     email?: string;
     id?: number;
     /**
-     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100.
+     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only.
      */
     include?: string;
     /**
@@ -8288,7 +8774,7 @@ export type RasProjectUsersListData = {
     created_by_request?: string;
     id?: number;
     /**
-     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100.
+     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only.
      */
     include?: string;
     /**
@@ -8495,7 +8981,7 @@ export type RasProjectsListData = {
     group_id?: number | null;
     id?: number;
     /**
-     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100.
+     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only.
      */
     include?: string;
     /**
@@ -8769,7 +9255,7 @@ export type RasResourceTypesListData = {
     description?: string;
     id?: number;
     /**
-     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100.
+     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only.
      */
     include?: string;
     /**
@@ -8969,7 +9455,7 @@ export type RasResourcesListData = {
     description?: string;
     id?: number;
     /**
-     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100.
+     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only.
      */
     include?: string;
     /**
@@ -9202,7 +9688,7 @@ export type RisFundingListData = {
     created_by_request?: string;
     funding_agency?: string;
     /**
-     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100.
+     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only.
      */
     include?: string;
     /**
@@ -9402,7 +9888,7 @@ export type RisPublicationsListData = {
     created_by_request?: string;
     doi?: string;
     /**
-     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100.
+     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only.
      */
     include?: string;
     journal?: string;
@@ -9630,7 +10116,7 @@ export type SlurmAccountsListData = {
     description?: string;
     id?: number;
     /**
-     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100.
+     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only.
      */
     include?: string;
     /**
@@ -9837,7 +10323,7 @@ export type SlurmAssociationsListData = {
     fairshare?: number;
     id?: number;
     /**
-     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100.
+     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only.
      */
     include?: string;
     /**
@@ -10052,7 +10538,7 @@ export type SlurmClustersListData = {
     description?: string;
     id?: number;
     /**
-     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100.
+     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only.
      */
     include?: string;
     /**
@@ -10298,7 +10784,7 @@ export type SlurmPartitionsListData = {
     description?: string;
     id?: number;
     /**
-     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100.
+     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only.
      */
     include?: string;
     is_default?: boolean;
@@ -10530,7 +11016,7 @@ export type SlurmQosListData = {
     description?: string;
     id?: number;
     /**
-     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100.
+     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only.
      */
     include?: string;
     /**
@@ -10747,7 +11233,7 @@ export type SlurmUsersListData = {
     default_qos_id?: number;
     id?: number;
     /**
-     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100.
+     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only.
      */
     include?: string;
     /**
@@ -10969,7 +11455,7 @@ export type StorageClustersListData = {
     description?: string;
     id?: number;
     /**
-     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100.
+     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only.
      */
     include?: string;
     /**
@@ -11171,7 +11657,7 @@ export type StorageQuotasListData = {
     created_by_request?: string;
     id?: number;
     /**
-     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100.
+     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only.
      */
     include?: string;
     /**
@@ -11390,7 +11876,7 @@ export type StorageResourcesListData = {
     description?: string;
     id?: number;
     /**
-     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100.
+     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only.
      */
     include?: string;
     /**
@@ -11616,7 +12102,7 @@ export type StorageSnapshotPoliciesListData = {
     created_by_request?: string;
     id?: number;
     /**
-     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100.
+     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only.
      */
     include?: string;
     /**
@@ -11834,7 +12320,7 @@ export type TenancyTenantGroupsListData = {
     description?: string;
     id?: number;
     /**
-     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100.
+     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only.
      */
     include?: string;
     /**
@@ -12050,7 +12536,7 @@ export type TenancyTenantsListData = {
     group_id?: Array<number>;
     id?: number;
     /**
-     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100.
+     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only.
      */
     include?: string;
     /**
@@ -12264,7 +12750,7 @@ export type UsersGroupsListData = {
     description?: string;
     id?: number;
     /**
-     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100.
+     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only.
      */
     include?: string;
     /**
@@ -12476,7 +12962,7 @@ export type UsersPermissionsListData = {
     group_id?: Array<number>;
     id?: number;
     /**
-     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100.
+     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only.
      */
     include?: string;
     /**
@@ -12679,7 +13165,7 @@ export type UsersRolesListData = {
     description?: string;
     id?: number;
     /**
-     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100.
+     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only.
      */
     include?: string;
     /**
@@ -12880,7 +13366,7 @@ export type UsersTokensListData = {
     expires__lte?: string;
     id?: number;
     /**
-     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100.
+     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only.
      */
     include?: string;
     key?: string;
@@ -13122,7 +13608,7 @@ export type UsersUsersListData = {
     group_id?: Array<number>;
     id?: number;
     /**
-     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`. Always present on a single-object response; on a list it must be requested, and the page limit must be at most 100.
+     * Comma-separated optional data to compute for each object. Supported: `permitted_actions`, and `transitions` on workflow models. Always present on a single-object response; on a list they must be requested, and the page limit must be at most 100. `tabs` is resolved on single objects only.
      */
     include?: string;
     is_active?: boolean;
@@ -13298,3 +13784,19 @@ export type UsersUsersMetaRetrieveResponses = {
 
 export type UsersUsersMetaRetrieveResponse =
   UsersUsersMetaRetrieveResponses[keyof UsersUsersMetaRetrieveResponses];
+
+export type WorkflowsRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/workflows/';
+};
+
+export type WorkflowsRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type WorkflowsRetrieveResponse =
+  WorkflowsRetrieveResponses[keyof WorkflowsRetrieveResponses];

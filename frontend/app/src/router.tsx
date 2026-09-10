@@ -6,6 +6,7 @@ import { QueryClient } from '@tanstack/react-query';
 import { createRouter } from '@tanstack/react-router';
 
 import { getBootstrap } from './lib/bootstrap.js';
+import { detailRoute, detailTabRoute } from './routes/allocation-detail.js';
 import { Route as allocationsRoute } from './routes/allocations.js';
 import { Route as indexRoute } from './routes/index.js';
 import { Route as rootRoute } from './routes/root.js';
@@ -26,7 +27,12 @@ export function createAppRouter() {
   // The route tree is assembled here, once, rather than mutated after creation. Plugin routes
   // are merged into this tree before createRouter runs (see the loader in a later phase); adding
   // them afterwards via router.update() would break match stability and deep links.
-  const routeTree = rootRoute.addChildren([indexRoute, allocationsRoute]);
+  const routeTree = rootRoute.addChildren([
+    indexRoute,
+    allocationsRoute,
+    detailRoute,
+    detailTabRoute,
+  ]);
 
   const router = createRouter({
     routeTree,

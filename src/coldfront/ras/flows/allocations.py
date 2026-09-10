@@ -20,6 +20,7 @@ class AllocationStatusFlow(ColdFrontFlow):
     """
 
     status = fsm.State(AllocationStatusChoices, default=AllocationStatusChoices.STATUS_REQUESTED)
+    state_choices = AllocationStatusChoices
     label = "Allocation"
     actions = (
         actions.ApproveObject,

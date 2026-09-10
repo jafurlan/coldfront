@@ -16,10 +16,14 @@ import { Route as rootRoute } from './root.js';
 
 const PAGE_SIZE = 50;
 
+/**
+ * All optional, so a link into the list does not have to spell out its state. The validator still
+ * fills every value, so reads inside the page are total.
+ */
 export interface AllocationSearch {
-  page: number;
-  sort: string;
-  q: string;
+  page?: number;
+  sort?: string;
+  q?: string;
 }
 
 const columnHelper = createTableColumnHelper<Allocation>();
@@ -53,14 +57,16 @@ function AllocationList() {
     [meta.data],
   );
 
-  const sorting = orderingToSorting(search.sort);
+  const page = search.page ?? 0;
+  const query = search.q ?? '';
+  const sorting = orderingToSorting(search.sort ?? '');
 
   const list = useQuery({
     ...allocationListQuery({
       limit: PAGE_SIZE,
-      offset: search.page * PAGE_SIZE,
+      offset: page * PAGE_SIZE,
       ordering: search.sort || undefined,
-      q: search.q || undefined,
+      q: query || undefined,
       include: 'permitted_actions',
     }),
     enabled: meta.isSuccess,
@@ -127,14 +133,14 @@ function AllocationList() {
       >
         <input
           name="q"
-          defaultValue={search.q}
+          defaultValue={query}
           placeholder="Search allocations"
           className="h-9 w-full max-w-sm rounded-md border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         />
         <Button type="submit" variant="secondary" size="sm">
           Search
         </Button>
-        {search.q !== '' && (
+        {query !== '' && (
           <Button
             type="button"
             variant="ghost"
@@ -167,7 +173,7 @@ function AllocationList() {
           emptyText={`No ${meta.data?.verbose_name_plural ?? 'allocations'} found`}
           totalCount={list.data?.count ?? 0}
           pageSize={PAGE_SIZE}
-          pageIndex={search.page}
+          pageIndex={page}
           onPageChange={(page) => void navigate({ search: (previous) => ({ ...previous, page }) })}
         />
       )}

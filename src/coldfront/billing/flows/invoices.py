@@ -21,6 +21,7 @@ class InvoiceStatusFlow(ColdFrontFlow):
     """
 
     status = fsm.State(InvoiceStatusChoices, default=InvoiceStatusChoices.STATUS_DRAFT)
+    state_choices = InvoiceStatusChoices
     label = "Invoice"
     actions = (
         actions.GenerateObject,

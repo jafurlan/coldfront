@@ -10,13 +10,14 @@ from coldfront.api.serializers import (
     PrimaryModelSerializer,
 )
 from coldfront.api.serializers.fields import ContentTypeField
+from coldfront.api.transitions import WorkflowSerializerMixin
 from coldfront.ras.models import Allocation
 from coldfront.users.api.serializers import UserSerializer
 
 from .projects import ProjectSerializer
 
 
-class AllocationSerializer(CustomAttributeModelSerializer, PrimaryModelSerializer):
+class AllocationSerializer(WorkflowSerializerMixin, CustomAttributeModelSerializer, PrimaryModelSerializer):
     owner = UserSerializer(nested=True)
     project = ProjectSerializer(nested=True)
     resource_object = serializers.SerializerMethodField(read_only=True)

@@ -215,8 +215,14 @@ import type {
   CoreTagsUpdateResponses,
   NavigationRetrieveData,
   NavigationRetrieveResponses,
+  RasAllocationsActivateCreateData,
+  RasAllocationsActivateCreateResponses,
+  RasAllocationsApproveCreateData,
+  RasAllocationsApproveCreateResponses,
   RasAllocationsCreateData,
   RasAllocationsCreateResponses,
+  RasAllocationsDenyCreateData,
+  RasAllocationsDenyCreateResponses,
   RasAllocationsDestroy2Data,
   RasAllocationsDestroy2Responses,
   RasAllocationsDestroyData,
@@ -229,8 +235,12 @@ import type {
   RasAllocationsPartialUpdate2Responses,
   RasAllocationsPartialUpdateData,
   RasAllocationsPartialUpdateResponses,
+  RasAllocationsRenewCreateData,
+  RasAllocationsRenewCreateResponses,
   RasAllocationsRetrieveData,
   RasAllocationsRetrieveResponses,
+  RasAllocationsRevokeCreateData,
+  RasAllocationsRevokeCreateResponses,
   RasAllocationsUpdate2Data,
   RasAllocationsUpdate2Responses,
   RasAllocationsUpdateData,
@@ -746,6 +756,8 @@ import type {
   UsersUsersUpdate2Responses,
   UsersUsersUpdateData,
   UsersUsersUpdateResponses,
+  WorkflowsRetrieveData,
+  WorkflowsRetrieveResponses,
 } from './types.gen';
 
 export type Options<
@@ -3381,6 +3393,186 @@ export const rasAllocationsUpdate2 = <ThrowOnError extends boolean = false>(
       { name: 'Authorization', type: 'apiKey' },
     ],
     url: '/api/ras/allocations/{id}/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
+ * Mixin for ViewSets that manage workflow-enabled models.
+ *
+ * Adds ``@action`` endpoints for each transition defined in ``flow_class.actions``.
+ * Each endpoint accepts POST and runs the transition, returning the updated object.
+ *
+ * Usage::
+ *
+ * class AllocationViewSet(WorkflowViewSetMixin, ColdFrontModelViewSet):
+ * queryset = Allocation.objects.all()
+ * serializer_class = AllocationSerializer
+ * flow_class = AllocationStatusFlow
+ *
+ * The mixin automatically registers POST /{pk}/{transition_name}/ for each
+ * transition (e.g., approve, deny, activate).
+ */
+export const rasAllocationsActivateCreate = <ThrowOnError extends boolean = false>(
+  options: Options<RasAllocationsActivateCreateData, ThrowOnError>,
+): RequestResult<RasAllocationsActivateCreateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).post<RasAllocationsActivateCreateResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ras/allocations/{id}/activate/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
+ * Mixin for ViewSets that manage workflow-enabled models.
+ *
+ * Adds ``@action`` endpoints for each transition defined in ``flow_class.actions``.
+ * Each endpoint accepts POST and runs the transition, returning the updated object.
+ *
+ * Usage::
+ *
+ * class AllocationViewSet(WorkflowViewSetMixin, ColdFrontModelViewSet):
+ * queryset = Allocation.objects.all()
+ * serializer_class = AllocationSerializer
+ * flow_class = AllocationStatusFlow
+ *
+ * The mixin automatically registers POST /{pk}/{transition_name}/ for each
+ * transition (e.g., approve, deny, activate).
+ */
+export const rasAllocationsApproveCreate = <ThrowOnError extends boolean = false>(
+  options: Options<RasAllocationsApproveCreateData, ThrowOnError>,
+): RequestResult<RasAllocationsApproveCreateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).post<RasAllocationsApproveCreateResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ras/allocations/{id}/approve/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
+ * Mixin for ViewSets that manage workflow-enabled models.
+ *
+ * Adds ``@action`` endpoints for each transition defined in ``flow_class.actions``.
+ * Each endpoint accepts POST and runs the transition, returning the updated object.
+ *
+ * Usage::
+ *
+ * class AllocationViewSet(WorkflowViewSetMixin, ColdFrontModelViewSet):
+ * queryset = Allocation.objects.all()
+ * serializer_class = AllocationSerializer
+ * flow_class = AllocationStatusFlow
+ *
+ * The mixin automatically registers POST /{pk}/{transition_name}/ for each
+ * transition (e.g., approve, deny, activate).
+ */
+export const rasAllocationsDenyCreate = <ThrowOnError extends boolean = false>(
+  options: Options<RasAllocationsDenyCreateData, ThrowOnError>,
+): RequestResult<RasAllocationsDenyCreateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).post<RasAllocationsDenyCreateResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ras/allocations/{id}/deny/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
+ * Mixin for ViewSets that manage workflow-enabled models.
+ *
+ * Adds ``@action`` endpoints for each transition defined in ``flow_class.actions``.
+ * Each endpoint accepts POST and runs the transition, returning the updated object.
+ *
+ * Usage::
+ *
+ * class AllocationViewSet(WorkflowViewSetMixin, ColdFrontModelViewSet):
+ * queryset = Allocation.objects.all()
+ * serializer_class = AllocationSerializer
+ * flow_class = AllocationStatusFlow
+ *
+ * The mixin automatically registers POST /{pk}/{transition_name}/ for each
+ * transition (e.g., approve, deny, activate).
+ */
+export const rasAllocationsRenewCreate = <ThrowOnError extends boolean = false>(
+  options: Options<RasAllocationsRenewCreateData, ThrowOnError>,
+): RequestResult<RasAllocationsRenewCreateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).post<RasAllocationsRenewCreateResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ras/allocations/{id}/renew/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  });
+
+/**
+ * Mixin for ViewSets that manage workflow-enabled models.
+ *
+ * Adds ``@action`` endpoints for each transition defined in ``flow_class.actions``.
+ * Each endpoint accepts POST and runs the transition, returning the updated object.
+ *
+ * Usage::
+ *
+ * class AllocationViewSet(WorkflowViewSetMixin, ColdFrontModelViewSet):
+ * queryset = Allocation.objects.all()
+ * serializer_class = AllocationSerializer
+ * flow_class = AllocationStatusFlow
+ *
+ * The mixin automatically registers POST /{pk}/{transition_name}/ for each
+ * transition (e.g., approve, deny, activate).
+ */
+export const rasAllocationsRevokeCreate = <ThrowOnError extends boolean = false>(
+  options: Options<RasAllocationsRevokeCreateData, ThrowOnError>,
+): RequestResult<RasAllocationsRevokeCreateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).post<RasAllocationsRevokeCreateResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ras/allocations/{id}/revoke/',
     ...options,
     headers: {
       'Content-Type': 'application/json',
@@ -8908,5 +9100,27 @@ export const usersUsersMetaRetrieve = <ThrowOnError extends boolean = false>(
       { name: 'Authorization', type: 'apiKey' },
     ],
     url: '/api/users/users/meta/',
+    ...options,
+  });
+
+/**
+ * The states and transitions of every workflow ColdFront defines.
+ *
+ * Static: it depends on neither the object nor the user, so a client can fetch it once and use it
+ * to label and colour status badges without paying for per-object transition resolution.
+ */
+export const workflowsRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<WorkflowsRetrieveData, ThrowOnError>,
+): RequestResult<WorkflowsRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<WorkflowsRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/workflows/',
     ...options,
   });

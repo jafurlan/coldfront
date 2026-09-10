@@ -10,7 +10,9 @@ from rest_framework import status
 from rest_framework.decorators import action
 from rest_framework.response import Response
 
+from coldfront.api.permissions import PERMITTED_ACTIONS_FIELD
 from coldfront.api.serializers.features import BulkOperationSerializer
+from coldfront.api.transitions import TRANSITIONS_FIELD
 from coldfront.core.models import ObjectType
 
 __all__ = (
@@ -196,6 +198,10 @@ class WorkflowViewSetMixin:
     # Override to specify a custom permission check per transition
     _transition_permissions = {}
 
+    # Resolving a transition runs the flow's permission callables, which are plugin code and may
+    # query per object; the page-limit guard on `?include=` is what keeps that bounded.
+    available_includes = frozenset({PERMITTED_ACTIONS_FIELD, TRANSITIONS_FIELD})
+
     def __init_subclass__(cls, **kwargs):
         super().__init_subclass__(**kwargs)
         if cls.flow_class is not None:
@@ -211,14 +217,23 @@ class WorkflowViewSetMixin:
 
             # Bind name as a default arg to avoid closure mutation issues
             def make_handler(transition_name):
-                @action(detail=True, methods=["post"], url_path=transition_name, url_name=transition_name)
                 def handler(self, request, *args, **kwargs):
                     return self._execute_transition(request, transition_name)
 
+                # Renamed *before* @action is applied. The decorator records the method name in
+                # `mapping`, and DRF's router drops any route whose mapped method the viewset does
+                # not have -- so decorating first and renaming after produced a mapping of
+                # {"post": "handler"} and silently registered no transition URLs at all.
                 handler.__name__ = transition_name
                 handler.__qualname__ = f"{cls.__name__}.{transition_name}"
                 handler.__module__ = cls.__module__
-                return handler
+
+                return action(
+                    detail=True,
+                    methods=["post"],
+                    url_path=transition_name,
+                    url_name=transition_name,
+                )(handler)
 
             setattr(cls, name, make_handler(name))
 

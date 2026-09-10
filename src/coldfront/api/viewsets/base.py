@@ -22,6 +22,8 @@ from rest_framework.viewsets import GenericViewSet
 from coldfront.api.meta import get_model_meta
 from coldfront.api.permissions import PERMITTED_ACTIONS_FIELD
 from coldfront.api.serializers.features import ChangeLogMessageSerializer
+from coldfront.api.tabs import TABS_FIELD
+from coldfront.api.transitions import TRANSITIONS_FIELD
 from coldfront.api.utils import get_annotations_for_serializer, get_prefetches_for_serializer
 from coldfront.exceptions import AbortRequest
 from coldfront.utils.query import reapply_model_ordering
@@ -48,9 +50,10 @@ INCLUDE_PARAMETER = OpenApiParameter(
     type=OpenApiTypes.STR,
     location=OpenApiParameter.QUERY,
     description=(
-        "Comma-separated optional data to compute for each object. Supported: `permitted_actions`. "
-        "Always present on a single-object response; on a list it must be requested, and the "
-        "page limit must be at most 100."
+        "Comma-separated optional data to compute for each object. Supported: "
+        "`permitted_actions`, and `transitions` on workflow models. Always present on a "
+        "single-object response; on a list they must be requested, and the page limit must be at "
+        "most 100. `tabs` is resolved on single objects only."
     ),
 )
 
@@ -62,8 +65,12 @@ class BaseViewSet(GenericViewSet):
 
     brief = False
 
-    #: Optional per-object data a caller may ask for with `?include=`.
+    #: Optional per-object data a caller may ask for on a list with `?include=`.
     available_includes = frozenset({PERMITTED_ACTIONS_FIELD})
+
+    #: Optional data resolved only for a single object, never across a page. A badge callable may
+    #: query, and core and plugin tabs alike are free to make them arbitrarily expensive.
+    detail_only_includes = frozenset({TABS_FIELD})
 
     def initial(self, request, *args, **kwargs):
         super().initial(request, *args, **kwargs)
@@ -99,6 +106,8 @@ class BaseViewSet(GenericViewSet):
         kwargs.update(**self.field_kwargs)
         # Kept out of field_kwargs, which is also consumed by the prefetch and annotation helpers.
         kwargs.setdefault("include_permissions", PERMITTED_ACTIONS_FIELD in self.includes)
+        kwargs.setdefault("include_transitions", TRANSITIONS_FIELD in self.includes)
+        kwargs.setdefault("include_tabs", TABS_FIELD in self.includes)
         return super().get_serializer(*args, **kwargs)
 
     @cached_property
@@ -131,7 +140,7 @@ class BaseViewSet(GenericViewSet):
         across an unbounded result set is a foot-gun rather than a feature.
         """
         if self.detail:
-            return frozenset(self.available_includes)
+            return frozenset(self.available_includes | self.detail_only_includes)
 
         requested = self.request.query_params.get("include", "")
         includes = {name for name in requested.split(",") if name}

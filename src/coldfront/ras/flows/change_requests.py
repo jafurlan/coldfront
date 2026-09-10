@@ -49,6 +49,7 @@ class AllocationChangeRequestFlow(ColdFrontFlow):
         AllocationChangeRequestStatusChoices,
         default=AllocationChangeRequestStatusChoices.STATUS_REQUESTED,
     )
+    state_choices = AllocationChangeRequestStatusChoices
     label = "Change Request"
     actions = (
         actions.ApproveChange,

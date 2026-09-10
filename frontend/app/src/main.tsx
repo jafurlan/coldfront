@@ -10,6 +10,7 @@ import { createRoot } from 'react-dom/client';
 
 import './index.css';
 import { configureApiClient } from './api/client.js';
+import { registerAllocationTabs } from './features/allocations/tabs.js';
 import { createAppRouter } from './router.js';
 
 // Record the host's React before anything else runs, so a plugin bundling its own copy is caught
@@ -19,6 +20,10 @@ claimReactIdentity();
 // The generated client is a module-level singleton; point it at this deployment before any
 // component can issue a request.
 configureApiClient();
+
+// Core detail tabs register through the same call plugins will use, so the two are
+// indistinguishable by the time the router renders one.
+registerAllocationTabs();
 
 const container = document.getElementById('root');
 if (container === null) {

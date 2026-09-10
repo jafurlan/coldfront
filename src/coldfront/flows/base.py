@@ -4,8 +4,13 @@
 
 import logging
 
+from viewflow.fsm import State
+
 from coldfront.core.notifications import send_system_notification
 from coldfront.users.permissions import get_permission_for_model
+
+#: viewflow's marker for "from any state", which is not a state a client can display.
+ANY_STATE = State.ANY
 
 logger = logging.getLogger(__name__)
 
@@ -23,6 +28,11 @@ class ColdFrontFlow(object):
 
     # Name of the fsm.State attribute on this flow.
     state_attr = "status"
+
+    # The ChoiceSet backing that state. viewflow's State discards the choices it is constructed
+    # with, and Django keeps only (value, label) on the model field, so the ChoiceSet is the only
+    # place the states' colours survive -- and the API needs them to render status badges.
+    state_choices = None
 
     # Registry mapping target_state -> list of callbacks
     # Callbacks are invoked when a transition successfully reaches the target state.
@@ -137,6 +147,53 @@ class ColdFrontFlow(object):
             return func.label
 
         return ""
+
+    @classmethod
+    def get_states(cls):
+        """
+        Every state this workflow defines, in declaration order, with its label and colour.
+
+        Returns an empty list for a flow that has not declared ``state_choices``.
+        """
+        if cls.state_choices is None:
+            return []
+        return [
+            {
+                "value": value,
+                "label": str(label),
+                "color": cls.state_choices.colors.get(value),
+            }
+            for value, label in cls.state_choices
+        ]
+
+    @classmethod
+    def get_transition_graph(cls):
+        """
+        Every transition this workflow defines, as ``source -> target`` pairs.
+
+        This is the static shape of the workflow, independent of any object or user: what a given
+        user may do to a given object right now is ``get_permitted_actions``.
+        """
+        state_field = getattr(cls, cls.state_attr)
+        actions = {action.transition: action for action in cls.actions}
+
+        graph = []
+        for transitions in state_field.get_transitions().values():
+            for transition in transitions:
+                action = actions.get(transition.slug)
+                graph.append(
+                    {
+                        "name": transition.slug,
+                        "label": str(transition.label),
+                        "source": None if transition.source is ANY_STATE else transition.source,
+                        "target": transition.target,
+                        # The action carries the permission the transition is gated on, and the
+                        # name the API routes it under.
+                        "permissions_required": sorted(action.permissions_required) if action else [],
+                    }
+                )
+
+        return sorted(graph, key=lambda item: (item["name"], item["source"] or ""))
 
     def get_permitted_actions(self, user):
         """
