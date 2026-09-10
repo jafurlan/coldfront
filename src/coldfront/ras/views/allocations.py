@@ -7,7 +7,6 @@ from django.shortcuts import get_object_or_404
 
 from coldfront.ras import filtersets, flows, forms, tables
 from coldfront.ras import object_actions as actions
-from coldfront.ras.flows import get_permitted_transition_actions
 from coldfront.ras.models import Allocation, Project
 from coldfront.registry import register_model_view
 from coldfront.views import generic
@@ -33,7 +32,7 @@ class AllocationView(GetRelatedModelsMixin, generic.ObjectView):
 
     def get_extra_context(self, request, instance):
         # Get the outgoing transitions for the current status so we can display the appropriate buttons
-        transitions = get_permitted_transition_actions(instance, request.user)
+        transitions = self.flow(instance).get_permitted_actions(request.user)
 
         return {
             "transitions": transitions,

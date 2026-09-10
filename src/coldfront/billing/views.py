@@ -7,7 +7,7 @@ from django.utils.translation import gettext_lazy as _
 
 from coldfront.billing import filtersets, forms, tables
 from coldfront.billing import object_actions as actions
-from coldfront.billing.flows import InvoiceStatusFlow, get_permitted_transition_actions
+from coldfront.billing.flows import InvoiceStatusFlow
 from coldfront.billing.models import (
     Discount,
     FreeAllowance,
@@ -82,7 +82,7 @@ class InvoiceView(GetRelatedModelsMixin, generic.ObjectView):
     flow = InvoiceStatusFlow
 
     def get_extra_context(self, request, instance):
-        transitions = get_permitted_transition_actions(instance, request.user)
+        transitions = self.flow(instance).get_permitted_actions(request.user)
         # The PDF export is always available to a viewer, regardless of status.
         transitions.append(actions.ExportPdfObject)
         return {
