@@ -54,6 +54,12 @@ class AllocationChangeRequestSerializer(PrimaryModelSerializer):
         resource type. Values are validated against the extension model's
         field types.
         """
+        # `PrimaryModelSerializer.validate` is what runs the model's own `clean()`, which DRF does
+        # not do by itself. This override used to return without calling it -- on both paths -- so
+        # AllocationChangeRequest was the one model in the project whose model-level rules the API
+        # skipped entirely.
+        attrs = super().validate(attrs)
+
         extension_changes = attrs.get("extension_changes", {})
         if not extension_changes:
             return attrs

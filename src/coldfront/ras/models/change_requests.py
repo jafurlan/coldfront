@@ -121,11 +121,31 @@ class AllocationChangeRequest(CommentingMixin, ColdFrontModel):
         ),
     )
 
+    @property
+    def is_applied(self):
+        """Whether the proposed changes have been carried out, which freezes them."""
+        return self.status == AllocationChangeRequestStatusChoices.STATUS_APPLIED
+
     def clean(self):
         super().clean()
 
         # Skip validation on new instances — must be saved first
         if self.pk is not None:
+            # An applied request is a record of what was done, so its proposed changes stop being
+            # editable. This lived only in `AllocationChangeRequestEditView.post`, so the HTML form
+            # refused and the REST API happily rewrote an applied request's `attribute_changes`.
+            #
+            # The stored status, not `self.status`: the API serializer copies the incoming payload
+            # onto the instance before calling `full_clean`, so a request that also set the status
+            # back to "requested" would otherwise validate itself out of this rule.
+            #
+            # The workflow's own saves do not come through here -- `Model.save()` does not call
+            # `full_clean()`, and the flow view validates its form before transitioning, while the
+            # stored status is still "approved".
+            stored_status = AllocationChangeRequest.objects.filter(pk=self.pk).values_list("status", flat=True).first()
+            if stored_status == AllocationChangeRequestStatusChoices.STATUS_APPLIED:
+                raise ValidationError(_("This change request has already been applied and can no longer be edited."))
+
             # Check at least one change type has a value
             has_changes = any(
                 [

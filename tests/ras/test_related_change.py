@@ -115,8 +115,11 @@ def test_serializer_accepts_related_key():
     SlurmAssociation.objects.create(allocation=allocation, slurm_account=account)
 
     serializer = AllocationChangeRequestSerializer()
+    # `requested_by` is required by the model, and `validate()` now runs the model's own `clean()`
+    # -- it used to skip it by never calling super(), so a partial attrs dict validated happily.
     attrs = {
         "allocation": allocation,
+        "requested_by": user,
         "extension_changes": {"slurm.slurmassociation.slurm_account": {"service_units": 20000}},
     }
     validated = serializer.validate(attrs)
@@ -210,6 +213,7 @@ def test_serializer_rejects_related_key_when_target_unset():
     serializer = AllocationChangeRequestSerializer()
     attrs = {
         "allocation": allocation,
+        "requested_by": user,
         "extension_changes": {"slurm.slurmassociation.slurm_account": {"service_units": 20000}},
     }
     with pytest.raises(serializers.ValidationError):

@@ -190,13 +190,16 @@ class AllocationChangeRequestEditView(generic.ObjectEditView):
         return super().alter_object(obj, request, url_args, url_kwargs)
 
     def alter_form(self, form, request, obj):
-        if obj.pk and obj.status == AllocationChangeRequestStatusChoices.STATUS_APPLIED:
+        if obj.pk and obj.is_applied:
             for f in form.fields.values():
                 f.disabled = True
 
     def post(self, request, *args, **kwargs):
+        # The rule itself lives in `AllocationChangeRequest.clean()`, which is what the REST API
+        # goes through. This stays because refusing the page outright reads better than rendering
+        # a form whose every field is disabled and then reporting a validation error on submit.
         obj = self.get_object(**kwargs)
-        if obj.pk and obj.status == AllocationChangeRequestStatusChoices.STATUS_APPLIED:
+        if obj.pk and obj.is_applied:
             raise PermissionDenied(_("This change request has already been applied and is no longer editable."))
         return super().post(request, *args, **kwargs)
 
