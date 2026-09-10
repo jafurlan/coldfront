@@ -5,256 +5,256 @@ import { client } from './client.gen';
 import type {
   AuthenticationCheckRetrieveData,
   AuthenticationCheckRetrieveResponses,
+  BillingDiscountsBulkDestroyData,
+  BillingDiscountsBulkDestroyResponses,
+  BillingDiscountsBulkPartialUpdateData,
+  BillingDiscountsBulkPartialUpdateResponses,
+  BillingDiscountsBulkUpdateData,
+  BillingDiscountsBulkUpdateResponses,
   BillingDiscountsCreateData,
   BillingDiscountsCreateResponses,
-  BillingDiscountsDestroy2Data,
-  BillingDiscountsDestroy2Responses,
   BillingDiscountsDestroyData,
   BillingDiscountsDestroyResponses,
-  BillingDiscountsFormSchemaRetrieve2Data,
-  BillingDiscountsFormSchemaRetrieve2Responses,
   BillingDiscountsFormSchemaRetrieveData,
   BillingDiscountsFormSchemaRetrieveResponses,
   BillingDiscountsListData,
   BillingDiscountsListResponses,
   BillingDiscountsMetaRetrieveData,
   BillingDiscountsMetaRetrieveResponses,
-  BillingDiscountsPartialUpdate2Data,
-  BillingDiscountsPartialUpdate2Responses,
+  BillingDiscountsObjectFormSchemaRetrieveData,
+  BillingDiscountsObjectFormSchemaRetrieveResponses,
   BillingDiscountsPartialUpdateData,
   BillingDiscountsPartialUpdateResponses,
   BillingDiscountsRetrieveData,
   BillingDiscountsRetrieveResponses,
-  BillingDiscountsUpdate2Data,
-  BillingDiscountsUpdate2Responses,
   BillingDiscountsUpdateData,
   BillingDiscountsUpdateResponses,
+  BillingFreeAllowancesBulkDestroyData,
+  BillingFreeAllowancesBulkDestroyResponses,
+  BillingFreeAllowancesBulkPartialUpdateData,
+  BillingFreeAllowancesBulkPartialUpdateResponses,
+  BillingFreeAllowancesBulkUpdateData,
+  BillingFreeAllowancesBulkUpdateResponses,
   BillingFreeAllowancesCreateData,
   BillingFreeAllowancesCreateResponses,
-  BillingFreeAllowancesDestroy2Data,
-  BillingFreeAllowancesDestroy2Responses,
   BillingFreeAllowancesDestroyData,
   BillingFreeAllowancesDestroyResponses,
-  BillingFreeAllowancesFormSchemaRetrieve2Data,
-  BillingFreeAllowancesFormSchemaRetrieve2Responses,
   BillingFreeAllowancesFormSchemaRetrieveData,
   BillingFreeAllowancesFormSchemaRetrieveResponses,
   BillingFreeAllowancesListData,
   BillingFreeAllowancesListResponses,
   BillingFreeAllowancesMetaRetrieveData,
   BillingFreeAllowancesMetaRetrieveResponses,
-  BillingFreeAllowancesPartialUpdate2Data,
-  BillingFreeAllowancesPartialUpdate2Responses,
+  BillingFreeAllowancesObjectFormSchemaRetrieveData,
+  BillingFreeAllowancesObjectFormSchemaRetrieveResponses,
   BillingFreeAllowancesPartialUpdateData,
   BillingFreeAllowancesPartialUpdateResponses,
   BillingFreeAllowancesRetrieveData,
   BillingFreeAllowancesRetrieveResponses,
-  BillingFreeAllowancesUpdate2Data,
-  BillingFreeAllowancesUpdate2Responses,
   BillingFreeAllowancesUpdateData,
   BillingFreeAllowancesUpdateResponses,
+  BillingInvoiceLineItemsBulkDestroyData,
+  BillingInvoiceLineItemsBulkDestroyResponses,
+  BillingInvoiceLineItemsBulkPartialUpdateData,
+  BillingInvoiceLineItemsBulkPartialUpdateResponses,
+  BillingInvoiceLineItemsBulkUpdateData,
+  BillingInvoiceLineItemsBulkUpdateResponses,
   BillingInvoiceLineItemsCreateData,
   BillingInvoiceLineItemsCreateResponses,
-  BillingInvoiceLineItemsDestroy2Data,
-  BillingInvoiceLineItemsDestroy2Responses,
   BillingInvoiceLineItemsDestroyData,
   BillingInvoiceLineItemsDestroyResponses,
-  BillingInvoiceLineItemsFormSchemaRetrieve2Data,
-  BillingInvoiceLineItemsFormSchemaRetrieve2Responses,
   BillingInvoiceLineItemsFormSchemaRetrieveData,
   BillingInvoiceLineItemsFormSchemaRetrieveResponses,
   BillingInvoiceLineItemsListData,
   BillingInvoiceLineItemsListResponses,
   BillingInvoiceLineItemsMetaRetrieveData,
   BillingInvoiceLineItemsMetaRetrieveResponses,
-  BillingInvoiceLineItemsPartialUpdate2Data,
-  BillingInvoiceLineItemsPartialUpdate2Responses,
+  BillingInvoiceLineItemsObjectFormSchemaRetrieveData,
+  BillingInvoiceLineItemsObjectFormSchemaRetrieveResponses,
   BillingInvoiceLineItemsPartialUpdateData,
   BillingInvoiceLineItemsPartialUpdateResponses,
   BillingInvoiceLineItemsRetrieveData,
   BillingInvoiceLineItemsRetrieveResponses,
-  BillingInvoiceLineItemsUpdate2Data,
-  BillingInvoiceLineItemsUpdate2Responses,
   BillingInvoiceLineItemsUpdateData,
   BillingInvoiceLineItemsUpdateResponses,
+  BillingInvoicesBulkDestroyData,
+  BillingInvoicesBulkDestroyResponses,
+  BillingInvoicesBulkPartialUpdateData,
+  BillingInvoicesBulkPartialUpdateResponses,
+  BillingInvoicesBulkUpdateData,
+  BillingInvoicesBulkUpdateResponses,
   BillingInvoicesCreateData,
   BillingInvoicesCreateResponses,
-  BillingInvoicesDestroy2Data,
-  BillingInvoicesDestroy2Responses,
   BillingInvoicesDestroyData,
   BillingInvoicesDestroyResponses,
-  BillingInvoicesFormSchemaRetrieve2Data,
-  BillingInvoicesFormSchemaRetrieve2Responses,
   BillingInvoicesFormSchemaRetrieveData,
   BillingInvoicesFormSchemaRetrieveResponses,
   BillingInvoicesListData,
   BillingInvoicesListResponses,
   BillingInvoicesMetaRetrieveData,
   BillingInvoicesMetaRetrieveResponses,
-  BillingInvoicesPartialUpdate2Data,
-  BillingInvoicesPartialUpdate2Responses,
+  BillingInvoicesObjectFormSchemaRetrieveData,
+  BillingInvoicesObjectFormSchemaRetrieveResponses,
   BillingInvoicesPartialUpdateData,
   BillingInvoicesPartialUpdateResponses,
   BillingInvoicesRetrieveData,
   BillingInvoicesRetrieveResponses,
-  BillingInvoicesUpdate2Data,
-  BillingInvoicesUpdate2Responses,
   BillingInvoicesUpdateData,
   BillingInvoicesUpdateResponses,
+  BillingRatesBulkDestroyData,
+  BillingRatesBulkDestroyResponses,
+  BillingRatesBulkPartialUpdateData,
+  BillingRatesBulkPartialUpdateResponses,
+  BillingRatesBulkUpdateData,
+  BillingRatesBulkUpdateResponses,
   BillingRatesCreateData,
   BillingRatesCreateResponses,
-  BillingRatesDestroy2Data,
-  BillingRatesDestroy2Responses,
   BillingRatesDestroyData,
   BillingRatesDestroyResponses,
-  BillingRatesFormSchemaRetrieve2Data,
-  BillingRatesFormSchemaRetrieve2Responses,
   BillingRatesFormSchemaRetrieveData,
   BillingRatesFormSchemaRetrieveResponses,
   BillingRatesListData,
   BillingRatesListResponses,
   BillingRatesMetaRetrieveData,
   BillingRatesMetaRetrieveResponses,
-  BillingRatesPartialUpdate2Data,
-  BillingRatesPartialUpdate2Responses,
+  BillingRatesObjectFormSchemaRetrieveData,
+  BillingRatesObjectFormSchemaRetrieveResponses,
   BillingRatesPartialUpdateData,
   BillingRatesPartialUpdateResponses,
   BillingRatesRetrieveData,
   BillingRatesRetrieveResponses,
-  BillingRatesUpdate2Data,
-  BillingRatesUpdate2Responses,
   BillingRatesUpdateData,
   BillingRatesUpdateResponses,
+  CoreCustomFieldChoiceSetsBulkDestroyData,
+  CoreCustomFieldChoiceSetsBulkDestroyResponses,
+  CoreCustomFieldChoiceSetsBulkPartialUpdateData,
+  CoreCustomFieldChoiceSetsBulkPartialUpdateResponses,
+  CoreCustomFieldChoiceSetsBulkUpdateData,
+  CoreCustomFieldChoiceSetsBulkUpdateResponses,
   CoreCustomFieldChoiceSetsChoicesRetrieveData,
   CoreCustomFieldChoiceSetsChoicesRetrieveResponses,
   CoreCustomFieldChoiceSetsCreateData,
   CoreCustomFieldChoiceSetsCreateResponses,
-  CoreCustomFieldChoiceSetsDestroy2Data,
-  CoreCustomFieldChoiceSetsDestroy2Responses,
   CoreCustomFieldChoiceSetsDestroyData,
   CoreCustomFieldChoiceSetsDestroyResponses,
-  CoreCustomFieldChoiceSetsFormSchemaRetrieve2Data,
-  CoreCustomFieldChoiceSetsFormSchemaRetrieve2Responses,
   CoreCustomFieldChoiceSetsFormSchemaRetrieveData,
   CoreCustomFieldChoiceSetsFormSchemaRetrieveResponses,
   CoreCustomFieldChoiceSetsListData,
   CoreCustomFieldChoiceSetsListResponses,
   CoreCustomFieldChoiceSetsMetaRetrieveData,
   CoreCustomFieldChoiceSetsMetaRetrieveResponses,
-  CoreCustomFieldChoiceSetsPartialUpdate2Data,
-  CoreCustomFieldChoiceSetsPartialUpdate2Responses,
+  CoreCustomFieldChoiceSetsObjectFormSchemaRetrieveData,
+  CoreCustomFieldChoiceSetsObjectFormSchemaRetrieveResponses,
   CoreCustomFieldChoiceSetsPartialUpdateData,
   CoreCustomFieldChoiceSetsPartialUpdateResponses,
   CoreCustomFieldChoiceSetsRetrieveData,
   CoreCustomFieldChoiceSetsRetrieveResponses,
-  CoreCustomFieldChoiceSetsUpdate2Data,
-  CoreCustomFieldChoiceSetsUpdate2Responses,
   CoreCustomFieldChoiceSetsUpdateData,
   CoreCustomFieldChoiceSetsUpdateResponses,
+  CoreCustomFieldsBulkDestroyData,
+  CoreCustomFieldsBulkDestroyResponses,
+  CoreCustomFieldsBulkPartialUpdateData,
+  CoreCustomFieldsBulkPartialUpdateResponses,
+  CoreCustomFieldsBulkUpdateData,
+  CoreCustomFieldsBulkUpdateResponses,
   CoreCustomFieldsCreateData,
   CoreCustomFieldsCreateResponses,
-  CoreCustomFieldsDestroy2Data,
-  CoreCustomFieldsDestroy2Responses,
   CoreCustomFieldsDestroyData,
   CoreCustomFieldsDestroyResponses,
-  CoreCustomFieldsFormSchemaRetrieve2Data,
-  CoreCustomFieldsFormSchemaRetrieve2Responses,
   CoreCustomFieldsFormSchemaRetrieveData,
   CoreCustomFieldsFormSchemaRetrieveResponses,
   CoreCustomFieldsListData,
   CoreCustomFieldsListResponses,
   CoreCustomFieldsMetaRetrieveData,
   CoreCustomFieldsMetaRetrieveResponses,
-  CoreCustomFieldsPartialUpdate2Data,
-  CoreCustomFieldsPartialUpdate2Responses,
+  CoreCustomFieldsObjectFormSchemaRetrieveData,
+  CoreCustomFieldsObjectFormSchemaRetrieveResponses,
   CoreCustomFieldsPartialUpdateData,
   CoreCustomFieldsPartialUpdateResponses,
   CoreCustomFieldsRetrieveData,
   CoreCustomFieldsRetrieveResponses,
-  CoreCustomFieldsUpdate2Data,
-  CoreCustomFieldsUpdate2Responses,
   CoreCustomFieldsUpdateData,
   CoreCustomFieldsUpdateResponses,
+  CoreSavedFiltersBulkDestroyData,
+  CoreSavedFiltersBulkDestroyResponses,
+  CoreSavedFiltersBulkPartialUpdateData,
+  CoreSavedFiltersBulkPartialUpdateResponses,
+  CoreSavedFiltersBulkUpdateData,
+  CoreSavedFiltersBulkUpdateResponses,
   CoreSavedFiltersCreateData,
   CoreSavedFiltersCreateResponses,
-  CoreSavedFiltersDestroy2Data,
-  CoreSavedFiltersDestroy2Responses,
   CoreSavedFiltersDestroyData,
   CoreSavedFiltersDestroyResponses,
-  CoreSavedFiltersFormSchemaRetrieve2Data,
-  CoreSavedFiltersFormSchemaRetrieve2Responses,
   CoreSavedFiltersFormSchemaRetrieveData,
   CoreSavedFiltersFormSchemaRetrieveResponses,
   CoreSavedFiltersListData,
   CoreSavedFiltersListResponses,
   CoreSavedFiltersMetaRetrieveData,
   CoreSavedFiltersMetaRetrieveResponses,
-  CoreSavedFiltersPartialUpdate2Data,
-  CoreSavedFiltersPartialUpdate2Responses,
+  CoreSavedFiltersObjectFormSchemaRetrieveData,
+  CoreSavedFiltersObjectFormSchemaRetrieveResponses,
   CoreSavedFiltersPartialUpdateData,
   CoreSavedFiltersPartialUpdateResponses,
   CoreSavedFiltersRetrieveData,
   CoreSavedFiltersRetrieveResponses,
-  CoreSavedFiltersUpdate2Data,
-  CoreSavedFiltersUpdate2Responses,
   CoreSavedFiltersUpdateData,
   CoreSavedFiltersUpdateResponses,
+  CoreTableConfigsBulkDestroyData,
+  CoreTableConfigsBulkDestroyResponses,
+  CoreTableConfigsBulkPartialUpdateData,
+  CoreTableConfigsBulkPartialUpdateResponses,
+  CoreTableConfigsBulkUpdateData,
+  CoreTableConfigsBulkUpdateResponses,
   CoreTableConfigsCreateData,
   CoreTableConfigsCreateResponses,
-  CoreTableConfigsDestroy2Data,
-  CoreTableConfigsDestroy2Responses,
   CoreTableConfigsDestroyData,
   CoreTableConfigsDestroyResponses,
-  CoreTableConfigsFormSchemaRetrieve2Data,
-  CoreTableConfigsFormSchemaRetrieve2Responses,
   CoreTableConfigsFormSchemaRetrieveData,
   CoreTableConfigsFormSchemaRetrieveResponses,
   CoreTableConfigsListData,
   CoreTableConfigsListResponses,
   CoreTableConfigsMetaRetrieveData,
   CoreTableConfigsMetaRetrieveResponses,
-  CoreTableConfigsPartialUpdate2Data,
-  CoreTableConfigsPartialUpdate2Responses,
+  CoreTableConfigsObjectFormSchemaRetrieveData,
+  CoreTableConfigsObjectFormSchemaRetrieveResponses,
   CoreTableConfigsPartialUpdateData,
   CoreTableConfigsPartialUpdateResponses,
   CoreTableConfigsRetrieveData,
   CoreTableConfigsRetrieveResponses,
-  CoreTableConfigsUpdate2Data,
-  CoreTableConfigsUpdate2Responses,
   CoreTableConfigsUpdateData,
   CoreTableConfigsUpdateResponses,
-  CoreTaggedObjectsFormSchemaRetrieve2Data,
-  CoreTaggedObjectsFormSchemaRetrieve2Responses,
   CoreTaggedObjectsFormSchemaRetrieveData,
   CoreTaggedObjectsFormSchemaRetrieveResponses,
   CoreTaggedObjectsListData,
   CoreTaggedObjectsListResponses,
   CoreTaggedObjectsMetaRetrieveData,
   CoreTaggedObjectsMetaRetrieveResponses,
+  CoreTaggedObjectsObjectFormSchemaRetrieveData,
+  CoreTaggedObjectsObjectFormSchemaRetrieveResponses,
   CoreTaggedObjectsRetrieveData,
   CoreTaggedObjectsRetrieveResponses,
+  CoreTagsBulkDestroyData,
+  CoreTagsBulkDestroyResponses,
+  CoreTagsBulkPartialUpdateData,
+  CoreTagsBulkPartialUpdateResponses,
+  CoreTagsBulkUpdateData,
+  CoreTagsBulkUpdateResponses,
   CoreTagsCreateData,
   CoreTagsCreateResponses,
-  CoreTagsDestroy2Data,
-  CoreTagsDestroy2Responses,
   CoreTagsDestroyData,
   CoreTagsDestroyResponses,
-  CoreTagsFormSchemaRetrieve2Data,
-  CoreTagsFormSchemaRetrieve2Responses,
   CoreTagsFormSchemaRetrieveData,
   CoreTagsFormSchemaRetrieveResponses,
   CoreTagsListData,
   CoreTagsListResponses,
   CoreTagsMetaRetrieveData,
   CoreTagsMetaRetrieveResponses,
-  CoreTagsPartialUpdate2Data,
-  CoreTagsPartialUpdate2Responses,
+  CoreTagsObjectFormSchemaRetrieveData,
+  CoreTagsObjectFormSchemaRetrieveResponses,
   CoreTagsPartialUpdateData,
   CoreTagsPartialUpdateResponses,
   CoreTagsRetrieveData,
   CoreTagsRetrieveResponses,
-  CoreTagsUpdate2Data,
-  CoreTagsUpdate2Responses,
   CoreTagsUpdateData,
   CoreTagsUpdateResponses,
   NavigationRetrieveData,
@@ -269,24 +269,26 @@ import type {
   RasAllocationsActivateCreateResponses,
   RasAllocationsApproveCreateData,
   RasAllocationsApproveCreateResponses,
+  RasAllocationsBulkDestroyData,
+  RasAllocationsBulkDestroyResponses,
+  RasAllocationsBulkPartialUpdateData,
+  RasAllocationsBulkPartialUpdateResponses,
+  RasAllocationsBulkUpdateData,
+  RasAllocationsBulkUpdateResponses,
   RasAllocationsCreateData,
   RasAllocationsCreateResponses,
   RasAllocationsDenyCreateData,
   RasAllocationsDenyCreateResponses,
-  RasAllocationsDestroy2Data,
-  RasAllocationsDestroy2Responses,
   RasAllocationsDestroyData,
   RasAllocationsDestroyResponses,
-  RasAllocationsFormSchemaRetrieve2Data,
-  RasAllocationsFormSchemaRetrieve2Responses,
   RasAllocationsFormSchemaRetrieveData,
   RasAllocationsFormSchemaRetrieveResponses,
   RasAllocationsListData,
   RasAllocationsListResponses,
   RasAllocationsMetaRetrieveData,
   RasAllocationsMetaRetrieveResponses,
-  RasAllocationsPartialUpdate2Data,
-  RasAllocationsPartialUpdate2Responses,
+  RasAllocationsObjectFormSchemaRetrieveData,
+  RasAllocationsObjectFormSchemaRetrieveResponses,
   RasAllocationsPartialUpdateData,
   RasAllocationsPartialUpdateResponses,
   RasAllocationsRenewCreateData,
@@ -295,494 +297,492 @@ import type {
   RasAllocationsRetrieveResponses,
   RasAllocationsRevokeCreateData,
   RasAllocationsRevokeCreateResponses,
-  RasAllocationsUpdate2Data,
-  RasAllocationsUpdate2Responses,
   RasAllocationsUpdateData,
   RasAllocationsUpdateResponses,
+  RasChangeRequestsBulkDestroyData,
+  RasChangeRequestsBulkDestroyResponses,
+  RasChangeRequestsBulkPartialUpdateData,
+  RasChangeRequestsBulkPartialUpdateResponses,
+  RasChangeRequestsBulkUpdateData,
+  RasChangeRequestsBulkUpdateResponses,
   RasChangeRequestsCreateData,
   RasChangeRequestsCreateResponses,
-  RasChangeRequestsDestroy2Data,
-  RasChangeRequestsDestroy2Responses,
   RasChangeRequestsDestroyData,
   RasChangeRequestsDestroyResponses,
-  RasChangeRequestsFormSchemaRetrieve2Data,
-  RasChangeRequestsFormSchemaRetrieve2Responses,
   RasChangeRequestsFormSchemaRetrieveData,
   RasChangeRequestsFormSchemaRetrieveResponses,
   RasChangeRequestsListData,
   RasChangeRequestsListResponses,
   RasChangeRequestsMetaRetrieveData,
   RasChangeRequestsMetaRetrieveResponses,
-  RasChangeRequestsPartialUpdate2Data,
-  RasChangeRequestsPartialUpdate2Responses,
+  RasChangeRequestsObjectFormSchemaRetrieveData,
+  RasChangeRequestsObjectFormSchemaRetrieveResponses,
   RasChangeRequestsPartialUpdateData,
   RasChangeRequestsPartialUpdateResponses,
   RasChangeRequestsRetrieveData,
   RasChangeRequestsRetrieveResponses,
-  RasChangeRequestsUpdate2Data,
-  RasChangeRequestsUpdate2Responses,
   RasChangeRequestsUpdateData,
   RasChangeRequestsUpdateResponses,
+  RasProjectInvitesBulkDestroyData,
+  RasProjectInvitesBulkDestroyResponses,
+  RasProjectInvitesBulkPartialUpdateData,
+  RasProjectInvitesBulkPartialUpdateResponses,
+  RasProjectInvitesBulkUpdateData,
+  RasProjectInvitesBulkUpdateResponses,
   RasProjectInvitesCreateData,
   RasProjectInvitesCreateResponses,
-  RasProjectInvitesDestroy2Data,
-  RasProjectInvitesDestroy2Responses,
   RasProjectInvitesDestroyData,
   RasProjectInvitesDestroyResponses,
-  RasProjectInvitesFormSchemaRetrieve2Data,
-  RasProjectInvitesFormSchemaRetrieve2Responses,
   RasProjectInvitesFormSchemaRetrieveData,
   RasProjectInvitesFormSchemaRetrieveResponses,
   RasProjectInvitesListData,
   RasProjectInvitesListResponses,
   RasProjectInvitesMetaRetrieveData,
   RasProjectInvitesMetaRetrieveResponses,
-  RasProjectInvitesPartialUpdate2Data,
-  RasProjectInvitesPartialUpdate2Responses,
+  RasProjectInvitesObjectFormSchemaRetrieveData,
+  RasProjectInvitesObjectFormSchemaRetrieveResponses,
   RasProjectInvitesPartialUpdateData,
   RasProjectInvitesPartialUpdateResponses,
   RasProjectInvitesRetrieveData,
   RasProjectInvitesRetrieveResponses,
-  RasProjectInvitesUpdate2Data,
-  RasProjectInvitesUpdate2Responses,
   RasProjectInvitesUpdateData,
   RasProjectInvitesUpdateResponses,
+  RasProjectsBulkDestroyData,
+  RasProjectsBulkDestroyResponses,
+  RasProjectsBulkPartialUpdateData,
+  RasProjectsBulkPartialUpdateResponses,
+  RasProjectsBulkUpdateData,
+  RasProjectsBulkUpdateResponses,
   RasProjectsCreateData,
   RasProjectsCreateResponses,
-  RasProjectsDestroy2Data,
-  RasProjectsDestroy2Responses,
   RasProjectsDestroyData,
   RasProjectsDestroyResponses,
-  RasProjectsFormSchemaRetrieve2Data,
-  RasProjectsFormSchemaRetrieve2Responses,
   RasProjectsFormSchemaRetrieveData,
   RasProjectsFormSchemaRetrieveResponses,
   RasProjectsListData,
   RasProjectsListResponses,
   RasProjectsMetaRetrieveData,
   RasProjectsMetaRetrieveResponses,
-  RasProjectsPartialUpdate2Data,
-  RasProjectsPartialUpdate2Responses,
+  RasProjectsObjectFormSchemaRetrieveData,
+  RasProjectsObjectFormSchemaRetrieveResponses,
   RasProjectsPartialUpdateData,
   RasProjectsPartialUpdateResponses,
   RasProjectsRetrieveData,
   RasProjectsRetrieveResponses,
-  RasProjectsUpdate2Data,
-  RasProjectsUpdate2Responses,
   RasProjectsUpdateData,
   RasProjectsUpdateResponses,
+  RasProjectUsersBulkDestroyData,
+  RasProjectUsersBulkDestroyResponses,
+  RasProjectUsersBulkPartialUpdateData,
+  RasProjectUsersBulkPartialUpdateResponses,
+  RasProjectUsersBulkUpdateData,
+  RasProjectUsersBulkUpdateResponses,
   RasProjectUsersCreateData,
   RasProjectUsersCreateResponses,
-  RasProjectUsersDestroy2Data,
-  RasProjectUsersDestroy2Responses,
   RasProjectUsersDestroyData,
   RasProjectUsersDestroyResponses,
-  RasProjectUsersFormSchemaRetrieve2Data,
-  RasProjectUsersFormSchemaRetrieve2Responses,
   RasProjectUsersFormSchemaRetrieveData,
   RasProjectUsersFormSchemaRetrieveResponses,
   RasProjectUsersListData,
   RasProjectUsersListResponses,
   RasProjectUsersMetaRetrieveData,
   RasProjectUsersMetaRetrieveResponses,
-  RasProjectUsersPartialUpdate2Data,
-  RasProjectUsersPartialUpdate2Responses,
+  RasProjectUsersObjectFormSchemaRetrieveData,
+  RasProjectUsersObjectFormSchemaRetrieveResponses,
   RasProjectUsersPartialUpdateData,
   RasProjectUsersPartialUpdateResponses,
   RasProjectUsersRetrieveData,
   RasProjectUsersRetrieveResponses,
-  RasProjectUsersUpdate2Data,
-  RasProjectUsersUpdate2Responses,
   RasProjectUsersUpdateData,
   RasProjectUsersUpdateResponses,
+  RasResourcesBulkDestroyData,
+  RasResourcesBulkDestroyResponses,
+  RasResourcesBulkPartialUpdateData,
+  RasResourcesBulkPartialUpdateResponses,
+  RasResourcesBulkUpdateData,
+  RasResourcesBulkUpdateResponses,
   RasResourcesCreateData,
   RasResourcesCreateResponses,
-  RasResourcesDestroy2Data,
-  RasResourcesDestroy2Responses,
   RasResourcesDestroyData,
   RasResourcesDestroyResponses,
-  RasResourcesFormSchemaRetrieve2Data,
-  RasResourcesFormSchemaRetrieve2Responses,
   RasResourcesFormSchemaRetrieveData,
   RasResourcesFormSchemaRetrieveResponses,
   RasResourcesListData,
   RasResourcesListResponses,
   RasResourcesMetaRetrieveData,
   RasResourcesMetaRetrieveResponses,
-  RasResourcesPartialUpdate2Data,
-  RasResourcesPartialUpdate2Responses,
+  RasResourcesObjectFormSchemaRetrieveData,
+  RasResourcesObjectFormSchemaRetrieveResponses,
   RasResourcesPartialUpdateData,
   RasResourcesPartialUpdateResponses,
   RasResourcesRetrieveData,
   RasResourcesRetrieveResponses,
-  RasResourcesUpdate2Data,
-  RasResourcesUpdate2Responses,
   RasResourcesUpdateData,
   RasResourcesUpdateResponses,
+  RasResourceTypesBulkDestroyData,
+  RasResourceTypesBulkDestroyResponses,
+  RasResourceTypesBulkPartialUpdateData,
+  RasResourceTypesBulkPartialUpdateResponses,
+  RasResourceTypesBulkUpdateData,
+  RasResourceTypesBulkUpdateResponses,
   RasResourceTypesCreateData,
   RasResourceTypesCreateResponses,
-  RasResourceTypesDestroy2Data,
-  RasResourceTypesDestroy2Responses,
   RasResourceTypesDestroyData,
   RasResourceTypesDestroyResponses,
-  RasResourceTypesFormSchemaRetrieve2Data,
-  RasResourceTypesFormSchemaRetrieve2Responses,
   RasResourceTypesFormSchemaRetrieveData,
   RasResourceTypesFormSchemaRetrieveResponses,
   RasResourceTypesListData,
   RasResourceTypesListResponses,
   RasResourceTypesMetaRetrieveData,
   RasResourceTypesMetaRetrieveResponses,
-  RasResourceTypesPartialUpdate2Data,
-  RasResourceTypesPartialUpdate2Responses,
+  RasResourceTypesObjectFormSchemaRetrieveData,
+  RasResourceTypesObjectFormSchemaRetrieveResponses,
   RasResourceTypesPartialUpdateData,
   RasResourceTypesPartialUpdateResponses,
   RasResourceTypesRetrieveData,
   RasResourceTypesRetrieveResponses,
-  RasResourceTypesUpdate2Data,
-  RasResourceTypesUpdate2Responses,
   RasResourceTypesUpdateData,
   RasResourceTypesUpdateResponses,
+  RisFundingBulkDestroyData,
+  RisFundingBulkDestroyResponses,
+  RisFundingBulkPartialUpdateData,
+  RisFundingBulkPartialUpdateResponses,
+  RisFundingBulkUpdateData,
+  RisFundingBulkUpdateResponses,
   RisFundingCreateData,
   RisFundingCreateResponses,
-  RisFundingDestroy2Data,
-  RisFundingDestroy2Responses,
   RisFundingDestroyData,
   RisFundingDestroyResponses,
-  RisFundingFormSchemaRetrieve2Data,
-  RisFundingFormSchemaRetrieve2Responses,
   RisFundingFormSchemaRetrieveData,
   RisFundingFormSchemaRetrieveResponses,
   RisFundingListData,
   RisFundingListResponses,
   RisFundingMetaRetrieveData,
   RisFundingMetaRetrieveResponses,
-  RisFundingPartialUpdate2Data,
-  RisFundingPartialUpdate2Responses,
+  RisFundingObjectFormSchemaRetrieveData,
+  RisFundingObjectFormSchemaRetrieveResponses,
   RisFundingPartialUpdateData,
   RisFundingPartialUpdateResponses,
   RisFundingRetrieveData,
   RisFundingRetrieveResponses,
-  RisFundingUpdate2Data,
-  RisFundingUpdate2Responses,
   RisFundingUpdateData,
   RisFundingUpdateResponses,
+  RisPublicationsBulkDestroyData,
+  RisPublicationsBulkDestroyResponses,
+  RisPublicationsBulkPartialUpdateData,
+  RisPublicationsBulkPartialUpdateResponses,
+  RisPublicationsBulkUpdateData,
+  RisPublicationsBulkUpdateResponses,
   RisPublicationsCreateData,
   RisPublicationsCreateResponses,
-  RisPublicationsDestroy2Data,
-  RisPublicationsDestroy2Responses,
   RisPublicationsDestroyData,
   RisPublicationsDestroyResponses,
-  RisPublicationsFormSchemaRetrieve2Data,
-  RisPublicationsFormSchemaRetrieve2Responses,
   RisPublicationsFormSchemaRetrieveData,
   RisPublicationsFormSchemaRetrieveResponses,
   RisPublicationsListData,
   RisPublicationsListResponses,
   RisPublicationsMetaRetrieveData,
   RisPublicationsMetaRetrieveResponses,
-  RisPublicationsPartialUpdate2Data,
-  RisPublicationsPartialUpdate2Responses,
+  RisPublicationsObjectFormSchemaRetrieveData,
+  RisPublicationsObjectFormSchemaRetrieveResponses,
   RisPublicationsPartialUpdateData,
   RisPublicationsPartialUpdateResponses,
   RisPublicationsRetrieveData,
   RisPublicationsRetrieveResponses,
-  RisPublicationsUpdate2Data,
-  RisPublicationsUpdate2Responses,
   RisPublicationsUpdateData,
   RisPublicationsUpdateResponses,
   SchemaRetrieveData,
   SchemaRetrieveResponses,
+  SlurmAccountsBulkDestroyData,
+  SlurmAccountsBulkDestroyResponses,
+  SlurmAccountsBulkPartialUpdateData,
+  SlurmAccountsBulkPartialUpdateResponses,
+  SlurmAccountsBulkUpdateData,
+  SlurmAccountsBulkUpdateResponses,
   SlurmAccountsCreateData,
   SlurmAccountsCreateResponses,
-  SlurmAccountsDestroy2Data,
-  SlurmAccountsDestroy2Responses,
   SlurmAccountsDestroyData,
   SlurmAccountsDestroyResponses,
-  SlurmAccountsFormSchemaRetrieve2Data,
-  SlurmAccountsFormSchemaRetrieve2Responses,
   SlurmAccountsFormSchemaRetrieveData,
   SlurmAccountsFormSchemaRetrieveResponses,
   SlurmAccountsListData,
   SlurmAccountsListResponses,
   SlurmAccountsMetaRetrieveData,
   SlurmAccountsMetaRetrieveResponses,
-  SlurmAccountsPartialUpdate2Data,
-  SlurmAccountsPartialUpdate2Responses,
+  SlurmAccountsObjectFormSchemaRetrieveData,
+  SlurmAccountsObjectFormSchemaRetrieveResponses,
   SlurmAccountsPartialUpdateData,
   SlurmAccountsPartialUpdateResponses,
   SlurmAccountsRetrieveData,
   SlurmAccountsRetrieveResponses,
-  SlurmAccountsUpdate2Data,
-  SlurmAccountsUpdate2Responses,
   SlurmAccountsUpdateData,
   SlurmAccountsUpdateResponses,
+  SlurmAssociationsBulkDestroyData,
+  SlurmAssociationsBulkDestroyResponses,
+  SlurmAssociationsBulkPartialUpdateData,
+  SlurmAssociationsBulkPartialUpdateResponses,
+  SlurmAssociationsBulkUpdateData,
+  SlurmAssociationsBulkUpdateResponses,
   SlurmAssociationsCreateData,
   SlurmAssociationsCreateResponses,
-  SlurmAssociationsDestroy2Data,
-  SlurmAssociationsDestroy2Responses,
   SlurmAssociationsDestroyData,
   SlurmAssociationsDestroyResponses,
-  SlurmAssociationsFormSchemaRetrieve2Data,
-  SlurmAssociationsFormSchemaRetrieve2Responses,
   SlurmAssociationsFormSchemaRetrieveData,
   SlurmAssociationsFormSchemaRetrieveResponses,
   SlurmAssociationsListData,
   SlurmAssociationsListResponses,
   SlurmAssociationsMetaRetrieveData,
   SlurmAssociationsMetaRetrieveResponses,
-  SlurmAssociationsPartialUpdate2Data,
-  SlurmAssociationsPartialUpdate2Responses,
+  SlurmAssociationsObjectFormSchemaRetrieveData,
+  SlurmAssociationsObjectFormSchemaRetrieveResponses,
   SlurmAssociationsPartialUpdateData,
   SlurmAssociationsPartialUpdateResponses,
   SlurmAssociationsRetrieveData,
   SlurmAssociationsRetrieveResponses,
-  SlurmAssociationsUpdate2Data,
-  SlurmAssociationsUpdate2Responses,
   SlurmAssociationsUpdateData,
   SlurmAssociationsUpdateResponses,
+  SlurmClustersBulkDestroyData,
+  SlurmClustersBulkDestroyResponses,
+  SlurmClustersBulkPartialUpdateData,
+  SlurmClustersBulkPartialUpdateResponses,
+  SlurmClustersBulkUpdateData,
+  SlurmClustersBulkUpdateResponses,
   SlurmClustersCreateData,
   SlurmClustersCreateResponses,
-  SlurmClustersDestroy2Data,
-  SlurmClustersDestroy2Responses,
   SlurmClustersDestroyData,
   SlurmClustersDestroyResponses,
   SlurmClustersDumpRetrieveData,
   SlurmClustersDumpRetrieveResponses,
-  SlurmClustersFormSchemaRetrieve2Data,
-  SlurmClustersFormSchemaRetrieve2Responses,
   SlurmClustersFormSchemaRetrieveData,
   SlurmClustersFormSchemaRetrieveResponses,
   SlurmClustersListData,
   SlurmClustersListResponses,
   SlurmClustersMetaRetrieveData,
   SlurmClustersMetaRetrieveResponses,
-  SlurmClustersPartialUpdate2Data,
-  SlurmClustersPartialUpdate2Responses,
+  SlurmClustersObjectFormSchemaRetrieveData,
+  SlurmClustersObjectFormSchemaRetrieveResponses,
   SlurmClustersPartialUpdateData,
   SlurmClustersPartialUpdateResponses,
   SlurmClustersRetrieveData,
   SlurmClustersRetrieveResponses,
-  SlurmClustersUpdate2Data,
-  SlurmClustersUpdate2Responses,
   SlurmClustersUpdateData,
   SlurmClustersUpdateResponses,
+  SlurmPartitionsBulkDestroyData,
+  SlurmPartitionsBulkDestroyResponses,
+  SlurmPartitionsBulkPartialUpdateData,
+  SlurmPartitionsBulkPartialUpdateResponses,
+  SlurmPartitionsBulkUpdateData,
+  SlurmPartitionsBulkUpdateResponses,
   SlurmPartitionsCreateData,
   SlurmPartitionsCreateResponses,
-  SlurmPartitionsDestroy2Data,
-  SlurmPartitionsDestroy2Responses,
   SlurmPartitionsDestroyData,
   SlurmPartitionsDestroyResponses,
-  SlurmPartitionsFormSchemaRetrieve2Data,
-  SlurmPartitionsFormSchemaRetrieve2Responses,
   SlurmPartitionsFormSchemaRetrieveData,
   SlurmPartitionsFormSchemaRetrieveResponses,
   SlurmPartitionsListData,
   SlurmPartitionsListResponses,
   SlurmPartitionsMetaRetrieveData,
   SlurmPartitionsMetaRetrieveResponses,
-  SlurmPartitionsPartialUpdate2Data,
-  SlurmPartitionsPartialUpdate2Responses,
+  SlurmPartitionsObjectFormSchemaRetrieveData,
+  SlurmPartitionsObjectFormSchemaRetrieveResponses,
   SlurmPartitionsPartialUpdateData,
   SlurmPartitionsPartialUpdateResponses,
   SlurmPartitionsRetrieveData,
   SlurmPartitionsRetrieveResponses,
-  SlurmPartitionsUpdate2Data,
-  SlurmPartitionsUpdate2Responses,
   SlurmPartitionsUpdateData,
   SlurmPartitionsUpdateResponses,
+  SlurmQosBulkDestroyData,
+  SlurmQosBulkDestroyResponses,
+  SlurmQosBulkPartialUpdateData,
+  SlurmQosBulkPartialUpdateResponses,
+  SlurmQosBulkUpdateData,
+  SlurmQosBulkUpdateResponses,
   SlurmQosCreateData,
   SlurmQosCreateResponses,
-  SlurmQosDestroy2Data,
-  SlurmQosDestroy2Responses,
   SlurmQosDestroyData,
   SlurmQosDestroyResponses,
-  SlurmQosFormSchemaRetrieve2Data,
-  SlurmQosFormSchemaRetrieve2Responses,
   SlurmQosFormSchemaRetrieveData,
   SlurmQosFormSchemaRetrieveResponses,
   SlurmQosListData,
   SlurmQosListResponses,
   SlurmQosMetaRetrieveData,
   SlurmQosMetaRetrieveResponses,
-  SlurmQosPartialUpdate2Data,
-  SlurmQosPartialUpdate2Responses,
+  SlurmQosObjectFormSchemaRetrieveData,
+  SlurmQosObjectFormSchemaRetrieveResponses,
   SlurmQosPartialUpdateData,
   SlurmQosPartialUpdateResponses,
   SlurmQosRetrieveData,
   SlurmQosRetrieveResponses,
-  SlurmQosUpdate2Data,
-  SlurmQosUpdate2Responses,
   SlurmQosUpdateData,
   SlurmQosUpdateResponses,
+  SlurmUsersBulkDestroyData,
+  SlurmUsersBulkDestroyResponses,
+  SlurmUsersBulkPartialUpdateData,
+  SlurmUsersBulkPartialUpdateResponses,
+  SlurmUsersBulkUpdateData,
+  SlurmUsersBulkUpdateResponses,
   SlurmUsersCreateData,
   SlurmUsersCreateResponses,
-  SlurmUsersDestroy2Data,
-  SlurmUsersDestroy2Responses,
   SlurmUsersDestroyData,
   SlurmUsersDestroyResponses,
-  SlurmUsersFormSchemaRetrieve2Data,
-  SlurmUsersFormSchemaRetrieve2Responses,
   SlurmUsersFormSchemaRetrieveData,
   SlurmUsersFormSchemaRetrieveResponses,
   SlurmUsersListData,
   SlurmUsersListResponses,
   SlurmUsersMetaRetrieveData,
   SlurmUsersMetaRetrieveResponses,
-  SlurmUsersPartialUpdate2Data,
-  SlurmUsersPartialUpdate2Responses,
+  SlurmUsersObjectFormSchemaRetrieveData,
+  SlurmUsersObjectFormSchemaRetrieveResponses,
   SlurmUsersPartialUpdateData,
   SlurmUsersPartialUpdateResponses,
   SlurmUsersRetrieveData,
   SlurmUsersRetrieveResponses,
-  SlurmUsersUpdate2Data,
-  SlurmUsersUpdate2Responses,
   SlurmUsersUpdateData,
   SlurmUsersUpdateResponses,
   StatusRetrieveData,
   StatusRetrieveResponses,
+  StorageClustersBulkDestroyData,
+  StorageClustersBulkDestroyResponses,
+  StorageClustersBulkPartialUpdateData,
+  StorageClustersBulkPartialUpdateResponses,
+  StorageClustersBulkUpdateData,
+  StorageClustersBulkUpdateResponses,
   StorageClustersCreateData,
   StorageClustersCreateResponses,
-  StorageClustersDestroy2Data,
-  StorageClustersDestroy2Responses,
   StorageClustersDestroyData,
   StorageClustersDestroyResponses,
-  StorageClustersFormSchemaRetrieve2Data,
-  StorageClustersFormSchemaRetrieve2Responses,
   StorageClustersFormSchemaRetrieveData,
   StorageClustersFormSchemaRetrieveResponses,
   StorageClustersListData,
   StorageClustersListResponses,
   StorageClustersMetaRetrieveData,
   StorageClustersMetaRetrieveResponses,
-  StorageClustersPartialUpdate2Data,
-  StorageClustersPartialUpdate2Responses,
+  StorageClustersObjectFormSchemaRetrieveData,
+  StorageClustersObjectFormSchemaRetrieveResponses,
   StorageClustersPartialUpdateData,
   StorageClustersPartialUpdateResponses,
   StorageClustersRetrieveData,
   StorageClustersRetrieveResponses,
-  StorageClustersUpdate2Data,
-  StorageClustersUpdate2Responses,
   StorageClustersUpdateData,
   StorageClustersUpdateResponses,
+  StorageQuotasBulkDestroyData,
+  StorageQuotasBulkDestroyResponses,
+  StorageQuotasBulkPartialUpdateData,
+  StorageQuotasBulkPartialUpdateResponses,
+  StorageQuotasBulkUpdateData,
+  StorageQuotasBulkUpdateResponses,
   StorageQuotasCreateData,
   StorageQuotasCreateResponses,
-  StorageQuotasDestroy2Data,
-  StorageQuotasDestroy2Responses,
   StorageQuotasDestroyData,
   StorageQuotasDestroyResponses,
-  StorageQuotasFormSchemaRetrieve2Data,
-  StorageQuotasFormSchemaRetrieve2Responses,
   StorageQuotasFormSchemaRetrieveData,
   StorageQuotasFormSchemaRetrieveResponses,
   StorageQuotasListData,
   StorageQuotasListResponses,
   StorageQuotasMetaRetrieveData,
   StorageQuotasMetaRetrieveResponses,
-  StorageQuotasPartialUpdate2Data,
-  StorageQuotasPartialUpdate2Responses,
+  StorageQuotasObjectFormSchemaRetrieveData,
+  StorageQuotasObjectFormSchemaRetrieveResponses,
   StorageQuotasPartialUpdateData,
   StorageQuotasPartialUpdateResponses,
   StorageQuotasRetrieveData,
   StorageQuotasRetrieveResponses,
-  StorageQuotasUpdate2Data,
-  StorageQuotasUpdate2Responses,
   StorageQuotasUpdateData,
   StorageQuotasUpdateResponses,
+  StorageResourcesBulkDestroyData,
+  StorageResourcesBulkDestroyResponses,
+  StorageResourcesBulkPartialUpdateData,
+  StorageResourcesBulkPartialUpdateResponses,
+  StorageResourcesBulkUpdateData,
+  StorageResourcesBulkUpdateResponses,
   StorageResourcesCreateData,
   StorageResourcesCreateResponses,
-  StorageResourcesDestroy2Data,
-  StorageResourcesDestroy2Responses,
   StorageResourcesDestroyData,
   StorageResourcesDestroyResponses,
-  StorageResourcesFormSchemaRetrieve2Data,
-  StorageResourcesFormSchemaRetrieve2Responses,
   StorageResourcesFormSchemaRetrieveData,
   StorageResourcesFormSchemaRetrieveResponses,
   StorageResourcesListData,
   StorageResourcesListResponses,
   StorageResourcesMetaRetrieveData,
   StorageResourcesMetaRetrieveResponses,
-  StorageResourcesPartialUpdate2Data,
-  StorageResourcesPartialUpdate2Responses,
+  StorageResourcesObjectFormSchemaRetrieveData,
+  StorageResourcesObjectFormSchemaRetrieveResponses,
   StorageResourcesPartialUpdateData,
   StorageResourcesPartialUpdateResponses,
   StorageResourcesRetrieveData,
   StorageResourcesRetrieveResponses,
-  StorageResourcesUpdate2Data,
-  StorageResourcesUpdate2Responses,
   StorageResourcesUpdateData,
   StorageResourcesUpdateResponses,
+  StorageSnapshotPoliciesBulkDestroyData,
+  StorageSnapshotPoliciesBulkDestroyResponses,
+  StorageSnapshotPoliciesBulkPartialUpdateData,
+  StorageSnapshotPoliciesBulkPartialUpdateResponses,
+  StorageSnapshotPoliciesBulkUpdateData,
+  StorageSnapshotPoliciesBulkUpdateResponses,
   StorageSnapshotPoliciesCreateData,
   StorageSnapshotPoliciesCreateResponses,
-  StorageSnapshotPoliciesDestroy2Data,
-  StorageSnapshotPoliciesDestroy2Responses,
   StorageSnapshotPoliciesDestroyData,
   StorageSnapshotPoliciesDestroyResponses,
-  StorageSnapshotPoliciesFormSchemaRetrieve2Data,
-  StorageSnapshotPoliciesFormSchemaRetrieve2Responses,
   StorageSnapshotPoliciesFormSchemaRetrieveData,
   StorageSnapshotPoliciesFormSchemaRetrieveResponses,
   StorageSnapshotPoliciesListData,
   StorageSnapshotPoliciesListResponses,
   StorageSnapshotPoliciesMetaRetrieveData,
   StorageSnapshotPoliciesMetaRetrieveResponses,
-  StorageSnapshotPoliciesPartialUpdate2Data,
-  StorageSnapshotPoliciesPartialUpdate2Responses,
+  StorageSnapshotPoliciesObjectFormSchemaRetrieveData,
+  StorageSnapshotPoliciesObjectFormSchemaRetrieveResponses,
   StorageSnapshotPoliciesPartialUpdateData,
   StorageSnapshotPoliciesPartialUpdateResponses,
   StorageSnapshotPoliciesRetrieveData,
   StorageSnapshotPoliciesRetrieveResponses,
-  StorageSnapshotPoliciesUpdate2Data,
-  StorageSnapshotPoliciesUpdate2Responses,
   StorageSnapshotPoliciesUpdateData,
   StorageSnapshotPoliciesUpdateResponses,
+  TenancyTenantGroupsBulkDestroyData,
+  TenancyTenantGroupsBulkDestroyResponses,
+  TenancyTenantGroupsBulkPartialUpdateData,
+  TenancyTenantGroupsBulkPartialUpdateResponses,
+  TenancyTenantGroupsBulkUpdateData,
+  TenancyTenantGroupsBulkUpdateResponses,
   TenancyTenantGroupsCreateData,
   TenancyTenantGroupsCreateResponses,
-  TenancyTenantGroupsDestroy2Data,
-  TenancyTenantGroupsDestroy2Responses,
   TenancyTenantGroupsDestroyData,
   TenancyTenantGroupsDestroyResponses,
-  TenancyTenantGroupsFormSchemaRetrieve2Data,
-  TenancyTenantGroupsFormSchemaRetrieve2Responses,
   TenancyTenantGroupsFormSchemaRetrieveData,
   TenancyTenantGroupsFormSchemaRetrieveResponses,
   TenancyTenantGroupsListData,
   TenancyTenantGroupsListResponses,
   TenancyTenantGroupsMetaRetrieveData,
   TenancyTenantGroupsMetaRetrieveResponses,
-  TenancyTenantGroupsPartialUpdate2Data,
-  TenancyTenantGroupsPartialUpdate2Responses,
+  TenancyTenantGroupsObjectFormSchemaRetrieveData,
+  TenancyTenantGroupsObjectFormSchemaRetrieveResponses,
   TenancyTenantGroupsPartialUpdateData,
   TenancyTenantGroupsPartialUpdateResponses,
   TenancyTenantGroupsRetrieveData,
   TenancyTenantGroupsRetrieveResponses,
-  TenancyTenantGroupsUpdate2Data,
-  TenancyTenantGroupsUpdate2Responses,
   TenancyTenantGroupsUpdateData,
   TenancyTenantGroupsUpdateResponses,
+  TenancyTenantsBulkDestroyData,
+  TenancyTenantsBulkDestroyResponses,
+  TenancyTenantsBulkPartialUpdateData,
+  TenancyTenantsBulkPartialUpdateResponses,
+  TenancyTenantsBulkUpdateData,
+  TenancyTenantsBulkUpdateResponses,
   TenancyTenantsCreateData,
   TenancyTenantsCreateResponses,
-  TenancyTenantsDestroy2Data,
-  TenancyTenantsDestroy2Responses,
   TenancyTenantsDestroyData,
   TenancyTenantsDestroyResponses,
-  TenancyTenantsFormSchemaRetrieve2Data,
-  TenancyTenantsFormSchemaRetrieve2Responses,
   TenancyTenantsFormSchemaRetrieveData,
   TenancyTenantsFormSchemaRetrieveResponses,
   TenancyTenantsListData,
   TenancyTenantsListResponses,
   TenancyTenantsMetaRetrieveData,
   TenancyTenantsMetaRetrieveResponses,
-  TenancyTenantsPartialUpdate2Data,
-  TenancyTenantsPartialUpdate2Responses,
+  TenancyTenantsObjectFormSchemaRetrieveData,
+  TenancyTenantsObjectFormSchemaRetrieveResponses,
   TenancyTenantsPartialUpdateData,
   TenancyTenantsPartialUpdateResponses,
   TenancyTenantsRetrieveData,
   TenancyTenantsRetrieveResponses,
-  TenancyTenantsUpdate2Data,
-  TenancyTenantsUpdate2Responses,
   TenancyTenantsUpdateData,
   TenancyTenantsUpdateResponses,
   UsersConfigDestroyData,
@@ -791,94 +791,96 @@ import type {
   UsersConfigPartialUpdateResponses,
   UsersConfigRetrieveData,
   UsersConfigRetrieveResponses,
+  UsersGroupsBulkDestroyData,
+  UsersGroupsBulkDestroyResponses,
+  UsersGroupsBulkPartialUpdateData,
+  UsersGroupsBulkPartialUpdateResponses,
+  UsersGroupsBulkUpdateData,
+  UsersGroupsBulkUpdateResponses,
   UsersGroupsCreateData,
   UsersGroupsCreateResponses,
-  UsersGroupsDestroy2Data,
-  UsersGroupsDestroy2Responses,
   UsersGroupsDestroyData,
   UsersGroupsDestroyResponses,
-  UsersGroupsFormSchemaRetrieve2Data,
-  UsersGroupsFormSchemaRetrieve2Responses,
   UsersGroupsFormSchemaRetrieveData,
   UsersGroupsFormSchemaRetrieveResponses,
   UsersGroupsListData,
   UsersGroupsListResponses,
   UsersGroupsMetaRetrieveData,
   UsersGroupsMetaRetrieveResponses,
-  UsersGroupsPartialUpdate2Data,
-  UsersGroupsPartialUpdate2Responses,
+  UsersGroupsObjectFormSchemaRetrieveData,
+  UsersGroupsObjectFormSchemaRetrieveResponses,
   UsersGroupsPartialUpdateData,
   UsersGroupsPartialUpdateResponses,
   UsersGroupsRetrieveData,
   UsersGroupsRetrieveResponses,
-  UsersGroupsUpdate2Data,
-  UsersGroupsUpdate2Responses,
   UsersGroupsUpdateData,
   UsersGroupsUpdateResponses,
+  UsersPermissionsBulkDestroyData,
+  UsersPermissionsBulkDestroyResponses,
+  UsersPermissionsBulkPartialUpdateData,
+  UsersPermissionsBulkPartialUpdateResponses,
+  UsersPermissionsBulkUpdateData,
+  UsersPermissionsBulkUpdateResponses,
   UsersPermissionsCreateData,
   UsersPermissionsCreateResponses,
-  UsersPermissionsDestroy2Data,
-  UsersPermissionsDestroy2Responses,
   UsersPermissionsDestroyData,
   UsersPermissionsDestroyResponses,
-  UsersPermissionsFormSchemaRetrieve2Data,
-  UsersPermissionsFormSchemaRetrieve2Responses,
   UsersPermissionsFormSchemaRetrieveData,
   UsersPermissionsFormSchemaRetrieveResponses,
   UsersPermissionsListData,
   UsersPermissionsListResponses,
   UsersPermissionsMetaRetrieveData,
   UsersPermissionsMetaRetrieveResponses,
-  UsersPermissionsPartialUpdate2Data,
-  UsersPermissionsPartialUpdate2Responses,
+  UsersPermissionsObjectFormSchemaRetrieveData,
+  UsersPermissionsObjectFormSchemaRetrieveResponses,
   UsersPermissionsPartialUpdateData,
   UsersPermissionsPartialUpdateResponses,
   UsersPermissionsRetrieveData,
   UsersPermissionsRetrieveResponses,
-  UsersPermissionsUpdate2Data,
-  UsersPermissionsUpdate2Responses,
   UsersPermissionsUpdateData,
   UsersPermissionsUpdateResponses,
+  UsersRolesBulkDestroyData,
+  UsersRolesBulkDestroyResponses,
+  UsersRolesBulkPartialUpdateData,
+  UsersRolesBulkPartialUpdateResponses,
+  UsersRolesBulkUpdateData,
+  UsersRolesBulkUpdateResponses,
   UsersRolesCreateData,
   UsersRolesCreateResponses,
-  UsersRolesDestroy2Data,
-  UsersRolesDestroy2Responses,
   UsersRolesDestroyData,
   UsersRolesDestroyResponses,
-  UsersRolesFormSchemaRetrieve2Data,
-  UsersRolesFormSchemaRetrieve2Responses,
   UsersRolesFormSchemaRetrieveData,
   UsersRolesFormSchemaRetrieveResponses,
   UsersRolesListData,
   UsersRolesListResponses,
   UsersRolesMetaRetrieveData,
   UsersRolesMetaRetrieveResponses,
-  UsersRolesPartialUpdate2Data,
-  UsersRolesPartialUpdate2Responses,
+  UsersRolesObjectFormSchemaRetrieveData,
+  UsersRolesObjectFormSchemaRetrieveResponses,
   UsersRolesPartialUpdateData,
   UsersRolesPartialUpdateResponses,
   UsersRolesRetrieveData,
   UsersRolesRetrieveResponses,
-  UsersRolesUpdate2Data,
-  UsersRolesUpdate2Responses,
   UsersRolesUpdateData,
   UsersRolesUpdateResponses,
+  UsersTokensBulkDestroyData,
+  UsersTokensBulkDestroyResponses,
+  UsersTokensBulkPartialUpdateData,
+  UsersTokensBulkPartialUpdateResponses,
+  UsersTokensBulkUpdateData,
+  UsersTokensBulkUpdateResponses,
   UsersTokensCreateData,
   UsersTokensCreateResponses,
-  UsersTokensDestroy2Data,
-  UsersTokensDestroy2Responses,
   UsersTokensDestroyData,
   UsersTokensDestroyResponses,
-  UsersTokensFormSchemaRetrieve2Data,
-  UsersTokensFormSchemaRetrieve2Responses,
   UsersTokensFormSchemaRetrieveData,
   UsersTokensFormSchemaRetrieveResponses,
   UsersTokensListData,
   UsersTokensListResponses,
   UsersTokensMetaRetrieveData,
   UsersTokensMetaRetrieveResponses,
-  UsersTokensPartialUpdate2Data,
-  UsersTokensPartialUpdate2Responses,
+  UsersTokensObjectFormSchemaRetrieveData,
+  UsersTokensObjectFormSchemaRetrieveResponses,
   UsersTokensPartialUpdateData,
   UsersTokensPartialUpdateResponses,
   UsersTokensProvisionCreateData,
@@ -886,32 +888,30 @@ import type {
   UsersTokensProvisionCreateResponses,
   UsersTokensRetrieveData,
   UsersTokensRetrieveResponses,
-  UsersTokensUpdate2Data,
-  UsersTokensUpdate2Responses,
   UsersTokensUpdateData,
   UsersTokensUpdateResponses,
+  UsersUsersBulkDestroyData,
+  UsersUsersBulkDestroyResponses,
+  UsersUsersBulkPartialUpdateData,
+  UsersUsersBulkPartialUpdateResponses,
+  UsersUsersBulkUpdateData,
+  UsersUsersBulkUpdateResponses,
   UsersUsersCreateData,
   UsersUsersCreateResponses,
-  UsersUsersDestroy2Data,
-  UsersUsersDestroy2Responses,
   UsersUsersDestroyData,
   UsersUsersDestroyResponses,
-  UsersUsersFormSchemaRetrieve2Data,
-  UsersUsersFormSchemaRetrieve2Responses,
   UsersUsersFormSchemaRetrieveData,
   UsersUsersFormSchemaRetrieveResponses,
   UsersUsersListData,
   UsersUsersListResponses,
   UsersUsersMetaRetrieveData,
   UsersUsersMetaRetrieveResponses,
-  UsersUsersPartialUpdate2Data,
-  UsersUsersPartialUpdate2Responses,
+  UsersUsersObjectFormSchemaRetrieveData,
+  UsersUsersObjectFormSchemaRetrieveResponses,
   UsersUsersPartialUpdateData,
   UsersUsersPartialUpdateResponses,
   UsersUsersRetrieveData,
   UsersUsersRetrieveResponses,
-  UsersUsersUpdate2Data,
-  UsersUsersUpdate2Responses,
   UsersUsersUpdateData,
   UsersUsersUpdateResponses,
   WorkflowsRetrieveData,
@@ -958,10 +958,10 @@ export const authenticationCheckRetrieve = <ThrowOnError extends boolean = false
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const billingDiscountsDestroy = <ThrowOnError extends boolean = false>(
-  options?: Options<BillingDiscountsDestroyData, ThrowOnError>,
-): RequestResult<BillingDiscountsDestroyResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).delete<BillingDiscountsDestroyResponses, unknown, ThrowOnError>({
+export const billingDiscountsBulkDestroy = <ThrowOnError extends boolean = false>(
+  options?: Options<BillingDiscountsBulkDestroyData, ThrowOnError>,
+): RequestResult<BillingDiscountsBulkDestroyResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).delete<BillingDiscountsBulkDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -996,10 +996,14 @@ export const billingDiscountsList = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const billingDiscountsPartialUpdate = <ThrowOnError extends boolean = false>(
-  options?: Options<BillingDiscountsPartialUpdateData, ThrowOnError>,
-): RequestResult<BillingDiscountsPartialUpdateResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).patch<BillingDiscountsPartialUpdateResponses, unknown, ThrowOnError>({
+export const billingDiscountsBulkPartialUpdate = <ThrowOnError extends boolean = false>(
+  options?: Options<BillingDiscountsBulkPartialUpdateData, ThrowOnError>,
+): RequestResult<BillingDiscountsBulkPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).patch<
+    BillingDiscountsBulkPartialUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
     security: [
       {
         in: 'cookie',
@@ -1042,10 +1046,10 @@ export const billingDiscountsCreate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const billingDiscountsUpdate = <ThrowOnError extends boolean = false>(
-  options?: Options<BillingDiscountsUpdateData, ThrowOnError>,
-): RequestResult<BillingDiscountsUpdateResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).put<BillingDiscountsUpdateResponses, unknown, ThrowOnError>({
+export const billingDiscountsBulkUpdate = <ThrowOnError extends boolean = false>(
+  options?: Options<BillingDiscountsBulkUpdateData, ThrowOnError>,
+): RequestResult<BillingDiscountsBulkUpdateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).put<BillingDiscountsBulkUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -1065,10 +1069,10 @@ export const billingDiscountsUpdate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const billingDiscountsDestroy2 = <ThrowOnError extends boolean = false>(
-  options: Options<BillingDiscountsDestroy2Data, ThrowOnError>,
-): RequestResult<BillingDiscountsDestroy2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).delete<BillingDiscountsDestroy2Responses, unknown, ThrowOnError>({
+export const billingDiscountsDestroy = <ThrowOnError extends boolean = false>(
+  options: Options<BillingDiscountsDestroyData, ThrowOnError>,
+): RequestResult<BillingDiscountsDestroyResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).delete<BillingDiscountsDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -1103,10 +1107,10 @@ export const billingDiscountsRetrieve = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const billingDiscountsPartialUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<BillingDiscountsPartialUpdate2Data, ThrowOnError>,
-): RequestResult<BillingDiscountsPartialUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).patch<BillingDiscountsPartialUpdate2Responses, unknown, ThrowOnError>({
+export const billingDiscountsPartialUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<BillingDiscountsPartialUpdateData, ThrowOnError>,
+): RequestResult<BillingDiscountsPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).patch<BillingDiscountsPartialUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -1126,10 +1130,10 @@ export const billingDiscountsPartialUpdate2 = <ThrowOnError extends boolean = fa
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const billingDiscountsUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<BillingDiscountsUpdate2Data, ThrowOnError>,
-): RequestResult<BillingDiscountsUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<BillingDiscountsUpdate2Responses, unknown, ThrowOnError>({
+export const billingDiscountsUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<BillingDiscountsUpdateData, ThrowOnError>,
+): RequestResult<BillingDiscountsUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<BillingDiscountsUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -1149,11 +1153,11 @@ export const billingDiscountsUpdate2 = <ThrowOnError extends boolean = false>(
 /**
  * The form for editing this object, bound to its current values.
  */
-export const billingDiscountsFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
-  options: Options<BillingDiscountsFormSchemaRetrieve2Data, ThrowOnError>,
-): RequestResult<BillingDiscountsFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+export const billingDiscountsObjectFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options: Options<BillingDiscountsObjectFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<BillingDiscountsObjectFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
   (options.client ?? client).get<
-    BillingDiscountsFormSchemaRetrieve2Responses,
+    BillingDiscountsObjectFormSchemaRetrieveResponses,
     unknown,
     ThrowOnError
   >({
@@ -1218,10 +1222,14 @@ export const billingDiscountsMetaRetrieve = <ThrowOnError extends boolean = fals
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const billingFreeAllowancesDestroy = <ThrowOnError extends boolean = false>(
-  options?: Options<BillingFreeAllowancesDestroyData, ThrowOnError>,
-): RequestResult<BillingFreeAllowancesDestroyResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).delete<BillingFreeAllowancesDestroyResponses, unknown, ThrowOnError>({
+export const billingFreeAllowancesBulkDestroy = <ThrowOnError extends boolean = false>(
+  options?: Options<BillingFreeAllowancesBulkDestroyData, ThrowOnError>,
+): RequestResult<BillingFreeAllowancesBulkDestroyResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).delete<
+    BillingFreeAllowancesBulkDestroyResponses,
+    unknown,
+    ThrowOnError
+  >({
     security: [
       {
         in: 'cookie',
@@ -1256,11 +1264,11 @@ export const billingFreeAllowancesList = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const billingFreeAllowancesPartialUpdate = <ThrowOnError extends boolean = false>(
-  options?: Options<BillingFreeAllowancesPartialUpdateData, ThrowOnError>,
-): RequestResult<BillingFreeAllowancesPartialUpdateResponses, unknown, ThrowOnError> =>
+export const billingFreeAllowancesBulkPartialUpdate = <ThrowOnError extends boolean = false>(
+  options?: Options<BillingFreeAllowancesBulkPartialUpdateData, ThrowOnError>,
+): RequestResult<BillingFreeAllowancesBulkPartialUpdateResponses, unknown, ThrowOnError> =>
   (options?.client ?? client).patch<
-    BillingFreeAllowancesPartialUpdateResponses,
+    BillingFreeAllowancesBulkPartialUpdateResponses,
     unknown,
     ThrowOnError
   >({
@@ -1306,10 +1314,10 @@ export const billingFreeAllowancesCreate = <ThrowOnError extends boolean = false
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const billingFreeAllowancesUpdate = <ThrowOnError extends boolean = false>(
-  options: Options<BillingFreeAllowancesUpdateData, ThrowOnError>,
-): RequestResult<BillingFreeAllowancesUpdateResponses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<BillingFreeAllowancesUpdateResponses, unknown, ThrowOnError>({
+export const billingFreeAllowancesBulkUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<BillingFreeAllowancesBulkUpdateData, ThrowOnError>,
+): RequestResult<BillingFreeAllowancesBulkUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<BillingFreeAllowancesBulkUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -1329,10 +1337,10 @@ export const billingFreeAllowancesUpdate = <ThrowOnError extends boolean = false
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const billingFreeAllowancesDestroy2 = <ThrowOnError extends boolean = false>(
-  options: Options<BillingFreeAllowancesDestroy2Data, ThrowOnError>,
-): RequestResult<BillingFreeAllowancesDestroy2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).delete<BillingFreeAllowancesDestroy2Responses, unknown, ThrowOnError>({
+export const billingFreeAllowancesDestroy = <ThrowOnError extends boolean = false>(
+  options: Options<BillingFreeAllowancesDestroyData, ThrowOnError>,
+): RequestResult<BillingFreeAllowancesDestroyResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).delete<BillingFreeAllowancesDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -1367,11 +1375,11 @@ export const billingFreeAllowancesRetrieve = <ThrowOnError extends boolean = fal
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const billingFreeAllowancesPartialUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<BillingFreeAllowancesPartialUpdate2Data, ThrowOnError>,
-): RequestResult<BillingFreeAllowancesPartialUpdate2Responses, unknown, ThrowOnError> =>
+export const billingFreeAllowancesPartialUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<BillingFreeAllowancesPartialUpdateData, ThrowOnError>,
+): RequestResult<BillingFreeAllowancesPartialUpdateResponses, unknown, ThrowOnError> =>
   (options.client ?? client).patch<
-    BillingFreeAllowancesPartialUpdate2Responses,
+    BillingFreeAllowancesPartialUpdateResponses,
     unknown,
     ThrowOnError
   >({
@@ -1394,10 +1402,10 @@ export const billingFreeAllowancesPartialUpdate2 = <ThrowOnError extends boolean
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const billingFreeAllowancesUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<BillingFreeAllowancesUpdate2Data, ThrowOnError>,
-): RequestResult<BillingFreeAllowancesUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<BillingFreeAllowancesUpdate2Responses, unknown, ThrowOnError>({
+export const billingFreeAllowancesUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<BillingFreeAllowancesUpdateData, ThrowOnError>,
+): RequestResult<BillingFreeAllowancesUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<BillingFreeAllowancesUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -1417,11 +1425,11 @@ export const billingFreeAllowancesUpdate2 = <ThrowOnError extends boolean = fals
 /**
  * The form for editing this object, bound to its current values.
  */
-export const billingFreeAllowancesFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
-  options: Options<BillingFreeAllowancesFormSchemaRetrieve2Data, ThrowOnError>,
-): RequestResult<BillingFreeAllowancesFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+export const billingFreeAllowancesObjectFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options: Options<BillingFreeAllowancesObjectFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<BillingFreeAllowancesObjectFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
   (options.client ?? client).get<
-    BillingFreeAllowancesFormSchemaRetrieve2Responses,
+    BillingFreeAllowancesObjectFormSchemaRetrieveResponses,
     unknown,
     ThrowOnError
   >({
@@ -1490,11 +1498,11 @@ export const billingFreeAllowancesMetaRetrieve = <ThrowOnError extends boolean =
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const billingInvoiceLineItemsDestroy = <ThrowOnError extends boolean = false>(
-  options?: Options<BillingInvoiceLineItemsDestroyData, ThrowOnError>,
-): RequestResult<BillingInvoiceLineItemsDestroyResponses, unknown, ThrowOnError> =>
+export const billingInvoiceLineItemsBulkDestroy = <ThrowOnError extends boolean = false>(
+  options?: Options<BillingInvoiceLineItemsBulkDestroyData, ThrowOnError>,
+): RequestResult<BillingInvoiceLineItemsBulkDestroyResponses, unknown, ThrowOnError> =>
   (options?.client ?? client).delete<
-    BillingInvoiceLineItemsDestroyResponses,
+    BillingInvoiceLineItemsBulkDestroyResponses,
     unknown,
     ThrowOnError
   >({
@@ -1532,11 +1540,11 @@ export const billingInvoiceLineItemsList = <ThrowOnError extends boolean = false
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const billingInvoiceLineItemsPartialUpdate = <ThrowOnError extends boolean = false>(
-  options?: Options<BillingInvoiceLineItemsPartialUpdateData, ThrowOnError>,
-): RequestResult<BillingInvoiceLineItemsPartialUpdateResponses, unknown, ThrowOnError> =>
+export const billingInvoiceLineItemsBulkPartialUpdate = <ThrowOnError extends boolean = false>(
+  options?: Options<BillingInvoiceLineItemsBulkPartialUpdateData, ThrowOnError>,
+): RequestResult<BillingInvoiceLineItemsBulkPartialUpdateResponses, unknown, ThrowOnError> =>
   (options?.client ?? client).patch<
-    BillingInvoiceLineItemsPartialUpdateResponses,
+    BillingInvoiceLineItemsBulkPartialUpdateResponses,
     unknown,
     ThrowOnError
   >({
@@ -1582,48 +1590,48 @@ export const billingInvoiceLineItemsCreate = <ThrowOnError extends boolean = fal
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const billingInvoiceLineItemsUpdate = <ThrowOnError extends boolean = false>(
-  options: Options<BillingInvoiceLineItemsUpdateData, ThrowOnError>,
-): RequestResult<BillingInvoiceLineItemsUpdateResponses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<BillingInvoiceLineItemsUpdateResponses, unknown, ThrowOnError>({
-    security: [
-      {
-        in: 'cookie',
-        name: 'sessionid',
-        type: 'apiKey',
+export const billingInvoiceLineItemsBulkUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<BillingInvoiceLineItemsBulkUpdateData, ThrowOnError>,
+): RequestResult<BillingInvoiceLineItemsBulkUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<BillingInvoiceLineItemsBulkUpdateResponses, unknown, ThrowOnError>(
+    {
+      security: [
+        {
+          in: 'cookie',
+          name: 'sessionid',
+          type: 'apiKey',
+        },
+        { name: 'Authorization', type: 'apiKey' },
+      ],
+      url: '/api/billing/invoice-line-items/',
+      ...options,
+      headers: {
+        'Content-Type': 'application/json',
+        ...options.headers,
       },
-      { name: 'Authorization', type: 'apiKey' },
-    ],
-    url: '/api/billing/invoice-line-items/',
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...options.headers,
     },
-  });
+  );
 
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const billingInvoiceLineItemsDestroy2 = <ThrowOnError extends boolean = false>(
-  options: Options<BillingInvoiceLineItemsDestroy2Data, ThrowOnError>,
-): RequestResult<BillingInvoiceLineItemsDestroy2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).delete<
-    BillingInvoiceLineItemsDestroy2Responses,
-    unknown,
-    ThrowOnError
-  >({
-    security: [
-      {
-        in: 'cookie',
-        name: 'sessionid',
-        type: 'apiKey',
-      },
-      { name: 'Authorization', type: 'apiKey' },
-    ],
-    url: '/api/billing/invoice-line-items/{id}/',
-    ...options,
-  });
+export const billingInvoiceLineItemsDestroy = <ThrowOnError extends boolean = false>(
+  options: Options<BillingInvoiceLineItemsDestroyData, ThrowOnError>,
+): RequestResult<BillingInvoiceLineItemsDestroyResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).delete<BillingInvoiceLineItemsDestroyResponses, unknown, ThrowOnError>(
+    {
+      security: [
+        {
+          in: 'cookie',
+          name: 'sessionid',
+          type: 'apiKey',
+        },
+        { name: 'Authorization', type: 'apiKey' },
+      ],
+      url: '/api/billing/invoice-line-items/{id}/',
+      ...options,
+    },
+  );
 
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
@@ -1647,11 +1655,11 @@ export const billingInvoiceLineItemsRetrieve = <ThrowOnError extends boolean = f
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const billingInvoiceLineItemsPartialUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<BillingInvoiceLineItemsPartialUpdate2Data, ThrowOnError>,
-): RequestResult<BillingInvoiceLineItemsPartialUpdate2Responses, unknown, ThrowOnError> =>
+export const billingInvoiceLineItemsPartialUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<BillingInvoiceLineItemsPartialUpdateData, ThrowOnError>,
+): RequestResult<BillingInvoiceLineItemsPartialUpdateResponses, unknown, ThrowOnError> =>
   (options.client ?? client).patch<
-    BillingInvoiceLineItemsPartialUpdate2Responses,
+    BillingInvoiceLineItemsPartialUpdateResponses,
     unknown,
     ThrowOnError
   >({
@@ -1674,10 +1682,10 @@ export const billingInvoiceLineItemsPartialUpdate2 = <ThrowOnError extends boole
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const billingInvoiceLineItemsUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<BillingInvoiceLineItemsUpdate2Data, ThrowOnError>,
-): RequestResult<BillingInvoiceLineItemsUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<BillingInvoiceLineItemsUpdate2Responses, unknown, ThrowOnError>({
+export const billingInvoiceLineItemsUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<BillingInvoiceLineItemsUpdateData, ThrowOnError>,
+): RequestResult<BillingInvoiceLineItemsUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<BillingInvoiceLineItemsUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -1697,11 +1705,13 @@ export const billingInvoiceLineItemsUpdate2 = <ThrowOnError extends boolean = fa
 /**
  * The form for editing this object, bound to its current values.
  */
-export const billingInvoiceLineItemsFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
-  options: Options<BillingInvoiceLineItemsFormSchemaRetrieve2Data, ThrowOnError>,
-): RequestResult<BillingInvoiceLineItemsFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+export const billingInvoiceLineItemsObjectFormSchemaRetrieve = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<BillingInvoiceLineItemsObjectFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<BillingInvoiceLineItemsObjectFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
   (options.client ?? client).get<
-    BillingInvoiceLineItemsFormSchemaRetrieve2Responses,
+    BillingInvoiceLineItemsObjectFormSchemaRetrieveResponses,
     unknown,
     ThrowOnError
   >({
@@ -1770,10 +1780,10 @@ export const billingInvoiceLineItemsMetaRetrieve = <ThrowOnError extends boolean
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const billingInvoicesDestroy = <ThrowOnError extends boolean = false>(
-  options?: Options<BillingInvoicesDestroyData, ThrowOnError>,
-): RequestResult<BillingInvoicesDestroyResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).delete<BillingInvoicesDestroyResponses, unknown, ThrowOnError>({
+export const billingInvoicesBulkDestroy = <ThrowOnError extends boolean = false>(
+  options?: Options<BillingInvoicesBulkDestroyData, ThrowOnError>,
+): RequestResult<BillingInvoicesBulkDestroyResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).delete<BillingInvoicesBulkDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -1808,10 +1818,14 @@ export const billingInvoicesList = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const billingInvoicesPartialUpdate = <ThrowOnError extends boolean = false>(
-  options?: Options<BillingInvoicesPartialUpdateData, ThrowOnError>,
-): RequestResult<BillingInvoicesPartialUpdateResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).patch<BillingInvoicesPartialUpdateResponses, unknown, ThrowOnError>({
+export const billingInvoicesBulkPartialUpdate = <ThrowOnError extends boolean = false>(
+  options?: Options<BillingInvoicesBulkPartialUpdateData, ThrowOnError>,
+): RequestResult<BillingInvoicesBulkPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).patch<
+    BillingInvoicesBulkPartialUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
     security: [
       {
         in: 'cookie',
@@ -1854,10 +1868,10 @@ export const billingInvoicesCreate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const billingInvoicesUpdate = <ThrowOnError extends boolean = false>(
-  options: Options<BillingInvoicesUpdateData, ThrowOnError>,
-): RequestResult<BillingInvoicesUpdateResponses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<BillingInvoicesUpdateResponses, unknown, ThrowOnError>({
+export const billingInvoicesBulkUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<BillingInvoicesBulkUpdateData, ThrowOnError>,
+): RequestResult<BillingInvoicesBulkUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<BillingInvoicesBulkUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -1877,10 +1891,10 @@ export const billingInvoicesUpdate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const billingInvoicesDestroy2 = <ThrowOnError extends boolean = false>(
-  options: Options<BillingInvoicesDestroy2Data, ThrowOnError>,
-): RequestResult<BillingInvoicesDestroy2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).delete<BillingInvoicesDestroy2Responses, unknown, ThrowOnError>({
+export const billingInvoicesDestroy = <ThrowOnError extends boolean = false>(
+  options: Options<BillingInvoicesDestroyData, ThrowOnError>,
+): RequestResult<BillingInvoicesDestroyResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).delete<BillingInvoicesDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -1915,10 +1929,10 @@ export const billingInvoicesRetrieve = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const billingInvoicesPartialUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<BillingInvoicesPartialUpdate2Data, ThrowOnError>,
-): RequestResult<BillingInvoicesPartialUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).patch<BillingInvoicesPartialUpdate2Responses, unknown, ThrowOnError>({
+export const billingInvoicesPartialUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<BillingInvoicesPartialUpdateData, ThrowOnError>,
+): RequestResult<BillingInvoicesPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).patch<BillingInvoicesPartialUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -1938,10 +1952,10 @@ export const billingInvoicesPartialUpdate2 = <ThrowOnError extends boolean = fal
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const billingInvoicesUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<BillingInvoicesUpdate2Data, ThrowOnError>,
-): RequestResult<BillingInvoicesUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<BillingInvoicesUpdate2Responses, unknown, ThrowOnError>({
+export const billingInvoicesUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<BillingInvoicesUpdateData, ThrowOnError>,
+): RequestResult<BillingInvoicesUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<BillingInvoicesUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -1961,11 +1975,11 @@ export const billingInvoicesUpdate2 = <ThrowOnError extends boolean = false>(
 /**
  * The form for editing this object, bound to its current values.
  */
-export const billingInvoicesFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
-  options: Options<BillingInvoicesFormSchemaRetrieve2Data, ThrowOnError>,
-): RequestResult<BillingInvoicesFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+export const billingInvoicesObjectFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options: Options<BillingInvoicesObjectFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<BillingInvoicesObjectFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
   (options.client ?? client).get<
-    BillingInvoicesFormSchemaRetrieve2Responses,
+    BillingInvoicesObjectFormSchemaRetrieveResponses,
     unknown,
     ThrowOnError
   >({
@@ -2030,10 +2044,10 @@ export const billingInvoicesMetaRetrieve = <ThrowOnError extends boolean = false
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const billingRatesDestroy = <ThrowOnError extends boolean = false>(
-  options?: Options<BillingRatesDestroyData, ThrowOnError>,
-): RequestResult<BillingRatesDestroyResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).delete<BillingRatesDestroyResponses, unknown, ThrowOnError>({
+export const billingRatesBulkDestroy = <ThrowOnError extends boolean = false>(
+  options?: Options<BillingRatesBulkDestroyData, ThrowOnError>,
+): RequestResult<BillingRatesBulkDestroyResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).delete<BillingRatesBulkDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -2068,10 +2082,10 @@ export const billingRatesList = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const billingRatesPartialUpdate = <ThrowOnError extends boolean = false>(
-  options?: Options<BillingRatesPartialUpdateData, ThrowOnError>,
-): RequestResult<BillingRatesPartialUpdateResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).patch<BillingRatesPartialUpdateResponses, unknown, ThrowOnError>({
+export const billingRatesBulkPartialUpdate = <ThrowOnError extends boolean = false>(
+  options?: Options<BillingRatesBulkPartialUpdateData, ThrowOnError>,
+): RequestResult<BillingRatesBulkPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).patch<BillingRatesBulkPartialUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -2114,10 +2128,10 @@ export const billingRatesCreate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const billingRatesUpdate = <ThrowOnError extends boolean = false>(
-  options?: Options<BillingRatesUpdateData, ThrowOnError>,
-): RequestResult<BillingRatesUpdateResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).put<BillingRatesUpdateResponses, unknown, ThrowOnError>({
+export const billingRatesBulkUpdate = <ThrowOnError extends boolean = false>(
+  options?: Options<BillingRatesBulkUpdateData, ThrowOnError>,
+): RequestResult<BillingRatesBulkUpdateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).put<BillingRatesBulkUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -2137,10 +2151,10 @@ export const billingRatesUpdate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const billingRatesDestroy2 = <ThrowOnError extends boolean = false>(
-  options: Options<BillingRatesDestroy2Data, ThrowOnError>,
-): RequestResult<BillingRatesDestroy2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).delete<BillingRatesDestroy2Responses, unknown, ThrowOnError>({
+export const billingRatesDestroy = <ThrowOnError extends boolean = false>(
+  options: Options<BillingRatesDestroyData, ThrowOnError>,
+): RequestResult<BillingRatesDestroyResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).delete<BillingRatesDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -2175,10 +2189,10 @@ export const billingRatesRetrieve = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const billingRatesPartialUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<BillingRatesPartialUpdate2Data, ThrowOnError>,
-): RequestResult<BillingRatesPartialUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).patch<BillingRatesPartialUpdate2Responses, unknown, ThrowOnError>({
+export const billingRatesPartialUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<BillingRatesPartialUpdateData, ThrowOnError>,
+): RequestResult<BillingRatesPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).patch<BillingRatesPartialUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -2198,10 +2212,10 @@ export const billingRatesPartialUpdate2 = <ThrowOnError extends boolean = false>
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const billingRatesUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<BillingRatesUpdate2Data, ThrowOnError>,
-): RequestResult<BillingRatesUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<BillingRatesUpdate2Responses, unknown, ThrowOnError>({
+export const billingRatesUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<BillingRatesUpdateData, ThrowOnError>,
+): RequestResult<BillingRatesUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<BillingRatesUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -2221,10 +2235,14 @@ export const billingRatesUpdate2 = <ThrowOnError extends boolean = false>(
 /**
  * The form for editing this object, bound to its current values.
  */
-export const billingRatesFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
-  options: Options<BillingRatesFormSchemaRetrieve2Data, ThrowOnError>,
-): RequestResult<BillingRatesFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).get<BillingRatesFormSchemaRetrieve2Responses, unknown, ThrowOnError>({
+export const billingRatesObjectFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options: Options<BillingRatesObjectFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<BillingRatesObjectFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<
+    BillingRatesObjectFormSchemaRetrieveResponses,
+    unknown,
+    ThrowOnError
+  >({
     security: [
       {
         in: 'cookie',
@@ -2282,11 +2300,11 @@ export const billingRatesMetaRetrieve = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const coreCustomFieldChoiceSetsDestroy = <ThrowOnError extends boolean = false>(
-  options?: Options<CoreCustomFieldChoiceSetsDestroyData, ThrowOnError>,
-): RequestResult<CoreCustomFieldChoiceSetsDestroyResponses, unknown, ThrowOnError> =>
+export const coreCustomFieldChoiceSetsBulkDestroy = <ThrowOnError extends boolean = false>(
+  options?: Options<CoreCustomFieldChoiceSetsBulkDestroyData, ThrowOnError>,
+): RequestResult<CoreCustomFieldChoiceSetsBulkDestroyResponses, unknown, ThrowOnError> =>
   (options?.client ?? client).delete<
-    CoreCustomFieldChoiceSetsDestroyResponses,
+    CoreCustomFieldChoiceSetsBulkDestroyResponses,
     unknown,
     ThrowOnError
   >({
@@ -2324,11 +2342,11 @@ export const coreCustomFieldChoiceSetsList = <ThrowOnError extends boolean = fal
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const coreCustomFieldChoiceSetsPartialUpdate = <ThrowOnError extends boolean = false>(
-  options?: Options<CoreCustomFieldChoiceSetsPartialUpdateData, ThrowOnError>,
-): RequestResult<CoreCustomFieldChoiceSetsPartialUpdateResponses, unknown, ThrowOnError> =>
+export const coreCustomFieldChoiceSetsBulkPartialUpdate = <ThrowOnError extends boolean = false>(
+  options?: Options<CoreCustomFieldChoiceSetsBulkPartialUpdateData, ThrowOnError>,
+): RequestResult<CoreCustomFieldChoiceSetsBulkPartialUpdateResponses, unknown, ThrowOnError> =>
   (options?.client ?? client).patch<
-    CoreCustomFieldChoiceSetsPartialUpdateResponses,
+    CoreCustomFieldChoiceSetsBulkPartialUpdateResponses,
     unknown,
     ThrowOnError
   >({
@@ -2374,10 +2392,14 @@ export const coreCustomFieldChoiceSetsCreate = <ThrowOnError extends boolean = f
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const coreCustomFieldChoiceSetsUpdate = <ThrowOnError extends boolean = false>(
-  options: Options<CoreCustomFieldChoiceSetsUpdateData, ThrowOnError>,
-): RequestResult<CoreCustomFieldChoiceSetsUpdateResponses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<CoreCustomFieldChoiceSetsUpdateResponses, unknown, ThrowOnError>({
+export const coreCustomFieldChoiceSetsBulkUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<CoreCustomFieldChoiceSetsBulkUpdateData, ThrowOnError>,
+): RequestResult<CoreCustomFieldChoiceSetsBulkUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<
+    CoreCustomFieldChoiceSetsBulkUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
     security: [
       {
         in: 'cookie',
@@ -2397,11 +2419,11 @@ export const coreCustomFieldChoiceSetsUpdate = <ThrowOnError extends boolean = f
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const coreCustomFieldChoiceSetsDestroy2 = <ThrowOnError extends boolean = false>(
-  options: Options<CoreCustomFieldChoiceSetsDestroy2Data, ThrowOnError>,
-): RequestResult<CoreCustomFieldChoiceSetsDestroy2Responses, unknown, ThrowOnError> =>
+export const coreCustomFieldChoiceSetsDestroy = <ThrowOnError extends boolean = false>(
+  options: Options<CoreCustomFieldChoiceSetsDestroyData, ThrowOnError>,
+): RequestResult<CoreCustomFieldChoiceSetsDestroyResponses, unknown, ThrowOnError> =>
   (options.client ?? client).delete<
-    CoreCustomFieldChoiceSetsDestroy2Responses,
+    CoreCustomFieldChoiceSetsDestroyResponses,
     unknown,
     ThrowOnError
   >({
@@ -2441,11 +2463,11 @@ export const coreCustomFieldChoiceSetsRetrieve = <ThrowOnError extends boolean =
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const coreCustomFieldChoiceSetsPartialUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<CoreCustomFieldChoiceSetsPartialUpdate2Data, ThrowOnError>,
-): RequestResult<CoreCustomFieldChoiceSetsPartialUpdate2Responses, unknown, ThrowOnError> =>
+export const coreCustomFieldChoiceSetsPartialUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<CoreCustomFieldChoiceSetsPartialUpdateData, ThrowOnError>,
+): RequestResult<CoreCustomFieldChoiceSetsPartialUpdateResponses, unknown, ThrowOnError> =>
   (options.client ?? client).patch<
-    CoreCustomFieldChoiceSetsPartialUpdate2Responses,
+    CoreCustomFieldChoiceSetsPartialUpdateResponses,
     unknown,
     ThrowOnError
   >({
@@ -2468,10 +2490,10 @@ export const coreCustomFieldChoiceSetsPartialUpdate2 = <ThrowOnError extends boo
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const coreCustomFieldChoiceSetsUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<CoreCustomFieldChoiceSetsUpdate2Data, ThrowOnError>,
-): RequestResult<CoreCustomFieldChoiceSetsUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<CoreCustomFieldChoiceSetsUpdate2Responses, unknown, ThrowOnError>({
+export const coreCustomFieldChoiceSetsUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<CoreCustomFieldChoiceSetsUpdateData, ThrowOnError>,
+): RequestResult<CoreCustomFieldChoiceSetsUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<CoreCustomFieldChoiceSetsUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -2514,11 +2536,17 @@ export const coreCustomFieldChoiceSetsChoicesRetrieve = <ThrowOnError extends bo
 /**
  * The form for editing this object, bound to its current values.
  */
-export const coreCustomFieldChoiceSetsFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
-  options: Options<CoreCustomFieldChoiceSetsFormSchemaRetrieve2Data, ThrowOnError>,
-): RequestResult<CoreCustomFieldChoiceSetsFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+export const coreCustomFieldChoiceSetsObjectFormSchemaRetrieve = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<CoreCustomFieldChoiceSetsObjectFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<
+  CoreCustomFieldChoiceSetsObjectFormSchemaRetrieveResponses,
+  unknown,
+  ThrowOnError
+> =>
   (options.client ?? client).get<
-    CoreCustomFieldChoiceSetsFormSchemaRetrieve2Responses,
+    CoreCustomFieldChoiceSetsObjectFormSchemaRetrieveResponses,
     unknown,
     ThrowOnError
   >({
@@ -2587,10 +2615,10 @@ export const coreCustomFieldChoiceSetsMetaRetrieve = <ThrowOnError extends boole
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const coreCustomFieldsDestroy = <ThrowOnError extends boolean = false>(
-  options?: Options<CoreCustomFieldsDestroyData, ThrowOnError>,
-): RequestResult<CoreCustomFieldsDestroyResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).delete<CoreCustomFieldsDestroyResponses, unknown, ThrowOnError>({
+export const coreCustomFieldsBulkDestroy = <ThrowOnError extends boolean = false>(
+  options?: Options<CoreCustomFieldsBulkDestroyData, ThrowOnError>,
+): RequestResult<CoreCustomFieldsBulkDestroyResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).delete<CoreCustomFieldsBulkDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -2625,10 +2653,14 @@ export const coreCustomFieldsList = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const coreCustomFieldsPartialUpdate = <ThrowOnError extends boolean = false>(
-  options?: Options<CoreCustomFieldsPartialUpdateData, ThrowOnError>,
-): RequestResult<CoreCustomFieldsPartialUpdateResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).patch<CoreCustomFieldsPartialUpdateResponses, unknown, ThrowOnError>({
+export const coreCustomFieldsBulkPartialUpdate = <ThrowOnError extends boolean = false>(
+  options?: Options<CoreCustomFieldsBulkPartialUpdateData, ThrowOnError>,
+): RequestResult<CoreCustomFieldsBulkPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).patch<
+    CoreCustomFieldsBulkPartialUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
     security: [
       {
         in: 'cookie',
@@ -2671,10 +2703,10 @@ export const coreCustomFieldsCreate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const coreCustomFieldsUpdate = <ThrowOnError extends boolean = false>(
-  options: Options<CoreCustomFieldsUpdateData, ThrowOnError>,
-): RequestResult<CoreCustomFieldsUpdateResponses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<CoreCustomFieldsUpdateResponses, unknown, ThrowOnError>({
+export const coreCustomFieldsBulkUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<CoreCustomFieldsBulkUpdateData, ThrowOnError>,
+): RequestResult<CoreCustomFieldsBulkUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<CoreCustomFieldsBulkUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -2694,10 +2726,10 @@ export const coreCustomFieldsUpdate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const coreCustomFieldsDestroy2 = <ThrowOnError extends boolean = false>(
-  options: Options<CoreCustomFieldsDestroy2Data, ThrowOnError>,
-): RequestResult<CoreCustomFieldsDestroy2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).delete<CoreCustomFieldsDestroy2Responses, unknown, ThrowOnError>({
+export const coreCustomFieldsDestroy = <ThrowOnError extends boolean = false>(
+  options: Options<CoreCustomFieldsDestroyData, ThrowOnError>,
+): RequestResult<CoreCustomFieldsDestroyResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).delete<CoreCustomFieldsDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -2732,10 +2764,10 @@ export const coreCustomFieldsRetrieve = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const coreCustomFieldsPartialUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<CoreCustomFieldsPartialUpdate2Data, ThrowOnError>,
-): RequestResult<CoreCustomFieldsPartialUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).patch<CoreCustomFieldsPartialUpdate2Responses, unknown, ThrowOnError>({
+export const coreCustomFieldsPartialUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<CoreCustomFieldsPartialUpdateData, ThrowOnError>,
+): RequestResult<CoreCustomFieldsPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).patch<CoreCustomFieldsPartialUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -2755,10 +2787,10 @@ export const coreCustomFieldsPartialUpdate2 = <ThrowOnError extends boolean = fa
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const coreCustomFieldsUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<CoreCustomFieldsUpdate2Data, ThrowOnError>,
-): RequestResult<CoreCustomFieldsUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<CoreCustomFieldsUpdate2Responses, unknown, ThrowOnError>({
+export const coreCustomFieldsUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<CoreCustomFieldsUpdateData, ThrowOnError>,
+): RequestResult<CoreCustomFieldsUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<CoreCustomFieldsUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -2778,11 +2810,11 @@ export const coreCustomFieldsUpdate2 = <ThrowOnError extends boolean = false>(
 /**
  * The form for editing this object, bound to its current values.
  */
-export const coreCustomFieldsFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
-  options: Options<CoreCustomFieldsFormSchemaRetrieve2Data, ThrowOnError>,
-): RequestResult<CoreCustomFieldsFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+export const coreCustomFieldsObjectFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options: Options<CoreCustomFieldsObjectFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<CoreCustomFieldsObjectFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
   (options.client ?? client).get<
-    CoreCustomFieldsFormSchemaRetrieve2Responses,
+    CoreCustomFieldsObjectFormSchemaRetrieveResponses,
     unknown,
     ThrowOnError
   >({
@@ -2847,10 +2879,10 @@ export const coreCustomFieldsMetaRetrieve = <ThrowOnError extends boolean = fals
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const coreSavedFiltersDestroy = <ThrowOnError extends boolean = false>(
-  options?: Options<CoreSavedFiltersDestroyData, ThrowOnError>,
-): RequestResult<CoreSavedFiltersDestroyResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).delete<CoreSavedFiltersDestroyResponses, unknown, ThrowOnError>({
+export const coreSavedFiltersBulkDestroy = <ThrowOnError extends boolean = false>(
+  options?: Options<CoreSavedFiltersBulkDestroyData, ThrowOnError>,
+): RequestResult<CoreSavedFiltersBulkDestroyResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).delete<CoreSavedFiltersBulkDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -2885,10 +2917,14 @@ export const coreSavedFiltersList = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const coreSavedFiltersPartialUpdate = <ThrowOnError extends boolean = false>(
-  options?: Options<CoreSavedFiltersPartialUpdateData, ThrowOnError>,
-): RequestResult<CoreSavedFiltersPartialUpdateResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).patch<CoreSavedFiltersPartialUpdateResponses, unknown, ThrowOnError>({
+export const coreSavedFiltersBulkPartialUpdate = <ThrowOnError extends boolean = false>(
+  options?: Options<CoreSavedFiltersBulkPartialUpdateData, ThrowOnError>,
+): RequestResult<CoreSavedFiltersBulkPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).patch<
+    CoreSavedFiltersBulkPartialUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
     security: [
       {
         in: 'cookie',
@@ -2931,10 +2967,10 @@ export const coreSavedFiltersCreate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const coreSavedFiltersUpdate = <ThrowOnError extends boolean = false>(
-  options: Options<CoreSavedFiltersUpdateData, ThrowOnError>,
-): RequestResult<CoreSavedFiltersUpdateResponses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<CoreSavedFiltersUpdateResponses, unknown, ThrowOnError>({
+export const coreSavedFiltersBulkUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<CoreSavedFiltersBulkUpdateData, ThrowOnError>,
+): RequestResult<CoreSavedFiltersBulkUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<CoreSavedFiltersBulkUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -2954,10 +2990,10 @@ export const coreSavedFiltersUpdate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const coreSavedFiltersDestroy2 = <ThrowOnError extends boolean = false>(
-  options: Options<CoreSavedFiltersDestroy2Data, ThrowOnError>,
-): RequestResult<CoreSavedFiltersDestroy2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).delete<CoreSavedFiltersDestroy2Responses, unknown, ThrowOnError>({
+export const coreSavedFiltersDestroy = <ThrowOnError extends boolean = false>(
+  options: Options<CoreSavedFiltersDestroyData, ThrowOnError>,
+): RequestResult<CoreSavedFiltersDestroyResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).delete<CoreSavedFiltersDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -2992,10 +3028,10 @@ export const coreSavedFiltersRetrieve = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const coreSavedFiltersPartialUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<CoreSavedFiltersPartialUpdate2Data, ThrowOnError>,
-): RequestResult<CoreSavedFiltersPartialUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).patch<CoreSavedFiltersPartialUpdate2Responses, unknown, ThrowOnError>({
+export const coreSavedFiltersPartialUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<CoreSavedFiltersPartialUpdateData, ThrowOnError>,
+): RequestResult<CoreSavedFiltersPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).patch<CoreSavedFiltersPartialUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -3015,10 +3051,10 @@ export const coreSavedFiltersPartialUpdate2 = <ThrowOnError extends boolean = fa
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const coreSavedFiltersUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<CoreSavedFiltersUpdate2Data, ThrowOnError>,
-): RequestResult<CoreSavedFiltersUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<CoreSavedFiltersUpdate2Responses, unknown, ThrowOnError>({
+export const coreSavedFiltersUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<CoreSavedFiltersUpdateData, ThrowOnError>,
+): RequestResult<CoreSavedFiltersUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<CoreSavedFiltersUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -3038,11 +3074,11 @@ export const coreSavedFiltersUpdate2 = <ThrowOnError extends boolean = false>(
 /**
  * The form for editing this object, bound to its current values.
  */
-export const coreSavedFiltersFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
-  options: Options<CoreSavedFiltersFormSchemaRetrieve2Data, ThrowOnError>,
-): RequestResult<CoreSavedFiltersFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+export const coreSavedFiltersObjectFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options: Options<CoreSavedFiltersObjectFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<CoreSavedFiltersObjectFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
   (options.client ?? client).get<
-    CoreSavedFiltersFormSchemaRetrieve2Responses,
+    CoreSavedFiltersObjectFormSchemaRetrieveResponses,
     unknown,
     ThrowOnError
   >({
@@ -3107,10 +3143,10 @@ export const coreSavedFiltersMetaRetrieve = <ThrowOnError extends boolean = fals
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const coreTableConfigsDestroy = <ThrowOnError extends boolean = false>(
-  options?: Options<CoreTableConfigsDestroyData, ThrowOnError>,
-): RequestResult<CoreTableConfigsDestroyResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).delete<CoreTableConfigsDestroyResponses, unknown, ThrowOnError>({
+export const coreTableConfigsBulkDestroy = <ThrowOnError extends boolean = false>(
+  options?: Options<CoreTableConfigsBulkDestroyData, ThrowOnError>,
+): RequestResult<CoreTableConfigsBulkDestroyResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).delete<CoreTableConfigsBulkDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -3145,10 +3181,14 @@ export const coreTableConfigsList = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const coreTableConfigsPartialUpdate = <ThrowOnError extends boolean = false>(
-  options?: Options<CoreTableConfigsPartialUpdateData, ThrowOnError>,
-): RequestResult<CoreTableConfigsPartialUpdateResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).patch<CoreTableConfigsPartialUpdateResponses, unknown, ThrowOnError>({
+export const coreTableConfigsBulkPartialUpdate = <ThrowOnError extends boolean = false>(
+  options?: Options<CoreTableConfigsBulkPartialUpdateData, ThrowOnError>,
+): RequestResult<CoreTableConfigsBulkPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).patch<
+    CoreTableConfigsBulkPartialUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
     security: [
       {
         in: 'cookie',
@@ -3191,10 +3231,10 @@ export const coreTableConfigsCreate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const coreTableConfigsUpdate = <ThrowOnError extends boolean = false>(
-  options: Options<CoreTableConfigsUpdateData, ThrowOnError>,
-): RequestResult<CoreTableConfigsUpdateResponses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<CoreTableConfigsUpdateResponses, unknown, ThrowOnError>({
+export const coreTableConfigsBulkUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<CoreTableConfigsBulkUpdateData, ThrowOnError>,
+): RequestResult<CoreTableConfigsBulkUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<CoreTableConfigsBulkUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -3214,10 +3254,10 @@ export const coreTableConfigsUpdate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const coreTableConfigsDestroy2 = <ThrowOnError extends boolean = false>(
-  options: Options<CoreTableConfigsDestroy2Data, ThrowOnError>,
-): RequestResult<CoreTableConfigsDestroy2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).delete<CoreTableConfigsDestroy2Responses, unknown, ThrowOnError>({
+export const coreTableConfigsDestroy = <ThrowOnError extends boolean = false>(
+  options: Options<CoreTableConfigsDestroyData, ThrowOnError>,
+): RequestResult<CoreTableConfigsDestroyResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).delete<CoreTableConfigsDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -3252,10 +3292,10 @@ export const coreTableConfigsRetrieve = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const coreTableConfigsPartialUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<CoreTableConfigsPartialUpdate2Data, ThrowOnError>,
-): RequestResult<CoreTableConfigsPartialUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).patch<CoreTableConfigsPartialUpdate2Responses, unknown, ThrowOnError>({
+export const coreTableConfigsPartialUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<CoreTableConfigsPartialUpdateData, ThrowOnError>,
+): RequestResult<CoreTableConfigsPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).patch<CoreTableConfigsPartialUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -3275,10 +3315,10 @@ export const coreTableConfigsPartialUpdate2 = <ThrowOnError extends boolean = fa
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const coreTableConfigsUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<CoreTableConfigsUpdate2Data, ThrowOnError>,
-): RequestResult<CoreTableConfigsUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<CoreTableConfigsUpdate2Responses, unknown, ThrowOnError>({
+export const coreTableConfigsUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<CoreTableConfigsUpdateData, ThrowOnError>,
+): RequestResult<CoreTableConfigsUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<CoreTableConfigsUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -3298,11 +3338,11 @@ export const coreTableConfigsUpdate2 = <ThrowOnError extends boolean = false>(
 /**
  * The form for editing this object, bound to its current values.
  */
-export const coreTableConfigsFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
-  options: Options<CoreTableConfigsFormSchemaRetrieve2Data, ThrowOnError>,
-): RequestResult<CoreTableConfigsFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+export const coreTableConfigsObjectFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options: Options<CoreTableConfigsObjectFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<CoreTableConfigsObjectFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
   (options.client ?? client).get<
-    CoreTableConfigsFormSchemaRetrieve2Responses,
+    CoreTableConfigsObjectFormSchemaRetrieveResponses,
     unknown,
     ThrowOnError
   >({
@@ -3399,11 +3439,11 @@ export const coreTaggedObjectsRetrieve = <ThrowOnError extends boolean = false>(
 /**
  * The form for editing this object, bound to its current values.
  */
-export const coreTaggedObjectsFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
-  options: Options<CoreTaggedObjectsFormSchemaRetrieve2Data, ThrowOnError>,
-): RequestResult<CoreTaggedObjectsFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+export const coreTaggedObjectsObjectFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options: Options<CoreTaggedObjectsObjectFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<CoreTaggedObjectsObjectFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
   (options.client ?? client).get<
-    CoreTaggedObjectsFormSchemaRetrieve2Responses,
+    CoreTaggedObjectsObjectFormSchemaRetrieveResponses,
     unknown,
     ThrowOnError
   >({
@@ -3468,10 +3508,10 @@ export const coreTaggedObjectsMetaRetrieve = <ThrowOnError extends boolean = fal
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const coreTagsDestroy = <ThrowOnError extends boolean = false>(
-  options?: Options<CoreTagsDestroyData, ThrowOnError>,
-): RequestResult<CoreTagsDestroyResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).delete<CoreTagsDestroyResponses, unknown, ThrowOnError>({
+export const coreTagsBulkDestroy = <ThrowOnError extends boolean = false>(
+  options?: Options<CoreTagsBulkDestroyData, ThrowOnError>,
+): RequestResult<CoreTagsBulkDestroyResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).delete<CoreTagsBulkDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -3506,10 +3546,10 @@ export const coreTagsList = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const coreTagsPartialUpdate = <ThrowOnError extends boolean = false>(
-  options?: Options<CoreTagsPartialUpdateData, ThrowOnError>,
-): RequestResult<CoreTagsPartialUpdateResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).patch<CoreTagsPartialUpdateResponses, unknown, ThrowOnError>({
+export const coreTagsBulkPartialUpdate = <ThrowOnError extends boolean = false>(
+  options?: Options<CoreTagsBulkPartialUpdateData, ThrowOnError>,
+): RequestResult<CoreTagsBulkPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).patch<CoreTagsBulkPartialUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -3552,10 +3592,10 @@ export const coreTagsCreate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const coreTagsUpdate = <ThrowOnError extends boolean = false>(
-  options: Options<CoreTagsUpdateData, ThrowOnError>,
-): RequestResult<CoreTagsUpdateResponses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<CoreTagsUpdateResponses, unknown, ThrowOnError>({
+export const coreTagsBulkUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<CoreTagsBulkUpdateData, ThrowOnError>,
+): RequestResult<CoreTagsBulkUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<CoreTagsBulkUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -3575,10 +3615,10 @@ export const coreTagsUpdate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const coreTagsDestroy2 = <ThrowOnError extends boolean = false>(
-  options: Options<CoreTagsDestroy2Data, ThrowOnError>,
-): RequestResult<CoreTagsDestroy2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).delete<CoreTagsDestroy2Responses, unknown, ThrowOnError>({
+export const coreTagsDestroy = <ThrowOnError extends boolean = false>(
+  options: Options<CoreTagsDestroyData, ThrowOnError>,
+): RequestResult<CoreTagsDestroyResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).delete<CoreTagsDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -3613,10 +3653,10 @@ export const coreTagsRetrieve = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const coreTagsPartialUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<CoreTagsPartialUpdate2Data, ThrowOnError>,
-): RequestResult<CoreTagsPartialUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).patch<CoreTagsPartialUpdate2Responses, unknown, ThrowOnError>({
+export const coreTagsPartialUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<CoreTagsPartialUpdateData, ThrowOnError>,
+): RequestResult<CoreTagsPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).patch<CoreTagsPartialUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -3636,10 +3676,10 @@ export const coreTagsPartialUpdate2 = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const coreTagsUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<CoreTagsUpdate2Data, ThrowOnError>,
-): RequestResult<CoreTagsUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<CoreTagsUpdate2Responses, unknown, ThrowOnError>({
+export const coreTagsUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<CoreTagsUpdateData, ThrowOnError>,
+): RequestResult<CoreTagsUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<CoreTagsUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -3659,10 +3699,10 @@ export const coreTagsUpdate2 = <ThrowOnError extends boolean = false>(
 /**
  * The form for editing this object, bound to its current values.
  */
-export const coreTagsFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
-  options: Options<CoreTagsFormSchemaRetrieve2Data, ThrowOnError>,
-): RequestResult<CoreTagsFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).get<CoreTagsFormSchemaRetrieve2Responses, unknown, ThrowOnError>({
+export const coreTagsObjectFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options: Options<CoreTagsObjectFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<CoreTagsObjectFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<CoreTagsObjectFormSchemaRetrieveResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -3824,10 +3864,10 @@ export const pluginsUiRetrieve = <ThrowOnError extends boolean = false>(
  * The mixin automatically registers POST /{pk}/{transition_name}/ for each
  * transition (e.g., approve, deny, activate).
  */
-export const rasAllocationsDestroy = <ThrowOnError extends boolean = false>(
-  options?: Options<RasAllocationsDestroyData, ThrowOnError>,
-): RequestResult<RasAllocationsDestroyResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).delete<RasAllocationsDestroyResponses, unknown, ThrowOnError>({
+export const rasAllocationsBulkDestroy = <ThrowOnError extends boolean = false>(
+  options?: Options<RasAllocationsBulkDestroyData, ThrowOnError>,
+): RequestResult<RasAllocationsBulkDestroyResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).delete<RasAllocationsBulkDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -3888,10 +3928,14 @@ export const rasAllocationsList = <ThrowOnError extends boolean = false>(
  * The mixin automatically registers POST /{pk}/{transition_name}/ for each
  * transition (e.g., approve, deny, activate).
  */
-export const rasAllocationsPartialUpdate = <ThrowOnError extends boolean = false>(
-  options?: Options<RasAllocationsPartialUpdateData, ThrowOnError>,
-): RequestResult<RasAllocationsPartialUpdateResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).patch<RasAllocationsPartialUpdateResponses, unknown, ThrowOnError>({
+export const rasAllocationsBulkPartialUpdate = <ThrowOnError extends boolean = false>(
+  options?: Options<RasAllocationsBulkPartialUpdateData, ThrowOnError>,
+): RequestResult<RasAllocationsBulkPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).patch<
+    RasAllocationsBulkPartialUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
     security: [
       {
         in: 'cookie',
@@ -3960,10 +4004,10 @@ export const rasAllocationsCreate = <ThrowOnError extends boolean = false>(
  * The mixin automatically registers POST /{pk}/{transition_name}/ for each
  * transition (e.g., approve, deny, activate).
  */
-export const rasAllocationsUpdate = <ThrowOnError extends boolean = false>(
-  options: Options<RasAllocationsUpdateData, ThrowOnError>,
-): RequestResult<RasAllocationsUpdateResponses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<RasAllocationsUpdateResponses, unknown, ThrowOnError>({
+export const rasAllocationsBulkUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<RasAllocationsBulkUpdateData, ThrowOnError>,
+): RequestResult<RasAllocationsBulkUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<RasAllocationsBulkUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -3996,10 +4040,10 @@ export const rasAllocationsUpdate = <ThrowOnError extends boolean = false>(
  * The mixin automatically registers POST /{pk}/{transition_name}/ for each
  * transition (e.g., approve, deny, activate).
  */
-export const rasAllocationsDestroy2 = <ThrowOnError extends boolean = false>(
-  options: Options<RasAllocationsDestroy2Data, ThrowOnError>,
-): RequestResult<RasAllocationsDestroy2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).delete<RasAllocationsDestroy2Responses, unknown, ThrowOnError>({
+export const rasAllocationsDestroy = <ThrowOnError extends boolean = false>(
+  options: Options<RasAllocationsDestroyData, ThrowOnError>,
+): RequestResult<RasAllocationsDestroyResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).delete<RasAllocationsDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -4060,10 +4104,10 @@ export const rasAllocationsRetrieve = <ThrowOnError extends boolean = false>(
  * The mixin automatically registers POST /{pk}/{transition_name}/ for each
  * transition (e.g., approve, deny, activate).
  */
-export const rasAllocationsPartialUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<RasAllocationsPartialUpdate2Data, ThrowOnError>,
-): RequestResult<RasAllocationsPartialUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).patch<RasAllocationsPartialUpdate2Responses, unknown, ThrowOnError>({
+export const rasAllocationsPartialUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<RasAllocationsPartialUpdateData, ThrowOnError>,
+): RequestResult<RasAllocationsPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).patch<RasAllocationsPartialUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -4096,10 +4140,10 @@ export const rasAllocationsPartialUpdate2 = <ThrowOnError extends boolean = fals
  * The mixin automatically registers POST /{pk}/{transition_name}/ for each
  * transition (e.g., approve, deny, activate).
  */
-export const rasAllocationsUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<RasAllocationsUpdate2Data, ThrowOnError>,
-): RequestResult<RasAllocationsUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<RasAllocationsUpdate2Responses, unknown, ThrowOnError>({
+export const rasAllocationsUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<RasAllocationsUpdateData, ThrowOnError>,
+): RequestResult<RasAllocationsUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<RasAllocationsUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -4227,23 +4271,25 @@ export const rasAllocationsDenyCreate = <ThrowOnError extends boolean = false>(
 /**
  * The form for editing this object, bound to its current values.
  */
-export const rasAllocationsFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
-  options: Options<RasAllocationsFormSchemaRetrieve2Data, ThrowOnError>,
-): RequestResult<RasAllocationsFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).get<RasAllocationsFormSchemaRetrieve2Responses, unknown, ThrowOnError>(
-    {
-      security: [
-        {
-          in: 'cookie',
-          name: 'sessionid',
-          type: 'apiKey',
-        },
-        { name: 'Authorization', type: 'apiKey' },
-      ],
-      url: '/api/ras/allocations/{id}/form-schema/',
-      ...options,
-    },
-  );
+export const rasAllocationsObjectFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options: Options<RasAllocationsObjectFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<RasAllocationsObjectFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<
+    RasAllocationsObjectFormSchemaRetrieveResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ras/allocations/{id}/form-schema/',
+    ...options,
+  });
 
 /**
  * Mixin for ViewSets that manage workflow-enabled models.
@@ -4364,10 +4410,10 @@ export const rasAllocationsMetaRetrieve = <ThrowOnError extends boolean = false>
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const rasChangeRequestsDestroy = <ThrowOnError extends boolean = false>(
-  options?: Options<RasChangeRequestsDestroyData, ThrowOnError>,
-): RequestResult<RasChangeRequestsDestroyResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).delete<RasChangeRequestsDestroyResponses, unknown, ThrowOnError>({
+export const rasChangeRequestsBulkDestroy = <ThrowOnError extends boolean = false>(
+  options?: Options<RasChangeRequestsBulkDestroyData, ThrowOnError>,
+): RequestResult<RasChangeRequestsBulkDestroyResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).delete<RasChangeRequestsBulkDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -4402,27 +4448,29 @@ export const rasChangeRequestsList = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const rasChangeRequestsPartialUpdate = <ThrowOnError extends boolean = false>(
-  options?: Options<RasChangeRequestsPartialUpdateData, ThrowOnError>,
-): RequestResult<RasChangeRequestsPartialUpdateResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).patch<RasChangeRequestsPartialUpdateResponses, unknown, ThrowOnError>(
-    {
-      security: [
-        {
-          in: 'cookie',
-          name: 'sessionid',
-          type: 'apiKey',
-        },
-        { name: 'Authorization', type: 'apiKey' },
-      ],
-      url: '/api/ras/change-requests/',
-      ...options,
-      headers: {
-        'Content-Type': 'application/json',
-        ...options?.headers,
+export const rasChangeRequestsBulkPartialUpdate = <ThrowOnError extends boolean = false>(
+  options?: Options<RasChangeRequestsBulkPartialUpdateData, ThrowOnError>,
+): RequestResult<RasChangeRequestsBulkPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).patch<
+    RasChangeRequestsBulkPartialUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
       },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ras/change-requests/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
     },
-  );
+  });
 
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
@@ -4450,10 +4498,10 @@ export const rasChangeRequestsCreate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const rasChangeRequestsUpdate = <ThrowOnError extends boolean = false>(
-  options: Options<RasChangeRequestsUpdateData, ThrowOnError>,
-): RequestResult<RasChangeRequestsUpdateResponses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<RasChangeRequestsUpdateResponses, unknown, ThrowOnError>({
+export const rasChangeRequestsBulkUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<RasChangeRequestsBulkUpdateData, ThrowOnError>,
+): RequestResult<RasChangeRequestsBulkUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<RasChangeRequestsBulkUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -4473,10 +4521,10 @@ export const rasChangeRequestsUpdate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const rasChangeRequestsDestroy2 = <ThrowOnError extends boolean = false>(
-  options: Options<RasChangeRequestsDestroy2Data, ThrowOnError>,
-): RequestResult<RasChangeRequestsDestroy2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).delete<RasChangeRequestsDestroy2Responses, unknown, ThrowOnError>({
+export const rasChangeRequestsDestroy = <ThrowOnError extends boolean = false>(
+  options: Options<RasChangeRequestsDestroyData, ThrowOnError>,
+): RequestResult<RasChangeRequestsDestroyResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).delete<RasChangeRequestsDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -4511,35 +4559,33 @@ export const rasChangeRequestsRetrieve = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const rasChangeRequestsPartialUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<RasChangeRequestsPartialUpdate2Data, ThrowOnError>,
-): RequestResult<RasChangeRequestsPartialUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).patch<RasChangeRequestsPartialUpdate2Responses, unknown, ThrowOnError>(
-    {
-      security: [
-        {
-          in: 'cookie',
-          name: 'sessionid',
-          type: 'apiKey',
-        },
-        { name: 'Authorization', type: 'apiKey' },
-      ],
-      url: '/api/ras/change-requests/{id}/',
-      ...options,
-      headers: {
-        'Content-Type': 'application/json',
-        ...options.headers,
+export const rasChangeRequestsPartialUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<RasChangeRequestsPartialUpdateData, ThrowOnError>,
+): RequestResult<RasChangeRequestsPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).patch<RasChangeRequestsPartialUpdateResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
       },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ras/change-requests/{id}/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
     },
-  );
+  });
 
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const rasChangeRequestsUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<RasChangeRequestsUpdate2Data, ThrowOnError>,
-): RequestResult<RasChangeRequestsUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<RasChangeRequestsUpdate2Responses, unknown, ThrowOnError>({
+export const rasChangeRequestsUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<RasChangeRequestsUpdateData, ThrowOnError>,
+): RequestResult<RasChangeRequestsUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<RasChangeRequestsUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -4559,11 +4605,11 @@ export const rasChangeRequestsUpdate2 = <ThrowOnError extends boolean = false>(
 /**
  * The form for editing this object, bound to its current values.
  */
-export const rasChangeRequestsFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
-  options: Options<RasChangeRequestsFormSchemaRetrieve2Data, ThrowOnError>,
-): RequestResult<RasChangeRequestsFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+export const rasChangeRequestsObjectFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options: Options<RasChangeRequestsObjectFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<RasChangeRequestsObjectFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
   (options.client ?? client).get<
-    RasChangeRequestsFormSchemaRetrieve2Responses,
+    RasChangeRequestsObjectFormSchemaRetrieveResponses,
     unknown,
     ThrowOnError
   >({
@@ -4628,10 +4674,10 @@ export const rasChangeRequestsMetaRetrieve = <ThrowOnError extends boolean = fal
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const rasProjectInvitesDestroy = <ThrowOnError extends boolean = false>(
-  options?: Options<RasProjectInvitesDestroyData, ThrowOnError>,
-): RequestResult<RasProjectInvitesDestroyResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).delete<RasProjectInvitesDestroyResponses, unknown, ThrowOnError>({
+export const rasProjectInvitesBulkDestroy = <ThrowOnError extends boolean = false>(
+  options?: Options<RasProjectInvitesBulkDestroyData, ThrowOnError>,
+): RequestResult<RasProjectInvitesBulkDestroyResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).delete<RasProjectInvitesBulkDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -4666,27 +4712,29 @@ export const rasProjectInvitesList = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const rasProjectInvitesPartialUpdate = <ThrowOnError extends boolean = false>(
-  options?: Options<RasProjectInvitesPartialUpdateData, ThrowOnError>,
-): RequestResult<RasProjectInvitesPartialUpdateResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).patch<RasProjectInvitesPartialUpdateResponses, unknown, ThrowOnError>(
-    {
-      security: [
-        {
-          in: 'cookie',
-          name: 'sessionid',
-          type: 'apiKey',
-        },
-        { name: 'Authorization', type: 'apiKey' },
-      ],
-      url: '/api/ras/project-invites/',
-      ...options,
-      headers: {
-        'Content-Type': 'application/json',
-        ...options?.headers,
+export const rasProjectInvitesBulkPartialUpdate = <ThrowOnError extends boolean = false>(
+  options?: Options<RasProjectInvitesBulkPartialUpdateData, ThrowOnError>,
+): RequestResult<RasProjectInvitesBulkPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).patch<
+    RasProjectInvitesBulkPartialUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
       },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ras/project-invites/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
     },
-  );
+  });
 
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
@@ -4714,10 +4762,10 @@ export const rasProjectInvitesCreate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const rasProjectInvitesUpdate = <ThrowOnError extends boolean = false>(
-  options: Options<RasProjectInvitesUpdateData, ThrowOnError>,
-): RequestResult<RasProjectInvitesUpdateResponses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<RasProjectInvitesUpdateResponses, unknown, ThrowOnError>({
+export const rasProjectInvitesBulkUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<RasProjectInvitesBulkUpdateData, ThrowOnError>,
+): RequestResult<RasProjectInvitesBulkUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<RasProjectInvitesBulkUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -4737,10 +4785,10 @@ export const rasProjectInvitesUpdate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const rasProjectInvitesDestroy2 = <ThrowOnError extends boolean = false>(
-  options: Options<RasProjectInvitesDestroy2Data, ThrowOnError>,
-): RequestResult<RasProjectInvitesDestroy2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).delete<RasProjectInvitesDestroy2Responses, unknown, ThrowOnError>({
+export const rasProjectInvitesDestroy = <ThrowOnError extends boolean = false>(
+  options: Options<RasProjectInvitesDestroyData, ThrowOnError>,
+): RequestResult<RasProjectInvitesDestroyResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).delete<RasProjectInvitesDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -4775,35 +4823,33 @@ export const rasProjectInvitesRetrieve = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const rasProjectInvitesPartialUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<RasProjectInvitesPartialUpdate2Data, ThrowOnError>,
-): RequestResult<RasProjectInvitesPartialUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).patch<RasProjectInvitesPartialUpdate2Responses, unknown, ThrowOnError>(
-    {
-      security: [
-        {
-          in: 'cookie',
-          name: 'sessionid',
-          type: 'apiKey',
-        },
-        { name: 'Authorization', type: 'apiKey' },
-      ],
-      url: '/api/ras/project-invites/{id}/',
-      ...options,
-      headers: {
-        'Content-Type': 'application/json',
-        ...options.headers,
+export const rasProjectInvitesPartialUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<RasProjectInvitesPartialUpdateData, ThrowOnError>,
+): RequestResult<RasProjectInvitesPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).patch<RasProjectInvitesPartialUpdateResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
       },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ras/project-invites/{id}/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
     },
-  );
+  });
 
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const rasProjectInvitesUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<RasProjectInvitesUpdate2Data, ThrowOnError>,
-): RequestResult<RasProjectInvitesUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<RasProjectInvitesUpdate2Responses, unknown, ThrowOnError>({
+export const rasProjectInvitesUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<RasProjectInvitesUpdateData, ThrowOnError>,
+): RequestResult<RasProjectInvitesUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<RasProjectInvitesUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -4823,11 +4869,11 @@ export const rasProjectInvitesUpdate2 = <ThrowOnError extends boolean = false>(
 /**
  * The form for editing this object, bound to its current values.
  */
-export const rasProjectInvitesFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
-  options: Options<RasProjectInvitesFormSchemaRetrieve2Data, ThrowOnError>,
-): RequestResult<RasProjectInvitesFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+export const rasProjectInvitesObjectFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options: Options<RasProjectInvitesObjectFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<RasProjectInvitesObjectFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
   (options.client ?? client).get<
-    RasProjectInvitesFormSchemaRetrieve2Responses,
+    RasProjectInvitesObjectFormSchemaRetrieveResponses,
     unknown,
     ThrowOnError
   >({
@@ -4892,10 +4938,10 @@ export const rasProjectInvitesMetaRetrieve = <ThrowOnError extends boolean = fal
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const rasProjectUsersDestroy = <ThrowOnError extends boolean = false>(
-  options?: Options<RasProjectUsersDestroyData, ThrowOnError>,
-): RequestResult<RasProjectUsersDestroyResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).delete<RasProjectUsersDestroyResponses, unknown, ThrowOnError>({
+export const rasProjectUsersBulkDestroy = <ThrowOnError extends boolean = false>(
+  options?: Options<RasProjectUsersBulkDestroyData, ThrowOnError>,
+): RequestResult<RasProjectUsersBulkDestroyResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).delete<RasProjectUsersBulkDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -4930,10 +4976,14 @@ export const rasProjectUsersList = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const rasProjectUsersPartialUpdate = <ThrowOnError extends boolean = false>(
-  options?: Options<RasProjectUsersPartialUpdateData, ThrowOnError>,
-): RequestResult<RasProjectUsersPartialUpdateResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).patch<RasProjectUsersPartialUpdateResponses, unknown, ThrowOnError>({
+export const rasProjectUsersBulkPartialUpdate = <ThrowOnError extends boolean = false>(
+  options?: Options<RasProjectUsersBulkPartialUpdateData, ThrowOnError>,
+): RequestResult<RasProjectUsersBulkPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).patch<
+    RasProjectUsersBulkPartialUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
     security: [
       {
         in: 'cookie',
@@ -4976,10 +5026,10 @@ export const rasProjectUsersCreate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const rasProjectUsersUpdate = <ThrowOnError extends boolean = false>(
-  options: Options<RasProjectUsersUpdateData, ThrowOnError>,
-): RequestResult<RasProjectUsersUpdateResponses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<RasProjectUsersUpdateResponses, unknown, ThrowOnError>({
+export const rasProjectUsersBulkUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<RasProjectUsersBulkUpdateData, ThrowOnError>,
+): RequestResult<RasProjectUsersBulkUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<RasProjectUsersBulkUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -4999,10 +5049,10 @@ export const rasProjectUsersUpdate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const rasProjectUsersDestroy2 = <ThrowOnError extends boolean = false>(
-  options: Options<RasProjectUsersDestroy2Data, ThrowOnError>,
-): RequestResult<RasProjectUsersDestroy2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).delete<RasProjectUsersDestroy2Responses, unknown, ThrowOnError>({
+export const rasProjectUsersDestroy = <ThrowOnError extends boolean = false>(
+  options: Options<RasProjectUsersDestroyData, ThrowOnError>,
+): RequestResult<RasProjectUsersDestroyResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).delete<RasProjectUsersDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -5037,10 +5087,10 @@ export const rasProjectUsersRetrieve = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const rasProjectUsersPartialUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<RasProjectUsersPartialUpdate2Data, ThrowOnError>,
-): RequestResult<RasProjectUsersPartialUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).patch<RasProjectUsersPartialUpdate2Responses, unknown, ThrowOnError>({
+export const rasProjectUsersPartialUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<RasProjectUsersPartialUpdateData, ThrowOnError>,
+): RequestResult<RasProjectUsersPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).patch<RasProjectUsersPartialUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -5060,10 +5110,10 @@ export const rasProjectUsersPartialUpdate2 = <ThrowOnError extends boolean = fal
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const rasProjectUsersUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<RasProjectUsersUpdate2Data, ThrowOnError>,
-): RequestResult<RasProjectUsersUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<RasProjectUsersUpdate2Responses, unknown, ThrowOnError>({
+export const rasProjectUsersUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<RasProjectUsersUpdateData, ThrowOnError>,
+): RequestResult<RasProjectUsersUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<RasProjectUsersUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -5083,11 +5133,11 @@ export const rasProjectUsersUpdate2 = <ThrowOnError extends boolean = false>(
 /**
  * The form for editing this object, bound to its current values.
  */
-export const rasProjectUsersFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
-  options: Options<RasProjectUsersFormSchemaRetrieve2Data, ThrowOnError>,
-): RequestResult<RasProjectUsersFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+export const rasProjectUsersObjectFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options: Options<RasProjectUsersObjectFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<RasProjectUsersObjectFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
   (options.client ?? client).get<
-    RasProjectUsersFormSchemaRetrieve2Responses,
+    RasProjectUsersObjectFormSchemaRetrieveResponses,
     unknown,
     ThrowOnError
   >({
@@ -5152,10 +5202,10 @@ export const rasProjectUsersMetaRetrieve = <ThrowOnError extends boolean = false
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const rasProjectsDestroy = <ThrowOnError extends boolean = false>(
-  options?: Options<RasProjectsDestroyData, ThrowOnError>,
-): RequestResult<RasProjectsDestroyResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).delete<RasProjectsDestroyResponses, unknown, ThrowOnError>({
+export const rasProjectsBulkDestroy = <ThrowOnError extends boolean = false>(
+  options?: Options<RasProjectsBulkDestroyData, ThrowOnError>,
+): RequestResult<RasProjectsBulkDestroyResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).delete<RasProjectsBulkDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -5190,10 +5240,10 @@ export const rasProjectsList = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const rasProjectsPartialUpdate = <ThrowOnError extends boolean = false>(
-  options?: Options<RasProjectsPartialUpdateData, ThrowOnError>,
-): RequestResult<RasProjectsPartialUpdateResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).patch<RasProjectsPartialUpdateResponses, unknown, ThrowOnError>({
+export const rasProjectsBulkPartialUpdate = <ThrowOnError extends boolean = false>(
+  options?: Options<RasProjectsBulkPartialUpdateData, ThrowOnError>,
+): RequestResult<RasProjectsBulkPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).patch<RasProjectsBulkPartialUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -5236,10 +5286,10 @@ export const rasProjectsCreate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const rasProjectsUpdate = <ThrowOnError extends boolean = false>(
-  options: Options<RasProjectsUpdateData, ThrowOnError>,
-): RequestResult<RasProjectsUpdateResponses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<RasProjectsUpdateResponses, unknown, ThrowOnError>({
+export const rasProjectsBulkUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<RasProjectsBulkUpdateData, ThrowOnError>,
+): RequestResult<RasProjectsBulkUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<RasProjectsBulkUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -5259,10 +5309,10 @@ export const rasProjectsUpdate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const rasProjectsDestroy2 = <ThrowOnError extends boolean = false>(
-  options: Options<RasProjectsDestroy2Data, ThrowOnError>,
-): RequestResult<RasProjectsDestroy2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).delete<RasProjectsDestroy2Responses, unknown, ThrowOnError>({
+export const rasProjectsDestroy = <ThrowOnError extends boolean = false>(
+  options: Options<RasProjectsDestroyData, ThrowOnError>,
+): RequestResult<RasProjectsDestroyResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).delete<RasProjectsDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -5297,10 +5347,10 @@ export const rasProjectsRetrieve = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const rasProjectsPartialUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<RasProjectsPartialUpdate2Data, ThrowOnError>,
-): RequestResult<RasProjectsPartialUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).patch<RasProjectsPartialUpdate2Responses, unknown, ThrowOnError>({
+export const rasProjectsPartialUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<RasProjectsPartialUpdateData, ThrowOnError>,
+): RequestResult<RasProjectsPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).patch<RasProjectsPartialUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -5320,10 +5370,10 @@ export const rasProjectsPartialUpdate2 = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const rasProjectsUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<RasProjectsUpdate2Data, ThrowOnError>,
-): RequestResult<RasProjectsUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<RasProjectsUpdate2Responses, unknown, ThrowOnError>({
+export const rasProjectsUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<RasProjectsUpdateData, ThrowOnError>,
+): RequestResult<RasProjectsUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<RasProjectsUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -5343,10 +5393,14 @@ export const rasProjectsUpdate2 = <ThrowOnError extends boolean = false>(
 /**
  * The form for editing this object, bound to its current values.
  */
-export const rasProjectsFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
-  options: Options<RasProjectsFormSchemaRetrieve2Data, ThrowOnError>,
-): RequestResult<RasProjectsFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).get<RasProjectsFormSchemaRetrieve2Responses, unknown, ThrowOnError>({
+export const rasProjectsObjectFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options: Options<RasProjectsObjectFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<RasProjectsObjectFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<
+    RasProjectsObjectFormSchemaRetrieveResponses,
+    unknown,
+    ThrowOnError
+  >({
     security: [
       {
         in: 'cookie',
@@ -5404,10 +5458,10 @@ export const rasProjectsMetaRetrieve = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const rasResourceTypesDestroy = <ThrowOnError extends boolean = false>(
-  options?: Options<RasResourceTypesDestroyData, ThrowOnError>,
-): RequestResult<RasResourceTypesDestroyResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).delete<RasResourceTypesDestroyResponses, unknown, ThrowOnError>({
+export const rasResourceTypesBulkDestroy = <ThrowOnError extends boolean = false>(
+  options?: Options<RasResourceTypesBulkDestroyData, ThrowOnError>,
+): RequestResult<RasResourceTypesBulkDestroyResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).delete<RasResourceTypesBulkDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -5442,10 +5496,14 @@ export const rasResourceTypesList = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const rasResourceTypesPartialUpdate = <ThrowOnError extends boolean = false>(
-  options?: Options<RasResourceTypesPartialUpdateData, ThrowOnError>,
-): RequestResult<RasResourceTypesPartialUpdateResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).patch<RasResourceTypesPartialUpdateResponses, unknown, ThrowOnError>({
+export const rasResourceTypesBulkPartialUpdate = <ThrowOnError extends boolean = false>(
+  options?: Options<RasResourceTypesBulkPartialUpdateData, ThrowOnError>,
+): RequestResult<RasResourceTypesBulkPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).patch<
+    RasResourceTypesBulkPartialUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
     security: [
       {
         in: 'cookie',
@@ -5488,10 +5546,10 @@ export const rasResourceTypesCreate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const rasResourceTypesUpdate = <ThrowOnError extends boolean = false>(
-  options: Options<RasResourceTypesUpdateData, ThrowOnError>,
-): RequestResult<RasResourceTypesUpdateResponses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<RasResourceTypesUpdateResponses, unknown, ThrowOnError>({
+export const rasResourceTypesBulkUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<RasResourceTypesBulkUpdateData, ThrowOnError>,
+): RequestResult<RasResourceTypesBulkUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<RasResourceTypesBulkUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -5511,10 +5569,10 @@ export const rasResourceTypesUpdate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const rasResourceTypesDestroy2 = <ThrowOnError extends boolean = false>(
-  options: Options<RasResourceTypesDestroy2Data, ThrowOnError>,
-): RequestResult<RasResourceTypesDestroy2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).delete<RasResourceTypesDestroy2Responses, unknown, ThrowOnError>({
+export const rasResourceTypesDestroy = <ThrowOnError extends boolean = false>(
+  options: Options<RasResourceTypesDestroyData, ThrowOnError>,
+): RequestResult<RasResourceTypesDestroyResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).delete<RasResourceTypesDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -5549,10 +5607,10 @@ export const rasResourceTypesRetrieve = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const rasResourceTypesPartialUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<RasResourceTypesPartialUpdate2Data, ThrowOnError>,
-): RequestResult<RasResourceTypesPartialUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).patch<RasResourceTypesPartialUpdate2Responses, unknown, ThrowOnError>({
+export const rasResourceTypesPartialUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<RasResourceTypesPartialUpdateData, ThrowOnError>,
+): RequestResult<RasResourceTypesPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).patch<RasResourceTypesPartialUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -5572,10 +5630,10 @@ export const rasResourceTypesPartialUpdate2 = <ThrowOnError extends boolean = fa
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const rasResourceTypesUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<RasResourceTypesUpdate2Data, ThrowOnError>,
-): RequestResult<RasResourceTypesUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<RasResourceTypesUpdate2Responses, unknown, ThrowOnError>({
+export const rasResourceTypesUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<RasResourceTypesUpdateData, ThrowOnError>,
+): RequestResult<RasResourceTypesUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<RasResourceTypesUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -5595,11 +5653,11 @@ export const rasResourceTypesUpdate2 = <ThrowOnError extends boolean = false>(
 /**
  * The form for editing this object, bound to its current values.
  */
-export const rasResourceTypesFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
-  options: Options<RasResourceTypesFormSchemaRetrieve2Data, ThrowOnError>,
-): RequestResult<RasResourceTypesFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+export const rasResourceTypesObjectFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options: Options<RasResourceTypesObjectFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<RasResourceTypesObjectFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
   (options.client ?? client).get<
-    RasResourceTypesFormSchemaRetrieve2Responses,
+    RasResourceTypesObjectFormSchemaRetrieveResponses,
     unknown,
     ThrowOnError
   >({
@@ -5664,10 +5722,10 @@ export const rasResourceTypesMetaRetrieve = <ThrowOnError extends boolean = fals
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const rasResourcesDestroy = <ThrowOnError extends boolean = false>(
-  options?: Options<RasResourcesDestroyData, ThrowOnError>,
-): RequestResult<RasResourcesDestroyResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).delete<RasResourcesDestroyResponses, unknown, ThrowOnError>({
+export const rasResourcesBulkDestroy = <ThrowOnError extends boolean = false>(
+  options?: Options<RasResourcesBulkDestroyData, ThrowOnError>,
+): RequestResult<RasResourcesBulkDestroyResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).delete<RasResourcesBulkDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -5702,10 +5760,10 @@ export const rasResourcesList = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const rasResourcesPartialUpdate = <ThrowOnError extends boolean = false>(
-  options?: Options<RasResourcesPartialUpdateData, ThrowOnError>,
-): RequestResult<RasResourcesPartialUpdateResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).patch<RasResourcesPartialUpdateResponses, unknown, ThrowOnError>({
+export const rasResourcesBulkPartialUpdate = <ThrowOnError extends boolean = false>(
+  options?: Options<RasResourcesBulkPartialUpdateData, ThrowOnError>,
+): RequestResult<RasResourcesBulkPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).patch<RasResourcesBulkPartialUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -5748,10 +5806,10 @@ export const rasResourcesCreate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const rasResourcesUpdate = <ThrowOnError extends boolean = false>(
-  options: Options<RasResourcesUpdateData, ThrowOnError>,
-): RequestResult<RasResourcesUpdateResponses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<RasResourcesUpdateResponses, unknown, ThrowOnError>({
+export const rasResourcesBulkUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<RasResourcesBulkUpdateData, ThrowOnError>,
+): RequestResult<RasResourcesBulkUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<RasResourcesBulkUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -5771,10 +5829,10 @@ export const rasResourcesUpdate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const rasResourcesDestroy2 = <ThrowOnError extends boolean = false>(
-  options: Options<RasResourcesDestroy2Data, ThrowOnError>,
-): RequestResult<RasResourcesDestroy2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).delete<RasResourcesDestroy2Responses, unknown, ThrowOnError>({
+export const rasResourcesDestroy = <ThrowOnError extends boolean = false>(
+  options: Options<RasResourcesDestroyData, ThrowOnError>,
+): RequestResult<RasResourcesDestroyResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).delete<RasResourcesDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -5809,10 +5867,10 @@ export const rasResourcesRetrieve = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const rasResourcesPartialUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<RasResourcesPartialUpdate2Data, ThrowOnError>,
-): RequestResult<RasResourcesPartialUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).patch<RasResourcesPartialUpdate2Responses, unknown, ThrowOnError>({
+export const rasResourcesPartialUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<RasResourcesPartialUpdateData, ThrowOnError>,
+): RequestResult<RasResourcesPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).patch<RasResourcesPartialUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -5832,10 +5890,10 @@ export const rasResourcesPartialUpdate2 = <ThrowOnError extends boolean = false>
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const rasResourcesUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<RasResourcesUpdate2Data, ThrowOnError>,
-): RequestResult<RasResourcesUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<RasResourcesUpdate2Responses, unknown, ThrowOnError>({
+export const rasResourcesUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<RasResourcesUpdateData, ThrowOnError>,
+): RequestResult<RasResourcesUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<RasResourcesUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -5855,10 +5913,14 @@ export const rasResourcesUpdate2 = <ThrowOnError extends boolean = false>(
 /**
  * The form for editing this object, bound to its current values.
  */
-export const rasResourcesFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
-  options: Options<RasResourcesFormSchemaRetrieve2Data, ThrowOnError>,
-): RequestResult<RasResourcesFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).get<RasResourcesFormSchemaRetrieve2Responses, unknown, ThrowOnError>({
+export const rasResourcesObjectFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options: Options<RasResourcesObjectFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<RasResourcesObjectFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<
+    RasResourcesObjectFormSchemaRetrieveResponses,
+    unknown,
+    ThrowOnError
+  >({
     security: [
       {
         in: 'cookie',
@@ -5916,10 +5978,10 @@ export const rasResourcesMetaRetrieve = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const risFundingDestroy = <ThrowOnError extends boolean = false>(
-  options?: Options<RisFundingDestroyData, ThrowOnError>,
-): RequestResult<RisFundingDestroyResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).delete<RisFundingDestroyResponses, unknown, ThrowOnError>({
+export const risFundingBulkDestroy = <ThrowOnError extends boolean = false>(
+  options?: Options<RisFundingBulkDestroyData, ThrowOnError>,
+): RequestResult<RisFundingBulkDestroyResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).delete<RisFundingBulkDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -5954,10 +6016,10 @@ export const risFundingList = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const risFundingPartialUpdate = <ThrowOnError extends boolean = false>(
-  options?: Options<RisFundingPartialUpdateData, ThrowOnError>,
-): RequestResult<RisFundingPartialUpdateResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).patch<RisFundingPartialUpdateResponses, unknown, ThrowOnError>({
+export const risFundingBulkPartialUpdate = <ThrowOnError extends boolean = false>(
+  options?: Options<RisFundingBulkPartialUpdateData, ThrowOnError>,
+): RequestResult<RisFundingBulkPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).patch<RisFundingBulkPartialUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -6000,10 +6062,10 @@ export const risFundingCreate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const risFundingUpdate = <ThrowOnError extends boolean = false>(
-  options: Options<RisFundingUpdateData, ThrowOnError>,
-): RequestResult<RisFundingUpdateResponses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<RisFundingUpdateResponses, unknown, ThrowOnError>({
+export const risFundingBulkUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<RisFundingBulkUpdateData, ThrowOnError>,
+): RequestResult<RisFundingBulkUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<RisFundingBulkUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -6023,10 +6085,10 @@ export const risFundingUpdate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const risFundingDestroy2 = <ThrowOnError extends boolean = false>(
-  options: Options<RisFundingDestroy2Data, ThrowOnError>,
-): RequestResult<RisFundingDestroy2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).delete<RisFundingDestroy2Responses, unknown, ThrowOnError>({
+export const risFundingDestroy = <ThrowOnError extends boolean = false>(
+  options: Options<RisFundingDestroyData, ThrowOnError>,
+): RequestResult<RisFundingDestroyResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).delete<RisFundingDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -6061,10 +6123,10 @@ export const risFundingRetrieve = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const risFundingPartialUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<RisFundingPartialUpdate2Data, ThrowOnError>,
-): RequestResult<RisFundingPartialUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).patch<RisFundingPartialUpdate2Responses, unknown, ThrowOnError>({
+export const risFundingPartialUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<RisFundingPartialUpdateData, ThrowOnError>,
+): RequestResult<RisFundingPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).patch<RisFundingPartialUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -6084,10 +6146,10 @@ export const risFundingPartialUpdate2 = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const risFundingUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<RisFundingUpdate2Data, ThrowOnError>,
-): RequestResult<RisFundingUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<RisFundingUpdate2Responses, unknown, ThrowOnError>({
+export const risFundingUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<RisFundingUpdateData, ThrowOnError>,
+): RequestResult<RisFundingUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<RisFundingUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -6107,10 +6169,14 @@ export const risFundingUpdate2 = <ThrowOnError extends boolean = false>(
 /**
  * The form for editing this object, bound to its current values.
  */
-export const risFundingFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
-  options: Options<RisFundingFormSchemaRetrieve2Data, ThrowOnError>,
-): RequestResult<RisFundingFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).get<RisFundingFormSchemaRetrieve2Responses, unknown, ThrowOnError>({
+export const risFundingObjectFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options: Options<RisFundingObjectFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<RisFundingObjectFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<
+    RisFundingObjectFormSchemaRetrieveResponses,
+    unknown,
+    ThrowOnError
+  >({
     security: [
       {
         in: 'cookie',
@@ -6168,10 +6234,10 @@ export const risFundingMetaRetrieve = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const risPublicationsDestroy = <ThrowOnError extends boolean = false>(
-  options?: Options<RisPublicationsDestroyData, ThrowOnError>,
-): RequestResult<RisPublicationsDestroyResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).delete<RisPublicationsDestroyResponses, unknown, ThrowOnError>({
+export const risPublicationsBulkDestroy = <ThrowOnError extends boolean = false>(
+  options?: Options<RisPublicationsBulkDestroyData, ThrowOnError>,
+): RequestResult<RisPublicationsBulkDestroyResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).delete<RisPublicationsBulkDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -6206,10 +6272,14 @@ export const risPublicationsList = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const risPublicationsPartialUpdate = <ThrowOnError extends boolean = false>(
-  options?: Options<RisPublicationsPartialUpdateData, ThrowOnError>,
-): RequestResult<RisPublicationsPartialUpdateResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).patch<RisPublicationsPartialUpdateResponses, unknown, ThrowOnError>({
+export const risPublicationsBulkPartialUpdate = <ThrowOnError extends boolean = false>(
+  options?: Options<RisPublicationsBulkPartialUpdateData, ThrowOnError>,
+): RequestResult<RisPublicationsBulkPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).patch<
+    RisPublicationsBulkPartialUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
     security: [
       {
         in: 'cookie',
@@ -6252,10 +6322,10 @@ export const risPublicationsCreate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const risPublicationsUpdate = <ThrowOnError extends boolean = false>(
-  options: Options<RisPublicationsUpdateData, ThrowOnError>,
-): RequestResult<RisPublicationsUpdateResponses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<RisPublicationsUpdateResponses, unknown, ThrowOnError>({
+export const risPublicationsBulkUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<RisPublicationsBulkUpdateData, ThrowOnError>,
+): RequestResult<RisPublicationsBulkUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<RisPublicationsBulkUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -6275,10 +6345,10 @@ export const risPublicationsUpdate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const risPublicationsDestroy2 = <ThrowOnError extends boolean = false>(
-  options: Options<RisPublicationsDestroy2Data, ThrowOnError>,
-): RequestResult<RisPublicationsDestroy2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).delete<RisPublicationsDestroy2Responses, unknown, ThrowOnError>({
+export const risPublicationsDestroy = <ThrowOnError extends boolean = false>(
+  options: Options<RisPublicationsDestroyData, ThrowOnError>,
+): RequestResult<RisPublicationsDestroyResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).delete<RisPublicationsDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -6313,10 +6383,10 @@ export const risPublicationsRetrieve = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const risPublicationsPartialUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<RisPublicationsPartialUpdate2Data, ThrowOnError>,
-): RequestResult<RisPublicationsPartialUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).patch<RisPublicationsPartialUpdate2Responses, unknown, ThrowOnError>({
+export const risPublicationsPartialUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<RisPublicationsPartialUpdateData, ThrowOnError>,
+): RequestResult<RisPublicationsPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).patch<RisPublicationsPartialUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -6336,10 +6406,10 @@ export const risPublicationsPartialUpdate2 = <ThrowOnError extends boolean = fal
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const risPublicationsUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<RisPublicationsUpdate2Data, ThrowOnError>,
-): RequestResult<RisPublicationsUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<RisPublicationsUpdate2Responses, unknown, ThrowOnError>({
+export const risPublicationsUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<RisPublicationsUpdateData, ThrowOnError>,
+): RequestResult<RisPublicationsUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<RisPublicationsUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -6359,11 +6429,11 @@ export const risPublicationsUpdate2 = <ThrowOnError extends boolean = false>(
 /**
  * The form for editing this object, bound to its current values.
  */
-export const risPublicationsFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
-  options: Options<RisPublicationsFormSchemaRetrieve2Data, ThrowOnError>,
-): RequestResult<RisPublicationsFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+export const risPublicationsObjectFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options: Options<RisPublicationsObjectFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<RisPublicationsObjectFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
   (options.client ?? client).get<
-    RisPublicationsFormSchemaRetrieve2Responses,
+    RisPublicationsObjectFormSchemaRetrieveResponses,
     unknown,
     ThrowOnError
   >({
@@ -6450,10 +6520,10 @@ export const schemaRetrieve = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const slurmAccountsDestroy = <ThrowOnError extends boolean = false>(
-  options?: Options<SlurmAccountsDestroyData, ThrowOnError>,
-): RequestResult<SlurmAccountsDestroyResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).delete<SlurmAccountsDestroyResponses, unknown, ThrowOnError>({
+export const slurmAccountsBulkDestroy = <ThrowOnError extends boolean = false>(
+  options?: Options<SlurmAccountsBulkDestroyData, ThrowOnError>,
+): RequestResult<SlurmAccountsBulkDestroyResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).delete<SlurmAccountsBulkDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -6488,25 +6558,27 @@ export const slurmAccountsList = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const slurmAccountsPartialUpdate = <ThrowOnError extends boolean = false>(
-  options?: Options<SlurmAccountsPartialUpdateData, ThrowOnError>,
-): RequestResult<SlurmAccountsPartialUpdateResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).patch<SlurmAccountsPartialUpdateResponses, unknown, ThrowOnError>({
-    security: [
-      {
-        in: 'cookie',
-        name: 'sessionid',
-        type: 'apiKey',
+export const slurmAccountsBulkPartialUpdate = <ThrowOnError extends boolean = false>(
+  options?: Options<SlurmAccountsBulkPartialUpdateData, ThrowOnError>,
+): RequestResult<SlurmAccountsBulkPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).patch<SlurmAccountsBulkPartialUpdateResponses, unknown, ThrowOnError>(
+    {
+      security: [
+        {
+          in: 'cookie',
+          name: 'sessionid',
+          type: 'apiKey',
+        },
+        { name: 'Authorization', type: 'apiKey' },
+      ],
+      url: '/api/slurm/accounts/',
+      ...options,
+      headers: {
+        'Content-Type': 'application/json',
+        ...options?.headers,
       },
-      { name: 'Authorization', type: 'apiKey' },
-    ],
-    url: '/api/slurm/accounts/',
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...options?.headers,
     },
-  });
+  );
 
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
@@ -6534,10 +6606,10 @@ export const slurmAccountsCreate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const slurmAccountsUpdate = <ThrowOnError extends boolean = false>(
-  options: Options<SlurmAccountsUpdateData, ThrowOnError>,
-): RequestResult<SlurmAccountsUpdateResponses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<SlurmAccountsUpdateResponses, unknown, ThrowOnError>({
+export const slurmAccountsBulkUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<SlurmAccountsBulkUpdateData, ThrowOnError>,
+): RequestResult<SlurmAccountsBulkUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<SlurmAccountsBulkUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -6557,10 +6629,10 @@ export const slurmAccountsUpdate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const slurmAccountsDestroy2 = <ThrowOnError extends boolean = false>(
-  options: Options<SlurmAccountsDestroy2Data, ThrowOnError>,
-): RequestResult<SlurmAccountsDestroy2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).delete<SlurmAccountsDestroy2Responses, unknown, ThrowOnError>({
+export const slurmAccountsDestroy = <ThrowOnError extends boolean = false>(
+  options: Options<SlurmAccountsDestroyData, ThrowOnError>,
+): RequestResult<SlurmAccountsDestroyResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).delete<SlurmAccountsDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -6595,10 +6667,10 @@ export const slurmAccountsRetrieve = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const slurmAccountsPartialUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<SlurmAccountsPartialUpdate2Data, ThrowOnError>,
-): RequestResult<SlurmAccountsPartialUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).patch<SlurmAccountsPartialUpdate2Responses, unknown, ThrowOnError>({
+export const slurmAccountsPartialUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<SlurmAccountsPartialUpdateData, ThrowOnError>,
+): RequestResult<SlurmAccountsPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).patch<SlurmAccountsPartialUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -6618,10 +6690,10 @@ export const slurmAccountsPartialUpdate2 = <ThrowOnError extends boolean = false
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const slurmAccountsUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<SlurmAccountsUpdate2Data, ThrowOnError>,
-): RequestResult<SlurmAccountsUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<SlurmAccountsUpdate2Responses, unknown, ThrowOnError>({
+export const slurmAccountsUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<SlurmAccountsUpdateData, ThrowOnError>,
+): RequestResult<SlurmAccountsUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<SlurmAccountsUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -6641,10 +6713,14 @@ export const slurmAccountsUpdate2 = <ThrowOnError extends boolean = false>(
 /**
  * The form for editing this object, bound to its current values.
  */
-export const slurmAccountsFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
-  options: Options<SlurmAccountsFormSchemaRetrieve2Data, ThrowOnError>,
-): RequestResult<SlurmAccountsFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).get<SlurmAccountsFormSchemaRetrieve2Responses, unknown, ThrowOnError>({
+export const slurmAccountsObjectFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options: Options<SlurmAccountsObjectFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<SlurmAccountsObjectFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<
+    SlurmAccountsObjectFormSchemaRetrieveResponses,
+    unknown,
+    ThrowOnError
+  >({
     security: [
       {
         in: 'cookie',
@@ -6702,10 +6778,10 @@ export const slurmAccountsMetaRetrieve = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const slurmAssociationsDestroy = <ThrowOnError extends boolean = false>(
-  options?: Options<SlurmAssociationsDestroyData, ThrowOnError>,
-): RequestResult<SlurmAssociationsDestroyResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).delete<SlurmAssociationsDestroyResponses, unknown, ThrowOnError>({
+export const slurmAssociationsBulkDestroy = <ThrowOnError extends boolean = false>(
+  options?: Options<SlurmAssociationsBulkDestroyData, ThrowOnError>,
+): RequestResult<SlurmAssociationsBulkDestroyResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).delete<SlurmAssociationsBulkDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -6740,27 +6816,29 @@ export const slurmAssociationsList = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const slurmAssociationsPartialUpdate = <ThrowOnError extends boolean = false>(
-  options?: Options<SlurmAssociationsPartialUpdateData, ThrowOnError>,
-): RequestResult<SlurmAssociationsPartialUpdateResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).patch<SlurmAssociationsPartialUpdateResponses, unknown, ThrowOnError>(
-    {
-      security: [
-        {
-          in: 'cookie',
-          name: 'sessionid',
-          type: 'apiKey',
-        },
-        { name: 'Authorization', type: 'apiKey' },
-      ],
-      url: '/api/slurm/associations/',
-      ...options,
-      headers: {
-        'Content-Type': 'application/json',
-        ...options?.headers,
+export const slurmAssociationsBulkPartialUpdate = <ThrowOnError extends boolean = false>(
+  options?: Options<SlurmAssociationsBulkPartialUpdateData, ThrowOnError>,
+): RequestResult<SlurmAssociationsBulkPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).patch<
+    SlurmAssociationsBulkPartialUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
       },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/slurm/associations/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
     },
-  );
+  });
 
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
@@ -6788,10 +6866,10 @@ export const slurmAssociationsCreate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const slurmAssociationsUpdate = <ThrowOnError extends boolean = false>(
-  options: Options<SlurmAssociationsUpdateData, ThrowOnError>,
-): RequestResult<SlurmAssociationsUpdateResponses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<SlurmAssociationsUpdateResponses, unknown, ThrowOnError>({
+export const slurmAssociationsBulkUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<SlurmAssociationsBulkUpdateData, ThrowOnError>,
+): RequestResult<SlurmAssociationsBulkUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<SlurmAssociationsBulkUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -6811,10 +6889,10 @@ export const slurmAssociationsUpdate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const slurmAssociationsDestroy2 = <ThrowOnError extends boolean = false>(
-  options: Options<SlurmAssociationsDestroy2Data, ThrowOnError>,
-): RequestResult<SlurmAssociationsDestroy2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).delete<SlurmAssociationsDestroy2Responses, unknown, ThrowOnError>({
+export const slurmAssociationsDestroy = <ThrowOnError extends boolean = false>(
+  options: Options<SlurmAssociationsDestroyData, ThrowOnError>,
+): RequestResult<SlurmAssociationsDestroyResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).delete<SlurmAssociationsDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -6849,35 +6927,33 @@ export const slurmAssociationsRetrieve = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const slurmAssociationsPartialUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<SlurmAssociationsPartialUpdate2Data, ThrowOnError>,
-): RequestResult<SlurmAssociationsPartialUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).patch<SlurmAssociationsPartialUpdate2Responses, unknown, ThrowOnError>(
-    {
-      security: [
-        {
-          in: 'cookie',
-          name: 'sessionid',
-          type: 'apiKey',
-        },
-        { name: 'Authorization', type: 'apiKey' },
-      ],
-      url: '/api/slurm/associations/{id}/',
-      ...options,
-      headers: {
-        'Content-Type': 'application/json',
-        ...options.headers,
+export const slurmAssociationsPartialUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<SlurmAssociationsPartialUpdateData, ThrowOnError>,
+): RequestResult<SlurmAssociationsPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).patch<SlurmAssociationsPartialUpdateResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
       },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/slurm/associations/{id}/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
     },
-  );
+  });
 
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const slurmAssociationsUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<SlurmAssociationsUpdate2Data, ThrowOnError>,
-): RequestResult<SlurmAssociationsUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<SlurmAssociationsUpdate2Responses, unknown, ThrowOnError>({
+export const slurmAssociationsUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<SlurmAssociationsUpdateData, ThrowOnError>,
+): RequestResult<SlurmAssociationsUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<SlurmAssociationsUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -6897,11 +6973,11 @@ export const slurmAssociationsUpdate2 = <ThrowOnError extends boolean = false>(
 /**
  * The form for editing this object, bound to its current values.
  */
-export const slurmAssociationsFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
-  options: Options<SlurmAssociationsFormSchemaRetrieve2Data, ThrowOnError>,
-): RequestResult<SlurmAssociationsFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+export const slurmAssociationsObjectFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options: Options<SlurmAssociationsObjectFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<SlurmAssociationsObjectFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
   (options.client ?? client).get<
-    SlurmAssociationsFormSchemaRetrieve2Responses,
+    SlurmAssociationsObjectFormSchemaRetrieveResponses,
     unknown,
     ThrowOnError
   >({
@@ -6966,10 +7042,10 @@ export const slurmAssociationsMetaRetrieve = <ThrowOnError extends boolean = fal
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const slurmClustersDestroy = <ThrowOnError extends boolean = false>(
-  options?: Options<SlurmClustersDestroyData, ThrowOnError>,
-): RequestResult<SlurmClustersDestroyResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).delete<SlurmClustersDestroyResponses, unknown, ThrowOnError>({
+export const slurmClustersBulkDestroy = <ThrowOnError extends boolean = false>(
+  options?: Options<SlurmClustersBulkDestroyData, ThrowOnError>,
+): RequestResult<SlurmClustersBulkDestroyResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).delete<SlurmClustersBulkDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -7004,25 +7080,27 @@ export const slurmClustersList = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const slurmClustersPartialUpdate = <ThrowOnError extends boolean = false>(
-  options?: Options<SlurmClustersPartialUpdateData, ThrowOnError>,
-): RequestResult<SlurmClustersPartialUpdateResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).patch<SlurmClustersPartialUpdateResponses, unknown, ThrowOnError>({
-    security: [
-      {
-        in: 'cookie',
-        name: 'sessionid',
-        type: 'apiKey',
+export const slurmClustersBulkPartialUpdate = <ThrowOnError extends boolean = false>(
+  options?: Options<SlurmClustersBulkPartialUpdateData, ThrowOnError>,
+): RequestResult<SlurmClustersBulkPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).patch<SlurmClustersBulkPartialUpdateResponses, unknown, ThrowOnError>(
+    {
+      security: [
+        {
+          in: 'cookie',
+          name: 'sessionid',
+          type: 'apiKey',
+        },
+        { name: 'Authorization', type: 'apiKey' },
+      ],
+      url: '/api/slurm/clusters/',
+      ...options,
+      headers: {
+        'Content-Type': 'application/json',
+        ...options?.headers,
       },
-      { name: 'Authorization', type: 'apiKey' },
-    ],
-    url: '/api/slurm/clusters/',
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...options?.headers,
     },
-  });
+  );
 
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
@@ -7050,10 +7128,10 @@ export const slurmClustersCreate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const slurmClustersUpdate = <ThrowOnError extends boolean = false>(
-  options: Options<SlurmClustersUpdateData, ThrowOnError>,
-): RequestResult<SlurmClustersUpdateResponses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<SlurmClustersUpdateResponses, unknown, ThrowOnError>({
+export const slurmClustersBulkUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<SlurmClustersBulkUpdateData, ThrowOnError>,
+): RequestResult<SlurmClustersBulkUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<SlurmClustersBulkUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -7073,10 +7151,10 @@ export const slurmClustersUpdate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const slurmClustersDestroy2 = <ThrowOnError extends boolean = false>(
-  options: Options<SlurmClustersDestroy2Data, ThrowOnError>,
-): RequestResult<SlurmClustersDestroy2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).delete<SlurmClustersDestroy2Responses, unknown, ThrowOnError>({
+export const slurmClustersDestroy = <ThrowOnError extends boolean = false>(
+  options: Options<SlurmClustersDestroyData, ThrowOnError>,
+): RequestResult<SlurmClustersDestroyResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).delete<SlurmClustersDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -7111,10 +7189,10 @@ export const slurmClustersRetrieve = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const slurmClustersPartialUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<SlurmClustersPartialUpdate2Data, ThrowOnError>,
-): RequestResult<SlurmClustersPartialUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).patch<SlurmClustersPartialUpdate2Responses, unknown, ThrowOnError>({
+export const slurmClustersPartialUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<SlurmClustersPartialUpdateData, ThrowOnError>,
+): RequestResult<SlurmClustersPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).patch<SlurmClustersPartialUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -7134,10 +7212,10 @@ export const slurmClustersPartialUpdate2 = <ThrowOnError extends boolean = false
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const slurmClustersUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<SlurmClustersUpdate2Data, ThrowOnError>,
-): RequestResult<SlurmClustersUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<SlurmClustersUpdate2Responses, unknown, ThrowOnError>({
+export const slurmClustersUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<SlurmClustersUpdateData, ThrowOnError>,
+): RequestResult<SlurmClustersUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<SlurmClustersUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -7176,10 +7254,14 @@ export const slurmClustersDumpRetrieve = <ThrowOnError extends boolean = false>(
 /**
  * The form for editing this object, bound to its current values.
  */
-export const slurmClustersFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
-  options: Options<SlurmClustersFormSchemaRetrieve2Data, ThrowOnError>,
-): RequestResult<SlurmClustersFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).get<SlurmClustersFormSchemaRetrieve2Responses, unknown, ThrowOnError>({
+export const slurmClustersObjectFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options: Options<SlurmClustersObjectFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<SlurmClustersObjectFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<
+    SlurmClustersObjectFormSchemaRetrieveResponses,
+    unknown,
+    ThrowOnError
+  >({
     security: [
       {
         in: 'cookie',
@@ -7237,10 +7319,10 @@ export const slurmClustersMetaRetrieve = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const slurmPartitionsDestroy = <ThrowOnError extends boolean = false>(
-  options?: Options<SlurmPartitionsDestroyData, ThrowOnError>,
-): RequestResult<SlurmPartitionsDestroyResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).delete<SlurmPartitionsDestroyResponses, unknown, ThrowOnError>({
+export const slurmPartitionsBulkDestroy = <ThrowOnError extends boolean = false>(
+  options?: Options<SlurmPartitionsBulkDestroyData, ThrowOnError>,
+): RequestResult<SlurmPartitionsBulkDestroyResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).delete<SlurmPartitionsBulkDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -7275,10 +7357,14 @@ export const slurmPartitionsList = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const slurmPartitionsPartialUpdate = <ThrowOnError extends boolean = false>(
-  options?: Options<SlurmPartitionsPartialUpdateData, ThrowOnError>,
-): RequestResult<SlurmPartitionsPartialUpdateResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).patch<SlurmPartitionsPartialUpdateResponses, unknown, ThrowOnError>({
+export const slurmPartitionsBulkPartialUpdate = <ThrowOnError extends boolean = false>(
+  options?: Options<SlurmPartitionsBulkPartialUpdateData, ThrowOnError>,
+): RequestResult<SlurmPartitionsBulkPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).patch<
+    SlurmPartitionsBulkPartialUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
     security: [
       {
         in: 'cookie',
@@ -7321,10 +7407,10 @@ export const slurmPartitionsCreate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const slurmPartitionsUpdate = <ThrowOnError extends boolean = false>(
-  options: Options<SlurmPartitionsUpdateData, ThrowOnError>,
-): RequestResult<SlurmPartitionsUpdateResponses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<SlurmPartitionsUpdateResponses, unknown, ThrowOnError>({
+export const slurmPartitionsBulkUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<SlurmPartitionsBulkUpdateData, ThrowOnError>,
+): RequestResult<SlurmPartitionsBulkUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<SlurmPartitionsBulkUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -7344,10 +7430,10 @@ export const slurmPartitionsUpdate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const slurmPartitionsDestroy2 = <ThrowOnError extends boolean = false>(
-  options: Options<SlurmPartitionsDestroy2Data, ThrowOnError>,
-): RequestResult<SlurmPartitionsDestroy2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).delete<SlurmPartitionsDestroy2Responses, unknown, ThrowOnError>({
+export const slurmPartitionsDestroy = <ThrowOnError extends boolean = false>(
+  options: Options<SlurmPartitionsDestroyData, ThrowOnError>,
+): RequestResult<SlurmPartitionsDestroyResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).delete<SlurmPartitionsDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -7382,10 +7468,10 @@ export const slurmPartitionsRetrieve = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const slurmPartitionsPartialUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<SlurmPartitionsPartialUpdate2Data, ThrowOnError>,
-): RequestResult<SlurmPartitionsPartialUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).patch<SlurmPartitionsPartialUpdate2Responses, unknown, ThrowOnError>({
+export const slurmPartitionsPartialUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<SlurmPartitionsPartialUpdateData, ThrowOnError>,
+): RequestResult<SlurmPartitionsPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).patch<SlurmPartitionsPartialUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -7405,10 +7491,10 @@ export const slurmPartitionsPartialUpdate2 = <ThrowOnError extends boolean = fal
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const slurmPartitionsUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<SlurmPartitionsUpdate2Data, ThrowOnError>,
-): RequestResult<SlurmPartitionsUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<SlurmPartitionsUpdate2Responses, unknown, ThrowOnError>({
+export const slurmPartitionsUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<SlurmPartitionsUpdateData, ThrowOnError>,
+): RequestResult<SlurmPartitionsUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<SlurmPartitionsUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -7428,11 +7514,11 @@ export const slurmPartitionsUpdate2 = <ThrowOnError extends boolean = false>(
 /**
  * The form for editing this object, bound to its current values.
  */
-export const slurmPartitionsFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
-  options: Options<SlurmPartitionsFormSchemaRetrieve2Data, ThrowOnError>,
-): RequestResult<SlurmPartitionsFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+export const slurmPartitionsObjectFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options: Options<SlurmPartitionsObjectFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<SlurmPartitionsObjectFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
   (options.client ?? client).get<
-    SlurmPartitionsFormSchemaRetrieve2Responses,
+    SlurmPartitionsObjectFormSchemaRetrieveResponses,
     unknown,
     ThrowOnError
   >({
@@ -7497,10 +7583,10 @@ export const slurmPartitionsMetaRetrieve = <ThrowOnError extends boolean = false
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const slurmQosDestroy = <ThrowOnError extends boolean = false>(
-  options?: Options<SlurmQosDestroyData, ThrowOnError>,
-): RequestResult<SlurmQosDestroyResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).delete<SlurmQosDestroyResponses, unknown, ThrowOnError>({
+export const slurmQosBulkDestroy = <ThrowOnError extends boolean = false>(
+  options?: Options<SlurmQosBulkDestroyData, ThrowOnError>,
+): RequestResult<SlurmQosBulkDestroyResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).delete<SlurmQosBulkDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -7535,10 +7621,10 @@ export const slurmQosList = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const slurmQosPartialUpdate = <ThrowOnError extends boolean = false>(
-  options?: Options<SlurmQosPartialUpdateData, ThrowOnError>,
-): RequestResult<SlurmQosPartialUpdateResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).patch<SlurmQosPartialUpdateResponses, unknown, ThrowOnError>({
+export const slurmQosBulkPartialUpdate = <ThrowOnError extends boolean = false>(
+  options?: Options<SlurmQosBulkPartialUpdateData, ThrowOnError>,
+): RequestResult<SlurmQosBulkPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).patch<SlurmQosBulkPartialUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -7581,10 +7667,10 @@ export const slurmQosCreate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const slurmQosUpdate = <ThrowOnError extends boolean = false>(
-  options: Options<SlurmQosUpdateData, ThrowOnError>,
-): RequestResult<SlurmQosUpdateResponses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<SlurmQosUpdateResponses, unknown, ThrowOnError>({
+export const slurmQosBulkUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<SlurmQosBulkUpdateData, ThrowOnError>,
+): RequestResult<SlurmQosBulkUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<SlurmQosBulkUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -7604,10 +7690,10 @@ export const slurmQosUpdate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const slurmQosDestroy2 = <ThrowOnError extends boolean = false>(
-  options: Options<SlurmQosDestroy2Data, ThrowOnError>,
-): RequestResult<SlurmQosDestroy2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).delete<SlurmQosDestroy2Responses, unknown, ThrowOnError>({
+export const slurmQosDestroy = <ThrowOnError extends boolean = false>(
+  options: Options<SlurmQosDestroyData, ThrowOnError>,
+): RequestResult<SlurmQosDestroyResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).delete<SlurmQosDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -7642,10 +7728,10 @@ export const slurmQosRetrieve = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const slurmQosPartialUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<SlurmQosPartialUpdate2Data, ThrowOnError>,
-): RequestResult<SlurmQosPartialUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).patch<SlurmQosPartialUpdate2Responses, unknown, ThrowOnError>({
+export const slurmQosPartialUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<SlurmQosPartialUpdateData, ThrowOnError>,
+): RequestResult<SlurmQosPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).patch<SlurmQosPartialUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -7665,10 +7751,10 @@ export const slurmQosPartialUpdate2 = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const slurmQosUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<SlurmQosUpdate2Data, ThrowOnError>,
-): RequestResult<SlurmQosUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<SlurmQosUpdate2Responses, unknown, ThrowOnError>({
+export const slurmQosUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<SlurmQosUpdateData, ThrowOnError>,
+): RequestResult<SlurmQosUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<SlurmQosUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -7688,10 +7774,10 @@ export const slurmQosUpdate2 = <ThrowOnError extends boolean = false>(
 /**
  * The form for editing this object, bound to its current values.
  */
-export const slurmQosFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
-  options: Options<SlurmQosFormSchemaRetrieve2Data, ThrowOnError>,
-): RequestResult<SlurmQosFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).get<SlurmQosFormSchemaRetrieve2Responses, unknown, ThrowOnError>({
+export const slurmQosObjectFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options: Options<SlurmQosObjectFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<SlurmQosObjectFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<SlurmQosObjectFormSchemaRetrieveResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -7749,10 +7835,10 @@ export const slurmQosMetaRetrieve = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const slurmUsersDestroy = <ThrowOnError extends boolean = false>(
-  options?: Options<SlurmUsersDestroyData, ThrowOnError>,
-): RequestResult<SlurmUsersDestroyResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).delete<SlurmUsersDestroyResponses, unknown, ThrowOnError>({
+export const slurmUsersBulkDestroy = <ThrowOnError extends boolean = false>(
+  options?: Options<SlurmUsersBulkDestroyData, ThrowOnError>,
+): RequestResult<SlurmUsersBulkDestroyResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).delete<SlurmUsersBulkDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -7787,10 +7873,10 @@ export const slurmUsersList = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const slurmUsersPartialUpdate = <ThrowOnError extends boolean = false>(
-  options?: Options<SlurmUsersPartialUpdateData, ThrowOnError>,
-): RequestResult<SlurmUsersPartialUpdateResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).patch<SlurmUsersPartialUpdateResponses, unknown, ThrowOnError>({
+export const slurmUsersBulkPartialUpdate = <ThrowOnError extends boolean = false>(
+  options?: Options<SlurmUsersBulkPartialUpdateData, ThrowOnError>,
+): RequestResult<SlurmUsersBulkPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).patch<SlurmUsersBulkPartialUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -7833,10 +7919,10 @@ export const slurmUsersCreate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const slurmUsersUpdate = <ThrowOnError extends boolean = false>(
-  options: Options<SlurmUsersUpdateData, ThrowOnError>,
-): RequestResult<SlurmUsersUpdateResponses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<SlurmUsersUpdateResponses, unknown, ThrowOnError>({
+export const slurmUsersBulkUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<SlurmUsersBulkUpdateData, ThrowOnError>,
+): RequestResult<SlurmUsersBulkUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<SlurmUsersBulkUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -7856,10 +7942,10 @@ export const slurmUsersUpdate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const slurmUsersDestroy2 = <ThrowOnError extends boolean = false>(
-  options: Options<SlurmUsersDestroy2Data, ThrowOnError>,
-): RequestResult<SlurmUsersDestroy2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).delete<SlurmUsersDestroy2Responses, unknown, ThrowOnError>({
+export const slurmUsersDestroy = <ThrowOnError extends boolean = false>(
+  options: Options<SlurmUsersDestroyData, ThrowOnError>,
+): RequestResult<SlurmUsersDestroyResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).delete<SlurmUsersDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -7894,10 +7980,10 @@ export const slurmUsersRetrieve = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const slurmUsersPartialUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<SlurmUsersPartialUpdate2Data, ThrowOnError>,
-): RequestResult<SlurmUsersPartialUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).patch<SlurmUsersPartialUpdate2Responses, unknown, ThrowOnError>({
+export const slurmUsersPartialUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<SlurmUsersPartialUpdateData, ThrowOnError>,
+): RequestResult<SlurmUsersPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).patch<SlurmUsersPartialUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -7917,10 +8003,10 @@ export const slurmUsersPartialUpdate2 = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const slurmUsersUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<SlurmUsersUpdate2Data, ThrowOnError>,
-): RequestResult<SlurmUsersUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<SlurmUsersUpdate2Responses, unknown, ThrowOnError>({
+export const slurmUsersUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<SlurmUsersUpdateData, ThrowOnError>,
+): RequestResult<SlurmUsersUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<SlurmUsersUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -7940,10 +8026,14 @@ export const slurmUsersUpdate2 = <ThrowOnError extends boolean = false>(
 /**
  * The form for editing this object, bound to its current values.
  */
-export const slurmUsersFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
-  options: Options<SlurmUsersFormSchemaRetrieve2Data, ThrowOnError>,
-): RequestResult<SlurmUsersFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).get<SlurmUsersFormSchemaRetrieve2Responses, unknown, ThrowOnError>({
+export const slurmUsersObjectFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options: Options<SlurmUsersObjectFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<SlurmUsersObjectFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<
+    SlurmUsersObjectFormSchemaRetrieveResponses,
+    unknown,
+    ThrowOnError
+  >({
     security: [
       {
         in: 'cookie',
@@ -8020,10 +8110,10 @@ export const statusRetrieve = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const storageClustersDestroy = <ThrowOnError extends boolean = false>(
-  options?: Options<StorageClustersDestroyData, ThrowOnError>,
-): RequestResult<StorageClustersDestroyResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).delete<StorageClustersDestroyResponses, unknown, ThrowOnError>({
+export const storageClustersBulkDestroy = <ThrowOnError extends boolean = false>(
+  options?: Options<StorageClustersBulkDestroyData, ThrowOnError>,
+): RequestResult<StorageClustersBulkDestroyResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).delete<StorageClustersBulkDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -8058,10 +8148,14 @@ export const storageClustersList = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const storageClustersPartialUpdate = <ThrowOnError extends boolean = false>(
-  options?: Options<StorageClustersPartialUpdateData, ThrowOnError>,
-): RequestResult<StorageClustersPartialUpdateResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).patch<StorageClustersPartialUpdateResponses, unknown, ThrowOnError>({
+export const storageClustersBulkPartialUpdate = <ThrowOnError extends boolean = false>(
+  options?: Options<StorageClustersBulkPartialUpdateData, ThrowOnError>,
+): RequestResult<StorageClustersBulkPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).patch<
+    StorageClustersBulkPartialUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
     security: [
       {
         in: 'cookie',
@@ -8104,10 +8198,10 @@ export const storageClustersCreate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const storageClustersUpdate = <ThrowOnError extends boolean = false>(
-  options: Options<StorageClustersUpdateData, ThrowOnError>,
-): RequestResult<StorageClustersUpdateResponses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<StorageClustersUpdateResponses, unknown, ThrowOnError>({
+export const storageClustersBulkUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<StorageClustersBulkUpdateData, ThrowOnError>,
+): RequestResult<StorageClustersBulkUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<StorageClustersBulkUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -8127,10 +8221,10 @@ export const storageClustersUpdate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const storageClustersDestroy2 = <ThrowOnError extends boolean = false>(
-  options: Options<StorageClustersDestroy2Data, ThrowOnError>,
-): RequestResult<StorageClustersDestroy2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).delete<StorageClustersDestroy2Responses, unknown, ThrowOnError>({
+export const storageClustersDestroy = <ThrowOnError extends boolean = false>(
+  options: Options<StorageClustersDestroyData, ThrowOnError>,
+): RequestResult<StorageClustersDestroyResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).delete<StorageClustersDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -8165,10 +8259,10 @@ export const storageClustersRetrieve = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const storageClustersPartialUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<StorageClustersPartialUpdate2Data, ThrowOnError>,
-): RequestResult<StorageClustersPartialUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).patch<StorageClustersPartialUpdate2Responses, unknown, ThrowOnError>({
+export const storageClustersPartialUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<StorageClustersPartialUpdateData, ThrowOnError>,
+): RequestResult<StorageClustersPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).patch<StorageClustersPartialUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -8188,10 +8282,10 @@ export const storageClustersPartialUpdate2 = <ThrowOnError extends boolean = fal
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const storageClustersUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<StorageClustersUpdate2Data, ThrowOnError>,
-): RequestResult<StorageClustersUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<StorageClustersUpdate2Responses, unknown, ThrowOnError>({
+export const storageClustersUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<StorageClustersUpdateData, ThrowOnError>,
+): RequestResult<StorageClustersUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<StorageClustersUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -8211,11 +8305,11 @@ export const storageClustersUpdate2 = <ThrowOnError extends boolean = false>(
 /**
  * The form for editing this object, bound to its current values.
  */
-export const storageClustersFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
-  options: Options<StorageClustersFormSchemaRetrieve2Data, ThrowOnError>,
-): RequestResult<StorageClustersFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+export const storageClustersObjectFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options: Options<StorageClustersObjectFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<StorageClustersObjectFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
   (options.client ?? client).get<
-    StorageClustersFormSchemaRetrieve2Responses,
+    StorageClustersObjectFormSchemaRetrieveResponses,
     unknown,
     ThrowOnError
   >({
@@ -8280,10 +8374,10 @@ export const storageClustersMetaRetrieve = <ThrowOnError extends boolean = false
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const storageQuotasDestroy = <ThrowOnError extends boolean = false>(
-  options?: Options<StorageQuotasDestroyData, ThrowOnError>,
-): RequestResult<StorageQuotasDestroyResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).delete<StorageQuotasDestroyResponses, unknown, ThrowOnError>({
+export const storageQuotasBulkDestroy = <ThrowOnError extends boolean = false>(
+  options?: Options<StorageQuotasBulkDestroyData, ThrowOnError>,
+): RequestResult<StorageQuotasBulkDestroyResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).delete<StorageQuotasBulkDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -8318,25 +8412,27 @@ export const storageQuotasList = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const storageQuotasPartialUpdate = <ThrowOnError extends boolean = false>(
-  options?: Options<StorageQuotasPartialUpdateData, ThrowOnError>,
-): RequestResult<StorageQuotasPartialUpdateResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).patch<StorageQuotasPartialUpdateResponses, unknown, ThrowOnError>({
-    security: [
-      {
-        in: 'cookie',
-        name: 'sessionid',
-        type: 'apiKey',
+export const storageQuotasBulkPartialUpdate = <ThrowOnError extends boolean = false>(
+  options?: Options<StorageQuotasBulkPartialUpdateData, ThrowOnError>,
+): RequestResult<StorageQuotasBulkPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).patch<StorageQuotasBulkPartialUpdateResponses, unknown, ThrowOnError>(
+    {
+      security: [
+        {
+          in: 'cookie',
+          name: 'sessionid',
+          type: 'apiKey',
+        },
+        { name: 'Authorization', type: 'apiKey' },
+      ],
+      url: '/api/storage/quotas/',
+      ...options,
+      headers: {
+        'Content-Type': 'application/json',
+        ...options?.headers,
       },
-      { name: 'Authorization', type: 'apiKey' },
-    ],
-    url: '/api/storage/quotas/',
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...options?.headers,
     },
-  });
+  );
 
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
@@ -8364,10 +8460,10 @@ export const storageQuotasCreate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const storageQuotasUpdate = <ThrowOnError extends boolean = false>(
-  options: Options<StorageQuotasUpdateData, ThrowOnError>,
-): RequestResult<StorageQuotasUpdateResponses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<StorageQuotasUpdateResponses, unknown, ThrowOnError>({
+export const storageQuotasBulkUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<StorageQuotasBulkUpdateData, ThrowOnError>,
+): RequestResult<StorageQuotasBulkUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<StorageQuotasBulkUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -8387,10 +8483,10 @@ export const storageQuotasUpdate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const storageQuotasDestroy2 = <ThrowOnError extends boolean = false>(
-  options: Options<StorageQuotasDestroy2Data, ThrowOnError>,
-): RequestResult<StorageQuotasDestroy2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).delete<StorageQuotasDestroy2Responses, unknown, ThrowOnError>({
+export const storageQuotasDestroy = <ThrowOnError extends boolean = false>(
+  options: Options<StorageQuotasDestroyData, ThrowOnError>,
+): RequestResult<StorageQuotasDestroyResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).delete<StorageQuotasDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -8425,10 +8521,10 @@ export const storageQuotasRetrieve = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const storageQuotasPartialUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<StorageQuotasPartialUpdate2Data, ThrowOnError>,
-): RequestResult<StorageQuotasPartialUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).patch<StorageQuotasPartialUpdate2Responses, unknown, ThrowOnError>({
+export const storageQuotasPartialUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<StorageQuotasPartialUpdateData, ThrowOnError>,
+): RequestResult<StorageQuotasPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).patch<StorageQuotasPartialUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -8448,10 +8544,10 @@ export const storageQuotasPartialUpdate2 = <ThrowOnError extends boolean = false
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const storageQuotasUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<StorageQuotasUpdate2Data, ThrowOnError>,
-): RequestResult<StorageQuotasUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<StorageQuotasUpdate2Responses, unknown, ThrowOnError>({
+export const storageQuotasUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<StorageQuotasUpdateData, ThrowOnError>,
+): RequestResult<StorageQuotasUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<StorageQuotasUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -8471,10 +8567,14 @@ export const storageQuotasUpdate2 = <ThrowOnError extends boolean = false>(
 /**
  * The form for editing this object, bound to its current values.
  */
-export const storageQuotasFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
-  options: Options<StorageQuotasFormSchemaRetrieve2Data, ThrowOnError>,
-): RequestResult<StorageQuotasFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).get<StorageQuotasFormSchemaRetrieve2Responses, unknown, ThrowOnError>({
+export const storageQuotasObjectFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options: Options<StorageQuotasObjectFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<StorageQuotasObjectFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<
+    StorageQuotasObjectFormSchemaRetrieveResponses,
+    unknown,
+    ThrowOnError
+  >({
     security: [
       {
         in: 'cookie',
@@ -8532,10 +8632,10 @@ export const storageQuotasMetaRetrieve = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const storageResourcesDestroy = <ThrowOnError extends boolean = false>(
-  options?: Options<StorageResourcesDestroyData, ThrowOnError>,
-): RequestResult<StorageResourcesDestroyResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).delete<StorageResourcesDestroyResponses, unknown, ThrowOnError>({
+export const storageResourcesBulkDestroy = <ThrowOnError extends boolean = false>(
+  options?: Options<StorageResourcesBulkDestroyData, ThrowOnError>,
+): RequestResult<StorageResourcesBulkDestroyResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).delete<StorageResourcesBulkDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -8570,10 +8670,14 @@ export const storageResourcesList = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const storageResourcesPartialUpdate = <ThrowOnError extends boolean = false>(
-  options?: Options<StorageResourcesPartialUpdateData, ThrowOnError>,
-): RequestResult<StorageResourcesPartialUpdateResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).patch<StorageResourcesPartialUpdateResponses, unknown, ThrowOnError>({
+export const storageResourcesBulkPartialUpdate = <ThrowOnError extends boolean = false>(
+  options?: Options<StorageResourcesBulkPartialUpdateData, ThrowOnError>,
+): RequestResult<StorageResourcesBulkPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).patch<
+    StorageResourcesBulkPartialUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
     security: [
       {
         in: 'cookie',
@@ -8616,10 +8720,10 @@ export const storageResourcesCreate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const storageResourcesUpdate = <ThrowOnError extends boolean = false>(
-  options: Options<StorageResourcesUpdateData, ThrowOnError>,
-): RequestResult<StorageResourcesUpdateResponses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<StorageResourcesUpdateResponses, unknown, ThrowOnError>({
+export const storageResourcesBulkUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<StorageResourcesBulkUpdateData, ThrowOnError>,
+): RequestResult<StorageResourcesBulkUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<StorageResourcesBulkUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -8639,10 +8743,10 @@ export const storageResourcesUpdate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const storageResourcesDestroy2 = <ThrowOnError extends boolean = false>(
-  options: Options<StorageResourcesDestroy2Data, ThrowOnError>,
-): RequestResult<StorageResourcesDestroy2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).delete<StorageResourcesDestroy2Responses, unknown, ThrowOnError>({
+export const storageResourcesDestroy = <ThrowOnError extends boolean = false>(
+  options: Options<StorageResourcesDestroyData, ThrowOnError>,
+): RequestResult<StorageResourcesDestroyResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).delete<StorageResourcesDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -8677,10 +8781,10 @@ export const storageResourcesRetrieve = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const storageResourcesPartialUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<StorageResourcesPartialUpdate2Data, ThrowOnError>,
-): RequestResult<StorageResourcesPartialUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).patch<StorageResourcesPartialUpdate2Responses, unknown, ThrowOnError>({
+export const storageResourcesPartialUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<StorageResourcesPartialUpdateData, ThrowOnError>,
+): RequestResult<StorageResourcesPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).patch<StorageResourcesPartialUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -8700,10 +8804,10 @@ export const storageResourcesPartialUpdate2 = <ThrowOnError extends boolean = fa
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const storageResourcesUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<StorageResourcesUpdate2Data, ThrowOnError>,
-): RequestResult<StorageResourcesUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<StorageResourcesUpdate2Responses, unknown, ThrowOnError>({
+export const storageResourcesUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<StorageResourcesUpdateData, ThrowOnError>,
+): RequestResult<StorageResourcesUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<StorageResourcesUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -8723,11 +8827,11 @@ export const storageResourcesUpdate2 = <ThrowOnError extends boolean = false>(
 /**
  * The form for editing this object, bound to its current values.
  */
-export const storageResourcesFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
-  options: Options<StorageResourcesFormSchemaRetrieve2Data, ThrowOnError>,
-): RequestResult<StorageResourcesFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+export const storageResourcesObjectFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options: Options<StorageResourcesObjectFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<StorageResourcesObjectFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
   (options.client ?? client).get<
-    StorageResourcesFormSchemaRetrieve2Responses,
+    StorageResourcesObjectFormSchemaRetrieveResponses,
     unknown,
     ThrowOnError
   >({
@@ -8792,11 +8896,11 @@ export const storageResourcesMetaRetrieve = <ThrowOnError extends boolean = fals
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const storageSnapshotPoliciesDestroy = <ThrowOnError extends boolean = false>(
-  options?: Options<StorageSnapshotPoliciesDestroyData, ThrowOnError>,
-): RequestResult<StorageSnapshotPoliciesDestroyResponses, unknown, ThrowOnError> =>
+export const storageSnapshotPoliciesBulkDestroy = <ThrowOnError extends boolean = false>(
+  options?: Options<StorageSnapshotPoliciesBulkDestroyData, ThrowOnError>,
+): RequestResult<StorageSnapshotPoliciesBulkDestroyResponses, unknown, ThrowOnError> =>
   (options?.client ?? client).delete<
-    StorageSnapshotPoliciesDestroyResponses,
+    StorageSnapshotPoliciesBulkDestroyResponses,
     unknown,
     ThrowOnError
   >({
@@ -8834,11 +8938,11 @@ export const storageSnapshotPoliciesList = <ThrowOnError extends boolean = false
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const storageSnapshotPoliciesPartialUpdate = <ThrowOnError extends boolean = false>(
-  options?: Options<StorageSnapshotPoliciesPartialUpdateData, ThrowOnError>,
-): RequestResult<StorageSnapshotPoliciesPartialUpdateResponses, unknown, ThrowOnError> =>
+export const storageSnapshotPoliciesBulkPartialUpdate = <ThrowOnError extends boolean = false>(
+  options?: Options<StorageSnapshotPoliciesBulkPartialUpdateData, ThrowOnError>,
+): RequestResult<StorageSnapshotPoliciesBulkPartialUpdateResponses, unknown, ThrowOnError> =>
   (options?.client ?? client).patch<
-    StorageSnapshotPoliciesPartialUpdateResponses,
+    StorageSnapshotPoliciesBulkPartialUpdateResponses,
     unknown,
     ThrowOnError
   >({
@@ -8884,48 +8988,48 @@ export const storageSnapshotPoliciesCreate = <ThrowOnError extends boolean = fal
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const storageSnapshotPoliciesUpdate = <ThrowOnError extends boolean = false>(
-  options: Options<StorageSnapshotPoliciesUpdateData, ThrowOnError>,
-): RequestResult<StorageSnapshotPoliciesUpdateResponses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<StorageSnapshotPoliciesUpdateResponses, unknown, ThrowOnError>({
-    security: [
-      {
-        in: 'cookie',
-        name: 'sessionid',
-        type: 'apiKey',
+export const storageSnapshotPoliciesBulkUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<StorageSnapshotPoliciesBulkUpdateData, ThrowOnError>,
+): RequestResult<StorageSnapshotPoliciesBulkUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<StorageSnapshotPoliciesBulkUpdateResponses, unknown, ThrowOnError>(
+    {
+      security: [
+        {
+          in: 'cookie',
+          name: 'sessionid',
+          type: 'apiKey',
+        },
+        { name: 'Authorization', type: 'apiKey' },
+      ],
+      url: '/api/storage/snapshot-policies/',
+      ...options,
+      headers: {
+        'Content-Type': 'application/json',
+        ...options.headers,
       },
-      { name: 'Authorization', type: 'apiKey' },
-    ],
-    url: '/api/storage/snapshot-policies/',
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...options.headers,
     },
-  });
+  );
 
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const storageSnapshotPoliciesDestroy2 = <ThrowOnError extends boolean = false>(
-  options: Options<StorageSnapshotPoliciesDestroy2Data, ThrowOnError>,
-): RequestResult<StorageSnapshotPoliciesDestroy2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).delete<
-    StorageSnapshotPoliciesDestroy2Responses,
-    unknown,
-    ThrowOnError
-  >({
-    security: [
-      {
-        in: 'cookie',
-        name: 'sessionid',
-        type: 'apiKey',
-      },
-      { name: 'Authorization', type: 'apiKey' },
-    ],
-    url: '/api/storage/snapshot-policies/{id}/',
-    ...options,
-  });
+export const storageSnapshotPoliciesDestroy = <ThrowOnError extends boolean = false>(
+  options: Options<StorageSnapshotPoliciesDestroyData, ThrowOnError>,
+): RequestResult<StorageSnapshotPoliciesDestroyResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).delete<StorageSnapshotPoliciesDestroyResponses, unknown, ThrowOnError>(
+    {
+      security: [
+        {
+          in: 'cookie',
+          name: 'sessionid',
+          type: 'apiKey',
+        },
+        { name: 'Authorization', type: 'apiKey' },
+      ],
+      url: '/api/storage/snapshot-policies/{id}/',
+      ...options,
+    },
+  );
 
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
@@ -8949,11 +9053,11 @@ export const storageSnapshotPoliciesRetrieve = <ThrowOnError extends boolean = f
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const storageSnapshotPoliciesPartialUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<StorageSnapshotPoliciesPartialUpdate2Data, ThrowOnError>,
-): RequestResult<StorageSnapshotPoliciesPartialUpdate2Responses, unknown, ThrowOnError> =>
+export const storageSnapshotPoliciesPartialUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<StorageSnapshotPoliciesPartialUpdateData, ThrowOnError>,
+): RequestResult<StorageSnapshotPoliciesPartialUpdateResponses, unknown, ThrowOnError> =>
   (options.client ?? client).patch<
-    StorageSnapshotPoliciesPartialUpdate2Responses,
+    StorageSnapshotPoliciesPartialUpdateResponses,
     unknown,
     ThrowOnError
   >({
@@ -8976,10 +9080,10 @@ export const storageSnapshotPoliciesPartialUpdate2 = <ThrowOnError extends boole
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const storageSnapshotPoliciesUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<StorageSnapshotPoliciesUpdate2Data, ThrowOnError>,
-): RequestResult<StorageSnapshotPoliciesUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<StorageSnapshotPoliciesUpdate2Responses, unknown, ThrowOnError>({
+export const storageSnapshotPoliciesUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<StorageSnapshotPoliciesUpdateData, ThrowOnError>,
+): RequestResult<StorageSnapshotPoliciesUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<StorageSnapshotPoliciesUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -8999,11 +9103,13 @@ export const storageSnapshotPoliciesUpdate2 = <ThrowOnError extends boolean = fa
 /**
  * The form for editing this object, bound to its current values.
  */
-export const storageSnapshotPoliciesFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
-  options: Options<StorageSnapshotPoliciesFormSchemaRetrieve2Data, ThrowOnError>,
-): RequestResult<StorageSnapshotPoliciesFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+export const storageSnapshotPoliciesObjectFormSchemaRetrieve = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<StorageSnapshotPoliciesObjectFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<StorageSnapshotPoliciesObjectFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
   (options.client ?? client).get<
-    StorageSnapshotPoliciesFormSchemaRetrieve2Responses,
+    StorageSnapshotPoliciesObjectFormSchemaRetrieveResponses,
     unknown,
     ThrowOnError
   >({
@@ -9072,10 +9178,14 @@ export const storageSnapshotPoliciesMetaRetrieve = <ThrowOnError extends boolean
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const tenancyTenantGroupsDestroy = <ThrowOnError extends boolean = false>(
-  options?: Options<TenancyTenantGroupsDestroyData, ThrowOnError>,
-): RequestResult<TenancyTenantGroupsDestroyResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).delete<TenancyTenantGroupsDestroyResponses, unknown, ThrowOnError>({
+export const tenancyTenantGroupsBulkDestroy = <ThrowOnError extends boolean = false>(
+  options?: Options<TenancyTenantGroupsBulkDestroyData, ThrowOnError>,
+): RequestResult<TenancyTenantGroupsBulkDestroyResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).delete<
+    TenancyTenantGroupsBulkDestroyResponses,
+    unknown,
+    ThrowOnError
+  >({
     security: [
       {
         in: 'cookie',
@@ -9110,11 +9220,11 @@ export const tenancyTenantGroupsList = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const tenancyTenantGroupsPartialUpdate = <ThrowOnError extends boolean = false>(
-  options?: Options<TenancyTenantGroupsPartialUpdateData, ThrowOnError>,
-): RequestResult<TenancyTenantGroupsPartialUpdateResponses, unknown, ThrowOnError> =>
+export const tenancyTenantGroupsBulkPartialUpdate = <ThrowOnError extends boolean = false>(
+  options?: Options<TenancyTenantGroupsBulkPartialUpdateData, ThrowOnError>,
+): RequestResult<TenancyTenantGroupsBulkPartialUpdateResponses, unknown, ThrowOnError> =>
   (options?.client ?? client).patch<
-    TenancyTenantGroupsPartialUpdateResponses,
+    TenancyTenantGroupsBulkPartialUpdateResponses,
     unknown,
     ThrowOnError
   >({
@@ -9160,10 +9270,10 @@ export const tenancyTenantGroupsCreate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const tenancyTenantGroupsUpdate = <ThrowOnError extends boolean = false>(
-  options: Options<TenancyTenantGroupsUpdateData, ThrowOnError>,
-): RequestResult<TenancyTenantGroupsUpdateResponses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<TenancyTenantGroupsUpdateResponses, unknown, ThrowOnError>({
+export const tenancyTenantGroupsBulkUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<TenancyTenantGroupsBulkUpdateData, ThrowOnError>,
+): RequestResult<TenancyTenantGroupsBulkUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<TenancyTenantGroupsBulkUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -9183,10 +9293,10 @@ export const tenancyTenantGroupsUpdate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const tenancyTenantGroupsDestroy2 = <ThrowOnError extends boolean = false>(
-  options: Options<TenancyTenantGroupsDestroy2Data, ThrowOnError>,
-): RequestResult<TenancyTenantGroupsDestroy2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).delete<TenancyTenantGroupsDestroy2Responses, unknown, ThrowOnError>({
+export const tenancyTenantGroupsDestroy = <ThrowOnError extends boolean = false>(
+  options: Options<TenancyTenantGroupsDestroyData, ThrowOnError>,
+): RequestResult<TenancyTenantGroupsDestroyResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).delete<TenancyTenantGroupsDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -9221,11 +9331,11 @@ export const tenancyTenantGroupsRetrieve = <ThrowOnError extends boolean = false
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const tenancyTenantGroupsPartialUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<TenancyTenantGroupsPartialUpdate2Data, ThrowOnError>,
-): RequestResult<TenancyTenantGroupsPartialUpdate2Responses, unknown, ThrowOnError> =>
+export const tenancyTenantGroupsPartialUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<TenancyTenantGroupsPartialUpdateData, ThrowOnError>,
+): RequestResult<TenancyTenantGroupsPartialUpdateResponses, unknown, ThrowOnError> =>
   (options.client ?? client).patch<
-    TenancyTenantGroupsPartialUpdate2Responses,
+    TenancyTenantGroupsPartialUpdateResponses,
     unknown,
     ThrowOnError
   >({
@@ -9248,10 +9358,10 @@ export const tenancyTenantGroupsPartialUpdate2 = <ThrowOnError extends boolean =
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const tenancyTenantGroupsUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<TenancyTenantGroupsUpdate2Data, ThrowOnError>,
-): RequestResult<TenancyTenantGroupsUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<TenancyTenantGroupsUpdate2Responses, unknown, ThrowOnError>({
+export const tenancyTenantGroupsUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<TenancyTenantGroupsUpdateData, ThrowOnError>,
+): RequestResult<TenancyTenantGroupsUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<TenancyTenantGroupsUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -9271,11 +9381,11 @@ export const tenancyTenantGroupsUpdate2 = <ThrowOnError extends boolean = false>
 /**
  * The form for editing this object, bound to its current values.
  */
-export const tenancyTenantGroupsFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
-  options: Options<TenancyTenantGroupsFormSchemaRetrieve2Data, ThrowOnError>,
-): RequestResult<TenancyTenantGroupsFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+export const tenancyTenantGroupsObjectFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options: Options<TenancyTenantGroupsObjectFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<TenancyTenantGroupsObjectFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
   (options.client ?? client).get<
-    TenancyTenantGroupsFormSchemaRetrieve2Responses,
+    TenancyTenantGroupsObjectFormSchemaRetrieveResponses,
     unknown,
     ThrowOnError
   >({
@@ -9340,10 +9450,10 @@ export const tenancyTenantGroupsMetaRetrieve = <ThrowOnError extends boolean = f
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const tenancyTenantsDestroy = <ThrowOnError extends boolean = false>(
-  options?: Options<TenancyTenantsDestroyData, ThrowOnError>,
-): RequestResult<TenancyTenantsDestroyResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).delete<TenancyTenantsDestroyResponses, unknown, ThrowOnError>({
+export const tenancyTenantsBulkDestroy = <ThrowOnError extends boolean = false>(
+  options?: Options<TenancyTenantsBulkDestroyData, ThrowOnError>,
+): RequestResult<TenancyTenantsBulkDestroyResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).delete<TenancyTenantsBulkDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -9378,10 +9488,14 @@ export const tenancyTenantsList = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const tenancyTenantsPartialUpdate = <ThrowOnError extends boolean = false>(
-  options?: Options<TenancyTenantsPartialUpdateData, ThrowOnError>,
-): RequestResult<TenancyTenantsPartialUpdateResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).patch<TenancyTenantsPartialUpdateResponses, unknown, ThrowOnError>({
+export const tenancyTenantsBulkPartialUpdate = <ThrowOnError extends boolean = false>(
+  options?: Options<TenancyTenantsBulkPartialUpdateData, ThrowOnError>,
+): RequestResult<TenancyTenantsBulkPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).patch<
+    TenancyTenantsBulkPartialUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
     security: [
       {
         in: 'cookie',
@@ -9424,10 +9538,10 @@ export const tenancyTenantsCreate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const tenancyTenantsUpdate = <ThrowOnError extends boolean = false>(
-  options: Options<TenancyTenantsUpdateData, ThrowOnError>,
-): RequestResult<TenancyTenantsUpdateResponses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<TenancyTenantsUpdateResponses, unknown, ThrowOnError>({
+export const tenancyTenantsBulkUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<TenancyTenantsBulkUpdateData, ThrowOnError>,
+): RequestResult<TenancyTenantsBulkUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<TenancyTenantsBulkUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -9447,10 +9561,10 @@ export const tenancyTenantsUpdate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const tenancyTenantsDestroy2 = <ThrowOnError extends boolean = false>(
-  options: Options<TenancyTenantsDestroy2Data, ThrowOnError>,
-): RequestResult<TenancyTenantsDestroy2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).delete<TenancyTenantsDestroy2Responses, unknown, ThrowOnError>({
+export const tenancyTenantsDestroy = <ThrowOnError extends boolean = false>(
+  options: Options<TenancyTenantsDestroyData, ThrowOnError>,
+): RequestResult<TenancyTenantsDestroyResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).delete<TenancyTenantsDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -9485,10 +9599,10 @@ export const tenancyTenantsRetrieve = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const tenancyTenantsPartialUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<TenancyTenantsPartialUpdate2Data, ThrowOnError>,
-): RequestResult<TenancyTenantsPartialUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).patch<TenancyTenantsPartialUpdate2Responses, unknown, ThrowOnError>({
+export const tenancyTenantsPartialUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<TenancyTenantsPartialUpdateData, ThrowOnError>,
+): RequestResult<TenancyTenantsPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).patch<TenancyTenantsPartialUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -9508,10 +9622,10 @@ export const tenancyTenantsPartialUpdate2 = <ThrowOnError extends boolean = fals
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const tenancyTenantsUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<TenancyTenantsUpdate2Data, ThrowOnError>,
-): RequestResult<TenancyTenantsUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<TenancyTenantsUpdate2Responses, unknown, ThrowOnError>({
+export const tenancyTenantsUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<TenancyTenantsUpdateData, ThrowOnError>,
+): RequestResult<TenancyTenantsUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<TenancyTenantsUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -9531,23 +9645,25 @@ export const tenancyTenantsUpdate2 = <ThrowOnError extends boolean = false>(
 /**
  * The form for editing this object, bound to its current values.
  */
-export const tenancyTenantsFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
-  options: Options<TenancyTenantsFormSchemaRetrieve2Data, ThrowOnError>,
-): RequestResult<TenancyTenantsFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).get<TenancyTenantsFormSchemaRetrieve2Responses, unknown, ThrowOnError>(
-    {
-      security: [
-        {
-          in: 'cookie',
-          name: 'sessionid',
-          type: 'apiKey',
-        },
-        { name: 'Authorization', type: 'apiKey' },
-      ],
-      url: '/api/tenancy/tenants/{id}/form-schema/',
-      ...options,
-    },
-  );
+export const tenancyTenantsObjectFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options: Options<TenancyTenantsObjectFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<TenancyTenantsObjectFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<
+    TenancyTenantsObjectFormSchemaRetrieveResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/tenancy/tenants/{id}/form-schema/',
+    ...options,
+  });
 
 /**
  * The form for creating one of these, as the requesting user would be shown it.
@@ -9672,10 +9788,10 @@ export const usersConfigPartialUpdate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const usersGroupsDestroy = <ThrowOnError extends boolean = false>(
-  options?: Options<UsersGroupsDestroyData, ThrowOnError>,
-): RequestResult<UsersGroupsDestroyResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).delete<UsersGroupsDestroyResponses, unknown, ThrowOnError>({
+export const usersGroupsBulkDestroy = <ThrowOnError extends boolean = false>(
+  options?: Options<UsersGroupsBulkDestroyData, ThrowOnError>,
+): RequestResult<UsersGroupsBulkDestroyResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).delete<UsersGroupsBulkDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -9710,10 +9826,10 @@ export const usersGroupsList = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const usersGroupsPartialUpdate = <ThrowOnError extends boolean = false>(
-  options?: Options<UsersGroupsPartialUpdateData, ThrowOnError>,
-): RequestResult<UsersGroupsPartialUpdateResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).patch<UsersGroupsPartialUpdateResponses, unknown, ThrowOnError>({
+export const usersGroupsBulkPartialUpdate = <ThrowOnError extends boolean = false>(
+  options?: Options<UsersGroupsBulkPartialUpdateData, ThrowOnError>,
+): RequestResult<UsersGroupsBulkPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).patch<UsersGroupsBulkPartialUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -9756,10 +9872,10 @@ export const usersGroupsCreate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const usersGroupsUpdate = <ThrowOnError extends boolean = false>(
-  options: Options<UsersGroupsUpdateData, ThrowOnError>,
-): RequestResult<UsersGroupsUpdateResponses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<UsersGroupsUpdateResponses, unknown, ThrowOnError>({
+export const usersGroupsBulkUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<UsersGroupsBulkUpdateData, ThrowOnError>,
+): RequestResult<UsersGroupsBulkUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<UsersGroupsBulkUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -9779,10 +9895,10 @@ export const usersGroupsUpdate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const usersGroupsDestroy2 = <ThrowOnError extends boolean = false>(
-  options: Options<UsersGroupsDestroy2Data, ThrowOnError>,
-): RequestResult<UsersGroupsDestroy2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).delete<UsersGroupsDestroy2Responses, unknown, ThrowOnError>({
+export const usersGroupsDestroy = <ThrowOnError extends boolean = false>(
+  options: Options<UsersGroupsDestroyData, ThrowOnError>,
+): RequestResult<UsersGroupsDestroyResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).delete<UsersGroupsDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -9817,10 +9933,10 @@ export const usersGroupsRetrieve = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const usersGroupsPartialUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<UsersGroupsPartialUpdate2Data, ThrowOnError>,
-): RequestResult<UsersGroupsPartialUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).patch<UsersGroupsPartialUpdate2Responses, unknown, ThrowOnError>({
+export const usersGroupsPartialUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<UsersGroupsPartialUpdateData, ThrowOnError>,
+): RequestResult<UsersGroupsPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).patch<UsersGroupsPartialUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -9840,10 +9956,10 @@ export const usersGroupsPartialUpdate2 = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const usersGroupsUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<UsersGroupsUpdate2Data, ThrowOnError>,
-): RequestResult<UsersGroupsUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<UsersGroupsUpdate2Responses, unknown, ThrowOnError>({
+export const usersGroupsUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<UsersGroupsUpdateData, ThrowOnError>,
+): RequestResult<UsersGroupsUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<UsersGroupsUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -9863,10 +9979,14 @@ export const usersGroupsUpdate2 = <ThrowOnError extends boolean = false>(
 /**
  * The form for editing this object, bound to its current values.
  */
-export const usersGroupsFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
-  options: Options<UsersGroupsFormSchemaRetrieve2Data, ThrowOnError>,
-): RequestResult<UsersGroupsFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).get<UsersGroupsFormSchemaRetrieve2Responses, unknown, ThrowOnError>({
+export const usersGroupsObjectFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options: Options<UsersGroupsObjectFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<UsersGroupsObjectFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<
+    UsersGroupsObjectFormSchemaRetrieveResponses,
+    unknown,
+    ThrowOnError
+  >({
     security: [
       {
         in: 'cookie',
@@ -9924,10 +10044,10 @@ export const usersGroupsMetaRetrieve = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const usersPermissionsDestroy = <ThrowOnError extends boolean = false>(
-  options?: Options<UsersPermissionsDestroyData, ThrowOnError>,
-): RequestResult<UsersPermissionsDestroyResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).delete<UsersPermissionsDestroyResponses, unknown, ThrowOnError>({
+export const usersPermissionsBulkDestroy = <ThrowOnError extends boolean = false>(
+  options?: Options<UsersPermissionsBulkDestroyData, ThrowOnError>,
+): RequestResult<UsersPermissionsBulkDestroyResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).delete<UsersPermissionsBulkDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -9962,10 +10082,14 @@ export const usersPermissionsList = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const usersPermissionsPartialUpdate = <ThrowOnError extends boolean = false>(
-  options?: Options<UsersPermissionsPartialUpdateData, ThrowOnError>,
-): RequestResult<UsersPermissionsPartialUpdateResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).patch<UsersPermissionsPartialUpdateResponses, unknown, ThrowOnError>({
+export const usersPermissionsBulkPartialUpdate = <ThrowOnError extends boolean = false>(
+  options?: Options<UsersPermissionsBulkPartialUpdateData, ThrowOnError>,
+): RequestResult<UsersPermissionsBulkPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).patch<
+    UsersPermissionsBulkPartialUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
     security: [
       {
         in: 'cookie',
@@ -10008,10 +10132,10 @@ export const usersPermissionsCreate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const usersPermissionsUpdate = <ThrowOnError extends boolean = false>(
-  options: Options<UsersPermissionsUpdateData, ThrowOnError>,
-): RequestResult<UsersPermissionsUpdateResponses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<UsersPermissionsUpdateResponses, unknown, ThrowOnError>({
+export const usersPermissionsBulkUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<UsersPermissionsBulkUpdateData, ThrowOnError>,
+): RequestResult<UsersPermissionsBulkUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<UsersPermissionsBulkUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -10031,10 +10155,10 @@ export const usersPermissionsUpdate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const usersPermissionsDestroy2 = <ThrowOnError extends boolean = false>(
-  options: Options<UsersPermissionsDestroy2Data, ThrowOnError>,
-): RequestResult<UsersPermissionsDestroy2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).delete<UsersPermissionsDestroy2Responses, unknown, ThrowOnError>({
+export const usersPermissionsDestroy = <ThrowOnError extends boolean = false>(
+  options: Options<UsersPermissionsDestroyData, ThrowOnError>,
+): RequestResult<UsersPermissionsDestroyResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).delete<UsersPermissionsDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -10069,10 +10193,10 @@ export const usersPermissionsRetrieve = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const usersPermissionsPartialUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<UsersPermissionsPartialUpdate2Data, ThrowOnError>,
-): RequestResult<UsersPermissionsPartialUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).patch<UsersPermissionsPartialUpdate2Responses, unknown, ThrowOnError>({
+export const usersPermissionsPartialUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<UsersPermissionsPartialUpdateData, ThrowOnError>,
+): RequestResult<UsersPermissionsPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).patch<UsersPermissionsPartialUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -10092,10 +10216,10 @@ export const usersPermissionsPartialUpdate2 = <ThrowOnError extends boolean = fa
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const usersPermissionsUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<UsersPermissionsUpdate2Data, ThrowOnError>,
-): RequestResult<UsersPermissionsUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<UsersPermissionsUpdate2Responses, unknown, ThrowOnError>({
+export const usersPermissionsUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<UsersPermissionsUpdateData, ThrowOnError>,
+): RequestResult<UsersPermissionsUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<UsersPermissionsUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -10115,11 +10239,11 @@ export const usersPermissionsUpdate2 = <ThrowOnError extends boolean = false>(
 /**
  * The form for editing this object, bound to its current values.
  */
-export const usersPermissionsFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
-  options: Options<UsersPermissionsFormSchemaRetrieve2Data, ThrowOnError>,
-): RequestResult<UsersPermissionsFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+export const usersPermissionsObjectFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options: Options<UsersPermissionsObjectFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<UsersPermissionsObjectFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
   (options.client ?? client).get<
-    UsersPermissionsFormSchemaRetrieve2Responses,
+    UsersPermissionsObjectFormSchemaRetrieveResponses,
     unknown,
     ThrowOnError
   >({
@@ -10184,10 +10308,10 @@ export const usersPermissionsMetaRetrieve = <ThrowOnError extends boolean = fals
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const usersRolesDestroy = <ThrowOnError extends boolean = false>(
-  options?: Options<UsersRolesDestroyData, ThrowOnError>,
-): RequestResult<UsersRolesDestroyResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).delete<UsersRolesDestroyResponses, unknown, ThrowOnError>({
+export const usersRolesBulkDestroy = <ThrowOnError extends boolean = false>(
+  options?: Options<UsersRolesBulkDestroyData, ThrowOnError>,
+): RequestResult<UsersRolesBulkDestroyResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).delete<UsersRolesBulkDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -10222,10 +10346,10 @@ export const usersRolesList = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const usersRolesPartialUpdate = <ThrowOnError extends boolean = false>(
-  options?: Options<UsersRolesPartialUpdateData, ThrowOnError>,
-): RequestResult<UsersRolesPartialUpdateResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).patch<UsersRolesPartialUpdateResponses, unknown, ThrowOnError>({
+export const usersRolesBulkPartialUpdate = <ThrowOnError extends boolean = false>(
+  options?: Options<UsersRolesBulkPartialUpdateData, ThrowOnError>,
+): RequestResult<UsersRolesBulkPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).patch<UsersRolesBulkPartialUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -10268,10 +10392,10 @@ export const usersRolesCreate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const usersRolesUpdate = <ThrowOnError extends boolean = false>(
-  options: Options<UsersRolesUpdateData, ThrowOnError>,
-): RequestResult<UsersRolesUpdateResponses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<UsersRolesUpdateResponses, unknown, ThrowOnError>({
+export const usersRolesBulkUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<UsersRolesBulkUpdateData, ThrowOnError>,
+): RequestResult<UsersRolesBulkUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<UsersRolesBulkUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -10291,10 +10415,10 @@ export const usersRolesUpdate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const usersRolesDestroy2 = <ThrowOnError extends boolean = false>(
-  options: Options<UsersRolesDestroy2Data, ThrowOnError>,
-): RequestResult<UsersRolesDestroy2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).delete<UsersRolesDestroy2Responses, unknown, ThrowOnError>({
+export const usersRolesDestroy = <ThrowOnError extends boolean = false>(
+  options: Options<UsersRolesDestroyData, ThrowOnError>,
+): RequestResult<UsersRolesDestroyResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).delete<UsersRolesDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -10329,10 +10453,10 @@ export const usersRolesRetrieve = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const usersRolesPartialUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<UsersRolesPartialUpdate2Data, ThrowOnError>,
-): RequestResult<UsersRolesPartialUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).patch<UsersRolesPartialUpdate2Responses, unknown, ThrowOnError>({
+export const usersRolesPartialUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<UsersRolesPartialUpdateData, ThrowOnError>,
+): RequestResult<UsersRolesPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).patch<UsersRolesPartialUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -10352,10 +10476,10 @@ export const usersRolesPartialUpdate2 = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const usersRolesUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<UsersRolesUpdate2Data, ThrowOnError>,
-): RequestResult<UsersRolesUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<UsersRolesUpdate2Responses, unknown, ThrowOnError>({
+export const usersRolesUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<UsersRolesUpdateData, ThrowOnError>,
+): RequestResult<UsersRolesUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<UsersRolesUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -10375,10 +10499,14 @@ export const usersRolesUpdate2 = <ThrowOnError extends boolean = false>(
 /**
  * The form for editing this object, bound to its current values.
  */
-export const usersRolesFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
-  options: Options<UsersRolesFormSchemaRetrieve2Data, ThrowOnError>,
-): RequestResult<UsersRolesFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).get<UsersRolesFormSchemaRetrieve2Responses, unknown, ThrowOnError>({
+export const usersRolesObjectFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options: Options<UsersRolesObjectFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<UsersRolesObjectFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<
+    UsersRolesObjectFormSchemaRetrieveResponses,
+    unknown,
+    ThrowOnError
+  >({
     security: [
       {
         in: 'cookie',
@@ -10436,10 +10564,10 @@ export const usersRolesMetaRetrieve = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const usersTokensDestroy = <ThrowOnError extends boolean = false>(
-  options?: Options<UsersTokensDestroyData, ThrowOnError>,
-): RequestResult<UsersTokensDestroyResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).delete<UsersTokensDestroyResponses, unknown, ThrowOnError>({
+export const usersTokensBulkDestroy = <ThrowOnError extends boolean = false>(
+  options?: Options<UsersTokensBulkDestroyData, ThrowOnError>,
+): RequestResult<UsersTokensBulkDestroyResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).delete<UsersTokensBulkDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -10474,10 +10602,10 @@ export const usersTokensList = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const usersTokensPartialUpdate = <ThrowOnError extends boolean = false>(
-  options?: Options<UsersTokensPartialUpdateData, ThrowOnError>,
-): RequestResult<UsersTokensPartialUpdateResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).patch<UsersTokensPartialUpdateResponses, unknown, ThrowOnError>({
+export const usersTokensBulkPartialUpdate = <ThrowOnError extends boolean = false>(
+  options?: Options<UsersTokensBulkPartialUpdateData, ThrowOnError>,
+): RequestResult<UsersTokensBulkPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).patch<UsersTokensBulkPartialUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -10520,10 +10648,10 @@ export const usersTokensCreate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const usersTokensUpdate = <ThrowOnError extends boolean = false>(
-  options: Options<UsersTokensUpdateData, ThrowOnError>,
-): RequestResult<UsersTokensUpdateResponses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<UsersTokensUpdateResponses, unknown, ThrowOnError>({
+export const usersTokensBulkUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<UsersTokensBulkUpdateData, ThrowOnError>,
+): RequestResult<UsersTokensBulkUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<UsersTokensBulkUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -10543,10 +10671,10 @@ export const usersTokensUpdate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const usersTokensDestroy2 = <ThrowOnError extends boolean = false>(
-  options: Options<UsersTokensDestroy2Data, ThrowOnError>,
-): RequestResult<UsersTokensDestroy2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).delete<UsersTokensDestroy2Responses, unknown, ThrowOnError>({
+export const usersTokensDestroy = <ThrowOnError extends boolean = false>(
+  options: Options<UsersTokensDestroyData, ThrowOnError>,
+): RequestResult<UsersTokensDestroyResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).delete<UsersTokensDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -10581,10 +10709,10 @@ export const usersTokensRetrieve = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const usersTokensPartialUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<UsersTokensPartialUpdate2Data, ThrowOnError>,
-): RequestResult<UsersTokensPartialUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).patch<UsersTokensPartialUpdate2Responses, unknown, ThrowOnError>({
+export const usersTokensPartialUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<UsersTokensPartialUpdateData, ThrowOnError>,
+): RequestResult<UsersTokensPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).patch<UsersTokensPartialUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -10604,10 +10732,10 @@ export const usersTokensPartialUpdate2 = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const usersTokensUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<UsersTokensUpdate2Data, ThrowOnError>,
-): RequestResult<UsersTokensUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<UsersTokensUpdate2Responses, unknown, ThrowOnError>({
+export const usersTokensUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<UsersTokensUpdateData, ThrowOnError>,
+): RequestResult<UsersTokensUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<UsersTokensUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -10627,10 +10755,14 @@ export const usersTokensUpdate2 = <ThrowOnError extends boolean = false>(
 /**
  * The form for editing this object, bound to its current values.
  */
-export const usersTokensFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
-  options: Options<UsersTokensFormSchemaRetrieve2Data, ThrowOnError>,
-): RequestResult<UsersTokensFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).get<UsersTokensFormSchemaRetrieve2Responses, unknown, ThrowOnError>({
+export const usersTokensObjectFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options: Options<UsersTokensObjectFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<UsersTokensObjectFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<
+    UsersTokensObjectFormSchemaRetrieveResponses,
+    unknown,
+    ThrowOnError
+  >({
     security: [
       {
         in: 'cookie',
@@ -10719,10 +10851,10 @@ export const usersTokensProvisionCreate = <ThrowOnError extends boolean = false>
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const usersUsersDestroy = <ThrowOnError extends boolean = false>(
-  options?: Options<UsersUsersDestroyData, ThrowOnError>,
-): RequestResult<UsersUsersDestroyResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).delete<UsersUsersDestroyResponses, unknown, ThrowOnError>({
+export const usersUsersBulkDestroy = <ThrowOnError extends boolean = false>(
+  options?: Options<UsersUsersBulkDestroyData, ThrowOnError>,
+): RequestResult<UsersUsersBulkDestroyResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).delete<UsersUsersBulkDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -10757,10 +10889,10 @@ export const usersUsersList = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const usersUsersPartialUpdate = <ThrowOnError extends boolean = false>(
-  options?: Options<UsersUsersPartialUpdateData, ThrowOnError>,
-): RequestResult<UsersUsersPartialUpdateResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).patch<UsersUsersPartialUpdateResponses, unknown, ThrowOnError>({
+export const usersUsersBulkPartialUpdate = <ThrowOnError extends boolean = false>(
+  options?: Options<UsersUsersBulkPartialUpdateData, ThrowOnError>,
+): RequestResult<UsersUsersBulkPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).patch<UsersUsersBulkPartialUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -10803,10 +10935,10 @@ export const usersUsersCreate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const usersUsersUpdate = <ThrowOnError extends boolean = false>(
-  options: Options<UsersUsersUpdateData, ThrowOnError>,
-): RequestResult<UsersUsersUpdateResponses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<UsersUsersUpdateResponses, unknown, ThrowOnError>({
+export const usersUsersBulkUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<UsersUsersBulkUpdateData, ThrowOnError>,
+): RequestResult<UsersUsersBulkUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<UsersUsersBulkUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -10826,10 +10958,10 @@ export const usersUsersUpdate = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const usersUsersDestroy2 = <ThrowOnError extends boolean = false>(
-  options: Options<UsersUsersDestroy2Data, ThrowOnError>,
-): RequestResult<UsersUsersDestroy2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).delete<UsersUsersDestroy2Responses, unknown, ThrowOnError>({
+export const usersUsersDestroy = <ThrowOnError extends boolean = false>(
+  options: Options<UsersUsersDestroyData, ThrowOnError>,
+): RequestResult<UsersUsersDestroyResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).delete<UsersUsersDestroyResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -10864,10 +10996,10 @@ export const usersUsersRetrieve = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const usersUsersPartialUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<UsersUsersPartialUpdate2Data, ThrowOnError>,
-): RequestResult<UsersUsersPartialUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).patch<UsersUsersPartialUpdate2Responses, unknown, ThrowOnError>({
+export const usersUsersPartialUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<UsersUsersPartialUpdateData, ThrowOnError>,
+): RequestResult<UsersUsersPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).patch<UsersUsersPartialUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -10887,10 +11019,10 @@ export const usersUsersPartialUpdate2 = <ThrowOnError extends boolean = false>(
 /**
  * Extend DRF's ModelViewSet to support bulk update and delete functions.
  */
-export const usersUsersUpdate2 = <ThrowOnError extends boolean = false>(
-  options: Options<UsersUsersUpdate2Data, ThrowOnError>,
-): RequestResult<UsersUsersUpdate2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).put<UsersUsersUpdate2Responses, unknown, ThrowOnError>({
+export const usersUsersUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<UsersUsersUpdateData, ThrowOnError>,
+): RequestResult<UsersUsersUpdateResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).put<UsersUsersUpdateResponses, unknown, ThrowOnError>({
     security: [
       {
         in: 'cookie',
@@ -10910,10 +11042,14 @@ export const usersUsersUpdate2 = <ThrowOnError extends boolean = false>(
 /**
  * The form for editing this object, bound to its current values.
  */
-export const usersUsersFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
-  options: Options<UsersUsersFormSchemaRetrieve2Data, ThrowOnError>,
-): RequestResult<UsersUsersFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
-  (options.client ?? client).get<UsersUsersFormSchemaRetrieve2Responses, unknown, ThrowOnError>({
+export const usersUsersObjectFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options: Options<UsersUsersObjectFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<UsersUsersObjectFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<
+    UsersUsersObjectFormSchemaRetrieveResponses,
+    unknown,
+    ThrowOnError
+  >({
     security: [
       {
         in: 'cookie',

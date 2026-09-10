@@ -6345,22 +6345,22 @@ export type AuthenticationCheckRetrieveResponses = {
 export type AuthenticationCheckRetrieveResponse =
   AuthenticationCheckRetrieveResponses[keyof AuthenticationCheckRetrieveResponses];
 
-export type BillingDiscountsDestroyData = {
+export type BillingDiscountsBulkDestroyData = {
   body?: never;
   path?: never;
   query?: never;
   url: '/api/billing/discounts/';
 };
 
-export type BillingDiscountsDestroyResponses = {
+export type BillingDiscountsBulkDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type BillingDiscountsDestroyResponse =
-  BillingDiscountsDestroyResponses[keyof BillingDiscountsDestroyResponses];
+export type BillingDiscountsBulkDestroyResponse =
+  BillingDiscountsBulkDestroyResponses[keyof BillingDiscountsBulkDestroyResponses];
 
 export type BillingDiscountsListData = {
   body?: never;
@@ -6423,19 +6423,19 @@ export type BillingDiscountsListResponses = {
 export type BillingDiscountsListResponse =
   BillingDiscountsListResponses[keyof BillingDiscountsListResponses];
 
-export type BillingDiscountsPartialUpdateData = {
+export type BillingDiscountsBulkPartialUpdateData = {
   body?: PatchedDiscountRequest;
   path?: never;
   query?: never;
   url: '/api/billing/discounts/';
 };
 
-export type BillingDiscountsPartialUpdateResponses = {
+export type BillingDiscountsBulkPartialUpdateResponses = {
   200: Discount;
 };
 
-export type BillingDiscountsPartialUpdateResponse =
-  BillingDiscountsPartialUpdateResponses[keyof BillingDiscountsPartialUpdateResponses];
+export type BillingDiscountsBulkPartialUpdateResponse =
+  BillingDiscountsBulkPartialUpdateResponses[keyof BillingDiscountsBulkPartialUpdateResponses];
 
 export type BillingDiscountsCreateData = {
   body?: DiscountRequest;
@@ -6451,21 +6451,21 @@ export type BillingDiscountsCreateResponses = {
 export type BillingDiscountsCreateResponse =
   BillingDiscountsCreateResponses[keyof BillingDiscountsCreateResponses];
 
-export type BillingDiscountsUpdateData = {
+export type BillingDiscountsBulkUpdateData = {
   body?: DiscountRequest;
   path?: never;
   query?: never;
   url: '/api/billing/discounts/';
 };
 
-export type BillingDiscountsUpdateResponses = {
+export type BillingDiscountsBulkUpdateResponses = {
   200: Discount;
 };
 
-export type BillingDiscountsUpdateResponse =
-  BillingDiscountsUpdateResponses[keyof BillingDiscountsUpdateResponses];
+export type BillingDiscountsBulkUpdateResponse =
+  BillingDiscountsBulkUpdateResponses[keyof BillingDiscountsBulkUpdateResponses];
 
-export type BillingDiscountsDestroy2Data = {
+export type BillingDiscountsDestroyData = {
   body?: never;
   path: {
     /**
@@ -6477,15 +6477,15 @@ export type BillingDiscountsDestroy2Data = {
   url: '/api/billing/discounts/{id}/';
 };
 
-export type BillingDiscountsDestroy2Responses = {
+export type BillingDiscountsDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type BillingDiscountsDestroy2Response =
-  BillingDiscountsDestroy2Responses[keyof BillingDiscountsDestroy2Responses];
+export type BillingDiscountsDestroyResponse =
+  BillingDiscountsDestroyResponses[keyof BillingDiscountsDestroyResponses];
 
 export type BillingDiscountsRetrieveData = {
   body?: never;
@@ -6506,7 +6506,7 @@ export type BillingDiscountsRetrieveResponses = {
 export type BillingDiscountsRetrieveResponse =
   BillingDiscountsRetrieveResponses[keyof BillingDiscountsRetrieveResponses];
 
-export type BillingDiscountsPartialUpdate2Data = {
+export type BillingDiscountsPartialUpdateData = {
   body?: PatchedDiscountRequest;
   path: {
     /**
@@ -6518,14 +6518,14 @@ export type BillingDiscountsPartialUpdate2Data = {
   url: '/api/billing/discounts/{id}/';
 };
 
-export type BillingDiscountsPartialUpdate2Responses = {
+export type BillingDiscountsPartialUpdateResponses = {
   200: Discount;
 };
 
-export type BillingDiscountsPartialUpdate2Response =
-  BillingDiscountsPartialUpdate2Responses[keyof BillingDiscountsPartialUpdate2Responses];
+export type BillingDiscountsPartialUpdateResponse =
+  BillingDiscountsPartialUpdateResponses[keyof BillingDiscountsPartialUpdateResponses];
 
-export type BillingDiscountsUpdate2Data = {
+export type BillingDiscountsUpdateData = {
   body?: DiscountRequest;
   path: {
     /**
@@ -6537,14 +6537,14 @@ export type BillingDiscountsUpdate2Data = {
   url: '/api/billing/discounts/{id}/';
 };
 
-export type BillingDiscountsUpdate2Responses = {
+export type BillingDiscountsUpdateResponses = {
   200: Discount;
 };
 
-export type BillingDiscountsUpdate2Response =
-  BillingDiscountsUpdate2Responses[keyof BillingDiscountsUpdate2Responses];
+export type BillingDiscountsUpdateResponse =
+  BillingDiscountsUpdateResponses[keyof BillingDiscountsUpdateResponses];
 
-export type BillingDiscountsFormSchemaRetrieve2Data = {
+export type BillingDiscountsObjectFormSchemaRetrieveData = {
   body?: never;
   path: {
     /**
@@ -6561,14 +6561,14 @@ export type BillingDiscountsFormSchemaRetrieve2Data = {
   url: '/api/billing/discounts/{id}/form-schema/';
 };
 
-export type BillingDiscountsFormSchemaRetrieve2Responses = {
+export type BillingDiscountsObjectFormSchemaRetrieveResponses = {
   200: {
     [key: string]: unknown;
   };
 };
 
-export type BillingDiscountsFormSchemaRetrieve2Response =
-  BillingDiscountsFormSchemaRetrieve2Responses[keyof BillingDiscountsFormSchemaRetrieve2Responses];
+export type BillingDiscountsObjectFormSchemaRetrieveResponse =
+  BillingDiscountsObjectFormSchemaRetrieveResponses[keyof BillingDiscountsObjectFormSchemaRetrieveResponses];
 
 export type BillingDiscountsFormSchemaRetrieveData = {
   body?: never;
@@ -6607,22 +6607,22 @@ export type BillingDiscountsMetaRetrieveResponses = {
 export type BillingDiscountsMetaRetrieveResponse =
   BillingDiscountsMetaRetrieveResponses[keyof BillingDiscountsMetaRetrieveResponses];
 
-export type BillingFreeAllowancesDestroyData = {
+export type BillingFreeAllowancesBulkDestroyData = {
   body?: never;
   path?: never;
   query?: never;
   url: '/api/billing/free-allowances/';
 };
 
-export type BillingFreeAllowancesDestroyResponses = {
+export type BillingFreeAllowancesBulkDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type BillingFreeAllowancesDestroyResponse =
-  BillingFreeAllowancesDestroyResponses[keyof BillingFreeAllowancesDestroyResponses];
+export type BillingFreeAllowancesBulkDestroyResponse =
+  BillingFreeAllowancesBulkDestroyResponses[keyof BillingFreeAllowancesBulkDestroyResponses];
 
 export type BillingFreeAllowancesListData = {
   body?: never;
@@ -6680,19 +6680,19 @@ export type BillingFreeAllowancesListResponses = {
 export type BillingFreeAllowancesListResponse =
   BillingFreeAllowancesListResponses[keyof BillingFreeAllowancesListResponses];
 
-export type BillingFreeAllowancesPartialUpdateData = {
+export type BillingFreeAllowancesBulkPartialUpdateData = {
   body?: PatchedFreeAllowanceRequest;
   path?: never;
   query?: never;
   url: '/api/billing/free-allowances/';
 };
 
-export type BillingFreeAllowancesPartialUpdateResponses = {
+export type BillingFreeAllowancesBulkPartialUpdateResponses = {
   200: FreeAllowance;
 };
 
-export type BillingFreeAllowancesPartialUpdateResponse =
-  BillingFreeAllowancesPartialUpdateResponses[keyof BillingFreeAllowancesPartialUpdateResponses];
+export type BillingFreeAllowancesBulkPartialUpdateResponse =
+  BillingFreeAllowancesBulkPartialUpdateResponses[keyof BillingFreeAllowancesBulkPartialUpdateResponses];
 
 export type BillingFreeAllowancesCreateData = {
   body: FreeAllowanceRequest;
@@ -6708,21 +6708,21 @@ export type BillingFreeAllowancesCreateResponses = {
 export type BillingFreeAllowancesCreateResponse =
   BillingFreeAllowancesCreateResponses[keyof BillingFreeAllowancesCreateResponses];
 
-export type BillingFreeAllowancesUpdateData = {
+export type BillingFreeAllowancesBulkUpdateData = {
   body: FreeAllowanceRequest;
   path?: never;
   query?: never;
   url: '/api/billing/free-allowances/';
 };
 
-export type BillingFreeAllowancesUpdateResponses = {
+export type BillingFreeAllowancesBulkUpdateResponses = {
   200: FreeAllowance;
 };
 
-export type BillingFreeAllowancesUpdateResponse =
-  BillingFreeAllowancesUpdateResponses[keyof BillingFreeAllowancesUpdateResponses];
+export type BillingFreeAllowancesBulkUpdateResponse =
+  BillingFreeAllowancesBulkUpdateResponses[keyof BillingFreeAllowancesBulkUpdateResponses];
 
-export type BillingFreeAllowancesDestroy2Data = {
+export type BillingFreeAllowancesDestroyData = {
   body?: never;
   path: {
     /**
@@ -6734,15 +6734,15 @@ export type BillingFreeAllowancesDestroy2Data = {
   url: '/api/billing/free-allowances/{id}/';
 };
 
-export type BillingFreeAllowancesDestroy2Responses = {
+export type BillingFreeAllowancesDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type BillingFreeAllowancesDestroy2Response =
-  BillingFreeAllowancesDestroy2Responses[keyof BillingFreeAllowancesDestroy2Responses];
+export type BillingFreeAllowancesDestroyResponse =
+  BillingFreeAllowancesDestroyResponses[keyof BillingFreeAllowancesDestroyResponses];
 
 export type BillingFreeAllowancesRetrieveData = {
   body?: never;
@@ -6763,7 +6763,7 @@ export type BillingFreeAllowancesRetrieveResponses = {
 export type BillingFreeAllowancesRetrieveResponse =
   BillingFreeAllowancesRetrieveResponses[keyof BillingFreeAllowancesRetrieveResponses];
 
-export type BillingFreeAllowancesPartialUpdate2Data = {
+export type BillingFreeAllowancesPartialUpdateData = {
   body?: PatchedFreeAllowanceRequest;
   path: {
     /**
@@ -6775,14 +6775,14 @@ export type BillingFreeAllowancesPartialUpdate2Data = {
   url: '/api/billing/free-allowances/{id}/';
 };
 
-export type BillingFreeAllowancesPartialUpdate2Responses = {
+export type BillingFreeAllowancesPartialUpdateResponses = {
   200: FreeAllowance;
 };
 
-export type BillingFreeAllowancesPartialUpdate2Response =
-  BillingFreeAllowancesPartialUpdate2Responses[keyof BillingFreeAllowancesPartialUpdate2Responses];
+export type BillingFreeAllowancesPartialUpdateResponse =
+  BillingFreeAllowancesPartialUpdateResponses[keyof BillingFreeAllowancesPartialUpdateResponses];
 
-export type BillingFreeAllowancesUpdate2Data = {
+export type BillingFreeAllowancesUpdateData = {
   body: FreeAllowanceRequest;
   path: {
     /**
@@ -6794,14 +6794,14 @@ export type BillingFreeAllowancesUpdate2Data = {
   url: '/api/billing/free-allowances/{id}/';
 };
 
-export type BillingFreeAllowancesUpdate2Responses = {
+export type BillingFreeAllowancesUpdateResponses = {
   200: FreeAllowance;
 };
 
-export type BillingFreeAllowancesUpdate2Response =
-  BillingFreeAllowancesUpdate2Responses[keyof BillingFreeAllowancesUpdate2Responses];
+export type BillingFreeAllowancesUpdateResponse =
+  BillingFreeAllowancesUpdateResponses[keyof BillingFreeAllowancesUpdateResponses];
 
-export type BillingFreeAllowancesFormSchemaRetrieve2Data = {
+export type BillingFreeAllowancesObjectFormSchemaRetrieveData = {
   body?: never;
   path: {
     /**
@@ -6818,14 +6818,14 @@ export type BillingFreeAllowancesFormSchemaRetrieve2Data = {
   url: '/api/billing/free-allowances/{id}/form-schema/';
 };
 
-export type BillingFreeAllowancesFormSchemaRetrieve2Responses = {
+export type BillingFreeAllowancesObjectFormSchemaRetrieveResponses = {
   200: {
     [key: string]: unknown;
   };
 };
 
-export type BillingFreeAllowancesFormSchemaRetrieve2Response =
-  BillingFreeAllowancesFormSchemaRetrieve2Responses[keyof BillingFreeAllowancesFormSchemaRetrieve2Responses];
+export type BillingFreeAllowancesObjectFormSchemaRetrieveResponse =
+  BillingFreeAllowancesObjectFormSchemaRetrieveResponses[keyof BillingFreeAllowancesObjectFormSchemaRetrieveResponses];
 
 export type BillingFreeAllowancesFormSchemaRetrieveData = {
   body?: never;
@@ -6864,22 +6864,22 @@ export type BillingFreeAllowancesMetaRetrieveResponses = {
 export type BillingFreeAllowancesMetaRetrieveResponse =
   BillingFreeAllowancesMetaRetrieveResponses[keyof BillingFreeAllowancesMetaRetrieveResponses];
 
-export type BillingInvoiceLineItemsDestroyData = {
+export type BillingInvoiceLineItemsBulkDestroyData = {
   body?: never;
   path?: never;
   query?: never;
   url: '/api/billing/invoice-line-items/';
 };
 
-export type BillingInvoiceLineItemsDestroyResponses = {
+export type BillingInvoiceLineItemsBulkDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type BillingInvoiceLineItemsDestroyResponse =
-  BillingInvoiceLineItemsDestroyResponses[keyof BillingInvoiceLineItemsDestroyResponses];
+export type BillingInvoiceLineItemsBulkDestroyResponse =
+  BillingInvoiceLineItemsBulkDestroyResponses[keyof BillingInvoiceLineItemsBulkDestroyResponses];
 
 export type BillingInvoiceLineItemsListData = {
   body?: never;
@@ -6927,19 +6927,19 @@ export type BillingInvoiceLineItemsListResponses = {
 export type BillingInvoiceLineItemsListResponse =
   BillingInvoiceLineItemsListResponses[keyof BillingInvoiceLineItemsListResponses];
 
-export type BillingInvoiceLineItemsPartialUpdateData = {
+export type BillingInvoiceLineItemsBulkPartialUpdateData = {
   body?: PatchedInvoiceLineItemRequest;
   path?: never;
   query?: never;
   url: '/api/billing/invoice-line-items/';
 };
 
-export type BillingInvoiceLineItemsPartialUpdateResponses = {
+export type BillingInvoiceLineItemsBulkPartialUpdateResponses = {
   200: InvoiceLineItem;
 };
 
-export type BillingInvoiceLineItemsPartialUpdateResponse =
-  BillingInvoiceLineItemsPartialUpdateResponses[keyof BillingInvoiceLineItemsPartialUpdateResponses];
+export type BillingInvoiceLineItemsBulkPartialUpdateResponse =
+  BillingInvoiceLineItemsBulkPartialUpdateResponses[keyof BillingInvoiceLineItemsBulkPartialUpdateResponses];
 
 export type BillingInvoiceLineItemsCreateData = {
   body: InvoiceLineItemRequest;
@@ -6955,21 +6955,21 @@ export type BillingInvoiceLineItemsCreateResponses = {
 export type BillingInvoiceLineItemsCreateResponse =
   BillingInvoiceLineItemsCreateResponses[keyof BillingInvoiceLineItemsCreateResponses];
 
-export type BillingInvoiceLineItemsUpdateData = {
+export type BillingInvoiceLineItemsBulkUpdateData = {
   body: InvoiceLineItemRequest;
   path?: never;
   query?: never;
   url: '/api/billing/invoice-line-items/';
 };
 
-export type BillingInvoiceLineItemsUpdateResponses = {
+export type BillingInvoiceLineItemsBulkUpdateResponses = {
   200: InvoiceLineItem;
 };
 
-export type BillingInvoiceLineItemsUpdateResponse =
-  BillingInvoiceLineItemsUpdateResponses[keyof BillingInvoiceLineItemsUpdateResponses];
+export type BillingInvoiceLineItemsBulkUpdateResponse =
+  BillingInvoiceLineItemsBulkUpdateResponses[keyof BillingInvoiceLineItemsBulkUpdateResponses];
 
-export type BillingInvoiceLineItemsDestroy2Data = {
+export type BillingInvoiceLineItemsDestroyData = {
   body?: never;
   path: {
     /**
@@ -6981,15 +6981,15 @@ export type BillingInvoiceLineItemsDestroy2Data = {
   url: '/api/billing/invoice-line-items/{id}/';
 };
 
-export type BillingInvoiceLineItemsDestroy2Responses = {
+export type BillingInvoiceLineItemsDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type BillingInvoiceLineItemsDestroy2Response =
-  BillingInvoiceLineItemsDestroy2Responses[keyof BillingInvoiceLineItemsDestroy2Responses];
+export type BillingInvoiceLineItemsDestroyResponse =
+  BillingInvoiceLineItemsDestroyResponses[keyof BillingInvoiceLineItemsDestroyResponses];
 
 export type BillingInvoiceLineItemsRetrieveData = {
   body?: never;
@@ -7010,7 +7010,7 @@ export type BillingInvoiceLineItemsRetrieveResponses = {
 export type BillingInvoiceLineItemsRetrieveResponse =
   BillingInvoiceLineItemsRetrieveResponses[keyof BillingInvoiceLineItemsRetrieveResponses];
 
-export type BillingInvoiceLineItemsPartialUpdate2Data = {
+export type BillingInvoiceLineItemsPartialUpdateData = {
   body?: PatchedInvoiceLineItemRequest;
   path: {
     /**
@@ -7022,14 +7022,14 @@ export type BillingInvoiceLineItemsPartialUpdate2Data = {
   url: '/api/billing/invoice-line-items/{id}/';
 };
 
-export type BillingInvoiceLineItemsPartialUpdate2Responses = {
+export type BillingInvoiceLineItemsPartialUpdateResponses = {
   200: InvoiceLineItem;
 };
 
-export type BillingInvoiceLineItemsPartialUpdate2Response =
-  BillingInvoiceLineItemsPartialUpdate2Responses[keyof BillingInvoiceLineItemsPartialUpdate2Responses];
+export type BillingInvoiceLineItemsPartialUpdateResponse =
+  BillingInvoiceLineItemsPartialUpdateResponses[keyof BillingInvoiceLineItemsPartialUpdateResponses];
 
-export type BillingInvoiceLineItemsUpdate2Data = {
+export type BillingInvoiceLineItemsUpdateData = {
   body: InvoiceLineItemRequest;
   path: {
     /**
@@ -7041,14 +7041,14 @@ export type BillingInvoiceLineItemsUpdate2Data = {
   url: '/api/billing/invoice-line-items/{id}/';
 };
 
-export type BillingInvoiceLineItemsUpdate2Responses = {
+export type BillingInvoiceLineItemsUpdateResponses = {
   200: InvoiceLineItem;
 };
 
-export type BillingInvoiceLineItemsUpdate2Response =
-  BillingInvoiceLineItemsUpdate2Responses[keyof BillingInvoiceLineItemsUpdate2Responses];
+export type BillingInvoiceLineItemsUpdateResponse =
+  BillingInvoiceLineItemsUpdateResponses[keyof BillingInvoiceLineItemsUpdateResponses];
 
-export type BillingInvoiceLineItemsFormSchemaRetrieve2Data = {
+export type BillingInvoiceLineItemsObjectFormSchemaRetrieveData = {
   body?: never;
   path: {
     /**
@@ -7065,14 +7065,14 @@ export type BillingInvoiceLineItemsFormSchemaRetrieve2Data = {
   url: '/api/billing/invoice-line-items/{id}/form-schema/';
 };
 
-export type BillingInvoiceLineItemsFormSchemaRetrieve2Responses = {
+export type BillingInvoiceLineItemsObjectFormSchemaRetrieveResponses = {
   200: {
     [key: string]: unknown;
   };
 };
 
-export type BillingInvoiceLineItemsFormSchemaRetrieve2Response =
-  BillingInvoiceLineItemsFormSchemaRetrieve2Responses[keyof BillingInvoiceLineItemsFormSchemaRetrieve2Responses];
+export type BillingInvoiceLineItemsObjectFormSchemaRetrieveResponse =
+  BillingInvoiceLineItemsObjectFormSchemaRetrieveResponses[keyof BillingInvoiceLineItemsObjectFormSchemaRetrieveResponses];
 
 export type BillingInvoiceLineItemsFormSchemaRetrieveData = {
   body?: never;
@@ -7111,22 +7111,22 @@ export type BillingInvoiceLineItemsMetaRetrieveResponses = {
 export type BillingInvoiceLineItemsMetaRetrieveResponse =
   BillingInvoiceLineItemsMetaRetrieveResponses[keyof BillingInvoiceLineItemsMetaRetrieveResponses];
 
-export type BillingInvoicesDestroyData = {
+export type BillingInvoicesBulkDestroyData = {
   body?: never;
   path?: never;
   query?: never;
   url: '/api/billing/invoices/';
 };
 
-export type BillingInvoicesDestroyResponses = {
+export type BillingInvoicesBulkDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type BillingInvoicesDestroyResponse =
-  BillingInvoicesDestroyResponses[keyof BillingInvoicesDestroyResponses];
+export type BillingInvoicesBulkDestroyResponse =
+  BillingInvoicesBulkDestroyResponses[keyof BillingInvoicesBulkDestroyResponses];
 
 export type BillingInvoicesListData = {
   body?: never;
@@ -7183,19 +7183,19 @@ export type BillingInvoicesListResponses = {
 export type BillingInvoicesListResponse =
   BillingInvoicesListResponses[keyof BillingInvoicesListResponses];
 
-export type BillingInvoicesPartialUpdateData = {
+export type BillingInvoicesBulkPartialUpdateData = {
   body?: PatchedInvoiceRequest;
   path?: never;
   query?: never;
   url: '/api/billing/invoices/';
 };
 
-export type BillingInvoicesPartialUpdateResponses = {
+export type BillingInvoicesBulkPartialUpdateResponses = {
   200: Invoice;
 };
 
-export type BillingInvoicesPartialUpdateResponse =
-  BillingInvoicesPartialUpdateResponses[keyof BillingInvoicesPartialUpdateResponses];
+export type BillingInvoicesBulkPartialUpdateResponse =
+  BillingInvoicesBulkPartialUpdateResponses[keyof BillingInvoicesBulkPartialUpdateResponses];
 
 export type BillingInvoicesCreateData = {
   body: InvoiceRequest;
@@ -7211,21 +7211,21 @@ export type BillingInvoicesCreateResponses = {
 export type BillingInvoicesCreateResponse =
   BillingInvoicesCreateResponses[keyof BillingInvoicesCreateResponses];
 
-export type BillingInvoicesUpdateData = {
+export type BillingInvoicesBulkUpdateData = {
   body: InvoiceRequest;
   path?: never;
   query?: never;
   url: '/api/billing/invoices/';
 };
 
-export type BillingInvoicesUpdateResponses = {
+export type BillingInvoicesBulkUpdateResponses = {
   200: Invoice;
 };
 
-export type BillingInvoicesUpdateResponse =
-  BillingInvoicesUpdateResponses[keyof BillingInvoicesUpdateResponses];
+export type BillingInvoicesBulkUpdateResponse =
+  BillingInvoicesBulkUpdateResponses[keyof BillingInvoicesBulkUpdateResponses];
 
-export type BillingInvoicesDestroy2Data = {
+export type BillingInvoicesDestroyData = {
   body?: never;
   path: {
     /**
@@ -7237,15 +7237,15 @@ export type BillingInvoicesDestroy2Data = {
   url: '/api/billing/invoices/{id}/';
 };
 
-export type BillingInvoicesDestroy2Responses = {
+export type BillingInvoicesDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type BillingInvoicesDestroy2Response =
-  BillingInvoicesDestroy2Responses[keyof BillingInvoicesDestroy2Responses];
+export type BillingInvoicesDestroyResponse =
+  BillingInvoicesDestroyResponses[keyof BillingInvoicesDestroyResponses];
 
 export type BillingInvoicesRetrieveData = {
   body?: never;
@@ -7266,7 +7266,7 @@ export type BillingInvoicesRetrieveResponses = {
 export type BillingInvoicesRetrieveResponse =
   BillingInvoicesRetrieveResponses[keyof BillingInvoicesRetrieveResponses];
 
-export type BillingInvoicesPartialUpdate2Data = {
+export type BillingInvoicesPartialUpdateData = {
   body?: PatchedInvoiceRequest;
   path: {
     /**
@@ -7278,14 +7278,14 @@ export type BillingInvoicesPartialUpdate2Data = {
   url: '/api/billing/invoices/{id}/';
 };
 
-export type BillingInvoicesPartialUpdate2Responses = {
+export type BillingInvoicesPartialUpdateResponses = {
   200: Invoice;
 };
 
-export type BillingInvoicesPartialUpdate2Response =
-  BillingInvoicesPartialUpdate2Responses[keyof BillingInvoicesPartialUpdate2Responses];
+export type BillingInvoicesPartialUpdateResponse =
+  BillingInvoicesPartialUpdateResponses[keyof BillingInvoicesPartialUpdateResponses];
 
-export type BillingInvoicesUpdate2Data = {
+export type BillingInvoicesUpdateData = {
   body: InvoiceRequest;
   path: {
     /**
@@ -7297,14 +7297,14 @@ export type BillingInvoicesUpdate2Data = {
   url: '/api/billing/invoices/{id}/';
 };
 
-export type BillingInvoicesUpdate2Responses = {
+export type BillingInvoicesUpdateResponses = {
   200: Invoice;
 };
 
-export type BillingInvoicesUpdate2Response =
-  BillingInvoicesUpdate2Responses[keyof BillingInvoicesUpdate2Responses];
+export type BillingInvoicesUpdateResponse =
+  BillingInvoicesUpdateResponses[keyof BillingInvoicesUpdateResponses];
 
-export type BillingInvoicesFormSchemaRetrieve2Data = {
+export type BillingInvoicesObjectFormSchemaRetrieveData = {
   body?: never;
   path: {
     /**
@@ -7321,14 +7321,14 @@ export type BillingInvoicesFormSchemaRetrieve2Data = {
   url: '/api/billing/invoices/{id}/form-schema/';
 };
 
-export type BillingInvoicesFormSchemaRetrieve2Responses = {
+export type BillingInvoicesObjectFormSchemaRetrieveResponses = {
   200: {
     [key: string]: unknown;
   };
 };
 
-export type BillingInvoicesFormSchemaRetrieve2Response =
-  BillingInvoicesFormSchemaRetrieve2Responses[keyof BillingInvoicesFormSchemaRetrieve2Responses];
+export type BillingInvoicesObjectFormSchemaRetrieveResponse =
+  BillingInvoicesObjectFormSchemaRetrieveResponses[keyof BillingInvoicesObjectFormSchemaRetrieveResponses];
 
 export type BillingInvoicesFormSchemaRetrieveData = {
   body?: never;
@@ -7367,22 +7367,22 @@ export type BillingInvoicesMetaRetrieveResponses = {
 export type BillingInvoicesMetaRetrieveResponse =
   BillingInvoicesMetaRetrieveResponses[keyof BillingInvoicesMetaRetrieveResponses];
 
-export type BillingRatesDestroyData = {
+export type BillingRatesBulkDestroyData = {
   body?: never;
   path?: never;
   query?: never;
   url: '/api/billing/rates/';
 };
 
-export type BillingRatesDestroyResponses = {
+export type BillingRatesBulkDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type BillingRatesDestroyResponse =
-  BillingRatesDestroyResponses[keyof BillingRatesDestroyResponses];
+export type BillingRatesBulkDestroyResponse =
+  BillingRatesBulkDestroyResponses[keyof BillingRatesBulkDestroyResponses];
 
 export type BillingRatesListData = {
   body?: never;
@@ -7432,19 +7432,19 @@ export type BillingRatesListResponses = {
 
 export type BillingRatesListResponse = BillingRatesListResponses[keyof BillingRatesListResponses];
 
-export type BillingRatesPartialUpdateData = {
+export type BillingRatesBulkPartialUpdateData = {
   body?: PatchedRateRequest;
   path?: never;
   query?: never;
   url: '/api/billing/rates/';
 };
 
-export type BillingRatesPartialUpdateResponses = {
+export type BillingRatesBulkPartialUpdateResponses = {
   200: Rate;
 };
 
-export type BillingRatesPartialUpdateResponse =
-  BillingRatesPartialUpdateResponses[keyof BillingRatesPartialUpdateResponses];
+export type BillingRatesBulkPartialUpdateResponse =
+  BillingRatesBulkPartialUpdateResponses[keyof BillingRatesBulkPartialUpdateResponses];
 
 export type BillingRatesCreateData = {
   body?: RateRequest;
@@ -7460,21 +7460,21 @@ export type BillingRatesCreateResponses = {
 export type BillingRatesCreateResponse =
   BillingRatesCreateResponses[keyof BillingRatesCreateResponses];
 
-export type BillingRatesUpdateData = {
+export type BillingRatesBulkUpdateData = {
   body?: RateRequest;
   path?: never;
   query?: never;
   url: '/api/billing/rates/';
 };
 
-export type BillingRatesUpdateResponses = {
+export type BillingRatesBulkUpdateResponses = {
   200: Rate;
 };
 
-export type BillingRatesUpdateResponse =
-  BillingRatesUpdateResponses[keyof BillingRatesUpdateResponses];
+export type BillingRatesBulkUpdateResponse =
+  BillingRatesBulkUpdateResponses[keyof BillingRatesBulkUpdateResponses];
 
-export type BillingRatesDestroy2Data = {
+export type BillingRatesDestroyData = {
   body?: never;
   path: {
     /**
@@ -7486,15 +7486,15 @@ export type BillingRatesDestroy2Data = {
   url: '/api/billing/rates/{id}/';
 };
 
-export type BillingRatesDestroy2Responses = {
+export type BillingRatesDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type BillingRatesDestroy2Response =
-  BillingRatesDestroy2Responses[keyof BillingRatesDestroy2Responses];
+export type BillingRatesDestroyResponse =
+  BillingRatesDestroyResponses[keyof BillingRatesDestroyResponses];
 
 export type BillingRatesRetrieveData = {
   body?: never;
@@ -7515,7 +7515,7 @@ export type BillingRatesRetrieveResponses = {
 export type BillingRatesRetrieveResponse =
   BillingRatesRetrieveResponses[keyof BillingRatesRetrieveResponses];
 
-export type BillingRatesPartialUpdate2Data = {
+export type BillingRatesPartialUpdateData = {
   body?: PatchedRateRequest;
   path: {
     /**
@@ -7527,14 +7527,14 @@ export type BillingRatesPartialUpdate2Data = {
   url: '/api/billing/rates/{id}/';
 };
 
-export type BillingRatesPartialUpdate2Responses = {
+export type BillingRatesPartialUpdateResponses = {
   200: Rate;
 };
 
-export type BillingRatesPartialUpdate2Response =
-  BillingRatesPartialUpdate2Responses[keyof BillingRatesPartialUpdate2Responses];
+export type BillingRatesPartialUpdateResponse =
+  BillingRatesPartialUpdateResponses[keyof BillingRatesPartialUpdateResponses];
 
-export type BillingRatesUpdate2Data = {
+export type BillingRatesUpdateData = {
   body?: RateRequest;
   path: {
     /**
@@ -7546,14 +7546,14 @@ export type BillingRatesUpdate2Data = {
   url: '/api/billing/rates/{id}/';
 };
 
-export type BillingRatesUpdate2Responses = {
+export type BillingRatesUpdateResponses = {
   200: Rate;
 };
 
-export type BillingRatesUpdate2Response =
-  BillingRatesUpdate2Responses[keyof BillingRatesUpdate2Responses];
+export type BillingRatesUpdateResponse =
+  BillingRatesUpdateResponses[keyof BillingRatesUpdateResponses];
 
-export type BillingRatesFormSchemaRetrieve2Data = {
+export type BillingRatesObjectFormSchemaRetrieveData = {
   body?: never;
   path: {
     /**
@@ -7570,14 +7570,14 @@ export type BillingRatesFormSchemaRetrieve2Data = {
   url: '/api/billing/rates/{id}/form-schema/';
 };
 
-export type BillingRatesFormSchemaRetrieve2Responses = {
+export type BillingRatesObjectFormSchemaRetrieveResponses = {
   200: {
     [key: string]: unknown;
   };
 };
 
-export type BillingRatesFormSchemaRetrieve2Response =
-  BillingRatesFormSchemaRetrieve2Responses[keyof BillingRatesFormSchemaRetrieve2Responses];
+export type BillingRatesObjectFormSchemaRetrieveResponse =
+  BillingRatesObjectFormSchemaRetrieveResponses[keyof BillingRatesObjectFormSchemaRetrieveResponses];
 
 export type BillingRatesFormSchemaRetrieveData = {
   body?: never;
@@ -7616,22 +7616,22 @@ export type BillingRatesMetaRetrieveResponses = {
 export type BillingRatesMetaRetrieveResponse =
   BillingRatesMetaRetrieveResponses[keyof BillingRatesMetaRetrieveResponses];
 
-export type CoreCustomFieldChoiceSetsDestroyData = {
+export type CoreCustomFieldChoiceSetsBulkDestroyData = {
   body?: never;
   path?: never;
   query?: never;
   url: '/api/core/custom-field-choice-sets/';
 };
 
-export type CoreCustomFieldChoiceSetsDestroyResponses = {
+export type CoreCustomFieldChoiceSetsBulkDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type CoreCustomFieldChoiceSetsDestroyResponse =
-  CoreCustomFieldChoiceSetsDestroyResponses[keyof CoreCustomFieldChoiceSetsDestroyResponses];
+export type CoreCustomFieldChoiceSetsBulkDestroyResponse =
+  CoreCustomFieldChoiceSetsBulkDestroyResponses[keyof CoreCustomFieldChoiceSetsBulkDestroyResponses];
 
 export type CoreCustomFieldChoiceSetsListData = {
   body?: never;
@@ -7678,19 +7678,19 @@ export type CoreCustomFieldChoiceSetsListResponses = {
 export type CoreCustomFieldChoiceSetsListResponse =
   CoreCustomFieldChoiceSetsListResponses[keyof CoreCustomFieldChoiceSetsListResponses];
 
-export type CoreCustomFieldChoiceSetsPartialUpdateData = {
+export type CoreCustomFieldChoiceSetsBulkPartialUpdateData = {
   body?: PatchedCustomFieldChoiceSetRequest;
   path?: never;
   query?: never;
   url: '/api/core/custom-field-choice-sets/';
 };
 
-export type CoreCustomFieldChoiceSetsPartialUpdateResponses = {
+export type CoreCustomFieldChoiceSetsBulkPartialUpdateResponses = {
   200: CustomFieldChoiceSet;
 };
 
-export type CoreCustomFieldChoiceSetsPartialUpdateResponse =
-  CoreCustomFieldChoiceSetsPartialUpdateResponses[keyof CoreCustomFieldChoiceSetsPartialUpdateResponses];
+export type CoreCustomFieldChoiceSetsBulkPartialUpdateResponse =
+  CoreCustomFieldChoiceSetsBulkPartialUpdateResponses[keyof CoreCustomFieldChoiceSetsBulkPartialUpdateResponses];
 
 export type CoreCustomFieldChoiceSetsCreateData = {
   body: CustomFieldChoiceSetRequest;
@@ -7706,21 +7706,21 @@ export type CoreCustomFieldChoiceSetsCreateResponses = {
 export type CoreCustomFieldChoiceSetsCreateResponse =
   CoreCustomFieldChoiceSetsCreateResponses[keyof CoreCustomFieldChoiceSetsCreateResponses];
 
-export type CoreCustomFieldChoiceSetsUpdateData = {
+export type CoreCustomFieldChoiceSetsBulkUpdateData = {
   body: CustomFieldChoiceSetRequest;
   path?: never;
   query?: never;
   url: '/api/core/custom-field-choice-sets/';
 };
 
-export type CoreCustomFieldChoiceSetsUpdateResponses = {
+export type CoreCustomFieldChoiceSetsBulkUpdateResponses = {
   200: CustomFieldChoiceSet;
 };
 
-export type CoreCustomFieldChoiceSetsUpdateResponse =
-  CoreCustomFieldChoiceSetsUpdateResponses[keyof CoreCustomFieldChoiceSetsUpdateResponses];
+export type CoreCustomFieldChoiceSetsBulkUpdateResponse =
+  CoreCustomFieldChoiceSetsBulkUpdateResponses[keyof CoreCustomFieldChoiceSetsBulkUpdateResponses];
 
-export type CoreCustomFieldChoiceSetsDestroy2Data = {
+export type CoreCustomFieldChoiceSetsDestroyData = {
   body?: never;
   path: {
     /**
@@ -7732,15 +7732,15 @@ export type CoreCustomFieldChoiceSetsDestroy2Data = {
   url: '/api/core/custom-field-choice-sets/{id}/';
 };
 
-export type CoreCustomFieldChoiceSetsDestroy2Responses = {
+export type CoreCustomFieldChoiceSetsDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type CoreCustomFieldChoiceSetsDestroy2Response =
-  CoreCustomFieldChoiceSetsDestroy2Responses[keyof CoreCustomFieldChoiceSetsDestroy2Responses];
+export type CoreCustomFieldChoiceSetsDestroyResponse =
+  CoreCustomFieldChoiceSetsDestroyResponses[keyof CoreCustomFieldChoiceSetsDestroyResponses];
 
 export type CoreCustomFieldChoiceSetsRetrieveData = {
   body?: never;
@@ -7761,7 +7761,7 @@ export type CoreCustomFieldChoiceSetsRetrieveResponses = {
 export type CoreCustomFieldChoiceSetsRetrieveResponse =
   CoreCustomFieldChoiceSetsRetrieveResponses[keyof CoreCustomFieldChoiceSetsRetrieveResponses];
 
-export type CoreCustomFieldChoiceSetsPartialUpdate2Data = {
+export type CoreCustomFieldChoiceSetsPartialUpdateData = {
   body?: PatchedCustomFieldChoiceSetRequest;
   path: {
     /**
@@ -7773,14 +7773,14 @@ export type CoreCustomFieldChoiceSetsPartialUpdate2Data = {
   url: '/api/core/custom-field-choice-sets/{id}/';
 };
 
-export type CoreCustomFieldChoiceSetsPartialUpdate2Responses = {
+export type CoreCustomFieldChoiceSetsPartialUpdateResponses = {
   200: CustomFieldChoiceSet;
 };
 
-export type CoreCustomFieldChoiceSetsPartialUpdate2Response =
-  CoreCustomFieldChoiceSetsPartialUpdate2Responses[keyof CoreCustomFieldChoiceSetsPartialUpdate2Responses];
+export type CoreCustomFieldChoiceSetsPartialUpdateResponse =
+  CoreCustomFieldChoiceSetsPartialUpdateResponses[keyof CoreCustomFieldChoiceSetsPartialUpdateResponses];
 
-export type CoreCustomFieldChoiceSetsUpdate2Data = {
+export type CoreCustomFieldChoiceSetsUpdateData = {
   body: CustomFieldChoiceSetRequest;
   path: {
     /**
@@ -7792,12 +7792,12 @@ export type CoreCustomFieldChoiceSetsUpdate2Data = {
   url: '/api/core/custom-field-choice-sets/{id}/';
 };
 
-export type CoreCustomFieldChoiceSetsUpdate2Responses = {
+export type CoreCustomFieldChoiceSetsUpdateResponses = {
   200: CustomFieldChoiceSet;
 };
 
-export type CoreCustomFieldChoiceSetsUpdate2Response =
-  CoreCustomFieldChoiceSetsUpdate2Responses[keyof CoreCustomFieldChoiceSetsUpdate2Responses];
+export type CoreCustomFieldChoiceSetsUpdateResponse =
+  CoreCustomFieldChoiceSetsUpdateResponses[keyof CoreCustomFieldChoiceSetsUpdateResponses];
 
 export type CoreCustomFieldChoiceSetsChoicesRetrieveData = {
   body?: never;
@@ -7818,7 +7818,7 @@ export type CoreCustomFieldChoiceSetsChoicesRetrieveResponses = {
 export type CoreCustomFieldChoiceSetsChoicesRetrieveResponse =
   CoreCustomFieldChoiceSetsChoicesRetrieveResponses[keyof CoreCustomFieldChoiceSetsChoicesRetrieveResponses];
 
-export type CoreCustomFieldChoiceSetsFormSchemaRetrieve2Data = {
+export type CoreCustomFieldChoiceSetsObjectFormSchemaRetrieveData = {
   body?: never;
   path: {
     /**
@@ -7835,14 +7835,14 @@ export type CoreCustomFieldChoiceSetsFormSchemaRetrieve2Data = {
   url: '/api/core/custom-field-choice-sets/{id}/form-schema/';
 };
 
-export type CoreCustomFieldChoiceSetsFormSchemaRetrieve2Responses = {
+export type CoreCustomFieldChoiceSetsObjectFormSchemaRetrieveResponses = {
   200: {
     [key: string]: unknown;
   };
 };
 
-export type CoreCustomFieldChoiceSetsFormSchemaRetrieve2Response =
-  CoreCustomFieldChoiceSetsFormSchemaRetrieve2Responses[keyof CoreCustomFieldChoiceSetsFormSchemaRetrieve2Responses];
+export type CoreCustomFieldChoiceSetsObjectFormSchemaRetrieveResponse =
+  CoreCustomFieldChoiceSetsObjectFormSchemaRetrieveResponses[keyof CoreCustomFieldChoiceSetsObjectFormSchemaRetrieveResponses];
 
 export type CoreCustomFieldChoiceSetsFormSchemaRetrieveData = {
   body?: never;
@@ -7881,22 +7881,22 @@ export type CoreCustomFieldChoiceSetsMetaRetrieveResponses = {
 export type CoreCustomFieldChoiceSetsMetaRetrieveResponse =
   CoreCustomFieldChoiceSetsMetaRetrieveResponses[keyof CoreCustomFieldChoiceSetsMetaRetrieveResponses];
 
-export type CoreCustomFieldsDestroyData = {
+export type CoreCustomFieldsBulkDestroyData = {
   body?: never;
   path?: never;
   query?: never;
   url: '/api/core/custom-fields/';
 };
 
-export type CoreCustomFieldsDestroyResponses = {
+export type CoreCustomFieldsBulkDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type CoreCustomFieldsDestroyResponse =
-  CoreCustomFieldsDestroyResponses[keyof CoreCustomFieldsDestroyResponses];
+export type CoreCustomFieldsBulkDestroyResponse =
+  CoreCustomFieldsBulkDestroyResponses[keyof CoreCustomFieldsBulkDestroyResponses];
 
 export type CoreCustomFieldsListData = {
   body?: never;
@@ -7985,19 +7985,19 @@ export type CoreCustomFieldsListResponses = {
 export type CoreCustomFieldsListResponse =
   CoreCustomFieldsListResponses[keyof CoreCustomFieldsListResponses];
 
-export type CoreCustomFieldsPartialUpdateData = {
+export type CoreCustomFieldsBulkPartialUpdateData = {
   body?: PatchedCustomFieldRequest;
   path?: never;
   query?: never;
   url: '/api/core/custom-fields/';
 };
 
-export type CoreCustomFieldsPartialUpdateResponses = {
+export type CoreCustomFieldsBulkPartialUpdateResponses = {
   200: CustomField;
 };
 
-export type CoreCustomFieldsPartialUpdateResponse =
-  CoreCustomFieldsPartialUpdateResponses[keyof CoreCustomFieldsPartialUpdateResponses];
+export type CoreCustomFieldsBulkPartialUpdateResponse =
+  CoreCustomFieldsBulkPartialUpdateResponses[keyof CoreCustomFieldsBulkPartialUpdateResponses];
 
 export type CoreCustomFieldsCreateData = {
   body: CustomFieldRequest;
@@ -8013,21 +8013,21 @@ export type CoreCustomFieldsCreateResponses = {
 export type CoreCustomFieldsCreateResponse =
   CoreCustomFieldsCreateResponses[keyof CoreCustomFieldsCreateResponses];
 
-export type CoreCustomFieldsUpdateData = {
+export type CoreCustomFieldsBulkUpdateData = {
   body: CustomFieldRequest;
   path?: never;
   query?: never;
   url: '/api/core/custom-fields/';
 };
 
-export type CoreCustomFieldsUpdateResponses = {
+export type CoreCustomFieldsBulkUpdateResponses = {
   200: CustomField;
 };
 
-export type CoreCustomFieldsUpdateResponse =
-  CoreCustomFieldsUpdateResponses[keyof CoreCustomFieldsUpdateResponses];
+export type CoreCustomFieldsBulkUpdateResponse =
+  CoreCustomFieldsBulkUpdateResponses[keyof CoreCustomFieldsBulkUpdateResponses];
 
-export type CoreCustomFieldsDestroy2Data = {
+export type CoreCustomFieldsDestroyData = {
   body?: never;
   path: {
     /**
@@ -8039,15 +8039,15 @@ export type CoreCustomFieldsDestroy2Data = {
   url: '/api/core/custom-fields/{id}/';
 };
 
-export type CoreCustomFieldsDestroy2Responses = {
+export type CoreCustomFieldsDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type CoreCustomFieldsDestroy2Response =
-  CoreCustomFieldsDestroy2Responses[keyof CoreCustomFieldsDestroy2Responses];
+export type CoreCustomFieldsDestroyResponse =
+  CoreCustomFieldsDestroyResponses[keyof CoreCustomFieldsDestroyResponses];
 
 export type CoreCustomFieldsRetrieveData = {
   body?: never;
@@ -8068,7 +8068,7 @@ export type CoreCustomFieldsRetrieveResponses = {
 export type CoreCustomFieldsRetrieveResponse =
   CoreCustomFieldsRetrieveResponses[keyof CoreCustomFieldsRetrieveResponses];
 
-export type CoreCustomFieldsPartialUpdate2Data = {
+export type CoreCustomFieldsPartialUpdateData = {
   body?: PatchedCustomFieldRequest;
   path: {
     /**
@@ -8080,14 +8080,14 @@ export type CoreCustomFieldsPartialUpdate2Data = {
   url: '/api/core/custom-fields/{id}/';
 };
 
-export type CoreCustomFieldsPartialUpdate2Responses = {
+export type CoreCustomFieldsPartialUpdateResponses = {
   200: CustomField;
 };
 
-export type CoreCustomFieldsPartialUpdate2Response =
-  CoreCustomFieldsPartialUpdate2Responses[keyof CoreCustomFieldsPartialUpdate2Responses];
+export type CoreCustomFieldsPartialUpdateResponse =
+  CoreCustomFieldsPartialUpdateResponses[keyof CoreCustomFieldsPartialUpdateResponses];
 
-export type CoreCustomFieldsUpdate2Data = {
+export type CoreCustomFieldsUpdateData = {
   body: CustomFieldRequest;
   path: {
     /**
@@ -8099,14 +8099,14 @@ export type CoreCustomFieldsUpdate2Data = {
   url: '/api/core/custom-fields/{id}/';
 };
 
-export type CoreCustomFieldsUpdate2Responses = {
+export type CoreCustomFieldsUpdateResponses = {
   200: CustomField;
 };
 
-export type CoreCustomFieldsUpdate2Response =
-  CoreCustomFieldsUpdate2Responses[keyof CoreCustomFieldsUpdate2Responses];
+export type CoreCustomFieldsUpdateResponse =
+  CoreCustomFieldsUpdateResponses[keyof CoreCustomFieldsUpdateResponses];
 
-export type CoreCustomFieldsFormSchemaRetrieve2Data = {
+export type CoreCustomFieldsObjectFormSchemaRetrieveData = {
   body?: never;
   path: {
     /**
@@ -8123,14 +8123,14 @@ export type CoreCustomFieldsFormSchemaRetrieve2Data = {
   url: '/api/core/custom-fields/{id}/form-schema/';
 };
 
-export type CoreCustomFieldsFormSchemaRetrieve2Responses = {
+export type CoreCustomFieldsObjectFormSchemaRetrieveResponses = {
   200: {
     [key: string]: unknown;
   };
 };
 
-export type CoreCustomFieldsFormSchemaRetrieve2Response =
-  CoreCustomFieldsFormSchemaRetrieve2Responses[keyof CoreCustomFieldsFormSchemaRetrieve2Responses];
+export type CoreCustomFieldsObjectFormSchemaRetrieveResponse =
+  CoreCustomFieldsObjectFormSchemaRetrieveResponses[keyof CoreCustomFieldsObjectFormSchemaRetrieveResponses];
 
 export type CoreCustomFieldsFormSchemaRetrieveData = {
   body?: never;
@@ -8169,22 +8169,22 @@ export type CoreCustomFieldsMetaRetrieveResponses = {
 export type CoreCustomFieldsMetaRetrieveResponse =
   CoreCustomFieldsMetaRetrieveResponses[keyof CoreCustomFieldsMetaRetrieveResponses];
 
-export type CoreSavedFiltersDestroyData = {
+export type CoreSavedFiltersBulkDestroyData = {
   body?: never;
   path?: never;
   query?: never;
   url: '/api/core/saved-filters/';
 };
 
-export type CoreSavedFiltersDestroyResponses = {
+export type CoreSavedFiltersBulkDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type CoreSavedFiltersDestroyResponse =
-  CoreSavedFiltersDestroyResponses[keyof CoreSavedFiltersDestroyResponses];
+export type CoreSavedFiltersBulkDestroyResponse =
+  CoreSavedFiltersBulkDestroyResponses[keyof CoreSavedFiltersBulkDestroyResponses];
 
 export type CoreSavedFiltersListData = {
   body?: never;
@@ -8244,19 +8244,19 @@ export type CoreSavedFiltersListResponses = {
 export type CoreSavedFiltersListResponse =
   CoreSavedFiltersListResponses[keyof CoreSavedFiltersListResponses];
 
-export type CoreSavedFiltersPartialUpdateData = {
+export type CoreSavedFiltersBulkPartialUpdateData = {
   body?: PatchedSavedFilterRequest;
   path?: never;
   query?: never;
   url: '/api/core/saved-filters/';
 };
 
-export type CoreSavedFiltersPartialUpdateResponses = {
+export type CoreSavedFiltersBulkPartialUpdateResponses = {
   200: SavedFilter;
 };
 
-export type CoreSavedFiltersPartialUpdateResponse =
-  CoreSavedFiltersPartialUpdateResponses[keyof CoreSavedFiltersPartialUpdateResponses];
+export type CoreSavedFiltersBulkPartialUpdateResponse =
+  CoreSavedFiltersBulkPartialUpdateResponses[keyof CoreSavedFiltersBulkPartialUpdateResponses];
 
 export type CoreSavedFiltersCreateData = {
   body: SavedFilterRequest;
@@ -8272,21 +8272,21 @@ export type CoreSavedFiltersCreateResponses = {
 export type CoreSavedFiltersCreateResponse =
   CoreSavedFiltersCreateResponses[keyof CoreSavedFiltersCreateResponses];
 
-export type CoreSavedFiltersUpdateData = {
+export type CoreSavedFiltersBulkUpdateData = {
   body: SavedFilterRequest;
   path?: never;
   query?: never;
   url: '/api/core/saved-filters/';
 };
 
-export type CoreSavedFiltersUpdateResponses = {
+export type CoreSavedFiltersBulkUpdateResponses = {
   200: SavedFilter;
 };
 
-export type CoreSavedFiltersUpdateResponse =
-  CoreSavedFiltersUpdateResponses[keyof CoreSavedFiltersUpdateResponses];
+export type CoreSavedFiltersBulkUpdateResponse =
+  CoreSavedFiltersBulkUpdateResponses[keyof CoreSavedFiltersBulkUpdateResponses];
 
-export type CoreSavedFiltersDestroy2Data = {
+export type CoreSavedFiltersDestroyData = {
   body?: never;
   path: {
     /**
@@ -8298,15 +8298,15 @@ export type CoreSavedFiltersDestroy2Data = {
   url: '/api/core/saved-filters/{id}/';
 };
 
-export type CoreSavedFiltersDestroy2Responses = {
+export type CoreSavedFiltersDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type CoreSavedFiltersDestroy2Response =
-  CoreSavedFiltersDestroy2Responses[keyof CoreSavedFiltersDestroy2Responses];
+export type CoreSavedFiltersDestroyResponse =
+  CoreSavedFiltersDestroyResponses[keyof CoreSavedFiltersDestroyResponses];
 
 export type CoreSavedFiltersRetrieveData = {
   body?: never;
@@ -8327,7 +8327,7 @@ export type CoreSavedFiltersRetrieveResponses = {
 export type CoreSavedFiltersRetrieveResponse =
   CoreSavedFiltersRetrieveResponses[keyof CoreSavedFiltersRetrieveResponses];
 
-export type CoreSavedFiltersPartialUpdate2Data = {
+export type CoreSavedFiltersPartialUpdateData = {
   body?: PatchedSavedFilterRequest;
   path: {
     /**
@@ -8339,14 +8339,14 @@ export type CoreSavedFiltersPartialUpdate2Data = {
   url: '/api/core/saved-filters/{id}/';
 };
 
-export type CoreSavedFiltersPartialUpdate2Responses = {
+export type CoreSavedFiltersPartialUpdateResponses = {
   200: SavedFilter;
 };
 
-export type CoreSavedFiltersPartialUpdate2Response =
-  CoreSavedFiltersPartialUpdate2Responses[keyof CoreSavedFiltersPartialUpdate2Responses];
+export type CoreSavedFiltersPartialUpdateResponse =
+  CoreSavedFiltersPartialUpdateResponses[keyof CoreSavedFiltersPartialUpdateResponses];
 
-export type CoreSavedFiltersUpdate2Data = {
+export type CoreSavedFiltersUpdateData = {
   body: SavedFilterRequest;
   path: {
     /**
@@ -8358,14 +8358,14 @@ export type CoreSavedFiltersUpdate2Data = {
   url: '/api/core/saved-filters/{id}/';
 };
 
-export type CoreSavedFiltersUpdate2Responses = {
+export type CoreSavedFiltersUpdateResponses = {
   200: SavedFilter;
 };
 
-export type CoreSavedFiltersUpdate2Response =
-  CoreSavedFiltersUpdate2Responses[keyof CoreSavedFiltersUpdate2Responses];
+export type CoreSavedFiltersUpdateResponse =
+  CoreSavedFiltersUpdateResponses[keyof CoreSavedFiltersUpdateResponses];
 
-export type CoreSavedFiltersFormSchemaRetrieve2Data = {
+export type CoreSavedFiltersObjectFormSchemaRetrieveData = {
   body?: never;
   path: {
     /**
@@ -8382,14 +8382,14 @@ export type CoreSavedFiltersFormSchemaRetrieve2Data = {
   url: '/api/core/saved-filters/{id}/form-schema/';
 };
 
-export type CoreSavedFiltersFormSchemaRetrieve2Responses = {
+export type CoreSavedFiltersObjectFormSchemaRetrieveResponses = {
   200: {
     [key: string]: unknown;
   };
 };
 
-export type CoreSavedFiltersFormSchemaRetrieve2Response =
-  CoreSavedFiltersFormSchemaRetrieve2Responses[keyof CoreSavedFiltersFormSchemaRetrieve2Responses];
+export type CoreSavedFiltersObjectFormSchemaRetrieveResponse =
+  CoreSavedFiltersObjectFormSchemaRetrieveResponses[keyof CoreSavedFiltersObjectFormSchemaRetrieveResponses];
 
 export type CoreSavedFiltersFormSchemaRetrieveData = {
   body?: never;
@@ -8428,22 +8428,22 @@ export type CoreSavedFiltersMetaRetrieveResponses = {
 export type CoreSavedFiltersMetaRetrieveResponse =
   CoreSavedFiltersMetaRetrieveResponses[keyof CoreSavedFiltersMetaRetrieveResponses];
 
-export type CoreTableConfigsDestroyData = {
+export type CoreTableConfigsBulkDestroyData = {
   body?: never;
   path?: never;
   query?: never;
   url: '/api/core/table-configs/';
 };
 
-export type CoreTableConfigsDestroyResponses = {
+export type CoreTableConfigsBulkDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type CoreTableConfigsDestroyResponse =
-  CoreTableConfigsDestroyResponses[keyof CoreTableConfigsDestroyResponses];
+export type CoreTableConfigsBulkDestroyResponse =
+  CoreTableConfigsBulkDestroyResponses[keyof CoreTableConfigsBulkDestroyResponses];
 
 export type CoreTableConfigsListData = {
   body?: never;
@@ -8503,19 +8503,19 @@ export type CoreTableConfigsListResponses = {
 export type CoreTableConfigsListResponse =
   CoreTableConfigsListResponses[keyof CoreTableConfigsListResponses];
 
-export type CoreTableConfigsPartialUpdateData = {
+export type CoreTableConfigsBulkPartialUpdateData = {
   body?: PatchedTableConfigRequest;
   path?: never;
   query?: never;
   url: '/api/core/table-configs/';
 };
 
-export type CoreTableConfigsPartialUpdateResponses = {
+export type CoreTableConfigsBulkPartialUpdateResponses = {
   200: TableConfig;
 };
 
-export type CoreTableConfigsPartialUpdateResponse =
-  CoreTableConfigsPartialUpdateResponses[keyof CoreTableConfigsPartialUpdateResponses];
+export type CoreTableConfigsBulkPartialUpdateResponse =
+  CoreTableConfigsBulkPartialUpdateResponses[keyof CoreTableConfigsBulkPartialUpdateResponses];
 
 export type CoreTableConfigsCreateData = {
   body: TableConfigRequest;
@@ -8531,21 +8531,21 @@ export type CoreTableConfigsCreateResponses = {
 export type CoreTableConfigsCreateResponse =
   CoreTableConfigsCreateResponses[keyof CoreTableConfigsCreateResponses];
 
-export type CoreTableConfigsUpdateData = {
+export type CoreTableConfigsBulkUpdateData = {
   body: TableConfigRequest;
   path?: never;
   query?: never;
   url: '/api/core/table-configs/';
 };
 
-export type CoreTableConfigsUpdateResponses = {
+export type CoreTableConfigsBulkUpdateResponses = {
   200: TableConfig;
 };
 
-export type CoreTableConfigsUpdateResponse =
-  CoreTableConfigsUpdateResponses[keyof CoreTableConfigsUpdateResponses];
+export type CoreTableConfigsBulkUpdateResponse =
+  CoreTableConfigsBulkUpdateResponses[keyof CoreTableConfigsBulkUpdateResponses];
 
-export type CoreTableConfigsDestroy2Data = {
+export type CoreTableConfigsDestroyData = {
   body?: never;
   path: {
     /**
@@ -8557,15 +8557,15 @@ export type CoreTableConfigsDestroy2Data = {
   url: '/api/core/table-configs/{id}/';
 };
 
-export type CoreTableConfigsDestroy2Responses = {
+export type CoreTableConfigsDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type CoreTableConfigsDestroy2Response =
-  CoreTableConfigsDestroy2Responses[keyof CoreTableConfigsDestroy2Responses];
+export type CoreTableConfigsDestroyResponse =
+  CoreTableConfigsDestroyResponses[keyof CoreTableConfigsDestroyResponses];
 
 export type CoreTableConfigsRetrieveData = {
   body?: never;
@@ -8586,7 +8586,7 @@ export type CoreTableConfigsRetrieveResponses = {
 export type CoreTableConfigsRetrieveResponse =
   CoreTableConfigsRetrieveResponses[keyof CoreTableConfigsRetrieveResponses];
 
-export type CoreTableConfigsPartialUpdate2Data = {
+export type CoreTableConfigsPartialUpdateData = {
   body?: PatchedTableConfigRequest;
   path: {
     /**
@@ -8598,14 +8598,14 @@ export type CoreTableConfigsPartialUpdate2Data = {
   url: '/api/core/table-configs/{id}/';
 };
 
-export type CoreTableConfigsPartialUpdate2Responses = {
+export type CoreTableConfigsPartialUpdateResponses = {
   200: TableConfig;
 };
 
-export type CoreTableConfigsPartialUpdate2Response =
-  CoreTableConfigsPartialUpdate2Responses[keyof CoreTableConfigsPartialUpdate2Responses];
+export type CoreTableConfigsPartialUpdateResponse =
+  CoreTableConfigsPartialUpdateResponses[keyof CoreTableConfigsPartialUpdateResponses];
 
-export type CoreTableConfigsUpdate2Data = {
+export type CoreTableConfigsUpdateData = {
   body: TableConfigRequest;
   path: {
     /**
@@ -8617,14 +8617,14 @@ export type CoreTableConfigsUpdate2Data = {
   url: '/api/core/table-configs/{id}/';
 };
 
-export type CoreTableConfigsUpdate2Responses = {
+export type CoreTableConfigsUpdateResponses = {
   200: TableConfig;
 };
 
-export type CoreTableConfigsUpdate2Response =
-  CoreTableConfigsUpdate2Responses[keyof CoreTableConfigsUpdate2Responses];
+export type CoreTableConfigsUpdateResponse =
+  CoreTableConfigsUpdateResponses[keyof CoreTableConfigsUpdateResponses];
 
-export type CoreTableConfigsFormSchemaRetrieve2Data = {
+export type CoreTableConfigsObjectFormSchemaRetrieveData = {
   body?: never;
   path: {
     /**
@@ -8641,14 +8641,14 @@ export type CoreTableConfigsFormSchemaRetrieve2Data = {
   url: '/api/core/table-configs/{id}/form-schema/';
 };
 
-export type CoreTableConfigsFormSchemaRetrieve2Responses = {
+export type CoreTableConfigsObjectFormSchemaRetrieveResponses = {
   200: {
     [key: string]: unknown;
   };
 };
 
-export type CoreTableConfigsFormSchemaRetrieve2Response =
-  CoreTableConfigsFormSchemaRetrieve2Responses[keyof CoreTableConfigsFormSchemaRetrieve2Responses];
+export type CoreTableConfigsObjectFormSchemaRetrieveResponse =
+  CoreTableConfigsObjectFormSchemaRetrieveResponses[keyof CoreTableConfigsObjectFormSchemaRetrieveResponses];
 
 export type CoreTableConfigsFormSchemaRetrieveData = {
   body?: never;
@@ -8743,7 +8743,7 @@ export type CoreTaggedObjectsRetrieveResponses = {
 export type CoreTaggedObjectsRetrieveResponse =
   CoreTaggedObjectsRetrieveResponses[keyof CoreTaggedObjectsRetrieveResponses];
 
-export type CoreTaggedObjectsFormSchemaRetrieve2Data = {
+export type CoreTaggedObjectsObjectFormSchemaRetrieveData = {
   body?: never;
   path: {
     /**
@@ -8760,14 +8760,14 @@ export type CoreTaggedObjectsFormSchemaRetrieve2Data = {
   url: '/api/core/tagged-objects/{id}/form-schema/';
 };
 
-export type CoreTaggedObjectsFormSchemaRetrieve2Responses = {
+export type CoreTaggedObjectsObjectFormSchemaRetrieveResponses = {
   200: {
     [key: string]: unknown;
   };
 };
 
-export type CoreTaggedObjectsFormSchemaRetrieve2Response =
-  CoreTaggedObjectsFormSchemaRetrieve2Responses[keyof CoreTaggedObjectsFormSchemaRetrieve2Responses];
+export type CoreTaggedObjectsObjectFormSchemaRetrieveResponse =
+  CoreTaggedObjectsObjectFormSchemaRetrieveResponses[keyof CoreTaggedObjectsObjectFormSchemaRetrieveResponses];
 
 export type CoreTaggedObjectsFormSchemaRetrieveData = {
   body?: never;
@@ -8806,21 +8806,22 @@ export type CoreTaggedObjectsMetaRetrieveResponses = {
 export type CoreTaggedObjectsMetaRetrieveResponse =
   CoreTaggedObjectsMetaRetrieveResponses[keyof CoreTaggedObjectsMetaRetrieveResponses];
 
-export type CoreTagsDestroyData = {
+export type CoreTagsBulkDestroyData = {
   body?: never;
   path?: never;
   query?: never;
   url: '/api/core/tags/';
 };
 
-export type CoreTagsDestroyResponses = {
+export type CoreTagsBulkDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type CoreTagsDestroyResponse = CoreTagsDestroyResponses[keyof CoreTagsDestroyResponses];
+export type CoreTagsBulkDestroyResponse =
+  CoreTagsBulkDestroyResponses[keyof CoreTagsBulkDestroyResponses];
 
 export type CoreTagsListData = {
   body?: never;
@@ -8871,19 +8872,19 @@ export type CoreTagsListResponses = {
 
 export type CoreTagsListResponse = CoreTagsListResponses[keyof CoreTagsListResponses];
 
-export type CoreTagsPartialUpdateData = {
+export type CoreTagsBulkPartialUpdateData = {
   body?: PatchedTagRequest;
   path?: never;
   query?: never;
   url: '/api/core/tags/';
 };
 
-export type CoreTagsPartialUpdateResponses = {
+export type CoreTagsBulkPartialUpdateResponses = {
   200: Tag;
 };
 
-export type CoreTagsPartialUpdateResponse =
-  CoreTagsPartialUpdateResponses[keyof CoreTagsPartialUpdateResponses];
+export type CoreTagsBulkPartialUpdateResponse =
+  CoreTagsBulkPartialUpdateResponses[keyof CoreTagsBulkPartialUpdateResponses];
 
 export type CoreTagsCreateData = {
   body: TagRequest;
@@ -8898,20 +8899,21 @@ export type CoreTagsCreateResponses = {
 
 export type CoreTagsCreateResponse = CoreTagsCreateResponses[keyof CoreTagsCreateResponses];
 
-export type CoreTagsUpdateData = {
+export type CoreTagsBulkUpdateData = {
   body: TagRequest;
   path?: never;
   query?: never;
   url: '/api/core/tags/';
 };
 
-export type CoreTagsUpdateResponses = {
+export type CoreTagsBulkUpdateResponses = {
   200: Tag;
 };
 
-export type CoreTagsUpdateResponse = CoreTagsUpdateResponses[keyof CoreTagsUpdateResponses];
+export type CoreTagsBulkUpdateResponse =
+  CoreTagsBulkUpdateResponses[keyof CoreTagsBulkUpdateResponses];
 
-export type CoreTagsDestroy2Data = {
+export type CoreTagsDestroyData = {
   body?: never;
   path: {
     /**
@@ -8923,14 +8925,14 @@ export type CoreTagsDestroy2Data = {
   url: '/api/core/tags/{id}/';
 };
 
-export type CoreTagsDestroy2Responses = {
+export type CoreTagsDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type CoreTagsDestroy2Response = CoreTagsDestroy2Responses[keyof CoreTagsDestroy2Responses];
+export type CoreTagsDestroyResponse = CoreTagsDestroyResponses[keyof CoreTagsDestroyResponses];
 
 export type CoreTagsRetrieveData = {
   body?: never;
@@ -8950,7 +8952,7 @@ export type CoreTagsRetrieveResponses = {
 
 export type CoreTagsRetrieveResponse = CoreTagsRetrieveResponses[keyof CoreTagsRetrieveResponses];
 
-export type CoreTagsPartialUpdate2Data = {
+export type CoreTagsPartialUpdateData = {
   body?: PatchedTagRequest;
   path: {
     /**
@@ -8962,14 +8964,14 @@ export type CoreTagsPartialUpdate2Data = {
   url: '/api/core/tags/{id}/';
 };
 
-export type CoreTagsPartialUpdate2Responses = {
+export type CoreTagsPartialUpdateResponses = {
   200: Tag;
 };
 
-export type CoreTagsPartialUpdate2Response =
-  CoreTagsPartialUpdate2Responses[keyof CoreTagsPartialUpdate2Responses];
+export type CoreTagsPartialUpdateResponse =
+  CoreTagsPartialUpdateResponses[keyof CoreTagsPartialUpdateResponses];
 
-export type CoreTagsUpdate2Data = {
+export type CoreTagsUpdateData = {
   body: TagRequest;
   path: {
     /**
@@ -8981,13 +8983,13 @@ export type CoreTagsUpdate2Data = {
   url: '/api/core/tags/{id}/';
 };
 
-export type CoreTagsUpdate2Responses = {
+export type CoreTagsUpdateResponses = {
   200: Tag;
 };
 
-export type CoreTagsUpdate2Response = CoreTagsUpdate2Responses[keyof CoreTagsUpdate2Responses];
+export type CoreTagsUpdateResponse = CoreTagsUpdateResponses[keyof CoreTagsUpdateResponses];
 
-export type CoreTagsFormSchemaRetrieve2Data = {
+export type CoreTagsObjectFormSchemaRetrieveData = {
   body?: never;
   path: {
     /**
@@ -9004,14 +9006,14 @@ export type CoreTagsFormSchemaRetrieve2Data = {
   url: '/api/core/tags/{id}/form-schema/';
 };
 
-export type CoreTagsFormSchemaRetrieve2Responses = {
+export type CoreTagsObjectFormSchemaRetrieveResponses = {
   200: {
     [key: string]: unknown;
   };
 };
 
-export type CoreTagsFormSchemaRetrieve2Response =
-  CoreTagsFormSchemaRetrieve2Responses[keyof CoreTagsFormSchemaRetrieve2Responses];
+export type CoreTagsObjectFormSchemaRetrieveResponse =
+  CoreTagsObjectFormSchemaRetrieveResponses[keyof CoreTagsObjectFormSchemaRetrieveResponses];
 
 export type CoreTagsFormSchemaRetrieveData = {
   body?: never;
@@ -9131,22 +9133,22 @@ export type PluginsUiRetrieveResponses = {
 export type PluginsUiRetrieveResponse =
   PluginsUiRetrieveResponses[keyof PluginsUiRetrieveResponses];
 
-export type RasAllocationsDestroyData = {
+export type RasAllocationsBulkDestroyData = {
   body?: never;
   path?: never;
   query?: never;
   url: '/api/ras/allocations/';
 };
 
-export type RasAllocationsDestroyResponses = {
+export type RasAllocationsBulkDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type RasAllocationsDestroyResponse =
-  RasAllocationsDestroyResponses[keyof RasAllocationsDestroyResponses];
+export type RasAllocationsBulkDestroyResponse =
+  RasAllocationsBulkDestroyResponses[keyof RasAllocationsBulkDestroyResponses];
 
 export type RasAllocationsListData = {
   body?: never;
@@ -9239,19 +9241,19 @@ export type RasAllocationsListResponses = {
 export type RasAllocationsListResponse =
   RasAllocationsListResponses[keyof RasAllocationsListResponses];
 
-export type RasAllocationsPartialUpdateData = {
+export type RasAllocationsBulkPartialUpdateData = {
   body?: PatchedAllocationRequest;
   path?: never;
   query?: never;
   url: '/api/ras/allocations/';
 };
 
-export type RasAllocationsPartialUpdateResponses = {
+export type RasAllocationsBulkPartialUpdateResponses = {
   200: Allocation;
 };
 
-export type RasAllocationsPartialUpdateResponse =
-  RasAllocationsPartialUpdateResponses[keyof RasAllocationsPartialUpdateResponses];
+export type RasAllocationsBulkPartialUpdateResponse =
+  RasAllocationsBulkPartialUpdateResponses[keyof RasAllocationsBulkPartialUpdateResponses];
 
 export type RasAllocationsCreateData = {
   body: AllocationRequest;
@@ -9267,21 +9269,21 @@ export type RasAllocationsCreateResponses = {
 export type RasAllocationsCreateResponse =
   RasAllocationsCreateResponses[keyof RasAllocationsCreateResponses];
 
-export type RasAllocationsUpdateData = {
+export type RasAllocationsBulkUpdateData = {
   body: AllocationRequest;
   path?: never;
   query?: never;
   url: '/api/ras/allocations/';
 };
 
-export type RasAllocationsUpdateResponses = {
+export type RasAllocationsBulkUpdateResponses = {
   200: Allocation;
 };
 
-export type RasAllocationsUpdateResponse =
-  RasAllocationsUpdateResponses[keyof RasAllocationsUpdateResponses];
+export type RasAllocationsBulkUpdateResponse =
+  RasAllocationsBulkUpdateResponses[keyof RasAllocationsBulkUpdateResponses];
 
-export type RasAllocationsDestroy2Data = {
+export type RasAllocationsDestroyData = {
   body?: never;
   path: {
     /**
@@ -9293,15 +9295,15 @@ export type RasAllocationsDestroy2Data = {
   url: '/api/ras/allocations/{id}/';
 };
 
-export type RasAllocationsDestroy2Responses = {
+export type RasAllocationsDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type RasAllocationsDestroy2Response =
-  RasAllocationsDestroy2Responses[keyof RasAllocationsDestroy2Responses];
+export type RasAllocationsDestroyResponse =
+  RasAllocationsDestroyResponses[keyof RasAllocationsDestroyResponses];
 
 export type RasAllocationsRetrieveData = {
   body?: never;
@@ -9322,7 +9324,7 @@ export type RasAllocationsRetrieveResponses = {
 export type RasAllocationsRetrieveResponse =
   RasAllocationsRetrieveResponses[keyof RasAllocationsRetrieveResponses];
 
-export type RasAllocationsPartialUpdate2Data = {
+export type RasAllocationsPartialUpdateData = {
   body?: PatchedAllocationRequest;
   path: {
     /**
@@ -9334,14 +9336,14 @@ export type RasAllocationsPartialUpdate2Data = {
   url: '/api/ras/allocations/{id}/';
 };
 
-export type RasAllocationsPartialUpdate2Responses = {
+export type RasAllocationsPartialUpdateResponses = {
   200: Allocation;
 };
 
-export type RasAllocationsPartialUpdate2Response =
-  RasAllocationsPartialUpdate2Responses[keyof RasAllocationsPartialUpdate2Responses];
+export type RasAllocationsPartialUpdateResponse =
+  RasAllocationsPartialUpdateResponses[keyof RasAllocationsPartialUpdateResponses];
 
-export type RasAllocationsUpdate2Data = {
+export type RasAllocationsUpdateData = {
   body: AllocationRequest;
   path: {
     /**
@@ -9353,12 +9355,12 @@ export type RasAllocationsUpdate2Data = {
   url: '/api/ras/allocations/{id}/';
 };
 
-export type RasAllocationsUpdate2Responses = {
+export type RasAllocationsUpdateResponses = {
   200: Allocation;
 };
 
-export type RasAllocationsUpdate2Response =
-  RasAllocationsUpdate2Responses[keyof RasAllocationsUpdate2Responses];
+export type RasAllocationsUpdateResponse =
+  RasAllocationsUpdateResponses[keyof RasAllocationsUpdateResponses];
 
 export type RasAllocationsActivateCreateData = {
   body: AllocationRequest;
@@ -9417,7 +9419,7 @@ export type RasAllocationsDenyCreateResponses = {
 export type RasAllocationsDenyCreateResponse =
   RasAllocationsDenyCreateResponses[keyof RasAllocationsDenyCreateResponses];
 
-export type RasAllocationsFormSchemaRetrieve2Data = {
+export type RasAllocationsObjectFormSchemaRetrieveData = {
   body?: never;
   path: {
     /**
@@ -9434,14 +9436,14 @@ export type RasAllocationsFormSchemaRetrieve2Data = {
   url: '/api/ras/allocations/{id}/form-schema/';
 };
 
-export type RasAllocationsFormSchemaRetrieve2Responses = {
+export type RasAllocationsObjectFormSchemaRetrieveResponses = {
   200: {
     [key: string]: unknown;
   };
 };
 
-export type RasAllocationsFormSchemaRetrieve2Response =
-  RasAllocationsFormSchemaRetrieve2Responses[keyof RasAllocationsFormSchemaRetrieve2Responses];
+export type RasAllocationsObjectFormSchemaRetrieveResponse =
+  RasAllocationsObjectFormSchemaRetrieveResponses[keyof RasAllocationsObjectFormSchemaRetrieveResponses];
 
 export type RasAllocationsRenewCreateData = {
   body: AllocationRequest;
@@ -9518,22 +9520,22 @@ export type RasAllocationsMetaRetrieveResponses = {
 export type RasAllocationsMetaRetrieveResponse =
   RasAllocationsMetaRetrieveResponses[keyof RasAllocationsMetaRetrieveResponses];
 
-export type RasChangeRequestsDestroyData = {
+export type RasChangeRequestsBulkDestroyData = {
   body?: never;
   path?: never;
   query?: never;
   url: '/api/ras/change-requests/';
 };
 
-export type RasChangeRequestsDestroyResponses = {
+export type RasChangeRequestsBulkDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type RasChangeRequestsDestroyResponse =
-  RasChangeRequestsDestroyResponses[keyof RasChangeRequestsDestroyResponses];
+export type RasChangeRequestsBulkDestroyResponse =
+  RasChangeRequestsBulkDestroyResponses[keyof RasChangeRequestsBulkDestroyResponses];
 
 export type RasChangeRequestsListData = {
   body?: never;
@@ -9593,19 +9595,19 @@ export type RasChangeRequestsListResponses = {
 export type RasChangeRequestsListResponse =
   RasChangeRequestsListResponses[keyof RasChangeRequestsListResponses];
 
-export type RasChangeRequestsPartialUpdateData = {
+export type RasChangeRequestsBulkPartialUpdateData = {
   body?: PatchedAllocationChangeRequestRequest;
   path?: never;
   query?: never;
   url: '/api/ras/change-requests/';
 };
 
-export type RasChangeRequestsPartialUpdateResponses = {
+export type RasChangeRequestsBulkPartialUpdateResponses = {
   200: AllocationChangeRequest;
 };
 
-export type RasChangeRequestsPartialUpdateResponse =
-  RasChangeRequestsPartialUpdateResponses[keyof RasChangeRequestsPartialUpdateResponses];
+export type RasChangeRequestsBulkPartialUpdateResponse =
+  RasChangeRequestsBulkPartialUpdateResponses[keyof RasChangeRequestsBulkPartialUpdateResponses];
 
 export type RasChangeRequestsCreateData = {
   body: AllocationChangeRequestRequest;
@@ -9621,21 +9623,21 @@ export type RasChangeRequestsCreateResponses = {
 export type RasChangeRequestsCreateResponse =
   RasChangeRequestsCreateResponses[keyof RasChangeRequestsCreateResponses];
 
-export type RasChangeRequestsUpdateData = {
+export type RasChangeRequestsBulkUpdateData = {
   body: AllocationChangeRequestRequest;
   path?: never;
   query?: never;
   url: '/api/ras/change-requests/';
 };
 
-export type RasChangeRequestsUpdateResponses = {
+export type RasChangeRequestsBulkUpdateResponses = {
   200: AllocationChangeRequest;
 };
 
-export type RasChangeRequestsUpdateResponse =
-  RasChangeRequestsUpdateResponses[keyof RasChangeRequestsUpdateResponses];
+export type RasChangeRequestsBulkUpdateResponse =
+  RasChangeRequestsBulkUpdateResponses[keyof RasChangeRequestsBulkUpdateResponses];
 
-export type RasChangeRequestsDestroy2Data = {
+export type RasChangeRequestsDestroyData = {
   body?: never;
   path: {
     /**
@@ -9647,15 +9649,15 @@ export type RasChangeRequestsDestroy2Data = {
   url: '/api/ras/change-requests/{id}/';
 };
 
-export type RasChangeRequestsDestroy2Responses = {
+export type RasChangeRequestsDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type RasChangeRequestsDestroy2Response =
-  RasChangeRequestsDestroy2Responses[keyof RasChangeRequestsDestroy2Responses];
+export type RasChangeRequestsDestroyResponse =
+  RasChangeRequestsDestroyResponses[keyof RasChangeRequestsDestroyResponses];
 
 export type RasChangeRequestsRetrieveData = {
   body?: never;
@@ -9676,7 +9678,7 @@ export type RasChangeRequestsRetrieveResponses = {
 export type RasChangeRequestsRetrieveResponse =
   RasChangeRequestsRetrieveResponses[keyof RasChangeRequestsRetrieveResponses];
 
-export type RasChangeRequestsPartialUpdate2Data = {
+export type RasChangeRequestsPartialUpdateData = {
   body?: PatchedAllocationChangeRequestRequest;
   path: {
     /**
@@ -9688,14 +9690,14 @@ export type RasChangeRequestsPartialUpdate2Data = {
   url: '/api/ras/change-requests/{id}/';
 };
 
-export type RasChangeRequestsPartialUpdate2Responses = {
+export type RasChangeRequestsPartialUpdateResponses = {
   200: AllocationChangeRequest;
 };
 
-export type RasChangeRequestsPartialUpdate2Response =
-  RasChangeRequestsPartialUpdate2Responses[keyof RasChangeRequestsPartialUpdate2Responses];
+export type RasChangeRequestsPartialUpdateResponse =
+  RasChangeRequestsPartialUpdateResponses[keyof RasChangeRequestsPartialUpdateResponses];
 
-export type RasChangeRequestsUpdate2Data = {
+export type RasChangeRequestsUpdateData = {
   body: AllocationChangeRequestRequest;
   path: {
     /**
@@ -9707,14 +9709,14 @@ export type RasChangeRequestsUpdate2Data = {
   url: '/api/ras/change-requests/{id}/';
 };
 
-export type RasChangeRequestsUpdate2Responses = {
+export type RasChangeRequestsUpdateResponses = {
   200: AllocationChangeRequest;
 };
 
-export type RasChangeRequestsUpdate2Response =
-  RasChangeRequestsUpdate2Responses[keyof RasChangeRequestsUpdate2Responses];
+export type RasChangeRequestsUpdateResponse =
+  RasChangeRequestsUpdateResponses[keyof RasChangeRequestsUpdateResponses];
 
-export type RasChangeRequestsFormSchemaRetrieve2Data = {
+export type RasChangeRequestsObjectFormSchemaRetrieveData = {
   body?: never;
   path: {
     /**
@@ -9731,14 +9733,14 @@ export type RasChangeRequestsFormSchemaRetrieve2Data = {
   url: '/api/ras/change-requests/{id}/form-schema/';
 };
 
-export type RasChangeRequestsFormSchemaRetrieve2Responses = {
+export type RasChangeRequestsObjectFormSchemaRetrieveResponses = {
   200: {
     [key: string]: unknown;
   };
 };
 
-export type RasChangeRequestsFormSchemaRetrieve2Response =
-  RasChangeRequestsFormSchemaRetrieve2Responses[keyof RasChangeRequestsFormSchemaRetrieve2Responses];
+export type RasChangeRequestsObjectFormSchemaRetrieveResponse =
+  RasChangeRequestsObjectFormSchemaRetrieveResponses[keyof RasChangeRequestsObjectFormSchemaRetrieveResponses];
 
 export type RasChangeRequestsFormSchemaRetrieveData = {
   body?: never;
@@ -9777,22 +9779,22 @@ export type RasChangeRequestsMetaRetrieveResponses = {
 export type RasChangeRequestsMetaRetrieveResponse =
   RasChangeRequestsMetaRetrieveResponses[keyof RasChangeRequestsMetaRetrieveResponses];
 
-export type RasProjectInvitesDestroyData = {
+export type RasProjectInvitesBulkDestroyData = {
   body?: never;
   path?: never;
   query?: never;
   url: '/api/ras/project-invites/';
 };
 
-export type RasProjectInvitesDestroyResponses = {
+export type RasProjectInvitesBulkDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type RasProjectInvitesDestroyResponse =
-  RasProjectInvitesDestroyResponses[keyof RasProjectInvitesDestroyResponses];
+export type RasProjectInvitesBulkDestroyResponse =
+  RasProjectInvitesBulkDestroyResponses[keyof RasProjectInvitesBulkDestroyResponses];
 
 export type RasProjectInvitesListData = {
   body?: never;
@@ -9844,19 +9846,19 @@ export type RasProjectInvitesListResponses = {
 export type RasProjectInvitesListResponse =
   RasProjectInvitesListResponses[keyof RasProjectInvitesListResponses];
 
-export type RasProjectInvitesPartialUpdateData = {
+export type RasProjectInvitesBulkPartialUpdateData = {
   body?: PatchedProjectInviteRequest;
   path?: never;
   query?: never;
   url: '/api/ras/project-invites/';
 };
 
-export type RasProjectInvitesPartialUpdateResponses = {
+export type RasProjectInvitesBulkPartialUpdateResponses = {
   200: ProjectInvite;
 };
 
-export type RasProjectInvitesPartialUpdateResponse =
-  RasProjectInvitesPartialUpdateResponses[keyof RasProjectInvitesPartialUpdateResponses];
+export type RasProjectInvitesBulkPartialUpdateResponse =
+  RasProjectInvitesBulkPartialUpdateResponses[keyof RasProjectInvitesBulkPartialUpdateResponses];
 
 export type RasProjectInvitesCreateData = {
   body: ProjectInviteRequest;
@@ -9872,21 +9874,21 @@ export type RasProjectInvitesCreateResponses = {
 export type RasProjectInvitesCreateResponse =
   RasProjectInvitesCreateResponses[keyof RasProjectInvitesCreateResponses];
 
-export type RasProjectInvitesUpdateData = {
+export type RasProjectInvitesBulkUpdateData = {
   body: ProjectInviteRequest;
   path?: never;
   query?: never;
   url: '/api/ras/project-invites/';
 };
 
-export type RasProjectInvitesUpdateResponses = {
+export type RasProjectInvitesBulkUpdateResponses = {
   200: ProjectInvite;
 };
 
-export type RasProjectInvitesUpdateResponse =
-  RasProjectInvitesUpdateResponses[keyof RasProjectInvitesUpdateResponses];
+export type RasProjectInvitesBulkUpdateResponse =
+  RasProjectInvitesBulkUpdateResponses[keyof RasProjectInvitesBulkUpdateResponses];
 
-export type RasProjectInvitesDestroy2Data = {
+export type RasProjectInvitesDestroyData = {
   body?: never;
   path: {
     /**
@@ -9898,15 +9900,15 @@ export type RasProjectInvitesDestroy2Data = {
   url: '/api/ras/project-invites/{id}/';
 };
 
-export type RasProjectInvitesDestroy2Responses = {
+export type RasProjectInvitesDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type RasProjectInvitesDestroy2Response =
-  RasProjectInvitesDestroy2Responses[keyof RasProjectInvitesDestroy2Responses];
+export type RasProjectInvitesDestroyResponse =
+  RasProjectInvitesDestroyResponses[keyof RasProjectInvitesDestroyResponses];
 
 export type RasProjectInvitesRetrieveData = {
   body?: never;
@@ -9927,7 +9929,7 @@ export type RasProjectInvitesRetrieveResponses = {
 export type RasProjectInvitesRetrieveResponse =
   RasProjectInvitesRetrieveResponses[keyof RasProjectInvitesRetrieveResponses];
 
-export type RasProjectInvitesPartialUpdate2Data = {
+export type RasProjectInvitesPartialUpdateData = {
   body?: PatchedProjectInviteRequest;
   path: {
     /**
@@ -9939,14 +9941,14 @@ export type RasProjectInvitesPartialUpdate2Data = {
   url: '/api/ras/project-invites/{id}/';
 };
 
-export type RasProjectInvitesPartialUpdate2Responses = {
+export type RasProjectInvitesPartialUpdateResponses = {
   200: ProjectInvite;
 };
 
-export type RasProjectInvitesPartialUpdate2Response =
-  RasProjectInvitesPartialUpdate2Responses[keyof RasProjectInvitesPartialUpdate2Responses];
+export type RasProjectInvitesPartialUpdateResponse =
+  RasProjectInvitesPartialUpdateResponses[keyof RasProjectInvitesPartialUpdateResponses];
 
-export type RasProjectInvitesUpdate2Data = {
+export type RasProjectInvitesUpdateData = {
   body: ProjectInviteRequest;
   path: {
     /**
@@ -9958,14 +9960,14 @@ export type RasProjectInvitesUpdate2Data = {
   url: '/api/ras/project-invites/{id}/';
 };
 
-export type RasProjectInvitesUpdate2Responses = {
+export type RasProjectInvitesUpdateResponses = {
   200: ProjectInvite;
 };
 
-export type RasProjectInvitesUpdate2Response =
-  RasProjectInvitesUpdate2Responses[keyof RasProjectInvitesUpdate2Responses];
+export type RasProjectInvitesUpdateResponse =
+  RasProjectInvitesUpdateResponses[keyof RasProjectInvitesUpdateResponses];
 
-export type RasProjectInvitesFormSchemaRetrieve2Data = {
+export type RasProjectInvitesObjectFormSchemaRetrieveData = {
   body?: never;
   path: {
     /**
@@ -9982,14 +9984,14 @@ export type RasProjectInvitesFormSchemaRetrieve2Data = {
   url: '/api/ras/project-invites/{id}/form-schema/';
 };
 
-export type RasProjectInvitesFormSchemaRetrieve2Responses = {
+export type RasProjectInvitesObjectFormSchemaRetrieveResponses = {
   200: {
     [key: string]: unknown;
   };
 };
 
-export type RasProjectInvitesFormSchemaRetrieve2Response =
-  RasProjectInvitesFormSchemaRetrieve2Responses[keyof RasProjectInvitesFormSchemaRetrieve2Responses];
+export type RasProjectInvitesObjectFormSchemaRetrieveResponse =
+  RasProjectInvitesObjectFormSchemaRetrieveResponses[keyof RasProjectInvitesObjectFormSchemaRetrieveResponses];
 
 export type RasProjectInvitesFormSchemaRetrieveData = {
   body?: never;
@@ -10028,22 +10030,22 @@ export type RasProjectInvitesMetaRetrieveResponses = {
 export type RasProjectInvitesMetaRetrieveResponse =
   RasProjectInvitesMetaRetrieveResponses[keyof RasProjectInvitesMetaRetrieveResponses];
 
-export type RasProjectUsersDestroyData = {
+export type RasProjectUsersBulkDestroyData = {
   body?: never;
   path?: never;
   query?: never;
   url: '/api/ras/project-users/';
 };
 
-export type RasProjectUsersDestroyResponses = {
+export type RasProjectUsersBulkDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type RasProjectUsersDestroyResponse =
-  RasProjectUsersDestroyResponses[keyof RasProjectUsersDestroyResponses];
+export type RasProjectUsersBulkDestroyResponse =
+  RasProjectUsersBulkDestroyResponses[keyof RasProjectUsersBulkDestroyResponses];
 
 export type RasProjectUsersListData = {
   body?: never;
@@ -10093,19 +10095,19 @@ export type RasProjectUsersListResponses = {
 export type RasProjectUsersListResponse =
   RasProjectUsersListResponses[keyof RasProjectUsersListResponses];
 
-export type RasProjectUsersPartialUpdateData = {
+export type RasProjectUsersBulkPartialUpdateData = {
   body?: PatchedProjectUserRequest;
   path?: never;
   query?: never;
   url: '/api/ras/project-users/';
 };
 
-export type RasProjectUsersPartialUpdateResponses = {
+export type RasProjectUsersBulkPartialUpdateResponses = {
   200: ProjectUser;
 };
 
-export type RasProjectUsersPartialUpdateResponse =
-  RasProjectUsersPartialUpdateResponses[keyof RasProjectUsersPartialUpdateResponses];
+export type RasProjectUsersBulkPartialUpdateResponse =
+  RasProjectUsersBulkPartialUpdateResponses[keyof RasProjectUsersBulkPartialUpdateResponses];
 
 export type RasProjectUsersCreateData = {
   body: ProjectUserRequest;
@@ -10121,21 +10123,21 @@ export type RasProjectUsersCreateResponses = {
 export type RasProjectUsersCreateResponse =
   RasProjectUsersCreateResponses[keyof RasProjectUsersCreateResponses];
 
-export type RasProjectUsersUpdateData = {
+export type RasProjectUsersBulkUpdateData = {
   body: ProjectUserRequest;
   path?: never;
   query?: never;
   url: '/api/ras/project-users/';
 };
 
-export type RasProjectUsersUpdateResponses = {
+export type RasProjectUsersBulkUpdateResponses = {
   200: ProjectUser;
 };
 
-export type RasProjectUsersUpdateResponse =
-  RasProjectUsersUpdateResponses[keyof RasProjectUsersUpdateResponses];
+export type RasProjectUsersBulkUpdateResponse =
+  RasProjectUsersBulkUpdateResponses[keyof RasProjectUsersBulkUpdateResponses];
 
-export type RasProjectUsersDestroy2Data = {
+export type RasProjectUsersDestroyData = {
   body?: never;
   path: {
     /**
@@ -10147,15 +10149,15 @@ export type RasProjectUsersDestroy2Data = {
   url: '/api/ras/project-users/{id}/';
 };
 
-export type RasProjectUsersDestroy2Responses = {
+export type RasProjectUsersDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type RasProjectUsersDestroy2Response =
-  RasProjectUsersDestroy2Responses[keyof RasProjectUsersDestroy2Responses];
+export type RasProjectUsersDestroyResponse =
+  RasProjectUsersDestroyResponses[keyof RasProjectUsersDestroyResponses];
 
 export type RasProjectUsersRetrieveData = {
   body?: never;
@@ -10176,7 +10178,7 @@ export type RasProjectUsersRetrieveResponses = {
 export type RasProjectUsersRetrieveResponse =
   RasProjectUsersRetrieveResponses[keyof RasProjectUsersRetrieveResponses];
 
-export type RasProjectUsersPartialUpdate2Data = {
+export type RasProjectUsersPartialUpdateData = {
   body?: PatchedProjectUserRequest;
   path: {
     /**
@@ -10188,14 +10190,14 @@ export type RasProjectUsersPartialUpdate2Data = {
   url: '/api/ras/project-users/{id}/';
 };
 
-export type RasProjectUsersPartialUpdate2Responses = {
+export type RasProjectUsersPartialUpdateResponses = {
   200: ProjectUser;
 };
 
-export type RasProjectUsersPartialUpdate2Response =
-  RasProjectUsersPartialUpdate2Responses[keyof RasProjectUsersPartialUpdate2Responses];
+export type RasProjectUsersPartialUpdateResponse =
+  RasProjectUsersPartialUpdateResponses[keyof RasProjectUsersPartialUpdateResponses];
 
-export type RasProjectUsersUpdate2Data = {
+export type RasProjectUsersUpdateData = {
   body: ProjectUserRequest;
   path: {
     /**
@@ -10207,14 +10209,14 @@ export type RasProjectUsersUpdate2Data = {
   url: '/api/ras/project-users/{id}/';
 };
 
-export type RasProjectUsersUpdate2Responses = {
+export type RasProjectUsersUpdateResponses = {
   200: ProjectUser;
 };
 
-export type RasProjectUsersUpdate2Response =
-  RasProjectUsersUpdate2Responses[keyof RasProjectUsersUpdate2Responses];
+export type RasProjectUsersUpdateResponse =
+  RasProjectUsersUpdateResponses[keyof RasProjectUsersUpdateResponses];
 
-export type RasProjectUsersFormSchemaRetrieve2Data = {
+export type RasProjectUsersObjectFormSchemaRetrieveData = {
   body?: never;
   path: {
     /**
@@ -10231,14 +10233,14 @@ export type RasProjectUsersFormSchemaRetrieve2Data = {
   url: '/api/ras/project-users/{id}/form-schema/';
 };
 
-export type RasProjectUsersFormSchemaRetrieve2Responses = {
+export type RasProjectUsersObjectFormSchemaRetrieveResponses = {
   200: {
     [key: string]: unknown;
   };
 };
 
-export type RasProjectUsersFormSchemaRetrieve2Response =
-  RasProjectUsersFormSchemaRetrieve2Responses[keyof RasProjectUsersFormSchemaRetrieve2Responses];
+export type RasProjectUsersObjectFormSchemaRetrieveResponse =
+  RasProjectUsersObjectFormSchemaRetrieveResponses[keyof RasProjectUsersObjectFormSchemaRetrieveResponses];
 
 export type RasProjectUsersFormSchemaRetrieveData = {
   body?: never;
@@ -10277,22 +10279,22 @@ export type RasProjectUsersMetaRetrieveResponses = {
 export type RasProjectUsersMetaRetrieveResponse =
   RasProjectUsersMetaRetrieveResponses[keyof RasProjectUsersMetaRetrieveResponses];
 
-export type RasProjectsDestroyData = {
+export type RasProjectsBulkDestroyData = {
   body?: never;
   path?: never;
   query?: never;
   url: '/api/ras/projects/';
 };
 
-export type RasProjectsDestroyResponses = {
+export type RasProjectsBulkDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type RasProjectsDestroyResponse =
-  RasProjectsDestroyResponses[keyof RasProjectsDestroyResponses];
+export type RasProjectsBulkDestroyResponse =
+  RasProjectsBulkDestroyResponses[keyof RasProjectsBulkDestroyResponses];
 
 export type RasProjectsListData = {
   body?: never;
@@ -10359,19 +10361,19 @@ export type RasProjectsListResponses = {
 
 export type RasProjectsListResponse = RasProjectsListResponses[keyof RasProjectsListResponses];
 
-export type RasProjectsPartialUpdateData = {
+export type RasProjectsBulkPartialUpdateData = {
   body?: PatchedProjectRequest;
   path?: never;
   query?: never;
   url: '/api/ras/projects/';
 };
 
-export type RasProjectsPartialUpdateResponses = {
+export type RasProjectsBulkPartialUpdateResponses = {
   200: Project;
 };
 
-export type RasProjectsPartialUpdateResponse =
-  RasProjectsPartialUpdateResponses[keyof RasProjectsPartialUpdateResponses];
+export type RasProjectsBulkPartialUpdateResponse =
+  RasProjectsBulkPartialUpdateResponses[keyof RasProjectsBulkPartialUpdateResponses];
 
 export type RasProjectsCreateData = {
   body: ProjectRequest;
@@ -10387,21 +10389,21 @@ export type RasProjectsCreateResponses = {
 export type RasProjectsCreateResponse =
   RasProjectsCreateResponses[keyof RasProjectsCreateResponses];
 
-export type RasProjectsUpdateData = {
+export type RasProjectsBulkUpdateData = {
   body: ProjectRequest;
   path?: never;
   query?: never;
   url: '/api/ras/projects/';
 };
 
-export type RasProjectsUpdateResponses = {
+export type RasProjectsBulkUpdateResponses = {
   200: Project;
 };
 
-export type RasProjectsUpdateResponse =
-  RasProjectsUpdateResponses[keyof RasProjectsUpdateResponses];
+export type RasProjectsBulkUpdateResponse =
+  RasProjectsBulkUpdateResponses[keyof RasProjectsBulkUpdateResponses];
 
-export type RasProjectsDestroy2Data = {
+export type RasProjectsDestroyData = {
   body?: never;
   path: {
     /**
@@ -10413,15 +10415,15 @@ export type RasProjectsDestroy2Data = {
   url: '/api/ras/projects/{id}/';
 };
 
-export type RasProjectsDestroy2Responses = {
+export type RasProjectsDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type RasProjectsDestroy2Response =
-  RasProjectsDestroy2Responses[keyof RasProjectsDestroy2Responses];
+export type RasProjectsDestroyResponse =
+  RasProjectsDestroyResponses[keyof RasProjectsDestroyResponses];
 
 export type RasProjectsRetrieveData = {
   body?: never;
@@ -10442,7 +10444,7 @@ export type RasProjectsRetrieveResponses = {
 export type RasProjectsRetrieveResponse =
   RasProjectsRetrieveResponses[keyof RasProjectsRetrieveResponses];
 
-export type RasProjectsPartialUpdate2Data = {
+export type RasProjectsPartialUpdateData = {
   body?: PatchedProjectRequest;
   path: {
     /**
@@ -10454,14 +10456,14 @@ export type RasProjectsPartialUpdate2Data = {
   url: '/api/ras/projects/{id}/';
 };
 
-export type RasProjectsPartialUpdate2Responses = {
+export type RasProjectsPartialUpdateResponses = {
   200: Project;
 };
 
-export type RasProjectsPartialUpdate2Response =
-  RasProjectsPartialUpdate2Responses[keyof RasProjectsPartialUpdate2Responses];
+export type RasProjectsPartialUpdateResponse =
+  RasProjectsPartialUpdateResponses[keyof RasProjectsPartialUpdateResponses];
 
-export type RasProjectsUpdate2Data = {
+export type RasProjectsUpdateData = {
   body: ProjectRequest;
   path: {
     /**
@@ -10473,14 +10475,14 @@ export type RasProjectsUpdate2Data = {
   url: '/api/ras/projects/{id}/';
 };
 
-export type RasProjectsUpdate2Responses = {
+export type RasProjectsUpdateResponses = {
   200: Project;
 };
 
-export type RasProjectsUpdate2Response =
-  RasProjectsUpdate2Responses[keyof RasProjectsUpdate2Responses];
+export type RasProjectsUpdateResponse =
+  RasProjectsUpdateResponses[keyof RasProjectsUpdateResponses];
 
-export type RasProjectsFormSchemaRetrieve2Data = {
+export type RasProjectsObjectFormSchemaRetrieveData = {
   body?: never;
   path: {
     /**
@@ -10497,14 +10499,14 @@ export type RasProjectsFormSchemaRetrieve2Data = {
   url: '/api/ras/projects/{id}/form-schema/';
 };
 
-export type RasProjectsFormSchemaRetrieve2Responses = {
+export type RasProjectsObjectFormSchemaRetrieveResponses = {
   200: {
     [key: string]: unknown;
   };
 };
 
-export type RasProjectsFormSchemaRetrieve2Response =
-  RasProjectsFormSchemaRetrieve2Responses[keyof RasProjectsFormSchemaRetrieve2Responses];
+export type RasProjectsObjectFormSchemaRetrieveResponse =
+  RasProjectsObjectFormSchemaRetrieveResponses[keyof RasProjectsObjectFormSchemaRetrieveResponses];
 
 export type RasProjectsFormSchemaRetrieveData = {
   body?: never;
@@ -10543,22 +10545,22 @@ export type RasProjectsMetaRetrieveResponses = {
 export type RasProjectsMetaRetrieveResponse =
   RasProjectsMetaRetrieveResponses[keyof RasProjectsMetaRetrieveResponses];
 
-export type RasResourceTypesDestroyData = {
+export type RasResourceTypesBulkDestroyData = {
   body?: never;
   path?: never;
   query?: never;
   url: '/api/ras/resource-types/';
 };
 
-export type RasResourceTypesDestroyResponses = {
+export type RasResourceTypesBulkDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type RasResourceTypesDestroyResponse =
-  RasResourceTypesDestroyResponses[keyof RasResourceTypesDestroyResponses];
+export type RasResourceTypesBulkDestroyResponse =
+  RasResourceTypesBulkDestroyResponses[keyof RasResourceTypesBulkDestroyResponses];
 
 export type RasResourceTypesListData = {
   body?: never;
@@ -10665,19 +10667,19 @@ export type RasResourceTypesListResponses = {
 export type RasResourceTypesListResponse =
   RasResourceTypesListResponses[keyof RasResourceTypesListResponses];
 
-export type RasResourceTypesPartialUpdateData = {
+export type RasResourceTypesBulkPartialUpdateData = {
   body?: PatchedResourceTypeRequest;
   path?: never;
   query?: never;
   url: '/api/ras/resource-types/';
 };
 
-export type RasResourceTypesPartialUpdateResponses = {
+export type RasResourceTypesBulkPartialUpdateResponses = {
   200: ResourceType;
 };
 
-export type RasResourceTypesPartialUpdateResponse =
-  RasResourceTypesPartialUpdateResponses[keyof RasResourceTypesPartialUpdateResponses];
+export type RasResourceTypesBulkPartialUpdateResponse =
+  RasResourceTypesBulkPartialUpdateResponses[keyof RasResourceTypesBulkPartialUpdateResponses];
 
 export type RasResourceTypesCreateData = {
   body: ResourceTypeRequest;
@@ -10693,21 +10695,21 @@ export type RasResourceTypesCreateResponses = {
 export type RasResourceTypesCreateResponse =
   RasResourceTypesCreateResponses[keyof RasResourceTypesCreateResponses];
 
-export type RasResourceTypesUpdateData = {
+export type RasResourceTypesBulkUpdateData = {
   body: ResourceTypeRequest;
   path?: never;
   query?: never;
   url: '/api/ras/resource-types/';
 };
 
-export type RasResourceTypesUpdateResponses = {
+export type RasResourceTypesBulkUpdateResponses = {
   200: ResourceType;
 };
 
-export type RasResourceTypesUpdateResponse =
-  RasResourceTypesUpdateResponses[keyof RasResourceTypesUpdateResponses];
+export type RasResourceTypesBulkUpdateResponse =
+  RasResourceTypesBulkUpdateResponses[keyof RasResourceTypesBulkUpdateResponses];
 
-export type RasResourceTypesDestroy2Data = {
+export type RasResourceTypesDestroyData = {
   body?: never;
   path: {
     /**
@@ -10719,15 +10721,15 @@ export type RasResourceTypesDestroy2Data = {
   url: '/api/ras/resource-types/{id}/';
 };
 
-export type RasResourceTypesDestroy2Responses = {
+export type RasResourceTypesDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type RasResourceTypesDestroy2Response =
-  RasResourceTypesDestroy2Responses[keyof RasResourceTypesDestroy2Responses];
+export type RasResourceTypesDestroyResponse =
+  RasResourceTypesDestroyResponses[keyof RasResourceTypesDestroyResponses];
 
 export type RasResourceTypesRetrieveData = {
   body?: never;
@@ -10748,7 +10750,7 @@ export type RasResourceTypesRetrieveResponses = {
 export type RasResourceTypesRetrieveResponse =
   RasResourceTypesRetrieveResponses[keyof RasResourceTypesRetrieveResponses];
 
-export type RasResourceTypesPartialUpdate2Data = {
+export type RasResourceTypesPartialUpdateData = {
   body?: PatchedResourceTypeRequest;
   path: {
     /**
@@ -10760,14 +10762,14 @@ export type RasResourceTypesPartialUpdate2Data = {
   url: '/api/ras/resource-types/{id}/';
 };
 
-export type RasResourceTypesPartialUpdate2Responses = {
+export type RasResourceTypesPartialUpdateResponses = {
   200: ResourceType;
 };
 
-export type RasResourceTypesPartialUpdate2Response =
-  RasResourceTypesPartialUpdate2Responses[keyof RasResourceTypesPartialUpdate2Responses];
+export type RasResourceTypesPartialUpdateResponse =
+  RasResourceTypesPartialUpdateResponses[keyof RasResourceTypesPartialUpdateResponses];
 
-export type RasResourceTypesUpdate2Data = {
+export type RasResourceTypesUpdateData = {
   body: ResourceTypeRequest;
   path: {
     /**
@@ -10779,14 +10781,14 @@ export type RasResourceTypesUpdate2Data = {
   url: '/api/ras/resource-types/{id}/';
 };
 
-export type RasResourceTypesUpdate2Responses = {
+export type RasResourceTypesUpdateResponses = {
   200: ResourceType;
 };
 
-export type RasResourceTypesUpdate2Response =
-  RasResourceTypesUpdate2Responses[keyof RasResourceTypesUpdate2Responses];
+export type RasResourceTypesUpdateResponse =
+  RasResourceTypesUpdateResponses[keyof RasResourceTypesUpdateResponses];
 
-export type RasResourceTypesFormSchemaRetrieve2Data = {
+export type RasResourceTypesObjectFormSchemaRetrieveData = {
   body?: never;
   path: {
     /**
@@ -10803,14 +10805,14 @@ export type RasResourceTypesFormSchemaRetrieve2Data = {
   url: '/api/ras/resource-types/{id}/form-schema/';
 };
 
-export type RasResourceTypesFormSchemaRetrieve2Responses = {
+export type RasResourceTypesObjectFormSchemaRetrieveResponses = {
   200: {
     [key: string]: unknown;
   };
 };
 
-export type RasResourceTypesFormSchemaRetrieve2Response =
-  RasResourceTypesFormSchemaRetrieve2Responses[keyof RasResourceTypesFormSchemaRetrieve2Responses];
+export type RasResourceTypesObjectFormSchemaRetrieveResponse =
+  RasResourceTypesObjectFormSchemaRetrieveResponses[keyof RasResourceTypesObjectFormSchemaRetrieveResponses];
 
 export type RasResourceTypesFormSchemaRetrieveData = {
   body?: never;
@@ -10849,22 +10851,22 @@ export type RasResourceTypesMetaRetrieveResponses = {
 export type RasResourceTypesMetaRetrieveResponse =
   RasResourceTypesMetaRetrieveResponses[keyof RasResourceTypesMetaRetrieveResponses];
 
-export type RasResourcesDestroyData = {
+export type RasResourcesBulkDestroyData = {
   body?: never;
   path?: never;
   query?: never;
   url: '/api/ras/resources/';
 };
 
-export type RasResourcesDestroyResponses = {
+export type RasResourcesBulkDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type RasResourcesDestroyResponse =
-  RasResourcesDestroyResponses[keyof RasResourcesDestroyResponses];
+export type RasResourcesBulkDestroyResponse =
+  RasResourcesBulkDestroyResponses[keyof RasResourcesBulkDestroyResponses];
 
 export type RasResourcesListData = {
   body?: never;
@@ -10945,19 +10947,19 @@ export type RasResourcesListResponses = {
 
 export type RasResourcesListResponse = RasResourcesListResponses[keyof RasResourcesListResponses];
 
-export type RasResourcesPartialUpdateData = {
+export type RasResourcesBulkPartialUpdateData = {
   body?: PatchedResourceRequest;
   path?: never;
   query?: never;
   url: '/api/ras/resources/';
 };
 
-export type RasResourcesPartialUpdateResponses = {
+export type RasResourcesBulkPartialUpdateResponses = {
   200: Resource;
 };
 
-export type RasResourcesPartialUpdateResponse =
-  RasResourcesPartialUpdateResponses[keyof RasResourcesPartialUpdateResponses];
+export type RasResourcesBulkPartialUpdateResponse =
+  RasResourcesBulkPartialUpdateResponses[keyof RasResourcesBulkPartialUpdateResponses];
 
 export type RasResourcesCreateData = {
   body: ResourceRequest;
@@ -10973,21 +10975,21 @@ export type RasResourcesCreateResponses = {
 export type RasResourcesCreateResponse =
   RasResourcesCreateResponses[keyof RasResourcesCreateResponses];
 
-export type RasResourcesUpdateData = {
+export type RasResourcesBulkUpdateData = {
   body: ResourceRequest;
   path?: never;
   query?: never;
   url: '/api/ras/resources/';
 };
 
-export type RasResourcesUpdateResponses = {
+export type RasResourcesBulkUpdateResponses = {
   200: Resource;
 };
 
-export type RasResourcesUpdateResponse =
-  RasResourcesUpdateResponses[keyof RasResourcesUpdateResponses];
+export type RasResourcesBulkUpdateResponse =
+  RasResourcesBulkUpdateResponses[keyof RasResourcesBulkUpdateResponses];
 
-export type RasResourcesDestroy2Data = {
+export type RasResourcesDestroyData = {
   body?: never;
   path: {
     /**
@@ -10999,15 +11001,15 @@ export type RasResourcesDestroy2Data = {
   url: '/api/ras/resources/{id}/';
 };
 
-export type RasResourcesDestroy2Responses = {
+export type RasResourcesDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type RasResourcesDestroy2Response =
-  RasResourcesDestroy2Responses[keyof RasResourcesDestroy2Responses];
+export type RasResourcesDestroyResponse =
+  RasResourcesDestroyResponses[keyof RasResourcesDestroyResponses];
 
 export type RasResourcesRetrieveData = {
   body?: never;
@@ -11028,7 +11030,7 @@ export type RasResourcesRetrieveResponses = {
 export type RasResourcesRetrieveResponse =
   RasResourcesRetrieveResponses[keyof RasResourcesRetrieveResponses];
 
-export type RasResourcesPartialUpdate2Data = {
+export type RasResourcesPartialUpdateData = {
   body?: PatchedResourceRequest;
   path: {
     /**
@@ -11040,14 +11042,14 @@ export type RasResourcesPartialUpdate2Data = {
   url: '/api/ras/resources/{id}/';
 };
 
-export type RasResourcesPartialUpdate2Responses = {
+export type RasResourcesPartialUpdateResponses = {
   200: Resource;
 };
 
-export type RasResourcesPartialUpdate2Response =
-  RasResourcesPartialUpdate2Responses[keyof RasResourcesPartialUpdate2Responses];
+export type RasResourcesPartialUpdateResponse =
+  RasResourcesPartialUpdateResponses[keyof RasResourcesPartialUpdateResponses];
 
-export type RasResourcesUpdate2Data = {
+export type RasResourcesUpdateData = {
   body: ResourceRequest;
   path: {
     /**
@@ -11059,14 +11061,14 @@ export type RasResourcesUpdate2Data = {
   url: '/api/ras/resources/{id}/';
 };
 
-export type RasResourcesUpdate2Responses = {
+export type RasResourcesUpdateResponses = {
   200: Resource;
 };
 
-export type RasResourcesUpdate2Response =
-  RasResourcesUpdate2Responses[keyof RasResourcesUpdate2Responses];
+export type RasResourcesUpdateResponse =
+  RasResourcesUpdateResponses[keyof RasResourcesUpdateResponses];
 
-export type RasResourcesFormSchemaRetrieve2Data = {
+export type RasResourcesObjectFormSchemaRetrieveData = {
   body?: never;
   path: {
     /**
@@ -11083,14 +11085,14 @@ export type RasResourcesFormSchemaRetrieve2Data = {
   url: '/api/ras/resources/{id}/form-schema/';
 };
 
-export type RasResourcesFormSchemaRetrieve2Responses = {
+export type RasResourcesObjectFormSchemaRetrieveResponses = {
   200: {
     [key: string]: unknown;
   };
 };
 
-export type RasResourcesFormSchemaRetrieve2Response =
-  RasResourcesFormSchemaRetrieve2Responses[keyof RasResourcesFormSchemaRetrieve2Responses];
+export type RasResourcesObjectFormSchemaRetrieveResponse =
+  RasResourcesObjectFormSchemaRetrieveResponses[keyof RasResourcesObjectFormSchemaRetrieveResponses];
 
 export type RasResourcesFormSchemaRetrieveData = {
   body?: never;
@@ -11129,22 +11131,22 @@ export type RasResourcesMetaRetrieveResponses = {
 export type RasResourcesMetaRetrieveResponse =
   RasResourcesMetaRetrieveResponses[keyof RasResourcesMetaRetrieveResponses];
 
-export type RisFundingDestroyData = {
+export type RisFundingBulkDestroyData = {
   body?: never;
   path?: never;
   query?: never;
   url: '/api/ris/funding/';
 };
 
-export type RisFundingDestroyResponses = {
+export type RisFundingBulkDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type RisFundingDestroyResponse =
-  RisFundingDestroyResponses[keyof RisFundingDestroyResponses];
+export type RisFundingBulkDestroyResponse =
+  RisFundingBulkDestroyResponses[keyof RisFundingBulkDestroyResponses];
 
 export type RisFundingListData = {
   body?: never;
@@ -11191,19 +11193,19 @@ export type RisFundingListResponses = {
 
 export type RisFundingListResponse = RisFundingListResponses[keyof RisFundingListResponses];
 
-export type RisFundingPartialUpdateData = {
+export type RisFundingBulkPartialUpdateData = {
   body?: PatchedFundingRequest;
   path?: never;
   query?: never;
   url: '/api/ris/funding/';
 };
 
-export type RisFundingPartialUpdateResponses = {
+export type RisFundingBulkPartialUpdateResponses = {
   200: Funding;
 };
 
-export type RisFundingPartialUpdateResponse =
-  RisFundingPartialUpdateResponses[keyof RisFundingPartialUpdateResponses];
+export type RisFundingBulkPartialUpdateResponse =
+  RisFundingBulkPartialUpdateResponses[keyof RisFundingBulkPartialUpdateResponses];
 
 export type RisFundingCreateData = {
   body: FundingRequest;
@@ -11218,20 +11220,21 @@ export type RisFundingCreateResponses = {
 
 export type RisFundingCreateResponse = RisFundingCreateResponses[keyof RisFundingCreateResponses];
 
-export type RisFundingUpdateData = {
+export type RisFundingBulkUpdateData = {
   body: FundingRequest;
   path?: never;
   query?: never;
   url: '/api/ris/funding/';
 };
 
-export type RisFundingUpdateResponses = {
+export type RisFundingBulkUpdateResponses = {
   200: Funding;
 };
 
-export type RisFundingUpdateResponse = RisFundingUpdateResponses[keyof RisFundingUpdateResponses];
+export type RisFundingBulkUpdateResponse =
+  RisFundingBulkUpdateResponses[keyof RisFundingBulkUpdateResponses];
 
-export type RisFundingDestroy2Data = {
+export type RisFundingDestroyData = {
   body?: never;
   path: {
     /**
@@ -11243,15 +11246,15 @@ export type RisFundingDestroy2Data = {
   url: '/api/ris/funding/{id}/';
 };
 
-export type RisFundingDestroy2Responses = {
+export type RisFundingDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type RisFundingDestroy2Response =
-  RisFundingDestroy2Responses[keyof RisFundingDestroy2Responses];
+export type RisFundingDestroyResponse =
+  RisFundingDestroyResponses[keyof RisFundingDestroyResponses];
 
 export type RisFundingRetrieveData = {
   body?: never;
@@ -11272,7 +11275,7 @@ export type RisFundingRetrieveResponses = {
 export type RisFundingRetrieveResponse =
   RisFundingRetrieveResponses[keyof RisFundingRetrieveResponses];
 
-export type RisFundingPartialUpdate2Data = {
+export type RisFundingPartialUpdateData = {
   body?: PatchedFundingRequest;
   path: {
     /**
@@ -11284,14 +11287,14 @@ export type RisFundingPartialUpdate2Data = {
   url: '/api/ris/funding/{id}/';
 };
 
-export type RisFundingPartialUpdate2Responses = {
+export type RisFundingPartialUpdateResponses = {
   200: Funding;
 };
 
-export type RisFundingPartialUpdate2Response =
-  RisFundingPartialUpdate2Responses[keyof RisFundingPartialUpdate2Responses];
+export type RisFundingPartialUpdateResponse =
+  RisFundingPartialUpdateResponses[keyof RisFundingPartialUpdateResponses];
 
-export type RisFundingUpdate2Data = {
+export type RisFundingUpdateData = {
   body: FundingRequest;
   path: {
     /**
@@ -11303,14 +11306,13 @@ export type RisFundingUpdate2Data = {
   url: '/api/ris/funding/{id}/';
 };
 
-export type RisFundingUpdate2Responses = {
+export type RisFundingUpdateResponses = {
   200: Funding;
 };
 
-export type RisFundingUpdate2Response =
-  RisFundingUpdate2Responses[keyof RisFundingUpdate2Responses];
+export type RisFundingUpdateResponse = RisFundingUpdateResponses[keyof RisFundingUpdateResponses];
 
-export type RisFundingFormSchemaRetrieve2Data = {
+export type RisFundingObjectFormSchemaRetrieveData = {
   body?: never;
   path: {
     /**
@@ -11327,14 +11329,14 @@ export type RisFundingFormSchemaRetrieve2Data = {
   url: '/api/ris/funding/{id}/form-schema/';
 };
 
-export type RisFundingFormSchemaRetrieve2Responses = {
+export type RisFundingObjectFormSchemaRetrieveResponses = {
   200: {
     [key: string]: unknown;
   };
 };
 
-export type RisFundingFormSchemaRetrieve2Response =
-  RisFundingFormSchemaRetrieve2Responses[keyof RisFundingFormSchemaRetrieve2Responses];
+export type RisFundingObjectFormSchemaRetrieveResponse =
+  RisFundingObjectFormSchemaRetrieveResponses[keyof RisFundingObjectFormSchemaRetrieveResponses];
 
 export type RisFundingFormSchemaRetrieveData = {
   body?: never;
@@ -11373,22 +11375,22 @@ export type RisFundingMetaRetrieveResponses = {
 export type RisFundingMetaRetrieveResponse =
   RisFundingMetaRetrieveResponses[keyof RisFundingMetaRetrieveResponses];
 
-export type RisPublicationsDestroyData = {
+export type RisPublicationsBulkDestroyData = {
   body?: never;
   path?: never;
   query?: never;
   url: '/api/ris/publications/';
 };
 
-export type RisPublicationsDestroyResponses = {
+export type RisPublicationsBulkDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type RisPublicationsDestroyResponse =
-  RisPublicationsDestroyResponses[keyof RisPublicationsDestroyResponses];
+export type RisPublicationsBulkDestroyResponse =
+  RisPublicationsBulkDestroyResponses[keyof RisPublicationsBulkDestroyResponses];
 
 export type RisPublicationsListData = {
   body?: never;
@@ -11441,19 +11443,19 @@ export type RisPublicationsListResponses = {
 export type RisPublicationsListResponse =
   RisPublicationsListResponses[keyof RisPublicationsListResponses];
 
-export type RisPublicationsPartialUpdateData = {
+export type RisPublicationsBulkPartialUpdateData = {
   body?: PatchedPublicationRequest;
   path?: never;
   query?: never;
   url: '/api/ris/publications/';
 };
 
-export type RisPublicationsPartialUpdateResponses = {
+export type RisPublicationsBulkPartialUpdateResponses = {
   200: Publication;
 };
 
-export type RisPublicationsPartialUpdateResponse =
-  RisPublicationsPartialUpdateResponses[keyof RisPublicationsPartialUpdateResponses];
+export type RisPublicationsBulkPartialUpdateResponse =
+  RisPublicationsBulkPartialUpdateResponses[keyof RisPublicationsBulkPartialUpdateResponses];
 
 export type RisPublicationsCreateData = {
   body: PublicationRequest;
@@ -11469,21 +11471,21 @@ export type RisPublicationsCreateResponses = {
 export type RisPublicationsCreateResponse =
   RisPublicationsCreateResponses[keyof RisPublicationsCreateResponses];
 
-export type RisPublicationsUpdateData = {
+export type RisPublicationsBulkUpdateData = {
   body: PublicationRequest;
   path?: never;
   query?: never;
   url: '/api/ris/publications/';
 };
 
-export type RisPublicationsUpdateResponses = {
+export type RisPublicationsBulkUpdateResponses = {
   200: Publication;
 };
 
-export type RisPublicationsUpdateResponse =
-  RisPublicationsUpdateResponses[keyof RisPublicationsUpdateResponses];
+export type RisPublicationsBulkUpdateResponse =
+  RisPublicationsBulkUpdateResponses[keyof RisPublicationsBulkUpdateResponses];
 
-export type RisPublicationsDestroy2Data = {
+export type RisPublicationsDestroyData = {
   body?: never;
   path: {
     /**
@@ -11495,15 +11497,15 @@ export type RisPublicationsDestroy2Data = {
   url: '/api/ris/publications/{id}/';
 };
 
-export type RisPublicationsDestroy2Responses = {
+export type RisPublicationsDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type RisPublicationsDestroy2Response =
-  RisPublicationsDestroy2Responses[keyof RisPublicationsDestroy2Responses];
+export type RisPublicationsDestroyResponse =
+  RisPublicationsDestroyResponses[keyof RisPublicationsDestroyResponses];
 
 export type RisPublicationsRetrieveData = {
   body?: never;
@@ -11524,7 +11526,7 @@ export type RisPublicationsRetrieveResponses = {
 export type RisPublicationsRetrieveResponse =
   RisPublicationsRetrieveResponses[keyof RisPublicationsRetrieveResponses];
 
-export type RisPublicationsPartialUpdate2Data = {
+export type RisPublicationsPartialUpdateData = {
   body?: PatchedPublicationRequest;
   path: {
     /**
@@ -11536,14 +11538,14 @@ export type RisPublicationsPartialUpdate2Data = {
   url: '/api/ris/publications/{id}/';
 };
 
-export type RisPublicationsPartialUpdate2Responses = {
+export type RisPublicationsPartialUpdateResponses = {
   200: Publication;
 };
 
-export type RisPublicationsPartialUpdate2Response =
-  RisPublicationsPartialUpdate2Responses[keyof RisPublicationsPartialUpdate2Responses];
+export type RisPublicationsPartialUpdateResponse =
+  RisPublicationsPartialUpdateResponses[keyof RisPublicationsPartialUpdateResponses];
 
-export type RisPublicationsUpdate2Data = {
+export type RisPublicationsUpdateData = {
   body: PublicationRequest;
   path: {
     /**
@@ -11555,14 +11557,14 @@ export type RisPublicationsUpdate2Data = {
   url: '/api/ris/publications/{id}/';
 };
 
-export type RisPublicationsUpdate2Responses = {
+export type RisPublicationsUpdateResponses = {
   200: Publication;
 };
 
-export type RisPublicationsUpdate2Response =
-  RisPublicationsUpdate2Responses[keyof RisPublicationsUpdate2Responses];
+export type RisPublicationsUpdateResponse =
+  RisPublicationsUpdateResponses[keyof RisPublicationsUpdateResponses];
 
-export type RisPublicationsFormSchemaRetrieve2Data = {
+export type RisPublicationsObjectFormSchemaRetrieveData = {
   body?: never;
   path: {
     /**
@@ -11579,14 +11581,14 @@ export type RisPublicationsFormSchemaRetrieve2Data = {
   url: '/api/ris/publications/{id}/form-schema/';
 };
 
-export type RisPublicationsFormSchemaRetrieve2Responses = {
+export type RisPublicationsObjectFormSchemaRetrieveResponses = {
   200: {
     [key: string]: unknown;
   };
 };
 
-export type RisPublicationsFormSchemaRetrieve2Response =
-  RisPublicationsFormSchemaRetrieve2Responses[keyof RisPublicationsFormSchemaRetrieve2Responses];
+export type RisPublicationsObjectFormSchemaRetrieveResponse =
+  RisPublicationsObjectFormSchemaRetrieveResponses[keyof RisPublicationsObjectFormSchemaRetrieveResponses];
 
 export type RisPublicationsFormSchemaRetrieveData = {
   body?: never;
@@ -11643,22 +11645,22 @@ export type SchemaRetrieveResponses = {
 
 export type SchemaRetrieveResponse = SchemaRetrieveResponses[keyof SchemaRetrieveResponses];
 
-export type SlurmAccountsDestroyData = {
+export type SlurmAccountsBulkDestroyData = {
   body?: never;
   path?: never;
   query?: never;
   url: '/api/slurm/accounts/';
 };
 
-export type SlurmAccountsDestroyResponses = {
+export type SlurmAccountsBulkDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type SlurmAccountsDestroyResponse =
-  SlurmAccountsDestroyResponses[keyof SlurmAccountsDestroyResponses];
+export type SlurmAccountsBulkDestroyResponse =
+  SlurmAccountsBulkDestroyResponses[keyof SlurmAccountsBulkDestroyResponses];
 
 export type SlurmAccountsListData = {
   body?: never;
@@ -11713,19 +11715,19 @@ export type SlurmAccountsListResponses = {
 export type SlurmAccountsListResponse =
   SlurmAccountsListResponses[keyof SlurmAccountsListResponses];
 
-export type SlurmAccountsPartialUpdateData = {
+export type SlurmAccountsBulkPartialUpdateData = {
   body?: PatchedSlurmAccountRequest;
   path?: never;
   query?: never;
   url: '/api/slurm/accounts/';
 };
 
-export type SlurmAccountsPartialUpdateResponses = {
+export type SlurmAccountsBulkPartialUpdateResponses = {
   200: SlurmAccount;
 };
 
-export type SlurmAccountsPartialUpdateResponse =
-  SlurmAccountsPartialUpdateResponses[keyof SlurmAccountsPartialUpdateResponses];
+export type SlurmAccountsBulkPartialUpdateResponse =
+  SlurmAccountsBulkPartialUpdateResponses[keyof SlurmAccountsBulkPartialUpdateResponses];
 
 export type SlurmAccountsCreateData = {
   body: SlurmAccountRequest;
@@ -11741,21 +11743,21 @@ export type SlurmAccountsCreateResponses = {
 export type SlurmAccountsCreateResponse =
   SlurmAccountsCreateResponses[keyof SlurmAccountsCreateResponses];
 
-export type SlurmAccountsUpdateData = {
+export type SlurmAccountsBulkUpdateData = {
   body: SlurmAccountRequest;
   path?: never;
   query?: never;
   url: '/api/slurm/accounts/';
 };
 
-export type SlurmAccountsUpdateResponses = {
+export type SlurmAccountsBulkUpdateResponses = {
   200: SlurmAccount;
 };
 
-export type SlurmAccountsUpdateResponse =
-  SlurmAccountsUpdateResponses[keyof SlurmAccountsUpdateResponses];
+export type SlurmAccountsBulkUpdateResponse =
+  SlurmAccountsBulkUpdateResponses[keyof SlurmAccountsBulkUpdateResponses];
 
-export type SlurmAccountsDestroy2Data = {
+export type SlurmAccountsDestroyData = {
   body?: never;
   path: {
     /**
@@ -11767,15 +11769,15 @@ export type SlurmAccountsDestroy2Data = {
   url: '/api/slurm/accounts/{id}/';
 };
 
-export type SlurmAccountsDestroy2Responses = {
+export type SlurmAccountsDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type SlurmAccountsDestroy2Response =
-  SlurmAccountsDestroy2Responses[keyof SlurmAccountsDestroy2Responses];
+export type SlurmAccountsDestroyResponse =
+  SlurmAccountsDestroyResponses[keyof SlurmAccountsDestroyResponses];
 
 export type SlurmAccountsRetrieveData = {
   body?: never;
@@ -11796,7 +11798,7 @@ export type SlurmAccountsRetrieveResponses = {
 export type SlurmAccountsRetrieveResponse =
   SlurmAccountsRetrieveResponses[keyof SlurmAccountsRetrieveResponses];
 
-export type SlurmAccountsPartialUpdate2Data = {
+export type SlurmAccountsPartialUpdateData = {
   body?: PatchedSlurmAccountRequest;
   path: {
     /**
@@ -11808,14 +11810,14 @@ export type SlurmAccountsPartialUpdate2Data = {
   url: '/api/slurm/accounts/{id}/';
 };
 
-export type SlurmAccountsPartialUpdate2Responses = {
+export type SlurmAccountsPartialUpdateResponses = {
   200: SlurmAccount;
 };
 
-export type SlurmAccountsPartialUpdate2Response =
-  SlurmAccountsPartialUpdate2Responses[keyof SlurmAccountsPartialUpdate2Responses];
+export type SlurmAccountsPartialUpdateResponse =
+  SlurmAccountsPartialUpdateResponses[keyof SlurmAccountsPartialUpdateResponses];
 
-export type SlurmAccountsUpdate2Data = {
+export type SlurmAccountsUpdateData = {
   body: SlurmAccountRequest;
   path: {
     /**
@@ -11827,14 +11829,14 @@ export type SlurmAccountsUpdate2Data = {
   url: '/api/slurm/accounts/{id}/';
 };
 
-export type SlurmAccountsUpdate2Responses = {
+export type SlurmAccountsUpdateResponses = {
   200: SlurmAccount;
 };
 
-export type SlurmAccountsUpdate2Response =
-  SlurmAccountsUpdate2Responses[keyof SlurmAccountsUpdate2Responses];
+export type SlurmAccountsUpdateResponse =
+  SlurmAccountsUpdateResponses[keyof SlurmAccountsUpdateResponses];
 
-export type SlurmAccountsFormSchemaRetrieve2Data = {
+export type SlurmAccountsObjectFormSchemaRetrieveData = {
   body?: never;
   path: {
     /**
@@ -11851,14 +11853,14 @@ export type SlurmAccountsFormSchemaRetrieve2Data = {
   url: '/api/slurm/accounts/{id}/form-schema/';
 };
 
-export type SlurmAccountsFormSchemaRetrieve2Responses = {
+export type SlurmAccountsObjectFormSchemaRetrieveResponses = {
   200: {
     [key: string]: unknown;
   };
 };
 
-export type SlurmAccountsFormSchemaRetrieve2Response =
-  SlurmAccountsFormSchemaRetrieve2Responses[keyof SlurmAccountsFormSchemaRetrieve2Responses];
+export type SlurmAccountsObjectFormSchemaRetrieveResponse =
+  SlurmAccountsObjectFormSchemaRetrieveResponses[keyof SlurmAccountsObjectFormSchemaRetrieveResponses];
 
 export type SlurmAccountsFormSchemaRetrieveData = {
   body?: never;
@@ -11897,22 +11899,22 @@ export type SlurmAccountsMetaRetrieveResponses = {
 export type SlurmAccountsMetaRetrieveResponse =
   SlurmAccountsMetaRetrieveResponses[keyof SlurmAccountsMetaRetrieveResponses];
 
-export type SlurmAssociationsDestroyData = {
+export type SlurmAssociationsBulkDestroyData = {
   body?: never;
   path?: never;
   query?: never;
   url: '/api/slurm/associations/';
 };
 
-export type SlurmAssociationsDestroyResponses = {
+export type SlurmAssociationsBulkDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type SlurmAssociationsDestroyResponse =
-  SlurmAssociationsDestroyResponses[keyof SlurmAssociationsDestroyResponses];
+export type SlurmAssociationsBulkDestroyResponse =
+  SlurmAssociationsBulkDestroyResponses[keyof SlurmAssociationsBulkDestroyResponses];
 
 export type SlurmAssociationsListData = {
   body?: never;
@@ -11975,19 +11977,19 @@ export type SlurmAssociationsListResponses = {
 export type SlurmAssociationsListResponse =
   SlurmAssociationsListResponses[keyof SlurmAssociationsListResponses];
 
-export type SlurmAssociationsPartialUpdateData = {
+export type SlurmAssociationsBulkPartialUpdateData = {
   body?: PatchedSlurmAssociationRequest;
   path?: never;
   query?: never;
   url: '/api/slurm/associations/';
 };
 
-export type SlurmAssociationsPartialUpdateResponses = {
+export type SlurmAssociationsBulkPartialUpdateResponses = {
   200: SlurmAssociation;
 };
 
-export type SlurmAssociationsPartialUpdateResponse =
-  SlurmAssociationsPartialUpdateResponses[keyof SlurmAssociationsPartialUpdateResponses];
+export type SlurmAssociationsBulkPartialUpdateResponse =
+  SlurmAssociationsBulkPartialUpdateResponses[keyof SlurmAssociationsBulkPartialUpdateResponses];
 
 export type SlurmAssociationsCreateData = {
   body: SlurmAssociationRequest;
@@ -12003,21 +12005,21 @@ export type SlurmAssociationsCreateResponses = {
 export type SlurmAssociationsCreateResponse =
   SlurmAssociationsCreateResponses[keyof SlurmAssociationsCreateResponses];
 
-export type SlurmAssociationsUpdateData = {
+export type SlurmAssociationsBulkUpdateData = {
   body: SlurmAssociationRequest;
   path?: never;
   query?: never;
   url: '/api/slurm/associations/';
 };
 
-export type SlurmAssociationsUpdateResponses = {
+export type SlurmAssociationsBulkUpdateResponses = {
   200: SlurmAssociation;
 };
 
-export type SlurmAssociationsUpdateResponse =
-  SlurmAssociationsUpdateResponses[keyof SlurmAssociationsUpdateResponses];
+export type SlurmAssociationsBulkUpdateResponse =
+  SlurmAssociationsBulkUpdateResponses[keyof SlurmAssociationsBulkUpdateResponses];
 
-export type SlurmAssociationsDestroy2Data = {
+export type SlurmAssociationsDestroyData = {
   body?: never;
   path: {
     /**
@@ -12029,15 +12031,15 @@ export type SlurmAssociationsDestroy2Data = {
   url: '/api/slurm/associations/{id}/';
 };
 
-export type SlurmAssociationsDestroy2Responses = {
+export type SlurmAssociationsDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type SlurmAssociationsDestroy2Response =
-  SlurmAssociationsDestroy2Responses[keyof SlurmAssociationsDestroy2Responses];
+export type SlurmAssociationsDestroyResponse =
+  SlurmAssociationsDestroyResponses[keyof SlurmAssociationsDestroyResponses];
 
 export type SlurmAssociationsRetrieveData = {
   body?: never;
@@ -12058,7 +12060,7 @@ export type SlurmAssociationsRetrieveResponses = {
 export type SlurmAssociationsRetrieveResponse =
   SlurmAssociationsRetrieveResponses[keyof SlurmAssociationsRetrieveResponses];
 
-export type SlurmAssociationsPartialUpdate2Data = {
+export type SlurmAssociationsPartialUpdateData = {
   body?: PatchedSlurmAssociationRequest;
   path: {
     /**
@@ -12070,14 +12072,14 @@ export type SlurmAssociationsPartialUpdate2Data = {
   url: '/api/slurm/associations/{id}/';
 };
 
-export type SlurmAssociationsPartialUpdate2Responses = {
+export type SlurmAssociationsPartialUpdateResponses = {
   200: SlurmAssociation;
 };
 
-export type SlurmAssociationsPartialUpdate2Response =
-  SlurmAssociationsPartialUpdate2Responses[keyof SlurmAssociationsPartialUpdate2Responses];
+export type SlurmAssociationsPartialUpdateResponse =
+  SlurmAssociationsPartialUpdateResponses[keyof SlurmAssociationsPartialUpdateResponses];
 
-export type SlurmAssociationsUpdate2Data = {
+export type SlurmAssociationsUpdateData = {
   body: SlurmAssociationRequest;
   path: {
     /**
@@ -12089,14 +12091,14 @@ export type SlurmAssociationsUpdate2Data = {
   url: '/api/slurm/associations/{id}/';
 };
 
-export type SlurmAssociationsUpdate2Responses = {
+export type SlurmAssociationsUpdateResponses = {
   200: SlurmAssociation;
 };
 
-export type SlurmAssociationsUpdate2Response =
-  SlurmAssociationsUpdate2Responses[keyof SlurmAssociationsUpdate2Responses];
+export type SlurmAssociationsUpdateResponse =
+  SlurmAssociationsUpdateResponses[keyof SlurmAssociationsUpdateResponses];
 
-export type SlurmAssociationsFormSchemaRetrieve2Data = {
+export type SlurmAssociationsObjectFormSchemaRetrieveData = {
   body?: never;
   path: {
     /**
@@ -12113,14 +12115,14 @@ export type SlurmAssociationsFormSchemaRetrieve2Data = {
   url: '/api/slurm/associations/{id}/form-schema/';
 };
 
-export type SlurmAssociationsFormSchemaRetrieve2Responses = {
+export type SlurmAssociationsObjectFormSchemaRetrieveResponses = {
   200: {
     [key: string]: unknown;
   };
 };
 
-export type SlurmAssociationsFormSchemaRetrieve2Response =
-  SlurmAssociationsFormSchemaRetrieve2Responses[keyof SlurmAssociationsFormSchemaRetrieve2Responses];
+export type SlurmAssociationsObjectFormSchemaRetrieveResponse =
+  SlurmAssociationsObjectFormSchemaRetrieveResponses[keyof SlurmAssociationsObjectFormSchemaRetrieveResponses];
 
 export type SlurmAssociationsFormSchemaRetrieveData = {
   body?: never;
@@ -12159,22 +12161,22 @@ export type SlurmAssociationsMetaRetrieveResponses = {
 export type SlurmAssociationsMetaRetrieveResponse =
   SlurmAssociationsMetaRetrieveResponses[keyof SlurmAssociationsMetaRetrieveResponses];
 
-export type SlurmClustersDestroyData = {
+export type SlurmClustersBulkDestroyData = {
   body?: never;
   path?: never;
   query?: never;
   url: '/api/slurm/clusters/';
 };
 
-export type SlurmClustersDestroyResponses = {
+export type SlurmClustersBulkDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type SlurmClustersDestroyResponse =
-  SlurmClustersDestroyResponses[keyof SlurmClustersDestroyResponses];
+export type SlurmClustersBulkDestroyResponse =
+  SlurmClustersBulkDestroyResponses[keyof SlurmClustersBulkDestroyResponses];
 
 export type SlurmClustersListData = {
   body?: never;
@@ -12249,19 +12251,19 @@ export type SlurmClustersListResponses = {
 export type SlurmClustersListResponse =
   SlurmClustersListResponses[keyof SlurmClustersListResponses];
 
-export type SlurmClustersPartialUpdateData = {
+export type SlurmClustersBulkPartialUpdateData = {
   body?: PatchedSlurmClusterRequest;
   path?: never;
   query?: never;
   url: '/api/slurm/clusters/';
 };
 
-export type SlurmClustersPartialUpdateResponses = {
+export type SlurmClustersBulkPartialUpdateResponses = {
   200: SlurmCluster;
 };
 
-export type SlurmClustersPartialUpdateResponse =
-  SlurmClustersPartialUpdateResponses[keyof SlurmClustersPartialUpdateResponses];
+export type SlurmClustersBulkPartialUpdateResponse =
+  SlurmClustersBulkPartialUpdateResponses[keyof SlurmClustersBulkPartialUpdateResponses];
 
 export type SlurmClustersCreateData = {
   body: SlurmClusterRequest;
@@ -12277,21 +12279,21 @@ export type SlurmClustersCreateResponses = {
 export type SlurmClustersCreateResponse =
   SlurmClustersCreateResponses[keyof SlurmClustersCreateResponses];
 
-export type SlurmClustersUpdateData = {
+export type SlurmClustersBulkUpdateData = {
   body: SlurmClusterRequest;
   path?: never;
   query?: never;
   url: '/api/slurm/clusters/';
 };
 
-export type SlurmClustersUpdateResponses = {
+export type SlurmClustersBulkUpdateResponses = {
   200: SlurmCluster;
 };
 
-export type SlurmClustersUpdateResponse =
-  SlurmClustersUpdateResponses[keyof SlurmClustersUpdateResponses];
+export type SlurmClustersBulkUpdateResponse =
+  SlurmClustersBulkUpdateResponses[keyof SlurmClustersBulkUpdateResponses];
 
-export type SlurmClustersDestroy2Data = {
+export type SlurmClustersDestroyData = {
   body?: never;
   path: {
     /**
@@ -12303,15 +12305,15 @@ export type SlurmClustersDestroy2Data = {
   url: '/api/slurm/clusters/{id}/';
 };
 
-export type SlurmClustersDestroy2Responses = {
+export type SlurmClustersDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type SlurmClustersDestroy2Response =
-  SlurmClustersDestroy2Responses[keyof SlurmClustersDestroy2Responses];
+export type SlurmClustersDestroyResponse =
+  SlurmClustersDestroyResponses[keyof SlurmClustersDestroyResponses];
 
 export type SlurmClustersRetrieveData = {
   body?: never;
@@ -12332,7 +12334,7 @@ export type SlurmClustersRetrieveResponses = {
 export type SlurmClustersRetrieveResponse =
   SlurmClustersRetrieveResponses[keyof SlurmClustersRetrieveResponses];
 
-export type SlurmClustersPartialUpdate2Data = {
+export type SlurmClustersPartialUpdateData = {
   body?: PatchedSlurmClusterRequest;
   path: {
     /**
@@ -12344,14 +12346,14 @@ export type SlurmClustersPartialUpdate2Data = {
   url: '/api/slurm/clusters/{id}/';
 };
 
-export type SlurmClustersPartialUpdate2Responses = {
+export type SlurmClustersPartialUpdateResponses = {
   200: SlurmCluster;
 };
 
-export type SlurmClustersPartialUpdate2Response =
-  SlurmClustersPartialUpdate2Responses[keyof SlurmClustersPartialUpdate2Responses];
+export type SlurmClustersPartialUpdateResponse =
+  SlurmClustersPartialUpdateResponses[keyof SlurmClustersPartialUpdateResponses];
 
-export type SlurmClustersUpdate2Data = {
+export type SlurmClustersUpdateData = {
   body: SlurmClusterRequest;
   path: {
     /**
@@ -12363,12 +12365,12 @@ export type SlurmClustersUpdate2Data = {
   url: '/api/slurm/clusters/{id}/';
 };
 
-export type SlurmClustersUpdate2Responses = {
+export type SlurmClustersUpdateResponses = {
   200: SlurmCluster;
 };
 
-export type SlurmClustersUpdate2Response =
-  SlurmClustersUpdate2Responses[keyof SlurmClustersUpdate2Responses];
+export type SlurmClustersUpdateResponse =
+  SlurmClustersUpdateResponses[keyof SlurmClustersUpdateResponses];
 
 export type SlurmClustersDumpRetrieveData = {
   body?: never;
@@ -12389,7 +12391,7 @@ export type SlurmClustersDumpRetrieveResponses = {
 export type SlurmClustersDumpRetrieveResponse =
   SlurmClustersDumpRetrieveResponses[keyof SlurmClustersDumpRetrieveResponses];
 
-export type SlurmClustersFormSchemaRetrieve2Data = {
+export type SlurmClustersObjectFormSchemaRetrieveData = {
   body?: never;
   path: {
     /**
@@ -12406,14 +12408,14 @@ export type SlurmClustersFormSchemaRetrieve2Data = {
   url: '/api/slurm/clusters/{id}/form-schema/';
 };
 
-export type SlurmClustersFormSchemaRetrieve2Responses = {
+export type SlurmClustersObjectFormSchemaRetrieveResponses = {
   200: {
     [key: string]: unknown;
   };
 };
 
-export type SlurmClustersFormSchemaRetrieve2Response =
-  SlurmClustersFormSchemaRetrieve2Responses[keyof SlurmClustersFormSchemaRetrieve2Responses];
+export type SlurmClustersObjectFormSchemaRetrieveResponse =
+  SlurmClustersObjectFormSchemaRetrieveResponses[keyof SlurmClustersObjectFormSchemaRetrieveResponses];
 
 export type SlurmClustersFormSchemaRetrieveData = {
   body?: never;
@@ -12452,22 +12454,22 @@ export type SlurmClustersMetaRetrieveResponses = {
 export type SlurmClustersMetaRetrieveResponse =
   SlurmClustersMetaRetrieveResponses[keyof SlurmClustersMetaRetrieveResponses];
 
-export type SlurmPartitionsDestroyData = {
+export type SlurmPartitionsBulkDestroyData = {
   body?: never;
   path?: never;
   query?: never;
   url: '/api/slurm/partitions/';
 };
 
-export type SlurmPartitionsDestroyResponses = {
+export type SlurmPartitionsBulkDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type SlurmPartitionsDestroyResponse =
-  SlurmPartitionsDestroyResponses[keyof SlurmPartitionsDestroyResponses];
+export type SlurmPartitionsBulkDestroyResponse =
+  SlurmPartitionsBulkDestroyResponses[keyof SlurmPartitionsBulkDestroyResponses];
 
 export type SlurmPartitionsListData = {
   body?: never;
@@ -12556,19 +12558,19 @@ export type SlurmPartitionsListResponses = {
 export type SlurmPartitionsListResponse =
   SlurmPartitionsListResponses[keyof SlurmPartitionsListResponses];
 
-export type SlurmPartitionsPartialUpdateData = {
+export type SlurmPartitionsBulkPartialUpdateData = {
   body?: PatchedSlurmPartitionRequest;
   path?: never;
   query?: never;
   url: '/api/slurm/partitions/';
 };
 
-export type SlurmPartitionsPartialUpdateResponses = {
+export type SlurmPartitionsBulkPartialUpdateResponses = {
   200: SlurmPartition;
 };
 
-export type SlurmPartitionsPartialUpdateResponse =
-  SlurmPartitionsPartialUpdateResponses[keyof SlurmPartitionsPartialUpdateResponses];
+export type SlurmPartitionsBulkPartialUpdateResponse =
+  SlurmPartitionsBulkPartialUpdateResponses[keyof SlurmPartitionsBulkPartialUpdateResponses];
 
 export type SlurmPartitionsCreateData = {
   body: SlurmPartitionRequest;
@@ -12584,21 +12586,21 @@ export type SlurmPartitionsCreateResponses = {
 export type SlurmPartitionsCreateResponse =
   SlurmPartitionsCreateResponses[keyof SlurmPartitionsCreateResponses];
 
-export type SlurmPartitionsUpdateData = {
+export type SlurmPartitionsBulkUpdateData = {
   body: SlurmPartitionRequest;
   path?: never;
   query?: never;
   url: '/api/slurm/partitions/';
 };
 
-export type SlurmPartitionsUpdateResponses = {
+export type SlurmPartitionsBulkUpdateResponses = {
   200: SlurmPartition;
 };
 
-export type SlurmPartitionsUpdateResponse =
-  SlurmPartitionsUpdateResponses[keyof SlurmPartitionsUpdateResponses];
+export type SlurmPartitionsBulkUpdateResponse =
+  SlurmPartitionsBulkUpdateResponses[keyof SlurmPartitionsBulkUpdateResponses];
 
-export type SlurmPartitionsDestroy2Data = {
+export type SlurmPartitionsDestroyData = {
   body?: never;
   path: {
     /**
@@ -12610,15 +12612,15 @@ export type SlurmPartitionsDestroy2Data = {
   url: '/api/slurm/partitions/{id}/';
 };
 
-export type SlurmPartitionsDestroy2Responses = {
+export type SlurmPartitionsDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type SlurmPartitionsDestroy2Response =
-  SlurmPartitionsDestroy2Responses[keyof SlurmPartitionsDestroy2Responses];
+export type SlurmPartitionsDestroyResponse =
+  SlurmPartitionsDestroyResponses[keyof SlurmPartitionsDestroyResponses];
 
 export type SlurmPartitionsRetrieveData = {
   body?: never;
@@ -12639,7 +12641,7 @@ export type SlurmPartitionsRetrieveResponses = {
 export type SlurmPartitionsRetrieveResponse =
   SlurmPartitionsRetrieveResponses[keyof SlurmPartitionsRetrieveResponses];
 
-export type SlurmPartitionsPartialUpdate2Data = {
+export type SlurmPartitionsPartialUpdateData = {
   body?: PatchedSlurmPartitionRequest;
   path: {
     /**
@@ -12651,14 +12653,14 @@ export type SlurmPartitionsPartialUpdate2Data = {
   url: '/api/slurm/partitions/{id}/';
 };
 
-export type SlurmPartitionsPartialUpdate2Responses = {
+export type SlurmPartitionsPartialUpdateResponses = {
   200: SlurmPartition;
 };
 
-export type SlurmPartitionsPartialUpdate2Response =
-  SlurmPartitionsPartialUpdate2Responses[keyof SlurmPartitionsPartialUpdate2Responses];
+export type SlurmPartitionsPartialUpdateResponse =
+  SlurmPartitionsPartialUpdateResponses[keyof SlurmPartitionsPartialUpdateResponses];
 
-export type SlurmPartitionsUpdate2Data = {
+export type SlurmPartitionsUpdateData = {
   body: SlurmPartitionRequest;
   path: {
     /**
@@ -12670,14 +12672,14 @@ export type SlurmPartitionsUpdate2Data = {
   url: '/api/slurm/partitions/{id}/';
 };
 
-export type SlurmPartitionsUpdate2Responses = {
+export type SlurmPartitionsUpdateResponses = {
   200: SlurmPartition;
 };
 
-export type SlurmPartitionsUpdate2Response =
-  SlurmPartitionsUpdate2Responses[keyof SlurmPartitionsUpdate2Responses];
+export type SlurmPartitionsUpdateResponse =
+  SlurmPartitionsUpdateResponses[keyof SlurmPartitionsUpdateResponses];
 
-export type SlurmPartitionsFormSchemaRetrieve2Data = {
+export type SlurmPartitionsObjectFormSchemaRetrieveData = {
   body?: never;
   path: {
     /**
@@ -12694,14 +12696,14 @@ export type SlurmPartitionsFormSchemaRetrieve2Data = {
   url: '/api/slurm/partitions/{id}/form-schema/';
 };
 
-export type SlurmPartitionsFormSchemaRetrieve2Responses = {
+export type SlurmPartitionsObjectFormSchemaRetrieveResponses = {
   200: {
     [key: string]: unknown;
   };
 };
 
-export type SlurmPartitionsFormSchemaRetrieve2Response =
-  SlurmPartitionsFormSchemaRetrieve2Responses[keyof SlurmPartitionsFormSchemaRetrieve2Responses];
+export type SlurmPartitionsObjectFormSchemaRetrieveResponse =
+  SlurmPartitionsObjectFormSchemaRetrieveResponses[keyof SlurmPartitionsObjectFormSchemaRetrieveResponses];
 
 export type SlurmPartitionsFormSchemaRetrieveData = {
   body?: never;
@@ -12740,21 +12742,22 @@ export type SlurmPartitionsMetaRetrieveResponses = {
 export type SlurmPartitionsMetaRetrieveResponse =
   SlurmPartitionsMetaRetrieveResponses[keyof SlurmPartitionsMetaRetrieveResponses];
 
-export type SlurmQosDestroyData = {
+export type SlurmQosBulkDestroyData = {
   body?: never;
   path?: never;
   query?: never;
   url: '/api/slurm/qos/';
 };
 
-export type SlurmQosDestroyResponses = {
+export type SlurmQosBulkDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type SlurmQosDestroyResponse = SlurmQosDestroyResponses[keyof SlurmQosDestroyResponses];
+export type SlurmQosBulkDestroyResponse =
+  SlurmQosBulkDestroyResponses[keyof SlurmQosBulkDestroyResponses];
 
 export type SlurmQosListData = {
   body?: never;
@@ -12800,19 +12803,19 @@ export type SlurmQosListResponses = {
 
 export type SlurmQosListResponse = SlurmQosListResponses[keyof SlurmQosListResponses];
 
-export type SlurmQosPartialUpdateData = {
+export type SlurmQosBulkPartialUpdateData = {
   body?: PatchedSlurmQosRequest;
   path?: never;
   query?: never;
   url: '/api/slurm/qos/';
 };
 
-export type SlurmQosPartialUpdateResponses = {
+export type SlurmQosBulkPartialUpdateResponses = {
   200: SlurmQos;
 };
 
-export type SlurmQosPartialUpdateResponse =
-  SlurmQosPartialUpdateResponses[keyof SlurmQosPartialUpdateResponses];
+export type SlurmQosBulkPartialUpdateResponse =
+  SlurmQosBulkPartialUpdateResponses[keyof SlurmQosBulkPartialUpdateResponses];
 
 export type SlurmQosCreateData = {
   body: SlurmQosRequest;
@@ -12827,20 +12830,21 @@ export type SlurmQosCreateResponses = {
 
 export type SlurmQosCreateResponse = SlurmQosCreateResponses[keyof SlurmQosCreateResponses];
 
-export type SlurmQosUpdateData = {
+export type SlurmQosBulkUpdateData = {
   body: SlurmQosRequest;
   path?: never;
   query?: never;
   url: '/api/slurm/qos/';
 };
 
-export type SlurmQosUpdateResponses = {
+export type SlurmQosBulkUpdateResponses = {
   200: SlurmQos;
 };
 
-export type SlurmQosUpdateResponse = SlurmQosUpdateResponses[keyof SlurmQosUpdateResponses];
+export type SlurmQosBulkUpdateResponse =
+  SlurmQosBulkUpdateResponses[keyof SlurmQosBulkUpdateResponses];
 
-export type SlurmQosDestroy2Data = {
+export type SlurmQosDestroyData = {
   body?: never;
   path: {
     /**
@@ -12852,14 +12856,14 @@ export type SlurmQosDestroy2Data = {
   url: '/api/slurm/qos/{id}/';
 };
 
-export type SlurmQosDestroy2Responses = {
+export type SlurmQosDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type SlurmQosDestroy2Response = SlurmQosDestroy2Responses[keyof SlurmQosDestroy2Responses];
+export type SlurmQosDestroyResponse = SlurmQosDestroyResponses[keyof SlurmQosDestroyResponses];
 
 export type SlurmQosRetrieveData = {
   body?: never;
@@ -12879,7 +12883,7 @@ export type SlurmQosRetrieveResponses = {
 
 export type SlurmQosRetrieveResponse = SlurmQosRetrieveResponses[keyof SlurmQosRetrieveResponses];
 
-export type SlurmQosPartialUpdate2Data = {
+export type SlurmQosPartialUpdateData = {
   body?: PatchedSlurmQosRequest;
   path: {
     /**
@@ -12891,14 +12895,14 @@ export type SlurmQosPartialUpdate2Data = {
   url: '/api/slurm/qos/{id}/';
 };
 
-export type SlurmQosPartialUpdate2Responses = {
+export type SlurmQosPartialUpdateResponses = {
   200: SlurmQos;
 };
 
-export type SlurmQosPartialUpdate2Response =
-  SlurmQosPartialUpdate2Responses[keyof SlurmQosPartialUpdate2Responses];
+export type SlurmQosPartialUpdateResponse =
+  SlurmQosPartialUpdateResponses[keyof SlurmQosPartialUpdateResponses];
 
-export type SlurmQosUpdate2Data = {
+export type SlurmQosUpdateData = {
   body: SlurmQosRequest;
   path: {
     /**
@@ -12910,13 +12914,13 @@ export type SlurmQosUpdate2Data = {
   url: '/api/slurm/qos/{id}/';
 };
 
-export type SlurmQosUpdate2Responses = {
+export type SlurmQosUpdateResponses = {
   200: SlurmQos;
 };
 
-export type SlurmQosUpdate2Response = SlurmQosUpdate2Responses[keyof SlurmQosUpdate2Responses];
+export type SlurmQosUpdateResponse = SlurmQosUpdateResponses[keyof SlurmQosUpdateResponses];
 
-export type SlurmQosFormSchemaRetrieve2Data = {
+export type SlurmQosObjectFormSchemaRetrieveData = {
   body?: never;
   path: {
     /**
@@ -12933,14 +12937,14 @@ export type SlurmQosFormSchemaRetrieve2Data = {
   url: '/api/slurm/qos/{id}/form-schema/';
 };
 
-export type SlurmQosFormSchemaRetrieve2Responses = {
+export type SlurmQosObjectFormSchemaRetrieveResponses = {
   200: {
     [key: string]: unknown;
   };
 };
 
-export type SlurmQosFormSchemaRetrieve2Response =
-  SlurmQosFormSchemaRetrieve2Responses[keyof SlurmQosFormSchemaRetrieve2Responses];
+export type SlurmQosObjectFormSchemaRetrieveResponse =
+  SlurmQosObjectFormSchemaRetrieveResponses[keyof SlurmQosObjectFormSchemaRetrieveResponses];
 
 export type SlurmQosFormSchemaRetrieveData = {
   body?: never;
@@ -12979,22 +12983,22 @@ export type SlurmQosMetaRetrieveResponses = {
 export type SlurmQosMetaRetrieveResponse =
   SlurmQosMetaRetrieveResponses[keyof SlurmQosMetaRetrieveResponses];
 
-export type SlurmUsersDestroyData = {
+export type SlurmUsersBulkDestroyData = {
   body?: never;
   path?: never;
   query?: never;
   url: '/api/slurm/users/';
 };
 
-export type SlurmUsersDestroyResponses = {
+export type SlurmUsersBulkDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type SlurmUsersDestroyResponse =
-  SlurmUsersDestroyResponses[keyof SlurmUsersDestroyResponses];
+export type SlurmUsersBulkDestroyResponse =
+  SlurmUsersBulkDestroyResponses[keyof SlurmUsersBulkDestroyResponses];
 
 export type SlurmUsersListData = {
   body?: never;
@@ -13067,19 +13071,19 @@ export type SlurmUsersListResponses = {
 
 export type SlurmUsersListResponse = SlurmUsersListResponses[keyof SlurmUsersListResponses];
 
-export type SlurmUsersPartialUpdateData = {
+export type SlurmUsersBulkPartialUpdateData = {
   body?: PatchedSlurmUserRequest;
   path?: never;
   query?: never;
   url: '/api/slurm/users/';
 };
 
-export type SlurmUsersPartialUpdateResponses = {
+export type SlurmUsersBulkPartialUpdateResponses = {
   200: SlurmUser;
 };
 
-export type SlurmUsersPartialUpdateResponse =
-  SlurmUsersPartialUpdateResponses[keyof SlurmUsersPartialUpdateResponses];
+export type SlurmUsersBulkPartialUpdateResponse =
+  SlurmUsersBulkPartialUpdateResponses[keyof SlurmUsersBulkPartialUpdateResponses];
 
 export type SlurmUsersCreateData = {
   body: SlurmUserRequest;
@@ -13094,20 +13098,21 @@ export type SlurmUsersCreateResponses = {
 
 export type SlurmUsersCreateResponse = SlurmUsersCreateResponses[keyof SlurmUsersCreateResponses];
 
-export type SlurmUsersUpdateData = {
+export type SlurmUsersBulkUpdateData = {
   body: SlurmUserRequest;
   path?: never;
   query?: never;
   url: '/api/slurm/users/';
 };
 
-export type SlurmUsersUpdateResponses = {
+export type SlurmUsersBulkUpdateResponses = {
   200: SlurmUser;
 };
 
-export type SlurmUsersUpdateResponse = SlurmUsersUpdateResponses[keyof SlurmUsersUpdateResponses];
+export type SlurmUsersBulkUpdateResponse =
+  SlurmUsersBulkUpdateResponses[keyof SlurmUsersBulkUpdateResponses];
 
-export type SlurmUsersDestroy2Data = {
+export type SlurmUsersDestroyData = {
   body?: never;
   path: {
     /**
@@ -13119,15 +13124,15 @@ export type SlurmUsersDestroy2Data = {
   url: '/api/slurm/users/{id}/';
 };
 
-export type SlurmUsersDestroy2Responses = {
+export type SlurmUsersDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type SlurmUsersDestroy2Response =
-  SlurmUsersDestroy2Responses[keyof SlurmUsersDestroy2Responses];
+export type SlurmUsersDestroyResponse =
+  SlurmUsersDestroyResponses[keyof SlurmUsersDestroyResponses];
 
 export type SlurmUsersRetrieveData = {
   body?: never;
@@ -13148,7 +13153,7 @@ export type SlurmUsersRetrieveResponses = {
 export type SlurmUsersRetrieveResponse =
   SlurmUsersRetrieveResponses[keyof SlurmUsersRetrieveResponses];
 
-export type SlurmUsersPartialUpdate2Data = {
+export type SlurmUsersPartialUpdateData = {
   body?: PatchedSlurmUserRequest;
   path: {
     /**
@@ -13160,14 +13165,14 @@ export type SlurmUsersPartialUpdate2Data = {
   url: '/api/slurm/users/{id}/';
 };
 
-export type SlurmUsersPartialUpdate2Responses = {
+export type SlurmUsersPartialUpdateResponses = {
   200: SlurmUser;
 };
 
-export type SlurmUsersPartialUpdate2Response =
-  SlurmUsersPartialUpdate2Responses[keyof SlurmUsersPartialUpdate2Responses];
+export type SlurmUsersPartialUpdateResponse =
+  SlurmUsersPartialUpdateResponses[keyof SlurmUsersPartialUpdateResponses];
 
-export type SlurmUsersUpdate2Data = {
+export type SlurmUsersUpdateData = {
   body: SlurmUserRequest;
   path: {
     /**
@@ -13179,14 +13184,13 @@ export type SlurmUsersUpdate2Data = {
   url: '/api/slurm/users/{id}/';
 };
 
-export type SlurmUsersUpdate2Responses = {
+export type SlurmUsersUpdateResponses = {
   200: SlurmUser;
 };
 
-export type SlurmUsersUpdate2Response =
-  SlurmUsersUpdate2Responses[keyof SlurmUsersUpdate2Responses];
+export type SlurmUsersUpdateResponse = SlurmUsersUpdateResponses[keyof SlurmUsersUpdateResponses];
 
-export type SlurmUsersFormSchemaRetrieve2Data = {
+export type SlurmUsersObjectFormSchemaRetrieveData = {
   body?: never;
   path: {
     /**
@@ -13203,14 +13207,14 @@ export type SlurmUsersFormSchemaRetrieve2Data = {
   url: '/api/slurm/users/{id}/form-schema/';
 };
 
-export type SlurmUsersFormSchemaRetrieve2Responses = {
+export type SlurmUsersObjectFormSchemaRetrieveResponses = {
   200: {
     [key: string]: unknown;
   };
 };
 
-export type SlurmUsersFormSchemaRetrieve2Response =
-  SlurmUsersFormSchemaRetrieve2Responses[keyof SlurmUsersFormSchemaRetrieve2Responses];
+export type SlurmUsersObjectFormSchemaRetrieveResponse =
+  SlurmUsersObjectFormSchemaRetrieveResponses[keyof SlurmUsersObjectFormSchemaRetrieveResponses];
 
 export type SlurmUsersFormSchemaRetrieveData = {
   body?: never;
@@ -13264,22 +13268,22 @@ export type StatusRetrieveResponses = {
 
 export type StatusRetrieveResponse = StatusRetrieveResponses[keyof StatusRetrieveResponses];
 
-export type StorageClustersDestroyData = {
+export type StorageClustersBulkDestroyData = {
   body?: never;
   path?: never;
   query?: never;
   url: '/api/storage/clusters/';
 };
 
-export type StorageClustersDestroyResponses = {
+export type StorageClustersBulkDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type StorageClustersDestroyResponse =
-  StorageClustersDestroyResponses[keyof StorageClustersDestroyResponses];
+export type StorageClustersBulkDestroyResponse =
+  StorageClustersBulkDestroyResponses[keyof StorageClustersBulkDestroyResponses];
 
 export type StorageClustersListData = {
   body?: never;
@@ -13334,19 +13338,19 @@ export type StorageClustersListResponses = {
 export type StorageClustersListResponse =
   StorageClustersListResponses[keyof StorageClustersListResponses];
 
-export type StorageClustersPartialUpdateData = {
+export type StorageClustersBulkPartialUpdateData = {
   body?: PatchedStorageClusterRequest;
   path?: never;
   query?: never;
   url: '/api/storage/clusters/';
 };
 
-export type StorageClustersPartialUpdateResponses = {
+export type StorageClustersBulkPartialUpdateResponses = {
   200: StorageCluster;
 };
 
-export type StorageClustersPartialUpdateResponse =
-  StorageClustersPartialUpdateResponses[keyof StorageClustersPartialUpdateResponses];
+export type StorageClustersBulkPartialUpdateResponse =
+  StorageClustersBulkPartialUpdateResponses[keyof StorageClustersBulkPartialUpdateResponses];
 
 export type StorageClustersCreateData = {
   body: StorageClusterRequest;
@@ -13362,21 +13366,21 @@ export type StorageClustersCreateResponses = {
 export type StorageClustersCreateResponse =
   StorageClustersCreateResponses[keyof StorageClustersCreateResponses];
 
-export type StorageClustersUpdateData = {
+export type StorageClustersBulkUpdateData = {
   body: StorageClusterRequest;
   path?: never;
   query?: never;
   url: '/api/storage/clusters/';
 };
 
-export type StorageClustersUpdateResponses = {
+export type StorageClustersBulkUpdateResponses = {
   200: StorageCluster;
 };
 
-export type StorageClustersUpdateResponse =
-  StorageClustersUpdateResponses[keyof StorageClustersUpdateResponses];
+export type StorageClustersBulkUpdateResponse =
+  StorageClustersBulkUpdateResponses[keyof StorageClustersBulkUpdateResponses];
 
-export type StorageClustersDestroy2Data = {
+export type StorageClustersDestroyData = {
   body?: never;
   path: {
     /**
@@ -13388,15 +13392,15 @@ export type StorageClustersDestroy2Data = {
   url: '/api/storage/clusters/{id}/';
 };
 
-export type StorageClustersDestroy2Responses = {
+export type StorageClustersDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type StorageClustersDestroy2Response =
-  StorageClustersDestroy2Responses[keyof StorageClustersDestroy2Responses];
+export type StorageClustersDestroyResponse =
+  StorageClustersDestroyResponses[keyof StorageClustersDestroyResponses];
 
 export type StorageClustersRetrieveData = {
   body?: never;
@@ -13417,7 +13421,7 @@ export type StorageClustersRetrieveResponses = {
 export type StorageClustersRetrieveResponse =
   StorageClustersRetrieveResponses[keyof StorageClustersRetrieveResponses];
 
-export type StorageClustersPartialUpdate2Data = {
+export type StorageClustersPartialUpdateData = {
   body?: PatchedStorageClusterRequest;
   path: {
     /**
@@ -13429,14 +13433,14 @@ export type StorageClustersPartialUpdate2Data = {
   url: '/api/storage/clusters/{id}/';
 };
 
-export type StorageClustersPartialUpdate2Responses = {
+export type StorageClustersPartialUpdateResponses = {
   200: StorageCluster;
 };
 
-export type StorageClustersPartialUpdate2Response =
-  StorageClustersPartialUpdate2Responses[keyof StorageClustersPartialUpdate2Responses];
+export type StorageClustersPartialUpdateResponse =
+  StorageClustersPartialUpdateResponses[keyof StorageClustersPartialUpdateResponses];
 
-export type StorageClustersUpdate2Data = {
+export type StorageClustersUpdateData = {
   body: StorageClusterRequest;
   path: {
     /**
@@ -13448,14 +13452,14 @@ export type StorageClustersUpdate2Data = {
   url: '/api/storage/clusters/{id}/';
 };
 
-export type StorageClustersUpdate2Responses = {
+export type StorageClustersUpdateResponses = {
   200: StorageCluster;
 };
 
-export type StorageClustersUpdate2Response =
-  StorageClustersUpdate2Responses[keyof StorageClustersUpdate2Responses];
+export type StorageClustersUpdateResponse =
+  StorageClustersUpdateResponses[keyof StorageClustersUpdateResponses];
 
-export type StorageClustersFormSchemaRetrieve2Data = {
+export type StorageClustersObjectFormSchemaRetrieveData = {
   body?: never;
   path: {
     /**
@@ -13472,14 +13476,14 @@ export type StorageClustersFormSchemaRetrieve2Data = {
   url: '/api/storage/clusters/{id}/form-schema/';
 };
 
-export type StorageClustersFormSchemaRetrieve2Responses = {
+export type StorageClustersObjectFormSchemaRetrieveResponses = {
   200: {
     [key: string]: unknown;
   };
 };
 
-export type StorageClustersFormSchemaRetrieve2Response =
-  StorageClustersFormSchemaRetrieve2Responses[keyof StorageClustersFormSchemaRetrieve2Responses];
+export type StorageClustersObjectFormSchemaRetrieveResponse =
+  StorageClustersObjectFormSchemaRetrieveResponses[keyof StorageClustersObjectFormSchemaRetrieveResponses];
 
 export type StorageClustersFormSchemaRetrieveData = {
   body?: never;
@@ -13518,22 +13522,22 @@ export type StorageClustersMetaRetrieveResponses = {
 export type StorageClustersMetaRetrieveResponse =
   StorageClustersMetaRetrieveResponses[keyof StorageClustersMetaRetrieveResponses];
 
-export type StorageQuotasDestroyData = {
+export type StorageQuotasBulkDestroyData = {
   body?: never;
   path?: never;
   query?: never;
   url: '/api/storage/quotas/';
 };
 
-export type StorageQuotasDestroyResponses = {
+export type StorageQuotasBulkDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type StorageQuotasDestroyResponse =
-  StorageQuotasDestroyResponses[keyof StorageQuotasDestroyResponses];
+export type StorageQuotasBulkDestroyResponse =
+  StorageQuotasBulkDestroyResponses[keyof StorageQuotasBulkDestroyResponses];
 
 export type StorageQuotasListData = {
   body?: never;
@@ -13599,19 +13603,19 @@ export type StorageQuotasListResponses = {
 export type StorageQuotasListResponse =
   StorageQuotasListResponses[keyof StorageQuotasListResponses];
 
-export type StorageQuotasPartialUpdateData = {
+export type StorageQuotasBulkPartialUpdateData = {
   body?: PatchedStorageQuotaRequest;
   path?: never;
   query?: never;
   url: '/api/storage/quotas/';
 };
 
-export type StorageQuotasPartialUpdateResponses = {
+export type StorageQuotasBulkPartialUpdateResponses = {
   200: StorageQuota;
 };
 
-export type StorageQuotasPartialUpdateResponse =
-  StorageQuotasPartialUpdateResponses[keyof StorageQuotasPartialUpdateResponses];
+export type StorageQuotasBulkPartialUpdateResponse =
+  StorageQuotasBulkPartialUpdateResponses[keyof StorageQuotasBulkPartialUpdateResponses];
 
 export type StorageQuotasCreateData = {
   body: StorageQuotaRequest;
@@ -13627,21 +13631,21 @@ export type StorageQuotasCreateResponses = {
 export type StorageQuotasCreateResponse =
   StorageQuotasCreateResponses[keyof StorageQuotasCreateResponses];
 
-export type StorageQuotasUpdateData = {
+export type StorageQuotasBulkUpdateData = {
   body: StorageQuotaRequest;
   path?: never;
   query?: never;
   url: '/api/storage/quotas/';
 };
 
-export type StorageQuotasUpdateResponses = {
+export type StorageQuotasBulkUpdateResponses = {
   200: StorageQuota;
 };
 
-export type StorageQuotasUpdateResponse =
-  StorageQuotasUpdateResponses[keyof StorageQuotasUpdateResponses];
+export type StorageQuotasBulkUpdateResponse =
+  StorageQuotasBulkUpdateResponses[keyof StorageQuotasBulkUpdateResponses];
 
-export type StorageQuotasDestroy2Data = {
+export type StorageQuotasDestroyData = {
   body?: never;
   path: {
     /**
@@ -13653,15 +13657,15 @@ export type StorageQuotasDestroy2Data = {
   url: '/api/storage/quotas/{id}/';
 };
 
-export type StorageQuotasDestroy2Responses = {
+export type StorageQuotasDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type StorageQuotasDestroy2Response =
-  StorageQuotasDestroy2Responses[keyof StorageQuotasDestroy2Responses];
+export type StorageQuotasDestroyResponse =
+  StorageQuotasDestroyResponses[keyof StorageQuotasDestroyResponses];
 
 export type StorageQuotasRetrieveData = {
   body?: never;
@@ -13682,7 +13686,7 @@ export type StorageQuotasRetrieveResponses = {
 export type StorageQuotasRetrieveResponse =
   StorageQuotasRetrieveResponses[keyof StorageQuotasRetrieveResponses];
 
-export type StorageQuotasPartialUpdate2Data = {
+export type StorageQuotasPartialUpdateData = {
   body?: PatchedStorageQuotaRequest;
   path: {
     /**
@@ -13694,14 +13698,14 @@ export type StorageQuotasPartialUpdate2Data = {
   url: '/api/storage/quotas/{id}/';
 };
 
-export type StorageQuotasPartialUpdate2Responses = {
+export type StorageQuotasPartialUpdateResponses = {
   200: StorageQuota;
 };
 
-export type StorageQuotasPartialUpdate2Response =
-  StorageQuotasPartialUpdate2Responses[keyof StorageQuotasPartialUpdate2Responses];
+export type StorageQuotasPartialUpdateResponse =
+  StorageQuotasPartialUpdateResponses[keyof StorageQuotasPartialUpdateResponses];
 
-export type StorageQuotasUpdate2Data = {
+export type StorageQuotasUpdateData = {
   body: StorageQuotaRequest;
   path: {
     /**
@@ -13713,14 +13717,14 @@ export type StorageQuotasUpdate2Data = {
   url: '/api/storage/quotas/{id}/';
 };
 
-export type StorageQuotasUpdate2Responses = {
+export type StorageQuotasUpdateResponses = {
   200: StorageQuota;
 };
 
-export type StorageQuotasUpdate2Response =
-  StorageQuotasUpdate2Responses[keyof StorageQuotasUpdate2Responses];
+export type StorageQuotasUpdateResponse =
+  StorageQuotasUpdateResponses[keyof StorageQuotasUpdateResponses];
 
-export type StorageQuotasFormSchemaRetrieve2Data = {
+export type StorageQuotasObjectFormSchemaRetrieveData = {
   body?: never;
   path: {
     /**
@@ -13737,14 +13741,14 @@ export type StorageQuotasFormSchemaRetrieve2Data = {
   url: '/api/storage/quotas/{id}/form-schema/';
 };
 
-export type StorageQuotasFormSchemaRetrieve2Responses = {
+export type StorageQuotasObjectFormSchemaRetrieveResponses = {
   200: {
     [key: string]: unknown;
   };
 };
 
-export type StorageQuotasFormSchemaRetrieve2Response =
-  StorageQuotasFormSchemaRetrieve2Responses[keyof StorageQuotasFormSchemaRetrieve2Responses];
+export type StorageQuotasObjectFormSchemaRetrieveResponse =
+  StorageQuotasObjectFormSchemaRetrieveResponses[keyof StorageQuotasObjectFormSchemaRetrieveResponses];
 
 export type StorageQuotasFormSchemaRetrieveData = {
   body?: never;
@@ -13783,22 +13787,22 @@ export type StorageQuotasMetaRetrieveResponses = {
 export type StorageQuotasMetaRetrieveResponse =
   StorageQuotasMetaRetrieveResponses[keyof StorageQuotasMetaRetrieveResponses];
 
-export type StorageResourcesDestroyData = {
+export type StorageResourcesBulkDestroyData = {
   body?: never;
   path?: never;
   query?: never;
   url: '/api/storage/resources/';
 };
 
-export type StorageResourcesDestroyResponses = {
+export type StorageResourcesBulkDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type StorageResourcesDestroyResponse =
-  StorageResourcesDestroyResponses[keyof StorageResourcesDestroyResponses];
+export type StorageResourcesBulkDestroyResponse =
+  StorageResourcesBulkDestroyResponses[keyof StorageResourcesBulkDestroyResponses];
 
 export type StorageResourcesListData = {
   body?: never;
@@ -13869,19 +13873,19 @@ export type StorageResourcesListResponses = {
 export type StorageResourcesListResponse =
   StorageResourcesListResponses[keyof StorageResourcesListResponses];
 
-export type StorageResourcesPartialUpdateData = {
+export type StorageResourcesBulkPartialUpdateData = {
   body?: PatchedStorageResourceRequest;
   path?: never;
   query?: never;
   url: '/api/storage/resources/';
 };
 
-export type StorageResourcesPartialUpdateResponses = {
+export type StorageResourcesBulkPartialUpdateResponses = {
   200: StorageResource;
 };
 
-export type StorageResourcesPartialUpdateResponse =
-  StorageResourcesPartialUpdateResponses[keyof StorageResourcesPartialUpdateResponses];
+export type StorageResourcesBulkPartialUpdateResponse =
+  StorageResourcesBulkPartialUpdateResponses[keyof StorageResourcesBulkPartialUpdateResponses];
 
 export type StorageResourcesCreateData = {
   body: StorageResourceRequest;
@@ -13897,21 +13901,21 @@ export type StorageResourcesCreateResponses = {
 export type StorageResourcesCreateResponse =
   StorageResourcesCreateResponses[keyof StorageResourcesCreateResponses];
 
-export type StorageResourcesUpdateData = {
+export type StorageResourcesBulkUpdateData = {
   body: StorageResourceRequest;
   path?: never;
   query?: never;
   url: '/api/storage/resources/';
 };
 
-export type StorageResourcesUpdateResponses = {
+export type StorageResourcesBulkUpdateResponses = {
   200: StorageResource;
 };
 
-export type StorageResourcesUpdateResponse =
-  StorageResourcesUpdateResponses[keyof StorageResourcesUpdateResponses];
+export type StorageResourcesBulkUpdateResponse =
+  StorageResourcesBulkUpdateResponses[keyof StorageResourcesBulkUpdateResponses];
 
-export type StorageResourcesDestroy2Data = {
+export type StorageResourcesDestroyData = {
   body?: never;
   path: {
     /**
@@ -13923,15 +13927,15 @@ export type StorageResourcesDestroy2Data = {
   url: '/api/storage/resources/{id}/';
 };
 
-export type StorageResourcesDestroy2Responses = {
+export type StorageResourcesDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type StorageResourcesDestroy2Response =
-  StorageResourcesDestroy2Responses[keyof StorageResourcesDestroy2Responses];
+export type StorageResourcesDestroyResponse =
+  StorageResourcesDestroyResponses[keyof StorageResourcesDestroyResponses];
 
 export type StorageResourcesRetrieveData = {
   body?: never;
@@ -13952,7 +13956,7 @@ export type StorageResourcesRetrieveResponses = {
 export type StorageResourcesRetrieveResponse =
   StorageResourcesRetrieveResponses[keyof StorageResourcesRetrieveResponses];
 
-export type StorageResourcesPartialUpdate2Data = {
+export type StorageResourcesPartialUpdateData = {
   body?: PatchedStorageResourceRequest;
   path: {
     /**
@@ -13964,14 +13968,14 @@ export type StorageResourcesPartialUpdate2Data = {
   url: '/api/storage/resources/{id}/';
 };
 
-export type StorageResourcesPartialUpdate2Responses = {
+export type StorageResourcesPartialUpdateResponses = {
   200: StorageResource;
 };
 
-export type StorageResourcesPartialUpdate2Response =
-  StorageResourcesPartialUpdate2Responses[keyof StorageResourcesPartialUpdate2Responses];
+export type StorageResourcesPartialUpdateResponse =
+  StorageResourcesPartialUpdateResponses[keyof StorageResourcesPartialUpdateResponses];
 
-export type StorageResourcesUpdate2Data = {
+export type StorageResourcesUpdateData = {
   body: StorageResourceRequest;
   path: {
     /**
@@ -13983,14 +13987,14 @@ export type StorageResourcesUpdate2Data = {
   url: '/api/storage/resources/{id}/';
 };
 
-export type StorageResourcesUpdate2Responses = {
+export type StorageResourcesUpdateResponses = {
   200: StorageResource;
 };
 
-export type StorageResourcesUpdate2Response =
-  StorageResourcesUpdate2Responses[keyof StorageResourcesUpdate2Responses];
+export type StorageResourcesUpdateResponse =
+  StorageResourcesUpdateResponses[keyof StorageResourcesUpdateResponses];
 
-export type StorageResourcesFormSchemaRetrieve2Data = {
+export type StorageResourcesObjectFormSchemaRetrieveData = {
   body?: never;
   path: {
     /**
@@ -14007,14 +14011,14 @@ export type StorageResourcesFormSchemaRetrieve2Data = {
   url: '/api/storage/resources/{id}/form-schema/';
 };
 
-export type StorageResourcesFormSchemaRetrieve2Responses = {
+export type StorageResourcesObjectFormSchemaRetrieveResponses = {
   200: {
     [key: string]: unknown;
   };
 };
 
-export type StorageResourcesFormSchemaRetrieve2Response =
-  StorageResourcesFormSchemaRetrieve2Responses[keyof StorageResourcesFormSchemaRetrieve2Responses];
+export type StorageResourcesObjectFormSchemaRetrieveResponse =
+  StorageResourcesObjectFormSchemaRetrieveResponses[keyof StorageResourcesObjectFormSchemaRetrieveResponses];
 
 export type StorageResourcesFormSchemaRetrieveData = {
   body?: never;
@@ -14053,22 +14057,22 @@ export type StorageResourcesMetaRetrieveResponses = {
 export type StorageResourcesMetaRetrieveResponse =
   StorageResourcesMetaRetrieveResponses[keyof StorageResourcesMetaRetrieveResponses];
 
-export type StorageSnapshotPoliciesDestroyData = {
+export type StorageSnapshotPoliciesBulkDestroyData = {
   body?: never;
   path?: never;
   query?: never;
   url: '/api/storage/snapshot-policies/';
 };
 
-export type StorageSnapshotPoliciesDestroyResponses = {
+export type StorageSnapshotPoliciesBulkDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type StorageSnapshotPoliciesDestroyResponse =
-  StorageSnapshotPoliciesDestroyResponses[keyof StorageSnapshotPoliciesDestroyResponses];
+export type StorageSnapshotPoliciesBulkDestroyResponse =
+  StorageSnapshotPoliciesBulkDestroyResponses[keyof StorageSnapshotPoliciesBulkDestroyResponses];
 
 export type StorageSnapshotPoliciesListData = {
   body?: never;
@@ -14133,19 +14137,19 @@ export type StorageSnapshotPoliciesListResponses = {
 export type StorageSnapshotPoliciesListResponse =
   StorageSnapshotPoliciesListResponses[keyof StorageSnapshotPoliciesListResponses];
 
-export type StorageSnapshotPoliciesPartialUpdateData = {
+export type StorageSnapshotPoliciesBulkPartialUpdateData = {
   body?: PatchedStorageSnapshotPolicyRequest;
   path?: never;
   query?: never;
   url: '/api/storage/snapshot-policies/';
 };
 
-export type StorageSnapshotPoliciesPartialUpdateResponses = {
+export type StorageSnapshotPoliciesBulkPartialUpdateResponses = {
   200: StorageSnapshotPolicy;
 };
 
-export type StorageSnapshotPoliciesPartialUpdateResponse =
-  StorageSnapshotPoliciesPartialUpdateResponses[keyof StorageSnapshotPoliciesPartialUpdateResponses];
+export type StorageSnapshotPoliciesBulkPartialUpdateResponse =
+  StorageSnapshotPoliciesBulkPartialUpdateResponses[keyof StorageSnapshotPoliciesBulkPartialUpdateResponses];
 
 export type StorageSnapshotPoliciesCreateData = {
   body: StorageSnapshotPolicyRequest;
@@ -14161,21 +14165,21 @@ export type StorageSnapshotPoliciesCreateResponses = {
 export type StorageSnapshotPoliciesCreateResponse =
   StorageSnapshotPoliciesCreateResponses[keyof StorageSnapshotPoliciesCreateResponses];
 
-export type StorageSnapshotPoliciesUpdateData = {
+export type StorageSnapshotPoliciesBulkUpdateData = {
   body: StorageSnapshotPolicyRequest;
   path?: never;
   query?: never;
   url: '/api/storage/snapshot-policies/';
 };
 
-export type StorageSnapshotPoliciesUpdateResponses = {
+export type StorageSnapshotPoliciesBulkUpdateResponses = {
   200: StorageSnapshotPolicy;
 };
 
-export type StorageSnapshotPoliciesUpdateResponse =
-  StorageSnapshotPoliciesUpdateResponses[keyof StorageSnapshotPoliciesUpdateResponses];
+export type StorageSnapshotPoliciesBulkUpdateResponse =
+  StorageSnapshotPoliciesBulkUpdateResponses[keyof StorageSnapshotPoliciesBulkUpdateResponses];
 
-export type StorageSnapshotPoliciesDestroy2Data = {
+export type StorageSnapshotPoliciesDestroyData = {
   body?: never;
   path: {
     /**
@@ -14187,15 +14191,15 @@ export type StorageSnapshotPoliciesDestroy2Data = {
   url: '/api/storage/snapshot-policies/{id}/';
 };
 
-export type StorageSnapshotPoliciesDestroy2Responses = {
+export type StorageSnapshotPoliciesDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type StorageSnapshotPoliciesDestroy2Response =
-  StorageSnapshotPoliciesDestroy2Responses[keyof StorageSnapshotPoliciesDestroy2Responses];
+export type StorageSnapshotPoliciesDestroyResponse =
+  StorageSnapshotPoliciesDestroyResponses[keyof StorageSnapshotPoliciesDestroyResponses];
 
 export type StorageSnapshotPoliciesRetrieveData = {
   body?: never;
@@ -14216,7 +14220,7 @@ export type StorageSnapshotPoliciesRetrieveResponses = {
 export type StorageSnapshotPoliciesRetrieveResponse =
   StorageSnapshotPoliciesRetrieveResponses[keyof StorageSnapshotPoliciesRetrieveResponses];
 
-export type StorageSnapshotPoliciesPartialUpdate2Data = {
+export type StorageSnapshotPoliciesPartialUpdateData = {
   body?: PatchedStorageSnapshotPolicyRequest;
   path: {
     /**
@@ -14228,14 +14232,14 @@ export type StorageSnapshotPoliciesPartialUpdate2Data = {
   url: '/api/storage/snapshot-policies/{id}/';
 };
 
-export type StorageSnapshotPoliciesPartialUpdate2Responses = {
+export type StorageSnapshotPoliciesPartialUpdateResponses = {
   200: StorageSnapshotPolicy;
 };
 
-export type StorageSnapshotPoliciesPartialUpdate2Response =
-  StorageSnapshotPoliciesPartialUpdate2Responses[keyof StorageSnapshotPoliciesPartialUpdate2Responses];
+export type StorageSnapshotPoliciesPartialUpdateResponse =
+  StorageSnapshotPoliciesPartialUpdateResponses[keyof StorageSnapshotPoliciesPartialUpdateResponses];
 
-export type StorageSnapshotPoliciesUpdate2Data = {
+export type StorageSnapshotPoliciesUpdateData = {
   body: StorageSnapshotPolicyRequest;
   path: {
     /**
@@ -14247,14 +14251,14 @@ export type StorageSnapshotPoliciesUpdate2Data = {
   url: '/api/storage/snapshot-policies/{id}/';
 };
 
-export type StorageSnapshotPoliciesUpdate2Responses = {
+export type StorageSnapshotPoliciesUpdateResponses = {
   200: StorageSnapshotPolicy;
 };
 
-export type StorageSnapshotPoliciesUpdate2Response =
-  StorageSnapshotPoliciesUpdate2Responses[keyof StorageSnapshotPoliciesUpdate2Responses];
+export type StorageSnapshotPoliciesUpdateResponse =
+  StorageSnapshotPoliciesUpdateResponses[keyof StorageSnapshotPoliciesUpdateResponses];
 
-export type StorageSnapshotPoliciesFormSchemaRetrieve2Data = {
+export type StorageSnapshotPoliciesObjectFormSchemaRetrieveData = {
   body?: never;
   path: {
     /**
@@ -14271,14 +14275,14 @@ export type StorageSnapshotPoliciesFormSchemaRetrieve2Data = {
   url: '/api/storage/snapshot-policies/{id}/form-schema/';
 };
 
-export type StorageSnapshotPoliciesFormSchemaRetrieve2Responses = {
+export type StorageSnapshotPoliciesObjectFormSchemaRetrieveResponses = {
   200: {
     [key: string]: unknown;
   };
 };
 
-export type StorageSnapshotPoliciesFormSchemaRetrieve2Response =
-  StorageSnapshotPoliciesFormSchemaRetrieve2Responses[keyof StorageSnapshotPoliciesFormSchemaRetrieve2Responses];
+export type StorageSnapshotPoliciesObjectFormSchemaRetrieveResponse =
+  StorageSnapshotPoliciesObjectFormSchemaRetrieveResponses[keyof StorageSnapshotPoliciesObjectFormSchemaRetrieveResponses];
 
 export type StorageSnapshotPoliciesFormSchemaRetrieveData = {
   body?: never;
@@ -14317,22 +14321,22 @@ export type StorageSnapshotPoliciesMetaRetrieveResponses = {
 export type StorageSnapshotPoliciesMetaRetrieveResponse =
   StorageSnapshotPoliciesMetaRetrieveResponses[keyof StorageSnapshotPoliciesMetaRetrieveResponses];
 
-export type TenancyTenantGroupsDestroyData = {
+export type TenancyTenantGroupsBulkDestroyData = {
   body?: never;
   path?: never;
   query?: never;
   url: '/api/tenancy/tenant-groups/';
 };
 
-export type TenancyTenantGroupsDestroyResponses = {
+export type TenancyTenantGroupsBulkDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type TenancyTenantGroupsDestroyResponse =
-  TenancyTenantGroupsDestroyResponses[keyof TenancyTenantGroupsDestroyResponses];
+export type TenancyTenantGroupsBulkDestroyResponse =
+  TenancyTenantGroupsBulkDestroyResponses[keyof TenancyTenantGroupsBulkDestroyResponses];
 
 export type TenancyTenantGroupsListData = {
   body?: never;
@@ -14396,19 +14400,19 @@ export type TenancyTenantGroupsListResponses = {
 export type TenancyTenantGroupsListResponse =
   TenancyTenantGroupsListResponses[keyof TenancyTenantGroupsListResponses];
 
-export type TenancyTenantGroupsPartialUpdateData = {
+export type TenancyTenantGroupsBulkPartialUpdateData = {
   body?: PatchedTenantGroupRequest;
   path?: never;
   query?: never;
   url: '/api/tenancy/tenant-groups/';
 };
 
-export type TenancyTenantGroupsPartialUpdateResponses = {
+export type TenancyTenantGroupsBulkPartialUpdateResponses = {
   200: TenantGroup;
 };
 
-export type TenancyTenantGroupsPartialUpdateResponse =
-  TenancyTenantGroupsPartialUpdateResponses[keyof TenancyTenantGroupsPartialUpdateResponses];
+export type TenancyTenantGroupsBulkPartialUpdateResponse =
+  TenancyTenantGroupsBulkPartialUpdateResponses[keyof TenancyTenantGroupsBulkPartialUpdateResponses];
 
 export type TenancyTenantGroupsCreateData = {
   body: TenantGroupRequest;
@@ -14424,21 +14428,21 @@ export type TenancyTenantGroupsCreateResponses = {
 export type TenancyTenantGroupsCreateResponse =
   TenancyTenantGroupsCreateResponses[keyof TenancyTenantGroupsCreateResponses];
 
-export type TenancyTenantGroupsUpdateData = {
+export type TenancyTenantGroupsBulkUpdateData = {
   body: TenantGroupRequest;
   path?: never;
   query?: never;
   url: '/api/tenancy/tenant-groups/';
 };
 
-export type TenancyTenantGroupsUpdateResponses = {
+export type TenancyTenantGroupsBulkUpdateResponses = {
   200: TenantGroup;
 };
 
-export type TenancyTenantGroupsUpdateResponse =
-  TenancyTenantGroupsUpdateResponses[keyof TenancyTenantGroupsUpdateResponses];
+export type TenancyTenantGroupsBulkUpdateResponse =
+  TenancyTenantGroupsBulkUpdateResponses[keyof TenancyTenantGroupsBulkUpdateResponses];
 
-export type TenancyTenantGroupsDestroy2Data = {
+export type TenancyTenantGroupsDestroyData = {
   body?: never;
   path: {
     /**
@@ -14450,15 +14454,15 @@ export type TenancyTenantGroupsDestroy2Data = {
   url: '/api/tenancy/tenant-groups/{id}/';
 };
 
-export type TenancyTenantGroupsDestroy2Responses = {
+export type TenancyTenantGroupsDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type TenancyTenantGroupsDestroy2Response =
-  TenancyTenantGroupsDestroy2Responses[keyof TenancyTenantGroupsDestroy2Responses];
+export type TenancyTenantGroupsDestroyResponse =
+  TenancyTenantGroupsDestroyResponses[keyof TenancyTenantGroupsDestroyResponses];
 
 export type TenancyTenantGroupsRetrieveData = {
   body?: never;
@@ -14479,7 +14483,7 @@ export type TenancyTenantGroupsRetrieveResponses = {
 export type TenancyTenantGroupsRetrieveResponse =
   TenancyTenantGroupsRetrieveResponses[keyof TenancyTenantGroupsRetrieveResponses];
 
-export type TenancyTenantGroupsPartialUpdate2Data = {
+export type TenancyTenantGroupsPartialUpdateData = {
   body?: PatchedTenantGroupRequest;
   path: {
     /**
@@ -14491,14 +14495,14 @@ export type TenancyTenantGroupsPartialUpdate2Data = {
   url: '/api/tenancy/tenant-groups/{id}/';
 };
 
-export type TenancyTenantGroupsPartialUpdate2Responses = {
+export type TenancyTenantGroupsPartialUpdateResponses = {
   200: TenantGroup;
 };
 
-export type TenancyTenantGroupsPartialUpdate2Response =
-  TenancyTenantGroupsPartialUpdate2Responses[keyof TenancyTenantGroupsPartialUpdate2Responses];
+export type TenancyTenantGroupsPartialUpdateResponse =
+  TenancyTenantGroupsPartialUpdateResponses[keyof TenancyTenantGroupsPartialUpdateResponses];
 
-export type TenancyTenantGroupsUpdate2Data = {
+export type TenancyTenantGroupsUpdateData = {
   body: TenantGroupRequest;
   path: {
     /**
@@ -14510,14 +14514,14 @@ export type TenancyTenantGroupsUpdate2Data = {
   url: '/api/tenancy/tenant-groups/{id}/';
 };
 
-export type TenancyTenantGroupsUpdate2Responses = {
+export type TenancyTenantGroupsUpdateResponses = {
   200: TenantGroup;
 };
 
-export type TenancyTenantGroupsUpdate2Response =
-  TenancyTenantGroupsUpdate2Responses[keyof TenancyTenantGroupsUpdate2Responses];
+export type TenancyTenantGroupsUpdateResponse =
+  TenancyTenantGroupsUpdateResponses[keyof TenancyTenantGroupsUpdateResponses];
 
-export type TenancyTenantGroupsFormSchemaRetrieve2Data = {
+export type TenancyTenantGroupsObjectFormSchemaRetrieveData = {
   body?: never;
   path: {
     /**
@@ -14534,14 +14538,14 @@ export type TenancyTenantGroupsFormSchemaRetrieve2Data = {
   url: '/api/tenancy/tenant-groups/{id}/form-schema/';
 };
 
-export type TenancyTenantGroupsFormSchemaRetrieve2Responses = {
+export type TenancyTenantGroupsObjectFormSchemaRetrieveResponses = {
   200: {
     [key: string]: unknown;
   };
 };
 
-export type TenancyTenantGroupsFormSchemaRetrieve2Response =
-  TenancyTenantGroupsFormSchemaRetrieve2Responses[keyof TenancyTenantGroupsFormSchemaRetrieve2Responses];
+export type TenancyTenantGroupsObjectFormSchemaRetrieveResponse =
+  TenancyTenantGroupsObjectFormSchemaRetrieveResponses[keyof TenancyTenantGroupsObjectFormSchemaRetrieveResponses];
 
 export type TenancyTenantGroupsFormSchemaRetrieveData = {
   body?: never;
@@ -14580,22 +14584,22 @@ export type TenancyTenantGroupsMetaRetrieveResponses = {
 export type TenancyTenantGroupsMetaRetrieveResponse =
   TenancyTenantGroupsMetaRetrieveResponses[keyof TenancyTenantGroupsMetaRetrieveResponses];
 
-export type TenancyTenantsDestroyData = {
+export type TenancyTenantsBulkDestroyData = {
   body?: never;
   path?: never;
   query?: never;
   url: '/api/tenancy/tenants/';
 };
 
-export type TenancyTenantsDestroyResponses = {
+export type TenancyTenantsBulkDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type TenancyTenantsDestroyResponse =
-  TenancyTenantsDestroyResponses[keyof TenancyTenantsDestroyResponses];
+export type TenancyTenantsBulkDestroyResponse =
+  TenancyTenantsBulkDestroyResponses[keyof TenancyTenantsBulkDestroyResponses];
 
 export type TenancyTenantsListData = {
   body?: never;
@@ -14651,19 +14655,19 @@ export type TenancyTenantsListResponses = {
 export type TenancyTenantsListResponse =
   TenancyTenantsListResponses[keyof TenancyTenantsListResponses];
 
-export type TenancyTenantsPartialUpdateData = {
+export type TenancyTenantsBulkPartialUpdateData = {
   body?: PatchedTenantRequest;
   path?: never;
   query?: never;
   url: '/api/tenancy/tenants/';
 };
 
-export type TenancyTenantsPartialUpdateResponses = {
+export type TenancyTenantsBulkPartialUpdateResponses = {
   200: Tenant;
 };
 
-export type TenancyTenantsPartialUpdateResponse =
-  TenancyTenantsPartialUpdateResponses[keyof TenancyTenantsPartialUpdateResponses];
+export type TenancyTenantsBulkPartialUpdateResponse =
+  TenancyTenantsBulkPartialUpdateResponses[keyof TenancyTenantsBulkPartialUpdateResponses];
 
 export type TenancyTenantsCreateData = {
   body: TenantRequest;
@@ -14679,21 +14683,21 @@ export type TenancyTenantsCreateResponses = {
 export type TenancyTenantsCreateResponse =
   TenancyTenantsCreateResponses[keyof TenancyTenantsCreateResponses];
 
-export type TenancyTenantsUpdateData = {
+export type TenancyTenantsBulkUpdateData = {
   body: TenantRequest;
   path?: never;
   query?: never;
   url: '/api/tenancy/tenants/';
 };
 
-export type TenancyTenantsUpdateResponses = {
+export type TenancyTenantsBulkUpdateResponses = {
   200: Tenant;
 };
 
-export type TenancyTenantsUpdateResponse =
-  TenancyTenantsUpdateResponses[keyof TenancyTenantsUpdateResponses];
+export type TenancyTenantsBulkUpdateResponse =
+  TenancyTenantsBulkUpdateResponses[keyof TenancyTenantsBulkUpdateResponses];
 
-export type TenancyTenantsDestroy2Data = {
+export type TenancyTenantsDestroyData = {
   body?: never;
   path: {
     /**
@@ -14705,15 +14709,15 @@ export type TenancyTenantsDestroy2Data = {
   url: '/api/tenancy/tenants/{id}/';
 };
 
-export type TenancyTenantsDestroy2Responses = {
+export type TenancyTenantsDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type TenancyTenantsDestroy2Response =
-  TenancyTenantsDestroy2Responses[keyof TenancyTenantsDestroy2Responses];
+export type TenancyTenantsDestroyResponse =
+  TenancyTenantsDestroyResponses[keyof TenancyTenantsDestroyResponses];
 
 export type TenancyTenantsRetrieveData = {
   body?: never;
@@ -14734,7 +14738,7 @@ export type TenancyTenantsRetrieveResponses = {
 export type TenancyTenantsRetrieveResponse =
   TenancyTenantsRetrieveResponses[keyof TenancyTenantsRetrieveResponses];
 
-export type TenancyTenantsPartialUpdate2Data = {
+export type TenancyTenantsPartialUpdateData = {
   body?: PatchedTenantRequest;
   path: {
     /**
@@ -14746,14 +14750,14 @@ export type TenancyTenantsPartialUpdate2Data = {
   url: '/api/tenancy/tenants/{id}/';
 };
 
-export type TenancyTenantsPartialUpdate2Responses = {
+export type TenancyTenantsPartialUpdateResponses = {
   200: Tenant;
 };
 
-export type TenancyTenantsPartialUpdate2Response =
-  TenancyTenantsPartialUpdate2Responses[keyof TenancyTenantsPartialUpdate2Responses];
+export type TenancyTenantsPartialUpdateResponse =
+  TenancyTenantsPartialUpdateResponses[keyof TenancyTenantsPartialUpdateResponses];
 
-export type TenancyTenantsUpdate2Data = {
+export type TenancyTenantsUpdateData = {
   body: TenantRequest;
   path: {
     /**
@@ -14765,14 +14769,14 @@ export type TenancyTenantsUpdate2Data = {
   url: '/api/tenancy/tenants/{id}/';
 };
 
-export type TenancyTenantsUpdate2Responses = {
+export type TenancyTenantsUpdateResponses = {
   200: Tenant;
 };
 
-export type TenancyTenantsUpdate2Response =
-  TenancyTenantsUpdate2Responses[keyof TenancyTenantsUpdate2Responses];
+export type TenancyTenantsUpdateResponse =
+  TenancyTenantsUpdateResponses[keyof TenancyTenantsUpdateResponses];
 
-export type TenancyTenantsFormSchemaRetrieve2Data = {
+export type TenancyTenantsObjectFormSchemaRetrieveData = {
   body?: never;
   path: {
     /**
@@ -14789,14 +14793,14 @@ export type TenancyTenantsFormSchemaRetrieve2Data = {
   url: '/api/tenancy/tenants/{id}/form-schema/';
 };
 
-export type TenancyTenantsFormSchemaRetrieve2Responses = {
+export type TenancyTenantsObjectFormSchemaRetrieveResponses = {
   200: {
     [key: string]: unknown;
   };
 };
 
-export type TenancyTenantsFormSchemaRetrieve2Response =
-  TenancyTenantsFormSchemaRetrieve2Responses[keyof TenancyTenantsFormSchemaRetrieve2Responses];
+export type TenancyTenantsObjectFormSchemaRetrieveResponse =
+  TenancyTenantsObjectFormSchemaRetrieveResponses[keyof TenancyTenantsObjectFormSchemaRetrieveResponses];
 
 export type TenancyTenantsFormSchemaRetrieveData = {
   body?: never;
@@ -14895,22 +14899,22 @@ export type UsersConfigPartialUpdateResponses = {
 export type UsersConfigPartialUpdateResponse =
   UsersConfigPartialUpdateResponses[keyof UsersConfigPartialUpdateResponses];
 
-export type UsersGroupsDestroyData = {
+export type UsersGroupsBulkDestroyData = {
   body?: never;
   path?: never;
   query?: never;
   url: '/api/users/groups/';
 };
 
-export type UsersGroupsDestroyResponses = {
+export type UsersGroupsBulkDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type UsersGroupsDestroyResponse =
-  UsersGroupsDestroyResponses[keyof UsersGroupsDestroyResponses];
+export type UsersGroupsBulkDestroyResponse =
+  UsersGroupsBulkDestroyResponses[keyof UsersGroupsBulkDestroyResponses];
 
 export type UsersGroupsListData = {
   body?: never;
@@ -14957,19 +14961,19 @@ export type UsersGroupsListResponses = {
 
 export type UsersGroupsListResponse = UsersGroupsListResponses[keyof UsersGroupsListResponses];
 
-export type UsersGroupsPartialUpdateData = {
+export type UsersGroupsBulkPartialUpdateData = {
   body?: PatchedGroupRequest;
   path?: never;
   query?: never;
   url: '/api/users/groups/';
 };
 
-export type UsersGroupsPartialUpdateResponses = {
+export type UsersGroupsBulkPartialUpdateResponses = {
   200: Group;
 };
 
-export type UsersGroupsPartialUpdateResponse =
-  UsersGroupsPartialUpdateResponses[keyof UsersGroupsPartialUpdateResponses];
+export type UsersGroupsBulkPartialUpdateResponse =
+  UsersGroupsBulkPartialUpdateResponses[keyof UsersGroupsBulkPartialUpdateResponses];
 
 export type UsersGroupsCreateData = {
   body: GroupRequest;
@@ -14985,21 +14989,21 @@ export type UsersGroupsCreateResponses = {
 export type UsersGroupsCreateResponse =
   UsersGroupsCreateResponses[keyof UsersGroupsCreateResponses];
 
-export type UsersGroupsUpdateData = {
+export type UsersGroupsBulkUpdateData = {
   body: GroupRequest;
   path?: never;
   query?: never;
   url: '/api/users/groups/';
 };
 
-export type UsersGroupsUpdateResponses = {
+export type UsersGroupsBulkUpdateResponses = {
   200: Group;
 };
 
-export type UsersGroupsUpdateResponse =
-  UsersGroupsUpdateResponses[keyof UsersGroupsUpdateResponses];
+export type UsersGroupsBulkUpdateResponse =
+  UsersGroupsBulkUpdateResponses[keyof UsersGroupsBulkUpdateResponses];
 
-export type UsersGroupsDestroy2Data = {
+export type UsersGroupsDestroyData = {
   body?: never;
   path: {
     /**
@@ -15011,15 +15015,15 @@ export type UsersGroupsDestroy2Data = {
   url: '/api/users/groups/{id}/';
 };
 
-export type UsersGroupsDestroy2Responses = {
+export type UsersGroupsDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type UsersGroupsDestroy2Response =
-  UsersGroupsDestroy2Responses[keyof UsersGroupsDestroy2Responses];
+export type UsersGroupsDestroyResponse =
+  UsersGroupsDestroyResponses[keyof UsersGroupsDestroyResponses];
 
 export type UsersGroupsRetrieveData = {
   body?: never;
@@ -15040,7 +15044,7 @@ export type UsersGroupsRetrieveResponses = {
 export type UsersGroupsRetrieveResponse =
   UsersGroupsRetrieveResponses[keyof UsersGroupsRetrieveResponses];
 
-export type UsersGroupsPartialUpdate2Data = {
+export type UsersGroupsPartialUpdateData = {
   body?: PatchedGroupRequest;
   path: {
     /**
@@ -15052,14 +15056,14 @@ export type UsersGroupsPartialUpdate2Data = {
   url: '/api/users/groups/{id}/';
 };
 
-export type UsersGroupsPartialUpdate2Responses = {
+export type UsersGroupsPartialUpdateResponses = {
   200: Group;
 };
 
-export type UsersGroupsPartialUpdate2Response =
-  UsersGroupsPartialUpdate2Responses[keyof UsersGroupsPartialUpdate2Responses];
+export type UsersGroupsPartialUpdateResponse =
+  UsersGroupsPartialUpdateResponses[keyof UsersGroupsPartialUpdateResponses];
 
-export type UsersGroupsUpdate2Data = {
+export type UsersGroupsUpdateData = {
   body: GroupRequest;
   path: {
     /**
@@ -15071,14 +15075,14 @@ export type UsersGroupsUpdate2Data = {
   url: '/api/users/groups/{id}/';
 };
 
-export type UsersGroupsUpdate2Responses = {
+export type UsersGroupsUpdateResponses = {
   200: Group;
 };
 
-export type UsersGroupsUpdate2Response =
-  UsersGroupsUpdate2Responses[keyof UsersGroupsUpdate2Responses];
+export type UsersGroupsUpdateResponse =
+  UsersGroupsUpdateResponses[keyof UsersGroupsUpdateResponses];
 
-export type UsersGroupsFormSchemaRetrieve2Data = {
+export type UsersGroupsObjectFormSchemaRetrieveData = {
   body?: never;
   path: {
     /**
@@ -15095,14 +15099,14 @@ export type UsersGroupsFormSchemaRetrieve2Data = {
   url: '/api/users/groups/{id}/form-schema/';
 };
 
-export type UsersGroupsFormSchemaRetrieve2Responses = {
+export type UsersGroupsObjectFormSchemaRetrieveResponses = {
   200: {
     [key: string]: unknown;
   };
 };
 
-export type UsersGroupsFormSchemaRetrieve2Response =
-  UsersGroupsFormSchemaRetrieve2Responses[keyof UsersGroupsFormSchemaRetrieve2Responses];
+export type UsersGroupsObjectFormSchemaRetrieveResponse =
+  UsersGroupsObjectFormSchemaRetrieveResponses[keyof UsersGroupsObjectFormSchemaRetrieveResponses];
 
 export type UsersGroupsFormSchemaRetrieveData = {
   body?: never;
@@ -15141,22 +15145,22 @@ export type UsersGroupsMetaRetrieveResponses = {
 export type UsersGroupsMetaRetrieveResponse =
   UsersGroupsMetaRetrieveResponses[keyof UsersGroupsMetaRetrieveResponses];
 
-export type UsersPermissionsDestroyData = {
+export type UsersPermissionsBulkDestroyData = {
   body?: never;
   path?: never;
   query?: never;
   url: '/api/users/permissions/';
 };
 
-export type UsersPermissionsDestroyResponses = {
+export type UsersPermissionsBulkDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type UsersPermissionsDestroyResponse =
-  UsersPermissionsDestroyResponses[keyof UsersPermissionsDestroyResponses];
+export type UsersPermissionsBulkDestroyResponse =
+  UsersPermissionsBulkDestroyResponses[keyof UsersPermissionsBulkDestroyResponses];
 
 export type UsersPermissionsListData = {
   body?: never;
@@ -15220,19 +15224,19 @@ export type UsersPermissionsListResponses = {
 export type UsersPermissionsListResponse =
   UsersPermissionsListResponses[keyof UsersPermissionsListResponses];
 
-export type UsersPermissionsPartialUpdateData = {
+export type UsersPermissionsBulkPartialUpdateData = {
   body?: PatchedObjectPermissionRequest;
   path?: never;
   query?: never;
   url: '/api/users/permissions/';
 };
 
-export type UsersPermissionsPartialUpdateResponses = {
+export type UsersPermissionsBulkPartialUpdateResponses = {
   200: ObjectPermission;
 };
 
-export type UsersPermissionsPartialUpdateResponse =
-  UsersPermissionsPartialUpdateResponses[keyof UsersPermissionsPartialUpdateResponses];
+export type UsersPermissionsBulkPartialUpdateResponse =
+  UsersPermissionsBulkPartialUpdateResponses[keyof UsersPermissionsBulkPartialUpdateResponses];
 
 export type UsersPermissionsCreateData = {
   body: ObjectPermissionRequest;
@@ -15248,21 +15252,21 @@ export type UsersPermissionsCreateResponses = {
 export type UsersPermissionsCreateResponse =
   UsersPermissionsCreateResponses[keyof UsersPermissionsCreateResponses];
 
-export type UsersPermissionsUpdateData = {
+export type UsersPermissionsBulkUpdateData = {
   body: ObjectPermissionRequest;
   path?: never;
   query?: never;
   url: '/api/users/permissions/';
 };
 
-export type UsersPermissionsUpdateResponses = {
+export type UsersPermissionsBulkUpdateResponses = {
   200: ObjectPermission;
 };
 
-export type UsersPermissionsUpdateResponse =
-  UsersPermissionsUpdateResponses[keyof UsersPermissionsUpdateResponses];
+export type UsersPermissionsBulkUpdateResponse =
+  UsersPermissionsBulkUpdateResponses[keyof UsersPermissionsBulkUpdateResponses];
 
-export type UsersPermissionsDestroy2Data = {
+export type UsersPermissionsDestroyData = {
   body?: never;
   path: {
     /**
@@ -15274,15 +15278,15 @@ export type UsersPermissionsDestroy2Data = {
   url: '/api/users/permissions/{id}/';
 };
 
-export type UsersPermissionsDestroy2Responses = {
+export type UsersPermissionsDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type UsersPermissionsDestroy2Response =
-  UsersPermissionsDestroy2Responses[keyof UsersPermissionsDestroy2Responses];
+export type UsersPermissionsDestroyResponse =
+  UsersPermissionsDestroyResponses[keyof UsersPermissionsDestroyResponses];
 
 export type UsersPermissionsRetrieveData = {
   body?: never;
@@ -15303,7 +15307,7 @@ export type UsersPermissionsRetrieveResponses = {
 export type UsersPermissionsRetrieveResponse =
   UsersPermissionsRetrieveResponses[keyof UsersPermissionsRetrieveResponses];
 
-export type UsersPermissionsPartialUpdate2Data = {
+export type UsersPermissionsPartialUpdateData = {
   body?: PatchedObjectPermissionRequest;
   path: {
     /**
@@ -15315,14 +15319,14 @@ export type UsersPermissionsPartialUpdate2Data = {
   url: '/api/users/permissions/{id}/';
 };
 
-export type UsersPermissionsPartialUpdate2Responses = {
+export type UsersPermissionsPartialUpdateResponses = {
   200: ObjectPermission;
 };
 
-export type UsersPermissionsPartialUpdate2Response =
-  UsersPermissionsPartialUpdate2Responses[keyof UsersPermissionsPartialUpdate2Responses];
+export type UsersPermissionsPartialUpdateResponse =
+  UsersPermissionsPartialUpdateResponses[keyof UsersPermissionsPartialUpdateResponses];
 
-export type UsersPermissionsUpdate2Data = {
+export type UsersPermissionsUpdateData = {
   body: ObjectPermissionRequest;
   path: {
     /**
@@ -15334,14 +15338,14 @@ export type UsersPermissionsUpdate2Data = {
   url: '/api/users/permissions/{id}/';
 };
 
-export type UsersPermissionsUpdate2Responses = {
+export type UsersPermissionsUpdateResponses = {
   200: ObjectPermission;
 };
 
-export type UsersPermissionsUpdate2Response =
-  UsersPermissionsUpdate2Responses[keyof UsersPermissionsUpdate2Responses];
+export type UsersPermissionsUpdateResponse =
+  UsersPermissionsUpdateResponses[keyof UsersPermissionsUpdateResponses];
 
-export type UsersPermissionsFormSchemaRetrieve2Data = {
+export type UsersPermissionsObjectFormSchemaRetrieveData = {
   body?: never;
   path: {
     /**
@@ -15358,14 +15362,14 @@ export type UsersPermissionsFormSchemaRetrieve2Data = {
   url: '/api/users/permissions/{id}/form-schema/';
 };
 
-export type UsersPermissionsFormSchemaRetrieve2Responses = {
+export type UsersPermissionsObjectFormSchemaRetrieveResponses = {
   200: {
     [key: string]: unknown;
   };
 };
 
-export type UsersPermissionsFormSchemaRetrieve2Response =
-  UsersPermissionsFormSchemaRetrieve2Responses[keyof UsersPermissionsFormSchemaRetrieve2Responses];
+export type UsersPermissionsObjectFormSchemaRetrieveResponse =
+  UsersPermissionsObjectFormSchemaRetrieveResponses[keyof UsersPermissionsObjectFormSchemaRetrieveResponses];
 
 export type UsersPermissionsFormSchemaRetrieveData = {
   body?: never;
@@ -15404,22 +15408,22 @@ export type UsersPermissionsMetaRetrieveResponses = {
 export type UsersPermissionsMetaRetrieveResponse =
   UsersPermissionsMetaRetrieveResponses[keyof UsersPermissionsMetaRetrieveResponses];
 
-export type UsersRolesDestroyData = {
+export type UsersRolesBulkDestroyData = {
   body?: never;
   path?: never;
   query?: never;
   url: '/api/users/roles/';
 };
 
-export type UsersRolesDestroyResponses = {
+export type UsersRolesBulkDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type UsersRolesDestroyResponse =
-  UsersRolesDestroyResponses[keyof UsersRolesDestroyResponses];
+export type UsersRolesBulkDestroyResponse =
+  UsersRolesBulkDestroyResponses[keyof UsersRolesBulkDestroyResponses];
 
 export type UsersRolesListData = {
   body?: never;
@@ -15463,19 +15467,19 @@ export type UsersRolesListResponses = {
 
 export type UsersRolesListResponse = UsersRolesListResponses[keyof UsersRolesListResponses];
 
-export type UsersRolesPartialUpdateData = {
+export type UsersRolesBulkPartialUpdateData = {
   body?: PatchedRoleRequest;
   path?: never;
   query?: never;
   url: '/api/users/roles/';
 };
 
-export type UsersRolesPartialUpdateResponses = {
+export type UsersRolesBulkPartialUpdateResponses = {
   200: Role;
 };
 
-export type UsersRolesPartialUpdateResponse =
-  UsersRolesPartialUpdateResponses[keyof UsersRolesPartialUpdateResponses];
+export type UsersRolesBulkPartialUpdateResponse =
+  UsersRolesBulkPartialUpdateResponses[keyof UsersRolesBulkPartialUpdateResponses];
 
 export type UsersRolesCreateData = {
   body: RoleRequest;
@@ -15490,20 +15494,21 @@ export type UsersRolesCreateResponses = {
 
 export type UsersRolesCreateResponse = UsersRolesCreateResponses[keyof UsersRolesCreateResponses];
 
-export type UsersRolesUpdateData = {
+export type UsersRolesBulkUpdateData = {
   body: RoleRequest;
   path?: never;
   query?: never;
   url: '/api/users/roles/';
 };
 
-export type UsersRolesUpdateResponses = {
+export type UsersRolesBulkUpdateResponses = {
   200: Role;
 };
 
-export type UsersRolesUpdateResponse = UsersRolesUpdateResponses[keyof UsersRolesUpdateResponses];
+export type UsersRolesBulkUpdateResponse =
+  UsersRolesBulkUpdateResponses[keyof UsersRolesBulkUpdateResponses];
 
-export type UsersRolesDestroy2Data = {
+export type UsersRolesDestroyData = {
   body?: never;
   path: {
     /**
@@ -15515,15 +15520,15 @@ export type UsersRolesDestroy2Data = {
   url: '/api/users/roles/{id}/';
 };
 
-export type UsersRolesDestroy2Responses = {
+export type UsersRolesDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type UsersRolesDestroy2Response =
-  UsersRolesDestroy2Responses[keyof UsersRolesDestroy2Responses];
+export type UsersRolesDestroyResponse =
+  UsersRolesDestroyResponses[keyof UsersRolesDestroyResponses];
 
 export type UsersRolesRetrieveData = {
   body?: never;
@@ -15544,7 +15549,7 @@ export type UsersRolesRetrieveResponses = {
 export type UsersRolesRetrieveResponse =
   UsersRolesRetrieveResponses[keyof UsersRolesRetrieveResponses];
 
-export type UsersRolesPartialUpdate2Data = {
+export type UsersRolesPartialUpdateData = {
   body?: PatchedRoleRequest;
   path: {
     /**
@@ -15556,14 +15561,14 @@ export type UsersRolesPartialUpdate2Data = {
   url: '/api/users/roles/{id}/';
 };
 
-export type UsersRolesPartialUpdate2Responses = {
+export type UsersRolesPartialUpdateResponses = {
   200: Role;
 };
 
-export type UsersRolesPartialUpdate2Response =
-  UsersRolesPartialUpdate2Responses[keyof UsersRolesPartialUpdate2Responses];
+export type UsersRolesPartialUpdateResponse =
+  UsersRolesPartialUpdateResponses[keyof UsersRolesPartialUpdateResponses];
 
-export type UsersRolesUpdate2Data = {
+export type UsersRolesUpdateData = {
   body: RoleRequest;
   path: {
     /**
@@ -15575,14 +15580,13 @@ export type UsersRolesUpdate2Data = {
   url: '/api/users/roles/{id}/';
 };
 
-export type UsersRolesUpdate2Responses = {
+export type UsersRolesUpdateResponses = {
   200: Role;
 };
 
-export type UsersRolesUpdate2Response =
-  UsersRolesUpdate2Responses[keyof UsersRolesUpdate2Responses];
+export type UsersRolesUpdateResponse = UsersRolesUpdateResponses[keyof UsersRolesUpdateResponses];
 
-export type UsersRolesFormSchemaRetrieve2Data = {
+export type UsersRolesObjectFormSchemaRetrieveData = {
   body?: never;
   path: {
     /**
@@ -15599,14 +15603,14 @@ export type UsersRolesFormSchemaRetrieve2Data = {
   url: '/api/users/roles/{id}/form-schema/';
 };
 
-export type UsersRolesFormSchemaRetrieve2Responses = {
+export type UsersRolesObjectFormSchemaRetrieveResponses = {
   200: {
     [key: string]: unknown;
   };
 };
 
-export type UsersRolesFormSchemaRetrieve2Response =
-  UsersRolesFormSchemaRetrieve2Responses[keyof UsersRolesFormSchemaRetrieve2Responses];
+export type UsersRolesObjectFormSchemaRetrieveResponse =
+  UsersRolesObjectFormSchemaRetrieveResponses[keyof UsersRolesObjectFormSchemaRetrieveResponses];
 
 export type UsersRolesFormSchemaRetrieveData = {
   body?: never;
@@ -15645,22 +15649,22 @@ export type UsersRolesMetaRetrieveResponses = {
 export type UsersRolesMetaRetrieveResponse =
   UsersRolesMetaRetrieveResponses[keyof UsersRolesMetaRetrieveResponses];
 
-export type UsersTokensDestroyData = {
+export type UsersTokensBulkDestroyData = {
   body?: never;
   path?: never;
   query?: never;
   url: '/api/users/tokens/';
 };
 
-export type UsersTokensDestroyResponses = {
+export type UsersTokensBulkDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type UsersTokensDestroyResponse =
-  UsersTokensDestroyResponses[keyof UsersTokensDestroyResponses];
+export type UsersTokensBulkDestroyResponse =
+  UsersTokensBulkDestroyResponses[keyof UsersTokensBulkDestroyResponses];
 
 export type UsersTokensListData = {
   body?: never;
@@ -15719,19 +15723,19 @@ export type UsersTokensListResponses = {
 
 export type UsersTokensListResponse = UsersTokensListResponses[keyof UsersTokensListResponses];
 
-export type UsersTokensPartialUpdateData = {
+export type UsersTokensBulkPartialUpdateData = {
   body?: PatchedTokenRequest;
   path?: never;
   query?: never;
   url: '/api/users/tokens/';
 };
 
-export type UsersTokensPartialUpdateResponses = {
+export type UsersTokensBulkPartialUpdateResponses = {
   200: Token;
 };
 
-export type UsersTokensPartialUpdateResponse =
-  UsersTokensPartialUpdateResponses[keyof UsersTokensPartialUpdateResponses];
+export type UsersTokensBulkPartialUpdateResponse =
+  UsersTokensBulkPartialUpdateResponses[keyof UsersTokensBulkPartialUpdateResponses];
 
 export type UsersTokensCreateData = {
   body: TokenRequest;
@@ -15747,21 +15751,21 @@ export type UsersTokensCreateResponses = {
 export type UsersTokensCreateResponse =
   UsersTokensCreateResponses[keyof UsersTokensCreateResponses];
 
-export type UsersTokensUpdateData = {
+export type UsersTokensBulkUpdateData = {
   body: TokenRequest;
   path?: never;
   query?: never;
   url: '/api/users/tokens/';
 };
 
-export type UsersTokensUpdateResponses = {
+export type UsersTokensBulkUpdateResponses = {
   200: Token;
 };
 
-export type UsersTokensUpdateResponse =
-  UsersTokensUpdateResponses[keyof UsersTokensUpdateResponses];
+export type UsersTokensBulkUpdateResponse =
+  UsersTokensBulkUpdateResponses[keyof UsersTokensBulkUpdateResponses];
 
-export type UsersTokensDestroy2Data = {
+export type UsersTokensDestroyData = {
   body?: never;
   path: {
     /**
@@ -15773,15 +15777,15 @@ export type UsersTokensDestroy2Data = {
   url: '/api/users/tokens/{id}/';
 };
 
-export type UsersTokensDestroy2Responses = {
+export type UsersTokensDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type UsersTokensDestroy2Response =
-  UsersTokensDestroy2Responses[keyof UsersTokensDestroy2Responses];
+export type UsersTokensDestroyResponse =
+  UsersTokensDestroyResponses[keyof UsersTokensDestroyResponses];
 
 export type UsersTokensRetrieveData = {
   body?: never;
@@ -15802,7 +15806,7 @@ export type UsersTokensRetrieveResponses = {
 export type UsersTokensRetrieveResponse =
   UsersTokensRetrieveResponses[keyof UsersTokensRetrieveResponses];
 
-export type UsersTokensPartialUpdate2Data = {
+export type UsersTokensPartialUpdateData = {
   body?: PatchedTokenRequest;
   path: {
     /**
@@ -15814,14 +15818,14 @@ export type UsersTokensPartialUpdate2Data = {
   url: '/api/users/tokens/{id}/';
 };
 
-export type UsersTokensPartialUpdate2Responses = {
+export type UsersTokensPartialUpdateResponses = {
   200: Token;
 };
 
-export type UsersTokensPartialUpdate2Response =
-  UsersTokensPartialUpdate2Responses[keyof UsersTokensPartialUpdate2Responses];
+export type UsersTokensPartialUpdateResponse =
+  UsersTokensPartialUpdateResponses[keyof UsersTokensPartialUpdateResponses];
 
-export type UsersTokensUpdate2Data = {
+export type UsersTokensUpdateData = {
   body: TokenRequest;
   path: {
     /**
@@ -15833,14 +15837,14 @@ export type UsersTokensUpdate2Data = {
   url: '/api/users/tokens/{id}/';
 };
 
-export type UsersTokensUpdate2Responses = {
+export type UsersTokensUpdateResponses = {
   200: Token;
 };
 
-export type UsersTokensUpdate2Response =
-  UsersTokensUpdate2Responses[keyof UsersTokensUpdate2Responses];
+export type UsersTokensUpdateResponse =
+  UsersTokensUpdateResponses[keyof UsersTokensUpdateResponses];
 
-export type UsersTokensFormSchemaRetrieve2Data = {
+export type UsersTokensObjectFormSchemaRetrieveData = {
   body?: never;
   path: {
     /**
@@ -15857,14 +15861,14 @@ export type UsersTokensFormSchemaRetrieve2Data = {
   url: '/api/users/tokens/{id}/form-schema/';
 };
 
-export type UsersTokensFormSchemaRetrieve2Responses = {
+export type UsersTokensObjectFormSchemaRetrieveResponses = {
   200: {
     [key: string]: unknown;
   };
 };
 
-export type UsersTokensFormSchemaRetrieve2Response =
-  UsersTokensFormSchemaRetrieve2Responses[keyof UsersTokensFormSchemaRetrieve2Responses];
+export type UsersTokensObjectFormSchemaRetrieveResponse =
+  UsersTokensObjectFormSchemaRetrieveResponses[keyof UsersTokensObjectFormSchemaRetrieveResponses];
 
 export type UsersTokensFormSchemaRetrieveData = {
   body?: never;
@@ -15926,22 +15930,22 @@ export type UsersTokensProvisionCreateResponses = {
 export type UsersTokensProvisionCreateResponse =
   UsersTokensProvisionCreateResponses[keyof UsersTokensProvisionCreateResponses];
 
-export type UsersUsersDestroyData = {
+export type UsersUsersBulkDestroyData = {
   body?: never;
   path?: never;
   query?: never;
   url: '/api/users/users/';
 };
 
-export type UsersUsersDestroyResponses = {
+export type UsersUsersBulkDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type UsersUsersDestroyResponse =
-  UsersUsersDestroyResponses[keyof UsersUsersDestroyResponses];
+export type UsersUsersBulkDestroyResponse =
+  UsersUsersBulkDestroyResponses[keyof UsersUsersBulkDestroyResponses];
 
 export type UsersUsersListData = {
   body?: never;
@@ -16007,19 +16011,19 @@ export type UsersUsersListResponses = {
 
 export type UsersUsersListResponse = UsersUsersListResponses[keyof UsersUsersListResponses];
 
-export type UsersUsersPartialUpdateData = {
+export type UsersUsersBulkPartialUpdateData = {
   body?: PatchedUserRequestWritable;
   path?: never;
   query?: never;
   url: '/api/users/users/';
 };
 
-export type UsersUsersPartialUpdateResponses = {
+export type UsersUsersBulkPartialUpdateResponses = {
   200: User;
 };
 
-export type UsersUsersPartialUpdateResponse =
-  UsersUsersPartialUpdateResponses[keyof UsersUsersPartialUpdateResponses];
+export type UsersUsersBulkPartialUpdateResponse =
+  UsersUsersBulkPartialUpdateResponses[keyof UsersUsersBulkPartialUpdateResponses];
 
 export type UsersUsersCreateData = {
   body: UserRequestWritable;
@@ -16034,20 +16038,21 @@ export type UsersUsersCreateResponses = {
 
 export type UsersUsersCreateResponse = UsersUsersCreateResponses[keyof UsersUsersCreateResponses];
 
-export type UsersUsersUpdateData = {
+export type UsersUsersBulkUpdateData = {
   body: UserRequestWritable;
   path?: never;
   query?: never;
   url: '/api/users/users/';
 };
 
-export type UsersUsersUpdateResponses = {
+export type UsersUsersBulkUpdateResponses = {
   200: User;
 };
 
-export type UsersUsersUpdateResponse = UsersUsersUpdateResponses[keyof UsersUsersUpdateResponses];
+export type UsersUsersBulkUpdateResponse =
+  UsersUsersBulkUpdateResponses[keyof UsersUsersBulkUpdateResponses];
 
-export type UsersUsersDestroy2Data = {
+export type UsersUsersDestroyData = {
   body?: never;
   path: {
     /**
@@ -16059,15 +16064,15 @@ export type UsersUsersDestroy2Data = {
   url: '/api/users/users/{id}/';
 };
 
-export type UsersUsersDestroy2Responses = {
+export type UsersUsersDestroyResponses = {
   /**
    * No response body
    */
   204: void;
 };
 
-export type UsersUsersDestroy2Response =
-  UsersUsersDestroy2Responses[keyof UsersUsersDestroy2Responses];
+export type UsersUsersDestroyResponse =
+  UsersUsersDestroyResponses[keyof UsersUsersDestroyResponses];
 
 export type UsersUsersRetrieveData = {
   body?: never;
@@ -16088,7 +16093,7 @@ export type UsersUsersRetrieveResponses = {
 export type UsersUsersRetrieveResponse =
   UsersUsersRetrieveResponses[keyof UsersUsersRetrieveResponses];
 
-export type UsersUsersPartialUpdate2Data = {
+export type UsersUsersPartialUpdateData = {
   body?: PatchedUserRequestWritable;
   path: {
     /**
@@ -16100,14 +16105,14 @@ export type UsersUsersPartialUpdate2Data = {
   url: '/api/users/users/{id}/';
 };
 
-export type UsersUsersPartialUpdate2Responses = {
+export type UsersUsersPartialUpdateResponses = {
   200: User;
 };
 
-export type UsersUsersPartialUpdate2Response =
-  UsersUsersPartialUpdate2Responses[keyof UsersUsersPartialUpdate2Responses];
+export type UsersUsersPartialUpdateResponse =
+  UsersUsersPartialUpdateResponses[keyof UsersUsersPartialUpdateResponses];
 
-export type UsersUsersUpdate2Data = {
+export type UsersUsersUpdateData = {
   body: UserRequestWritable;
   path: {
     /**
@@ -16119,14 +16124,13 @@ export type UsersUsersUpdate2Data = {
   url: '/api/users/users/{id}/';
 };
 
-export type UsersUsersUpdate2Responses = {
+export type UsersUsersUpdateResponses = {
   200: User;
 };
 
-export type UsersUsersUpdate2Response =
-  UsersUsersUpdate2Responses[keyof UsersUsersUpdate2Responses];
+export type UsersUsersUpdateResponse = UsersUsersUpdateResponses[keyof UsersUsersUpdateResponses];
 
-export type UsersUsersFormSchemaRetrieve2Data = {
+export type UsersUsersObjectFormSchemaRetrieveData = {
   body?: never;
   path: {
     /**
@@ -16143,14 +16147,14 @@ export type UsersUsersFormSchemaRetrieve2Data = {
   url: '/api/users/users/{id}/form-schema/';
 };
 
-export type UsersUsersFormSchemaRetrieve2Responses = {
+export type UsersUsersObjectFormSchemaRetrieveResponses = {
   200: {
     [key: string]: unknown;
   };
 };
 
-export type UsersUsersFormSchemaRetrieve2Response =
-  UsersUsersFormSchemaRetrieve2Responses[keyof UsersUsersFormSchemaRetrieve2Responses];
+export type UsersUsersObjectFormSchemaRetrieveResponse =
+  UsersUsersObjectFormSchemaRetrieveResponses[keyof UsersUsersObjectFormSchemaRetrieveResponses];
 
 export type UsersUsersFormSchemaRetrieveData = {
   body?: never;

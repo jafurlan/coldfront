@@ -20,6 +20,9 @@ while being built, and without a database the generator quietly emits a schema m
 components those serializers reach.
 """
 
+import re
+from collections import Counter
+
 from django.test import TestCase
 from drf_spectacular.drainage import GENERATOR_STATS
 from drf_spectacular.generators import SchemaGenerator
@@ -113,3 +116,76 @@ class SchemaComponentTest(TestCase):
         status = self.components["ProjectInvite"]["properties"]["status"]
 
         self.assertEqual(set(status["enum"]), {"pending", "expired", "accepted"})
+
+
+class OperationIdTest(TestCase):
+    """
+    Every operation has its own name, and the name says what the operation does.
+
+    drf-spectacular derives an operation id from the path and the HTTP method, and drops path
+    parameters while tokenizing -- so `/api/users/groups/` and `/api/users/groups/{id}/` tokenize
+    identically and their PUT, PATCH and DELETE operations collided. The resolution is a `_2`
+    suffix on whichever the generator reaches second, which was 108 operations, and which half of
+    each pair got the suffix depended on path ordering. An unrelated URL change could swap two
+    methods in the generated client without either endpoint being touched.
+    """
+
+    @classmethod
+    def setUpTestData(cls):
+        with GENERATOR_STATS.silence():
+            schema = SchemaGenerator().get_schema(request=None, public=True)
+        cls.schema = schema
+        cls.operations = {
+            (path, method): operation["operationId"]
+            for path, item in schema["paths"].items()
+            for method, operation in item.items()
+            if isinstance(operation, dict) and "operationId" in operation
+        }
+
+    def test_no_operation_id_is_used_twice(self):
+        counts = Counter(self.operations.values())
+        duplicates = {name: count for name, count in counts.items() if count > 1}
+
+        self.assertEqual(duplicates, {})
+
+    def test_nothing_is_disambiguated_by_a_numeral(self):
+        """`_2` is not a name. It says only that something else got there first."""
+        suffixed = sorted(name for name in self.operations.values() if re.search(r"_\d+$", name))
+
+        self.assertEqual(suffixed, [])
+
+    def test_a_bulk_operation_is_named_for_being_one(self):
+        """
+        The list route's PUT/PATCH/DELETE are `ColdFrontRouter`'s bulk actions. The HTTP method
+        cannot tell them from the detail route's, and the action name can.
+        """
+        self.assertEqual(self.operations[("/api/users/groups/", "put")], "users_groups_bulk_update")
+        self.assertEqual(self.operations[("/api/users/groups/", "patch")], "users_groups_bulk_partial_update")
+        self.assertEqual(self.operations[("/api/users/groups/", "delete")], "users_groups_bulk_destroy")
+
+    def test_the_single_object_operation_keeps_the_plain_name(self):
+        self.assertEqual(self.operations[("/api/users/groups/{id}/", "put")], "users_groups_update")
+        self.assertEqual(self.operations[("/api/users/groups/{id}/", "get")], "users_groups_retrieve")
+
+    def test_an_action_offered_on_both_routes_is_told_apart_by_its_method_name(self):
+        """
+        A custom action's trailing path token is its `url_path`, which a list and a detail action
+        may share -- `form-schema` is offered on both. Their Python method names cannot be shared.
+        """
+        self.assertEqual(
+            self.operations[("/api/ras/allocations/form-schema/", "get")],
+            "ras_allocations_form_schema_retrieve",
+        )
+        self.assertEqual(
+            self.operations[("/api/ras/allocations/{id}/form-schema/", "get")],
+            "ras_allocations_object_form_schema_retrieve",
+        )
+
+    def test_an_action_offered_on_one_route_keeps_the_name_it_had(self):
+        """`meta` needed no disambiguation and should not have been renamed to get it."""
+        self.assertEqual(self.operations[("/api/ras/allocations/meta/", "get")], "ras_allocations_meta_retrieve")
+
+    def test_a_plain_apiview_is_left_to_the_default(self):
+        """No viewset action to read, one handler per method, so nothing can collide with itself."""
+        self.assertEqual(self.operations[("/api/users/config/", "patch")], "users_config_partial_update")
+        self.assertEqual(self.operations[("/api/navigation/", "get")], "navigation_retrieve")

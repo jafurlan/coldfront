@@ -282,7 +282,7 @@
                 }
             },
             "put": {
-                "operationId": "billing_discounts_update",
+                "operationId": "billing_discounts_bulk_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "billing"
@@ -323,7 +323,7 @@
                 }
             },
             "patch": {
-                "operationId": "billing_discounts_partial_update",
+                "operationId": "billing_discounts_bulk_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "billing"
@@ -364,7 +364,7 @@
                 }
             },
             "delete": {
-                "operationId": "billing_discounts_destroy",
+                "operationId": "billing_discounts_bulk_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "billing"
@@ -424,7 +424,7 @@
                 }
             },
             "put": {
-                "operationId": "billing_discounts_update_2",
+                "operationId": "billing_discounts_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -476,7 +476,7 @@
                 }
             },
             "patch": {
-                "operationId": "billing_discounts_partial_update_2",
+                "operationId": "billing_discounts_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -528,7 +528,7 @@
                 }
             },
             "delete": {
-                "operationId": "billing_discounts_destroy_2",
+                "operationId": "billing_discounts_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -561,7 +561,7 @@
         },
         "/api/billing/discounts/{id}/form-schema/": {
             "get": {
-                "operationId": "billing_discounts_form_schema_retrieve_2",
+                "operationId": "billing_discounts_object_form_schema_retrieve",
                 "description": "The form for editing this object, bound to its current values.",
                 "parameters": [
                     {
@@ -907,7 +907,7 @@
                 }
             },
             "put": {
-                "operationId": "billing_free_allowances_update",
+                "operationId": "billing_free_allowances_bulk_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "billing"
@@ -949,7 +949,7 @@
                 }
             },
             "patch": {
-                "operationId": "billing_free_allowances_partial_update",
+                "operationId": "billing_free_allowances_bulk_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "billing"
@@ -990,7 +990,7 @@
                 }
             },
             "delete": {
-                "operationId": "billing_free_allowances_destroy",
+                "operationId": "billing_free_allowances_bulk_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "billing"
@@ -1050,7 +1050,7 @@
                 }
             },
             "put": {
-                "operationId": "billing_free_allowances_update_2",
+                "operationId": "billing_free_allowances_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -1103,7 +1103,7 @@
                 }
             },
             "patch": {
-                "operationId": "billing_free_allowances_partial_update_2",
+                "operationId": "billing_free_allowances_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -1155,7 +1155,7 @@
                 }
             },
             "delete": {
-                "operationId": "billing_free_allowances_destroy_2",
+                "operationId": "billing_free_allowances_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -1188,7 +1188,7 @@
         },
         "/api/billing/free-allowances/{id}/form-schema/": {
             "get": {
-                "operationId": "billing_free_allowances_form_schema_retrieve_2",
+                "operationId": "billing_free_allowances_object_form_schema_retrieve",
                 "description": "The form for editing this object, bound to its current values.",
                 "parameters": [
                     {
@@ -1490,7 +1490,7 @@
                 }
             },
             "put": {
-                "operationId": "billing_invoice_line_items_update",
+                "operationId": "billing_invoice_line_items_bulk_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "billing"
@@ -1532,7 +1532,7 @@
                 }
             },
             "patch": {
-                "operationId": "billing_invoice_line_items_partial_update",
+                "operationId": "billing_invoice_line_items_bulk_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "billing"
@@ -1573,7 +1573,7 @@
                 }
             },
             "delete": {
-                "operationId": "billing_invoice_line_items_destroy",
+                "operationId": "billing_invoice_line_items_bulk_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "billing"
@@ -1633,7 +1633,7 @@
                 }
             },
             "put": {
-                "operationId": "billing_invoice_line_items_update_2",
+                "operationId": "billing_invoice_line_items_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -1686,7 +1686,7 @@
                 }
             },
             "patch": {
-                "operationId": "billing_invoice_line_items_partial_update_2",
+                "operationId": "billing_invoice_line_items_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -1738,7 +1738,7 @@
                 }
             },
             "delete": {
-                "operationId": "billing_invoice_line_items_destroy_2",
+                "operationId": "billing_invoice_line_items_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -1771,7 +1771,7 @@
         },
         "/api/billing/invoice-line-items/{id}/form-schema/": {
             "get": {
-                "operationId": "billing_invoice_line_items_form_schema_retrieve_2",
+                "operationId": "billing_invoice_line_items_object_form_schema_retrieve",
                 "description": "The form for editing this object, bound to its current values.",
                 "parameters": [
                     {
@@ -2133,7 +2133,7 @@
                 }
             },
             "put": {
-                "operationId": "billing_invoices_update",
+                "operationId": "billing_invoices_bulk_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "billing"
@@ -2175,7 +2175,7 @@
                 }
             },
             "patch": {
-                "operationId": "billing_invoices_partial_update",
+                "operationId": "billing_invoices_bulk_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "billing"
@@ -2216,7 +2216,7 @@
                 }
             },
             "delete": {
-                "operationId": "billing_invoices_destroy",
+                "operationId": "billing_invoices_bulk_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "billing"
@@ -2276,7 +2276,7 @@
                 }
             },
             "put": {
-                "operationId": "billing_invoices_update_2",
+                "operationId": "billing_invoices_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -2329,7 +2329,7 @@
                 }
             },
             "patch": {
-                "operationId": "billing_invoices_partial_update_2",
+                "operationId": "billing_invoices_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -2381,7 +2381,7 @@
                 }
             },
             "delete": {
-                "operationId": "billing_invoices_destroy_2",
+                "operationId": "billing_invoices_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -2414,7 +2414,7 @@
         },
         "/api/billing/invoices/{id}/form-schema/": {
             "get": {
-                "operationId": "billing_invoices_form_schema_retrieve_2",
+                "operationId": "billing_invoices_object_form_schema_retrieve",
                 "description": "The form for editing this object, bound to its current values.",
                 "parameters": [
                     {
@@ -2741,7 +2741,7 @@
                 }
             },
             "put": {
-                "operationId": "billing_rates_update",
+                "operationId": "billing_rates_bulk_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "billing"
@@ -2782,7 +2782,7 @@
                 }
             },
             "patch": {
-                "operationId": "billing_rates_partial_update",
+                "operationId": "billing_rates_bulk_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "billing"
@@ -2823,7 +2823,7 @@
                 }
             },
             "delete": {
-                "operationId": "billing_rates_destroy",
+                "operationId": "billing_rates_bulk_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "billing"
@@ -2883,7 +2883,7 @@
                 }
             },
             "put": {
-                "operationId": "billing_rates_update_2",
+                "operationId": "billing_rates_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -2935,7 +2935,7 @@
                 }
             },
             "patch": {
-                "operationId": "billing_rates_partial_update_2",
+                "operationId": "billing_rates_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -2987,7 +2987,7 @@
                 }
             },
             "delete": {
-                "operationId": "billing_rates_destroy_2",
+                "operationId": "billing_rates_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -3020,7 +3020,7 @@
         },
         "/api/billing/rates/{id}/form-schema/": {
             "get": {
-                "operationId": "billing_rates_form_schema_retrieve_2",
+                "operationId": "billing_rates_object_form_schema_retrieve",
                 "description": "The form for editing this object, bound to its current values.",
                 "parameters": [
                     {
@@ -3328,7 +3328,7 @@
                 }
             },
             "put": {
-                "operationId": "core_custom_field_choice_sets_update",
+                "operationId": "core_custom_field_choice_sets_bulk_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "core"
@@ -3370,7 +3370,7 @@
                 }
             },
             "patch": {
-                "operationId": "core_custom_field_choice_sets_partial_update",
+                "operationId": "core_custom_field_choice_sets_bulk_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "core"
@@ -3411,7 +3411,7 @@
                 }
             },
             "delete": {
-                "operationId": "core_custom_field_choice_sets_destroy",
+                "operationId": "core_custom_field_choice_sets_bulk_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "core"
@@ -3471,7 +3471,7 @@
                 }
             },
             "put": {
-                "operationId": "core_custom_field_choice_sets_update_2",
+                "operationId": "core_custom_field_choice_sets_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -3524,7 +3524,7 @@
                 }
             },
             "patch": {
-                "operationId": "core_custom_field_choice_sets_partial_update_2",
+                "operationId": "core_custom_field_choice_sets_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -3576,7 +3576,7 @@
                 }
             },
             "delete": {
-                "operationId": "core_custom_field_choice_sets_destroy_2",
+                "operationId": "core_custom_field_choice_sets_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -3649,7 +3649,7 @@
         },
         "/api/core/custom-field-choice-sets/{id}/form-schema/": {
             "get": {
-                "operationId": "core_custom_field_choice_sets_form_schema_retrieve_2",
+                "operationId": "core_custom_field_choice_sets_object_form_schema_retrieve",
                 "description": "The form for editing this object, bound to its current values.",
                 "parameters": [
                     {
@@ -4135,7 +4135,7 @@
                 }
             },
             "put": {
-                "operationId": "core_custom_fields_update",
+                "operationId": "core_custom_fields_bulk_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "core"
@@ -4177,7 +4177,7 @@
                 }
             },
             "patch": {
-                "operationId": "core_custom_fields_partial_update",
+                "operationId": "core_custom_fields_bulk_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "core"
@@ -4218,7 +4218,7 @@
                 }
             },
             "delete": {
-                "operationId": "core_custom_fields_destroy",
+                "operationId": "core_custom_fields_bulk_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "core"
@@ -4278,7 +4278,7 @@
                 }
             },
             "put": {
-                "operationId": "core_custom_fields_update_2",
+                "operationId": "core_custom_fields_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -4331,7 +4331,7 @@
                 }
             },
             "patch": {
-                "operationId": "core_custom_fields_partial_update_2",
+                "operationId": "core_custom_fields_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -4383,7 +4383,7 @@
                 }
             },
             "delete": {
-                "operationId": "core_custom_fields_destroy_2",
+                "operationId": "core_custom_fields_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -4416,7 +4416,7 @@
         },
         "/api/core/custom-fields/{id}/form-schema/": {
             "get": {
-                "operationId": "core_custom_fields_form_schema_retrieve_2",
+                "operationId": "core_custom_fields_object_form_schema_retrieve",
                 "description": "The form for editing this object, bound to its current values.",
                 "parameters": [
                     {
@@ -4791,7 +4791,7 @@
                 }
             },
             "put": {
-                "operationId": "core_saved_filters_update",
+                "operationId": "core_saved_filters_bulk_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "core"
@@ -4833,7 +4833,7 @@
                 }
             },
             "patch": {
-                "operationId": "core_saved_filters_partial_update",
+                "operationId": "core_saved_filters_bulk_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "core"
@@ -4874,7 +4874,7 @@
                 }
             },
             "delete": {
-                "operationId": "core_saved_filters_destroy",
+                "operationId": "core_saved_filters_bulk_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "core"
@@ -4934,7 +4934,7 @@
                 }
             },
             "put": {
-                "operationId": "core_saved_filters_update_2",
+                "operationId": "core_saved_filters_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -4987,7 +4987,7 @@
                 }
             },
             "patch": {
-                "operationId": "core_saved_filters_partial_update_2",
+                "operationId": "core_saved_filters_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -5039,7 +5039,7 @@
                 }
             },
             "delete": {
-                "operationId": "core_saved_filters_destroy_2",
+                "operationId": "core_saved_filters_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -5072,7 +5072,7 @@
         },
         "/api/core/saved-filters/{id}/form-schema/": {
             "get": {
-                "operationId": "core_saved_filters_form_schema_retrieve_2",
+                "operationId": "core_saved_filters_object_form_schema_retrieve",
                 "description": "The form for editing this object, bound to its current values.",
                 "parameters": [
                     {
@@ -5447,7 +5447,7 @@
                 }
             },
             "put": {
-                "operationId": "core_table_configs_update",
+                "operationId": "core_table_configs_bulk_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "core"
@@ -5489,7 +5489,7 @@
                 }
             },
             "patch": {
-                "operationId": "core_table_configs_partial_update",
+                "operationId": "core_table_configs_bulk_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "core"
@@ -5530,7 +5530,7 @@
                 }
             },
             "delete": {
-                "operationId": "core_table_configs_destroy",
+                "operationId": "core_table_configs_bulk_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "core"
@@ -5590,7 +5590,7 @@
                 }
             },
             "put": {
-                "operationId": "core_table_configs_update_2",
+                "operationId": "core_table_configs_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -5643,7 +5643,7 @@
                 }
             },
             "patch": {
-                "operationId": "core_table_configs_partial_update_2",
+                "operationId": "core_table_configs_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -5695,7 +5695,7 @@
                 }
             },
             "delete": {
-                "operationId": "core_table_configs_destroy_2",
+                "operationId": "core_table_configs_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -5728,7 +5728,7 @@
         },
         "/api/core/table-configs/{id}/form-schema/": {
             "get": {
-                "operationId": "core_table_configs_form_schema_retrieve_2",
+                "operationId": "core_table_configs_object_form_schema_retrieve",
                 "description": "The form for editing this object, bound to its current values.",
                 "parameters": [
                     {
@@ -6008,7 +6008,7 @@
         },
         "/api/core/tagged-objects/{id}/form-schema/": {
             "get": {
-                "operationId": "core_tagged_objects_form_schema_retrieve_2",
+                "operationId": "core_tagged_objects_object_form_schema_retrieve",
                 "description": "The form for editing this object, bound to its current values.",
                 "parameters": [
                     {
@@ -6356,7 +6356,7 @@
                 }
             },
             "put": {
-                "operationId": "core_tags_update",
+                "operationId": "core_tags_bulk_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "core"
@@ -6398,7 +6398,7 @@
                 }
             },
             "patch": {
-                "operationId": "core_tags_partial_update",
+                "operationId": "core_tags_bulk_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "core"
@@ -6439,7 +6439,7 @@
                 }
             },
             "delete": {
-                "operationId": "core_tags_destroy",
+                "operationId": "core_tags_bulk_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "core"
@@ -6499,7 +6499,7 @@
                 }
             },
             "put": {
-                "operationId": "core_tags_update_2",
+                "operationId": "core_tags_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -6552,7 +6552,7 @@
                 }
             },
             "patch": {
-                "operationId": "core_tags_partial_update_2",
+                "operationId": "core_tags_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -6604,7 +6604,7 @@
                 }
             },
             "delete": {
-                "operationId": "core_tags_destroy_2",
+                "operationId": "core_tags_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -6637,7 +6637,7 @@
         },
         "/api/core/tags/{id}/form-schema/": {
             "get": {
-                "operationId": "core_tags_form_schema_retrieve_2",
+                "operationId": "core_tags_object_form_schema_retrieve",
                 "description": "The form for editing this object, bound to its current values.",
                 "parameters": [
                     {
@@ -7252,7 +7252,7 @@
                 }
             },
             "put": {
-                "operationId": "ras_allocations_update",
+                "operationId": "ras_allocations_bulk_update",
                 "description": "Mixin for ViewSets that manage workflow-enabled models.\n\nAdds ``@action`` endpoints for each transition defined in ``flow_class.actions``.\nEach endpoint accepts POST and runs the transition, returning the updated object.\n\nUsage::\n\n    class AllocationViewSet(WorkflowViewSetMixin, ColdFrontModelViewSet):\n        queryset = Allocation.objects.all()\n        serializer_class = AllocationSerializer\n        flow_class = AllocationStatusFlow\n\nThe mixin automatically registers POST /{pk}/{transition_name}/ for each\ntransition (e.g., approve, deny, activate).",
                 "tags": [
                     "ras"
@@ -7294,7 +7294,7 @@
                 }
             },
             "patch": {
-                "operationId": "ras_allocations_partial_update",
+                "operationId": "ras_allocations_bulk_partial_update",
                 "description": "Mixin for ViewSets that manage workflow-enabled models.\n\nAdds ``@action`` endpoints for each transition defined in ``flow_class.actions``.\nEach endpoint accepts POST and runs the transition, returning the updated object.\n\nUsage::\n\n    class AllocationViewSet(WorkflowViewSetMixin, ColdFrontModelViewSet):\n        queryset = Allocation.objects.all()\n        serializer_class = AllocationSerializer\n        flow_class = AllocationStatusFlow\n\nThe mixin automatically registers POST /{pk}/{transition_name}/ for each\ntransition (e.g., approve, deny, activate).",
                 "tags": [
                     "ras"
@@ -7335,7 +7335,7 @@
                 }
             },
             "delete": {
-                "operationId": "ras_allocations_destroy",
+                "operationId": "ras_allocations_bulk_destroy",
                 "description": "Mixin for ViewSets that manage workflow-enabled models.\n\nAdds ``@action`` endpoints for each transition defined in ``flow_class.actions``.\nEach endpoint accepts POST and runs the transition, returning the updated object.\n\nUsage::\n\n    class AllocationViewSet(WorkflowViewSetMixin, ColdFrontModelViewSet):\n        queryset = Allocation.objects.all()\n        serializer_class = AllocationSerializer\n        flow_class = AllocationStatusFlow\n\nThe mixin automatically registers POST /{pk}/{transition_name}/ for each\ntransition (e.g., approve, deny, activate).",
                 "tags": [
                     "ras"
@@ -7395,7 +7395,7 @@
                 }
             },
             "put": {
-                "operationId": "ras_allocations_update_2",
+                "operationId": "ras_allocations_update",
                 "description": "Mixin for ViewSets that manage workflow-enabled models.\n\nAdds ``@action`` endpoints for each transition defined in ``flow_class.actions``.\nEach endpoint accepts POST and runs the transition, returning the updated object.\n\nUsage::\n\n    class AllocationViewSet(WorkflowViewSetMixin, ColdFrontModelViewSet):\n        queryset = Allocation.objects.all()\n        serializer_class = AllocationSerializer\n        flow_class = AllocationStatusFlow\n\nThe mixin automatically registers POST /{pk}/{transition_name}/ for each\ntransition (e.g., approve, deny, activate).",
                 "parameters": [
                     {
@@ -7448,7 +7448,7 @@
                 }
             },
             "patch": {
-                "operationId": "ras_allocations_partial_update_2",
+                "operationId": "ras_allocations_partial_update",
                 "description": "Mixin for ViewSets that manage workflow-enabled models.\n\nAdds ``@action`` endpoints for each transition defined in ``flow_class.actions``.\nEach endpoint accepts POST and runs the transition, returning the updated object.\n\nUsage::\n\n    class AllocationViewSet(WorkflowViewSetMixin, ColdFrontModelViewSet):\n        queryset = Allocation.objects.all()\n        serializer_class = AllocationSerializer\n        flow_class = AllocationStatusFlow\n\nThe mixin automatically registers POST /{pk}/{transition_name}/ for each\ntransition (e.g., approve, deny, activate).",
                 "parameters": [
                     {
@@ -7500,7 +7500,7 @@
                 }
             },
             "delete": {
-                "operationId": "ras_allocations_destroy_2",
+                "operationId": "ras_allocations_destroy",
                 "description": "Mixin for ViewSets that manage workflow-enabled models.\n\nAdds ``@action`` endpoints for each transition defined in ``flow_class.actions``.\nEach endpoint accepts POST and runs the transition, returning the updated object.\n\nUsage::\n\n    class AllocationViewSet(WorkflowViewSetMixin, ColdFrontModelViewSet):\n        queryset = Allocation.objects.all()\n        serializer_class = AllocationSerializer\n        flow_class = AllocationStatusFlow\n\nThe mixin automatically registers POST /{pk}/{transition_name}/ for each\ntransition (e.g., approve, deny, activate).",
                 "parameters": [
                     {
@@ -7698,7 +7698,7 @@
         },
         "/api/ras/allocations/{id}/form-schema/": {
             "get": {
-                "operationId": "ras_allocations_form_schema_retrieve_2",
+                "operationId": "ras_allocations_object_form_schema_retrieve",
                 "description": "The form for editing this object, bound to its current values.",
                 "parameters": [
                     {
@@ -8154,7 +8154,7 @@
                 }
             },
             "put": {
-                "operationId": "ras_change_requests_update",
+                "operationId": "ras_change_requests_bulk_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "ras"
@@ -8196,7 +8196,7 @@
                 }
             },
             "patch": {
-                "operationId": "ras_change_requests_partial_update",
+                "operationId": "ras_change_requests_bulk_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "ras"
@@ -8237,7 +8237,7 @@
                 }
             },
             "delete": {
-                "operationId": "ras_change_requests_destroy",
+                "operationId": "ras_change_requests_bulk_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "ras"
@@ -8297,7 +8297,7 @@
                 }
             },
             "put": {
-                "operationId": "ras_change_requests_update_2",
+                "operationId": "ras_change_requests_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -8350,7 +8350,7 @@
                 }
             },
             "patch": {
-                "operationId": "ras_change_requests_partial_update_2",
+                "operationId": "ras_change_requests_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -8402,7 +8402,7 @@
                 }
             },
             "delete": {
-                "operationId": "ras_change_requests_destroy_2",
+                "operationId": "ras_change_requests_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -8435,7 +8435,7 @@
         },
         "/api/ras/change-requests/{id}/form-schema/": {
             "get": {
-                "operationId": "ras_change_requests_form_schema_retrieve_2",
+                "operationId": "ras_change_requests_object_form_schema_retrieve",
                 "description": "The form for editing this object, bound to its current values.",
                 "parameters": [
                     {
@@ -8736,7 +8736,7 @@
                 }
             },
             "put": {
-                "operationId": "ras_project_invites_update",
+                "operationId": "ras_project_invites_bulk_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "ras"
@@ -8778,7 +8778,7 @@
                 }
             },
             "patch": {
-                "operationId": "ras_project_invites_partial_update",
+                "operationId": "ras_project_invites_bulk_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "ras"
@@ -8819,7 +8819,7 @@
                 }
             },
             "delete": {
-                "operationId": "ras_project_invites_destroy",
+                "operationId": "ras_project_invites_bulk_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "ras"
@@ -8879,7 +8879,7 @@
                 }
             },
             "put": {
-                "operationId": "ras_project_invites_update_2",
+                "operationId": "ras_project_invites_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -8932,7 +8932,7 @@
                 }
             },
             "patch": {
-                "operationId": "ras_project_invites_partial_update_2",
+                "operationId": "ras_project_invites_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -8984,7 +8984,7 @@
                 }
             },
             "delete": {
-                "operationId": "ras_project_invites_destroy_2",
+                "operationId": "ras_project_invites_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -9017,7 +9017,7 @@
         },
         "/api/ras/project-invites/{id}/form-schema/": {
             "get": {
-                "operationId": "ras_project_invites_form_schema_retrieve_2",
+                "operationId": "ras_project_invites_object_form_schema_retrieve",
                 "description": "The form for editing this object, bound to its current values.",
                 "parameters": [
                     {
@@ -9336,7 +9336,7 @@
                 }
             },
             "put": {
-                "operationId": "ras_project_users_update",
+                "operationId": "ras_project_users_bulk_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "ras"
@@ -9378,7 +9378,7 @@
                 }
             },
             "patch": {
-                "operationId": "ras_project_users_partial_update",
+                "operationId": "ras_project_users_bulk_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "ras"
@@ -9419,7 +9419,7 @@
                 }
             },
             "delete": {
-                "operationId": "ras_project_users_destroy",
+                "operationId": "ras_project_users_bulk_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "ras"
@@ -9479,7 +9479,7 @@
                 }
             },
             "put": {
-                "operationId": "ras_project_users_update_2",
+                "operationId": "ras_project_users_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -9532,7 +9532,7 @@
                 }
             },
             "patch": {
-                "operationId": "ras_project_users_partial_update_2",
+                "operationId": "ras_project_users_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -9584,7 +9584,7 @@
                 }
             },
             "delete": {
-                "operationId": "ras_project_users_destroy_2",
+                "operationId": "ras_project_users_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -9617,7 +9617,7 @@
         },
         "/api/ras/project-users/{id}/form-schema/": {
             "get": {
-                "operationId": "ras_project_users_form_schema_retrieve_2",
+                "operationId": "ras_project_users_object_form_schema_retrieve",
                 "description": "The form for editing this object, bound to its current values.",
                 "parameters": [
                     {
@@ -10004,7 +10004,7 @@
                 }
             },
             "put": {
-                "operationId": "ras_projects_update",
+                "operationId": "ras_projects_bulk_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "ras"
@@ -10046,7 +10046,7 @@
                 }
             },
             "patch": {
-                "operationId": "ras_projects_partial_update",
+                "operationId": "ras_projects_bulk_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "ras"
@@ -10087,7 +10087,7 @@
                 }
             },
             "delete": {
-                "operationId": "ras_projects_destroy",
+                "operationId": "ras_projects_bulk_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "ras"
@@ -10147,7 +10147,7 @@
                 }
             },
             "put": {
-                "operationId": "ras_projects_update_2",
+                "operationId": "ras_projects_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -10200,7 +10200,7 @@
                 }
             },
             "patch": {
-                "operationId": "ras_projects_partial_update_2",
+                "operationId": "ras_projects_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -10252,7 +10252,7 @@
                 }
             },
             "delete": {
-                "operationId": "ras_projects_destroy_2",
+                "operationId": "ras_projects_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -10285,7 +10285,7 @@
         },
         "/api/ras/projects/{id}/form-schema/": {
             "get": {
-                "operationId": "ras_projects_form_schema_retrieve_2",
+                "operationId": "ras_projects_object_form_schema_retrieve",
                 "description": "The form for editing this object, bound to its current values.",
                 "parameters": [
                     {
@@ -10653,7 +10653,7 @@
                 }
             },
             "put": {
-                "operationId": "ras_resource_types_update",
+                "operationId": "ras_resource_types_bulk_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "ras"
@@ -10695,7 +10695,7 @@
                 }
             },
             "patch": {
-                "operationId": "ras_resource_types_partial_update",
+                "operationId": "ras_resource_types_bulk_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "ras"
@@ -10736,7 +10736,7 @@
                 }
             },
             "delete": {
-                "operationId": "ras_resource_types_destroy",
+                "operationId": "ras_resource_types_bulk_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "ras"
@@ -10796,7 +10796,7 @@
                 }
             },
             "put": {
-                "operationId": "ras_resource_types_update_2",
+                "operationId": "ras_resource_types_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -10849,7 +10849,7 @@
                 }
             },
             "patch": {
-                "operationId": "ras_resource_types_partial_update_2",
+                "operationId": "ras_resource_types_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -10901,7 +10901,7 @@
                 }
             },
             "delete": {
-                "operationId": "ras_resource_types_destroy_2",
+                "operationId": "ras_resource_types_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -10934,7 +10934,7 @@
         },
         "/api/ras/resource-types/{id}/form-schema/": {
             "get": {
-                "operationId": "ras_resource_types_form_schema_retrieve_2",
+                "operationId": "ras_resource_types_object_form_schema_retrieve",
                 "description": "The form for editing this object, bound to its current values.",
                 "parameters": [
                     {
@@ -11386,7 +11386,7 @@
                 }
             },
             "put": {
-                "operationId": "ras_resources_update",
+                "operationId": "ras_resources_bulk_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "ras"
@@ -11428,7 +11428,7 @@
                 }
             },
             "patch": {
-                "operationId": "ras_resources_partial_update",
+                "operationId": "ras_resources_bulk_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "ras"
@@ -11469,7 +11469,7 @@
                 }
             },
             "delete": {
-                "operationId": "ras_resources_destroy",
+                "operationId": "ras_resources_bulk_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "ras"
@@ -11529,7 +11529,7 @@
                 }
             },
             "put": {
-                "operationId": "ras_resources_update_2",
+                "operationId": "ras_resources_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -11582,7 +11582,7 @@
                 }
             },
             "patch": {
-                "operationId": "ras_resources_partial_update_2",
+                "operationId": "ras_resources_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -11634,7 +11634,7 @@
                 }
             },
             "delete": {
-                "operationId": "ras_resources_destroy_2",
+                "operationId": "ras_resources_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -11667,7 +11667,7 @@
         },
         "/api/ras/resources/{id}/form-schema/": {
             "get": {
-                "operationId": "ras_resources_form_schema_retrieve_2",
+                "operationId": "ras_resources_object_form_schema_retrieve",
                 "description": "The form for editing this object, bound to its current values.",
                 "parameters": [
                     {
@@ -11992,7 +11992,7 @@
                 }
             },
             "put": {
-                "operationId": "ris_funding_update",
+                "operationId": "ris_funding_bulk_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "ris"
@@ -12034,7 +12034,7 @@
                 }
             },
             "patch": {
-                "operationId": "ris_funding_partial_update",
+                "operationId": "ris_funding_bulk_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "ris"
@@ -12075,7 +12075,7 @@
                 }
             },
             "delete": {
-                "operationId": "ris_funding_destroy",
+                "operationId": "ris_funding_bulk_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "ris"
@@ -12135,7 +12135,7 @@
                 }
             },
             "put": {
-                "operationId": "ris_funding_update_2",
+                "operationId": "ris_funding_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -12188,7 +12188,7 @@
                 }
             },
             "patch": {
-                "operationId": "ris_funding_partial_update_2",
+                "operationId": "ris_funding_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -12240,7 +12240,7 @@
                 }
             },
             "delete": {
-                "operationId": "ris_funding_destroy_2",
+                "operationId": "ris_funding_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -12273,7 +12273,7 @@
         },
         "/api/ris/funding/{id}/form-schema/": {
             "get": {
-                "operationId": "ris_funding_form_schema_retrieve_2",
+                "operationId": "ris_funding_object_form_schema_retrieve",
                 "description": "The form for editing this object, bound to its current values.",
                 "parameters": [
                     {
@@ -12613,7 +12613,7 @@
                 }
             },
             "put": {
-                "operationId": "ris_publications_update",
+                "operationId": "ris_publications_bulk_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "ris"
@@ -12655,7 +12655,7 @@
                 }
             },
             "patch": {
-                "operationId": "ris_publications_partial_update",
+                "operationId": "ris_publications_bulk_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "ris"
@@ -12696,7 +12696,7 @@
                 }
             },
             "delete": {
-                "operationId": "ris_publications_destroy",
+                "operationId": "ris_publications_bulk_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "ris"
@@ -12756,7 +12756,7 @@
                 }
             },
             "put": {
-                "operationId": "ris_publications_update_2",
+                "operationId": "ris_publications_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -12809,7 +12809,7 @@
                 }
             },
             "patch": {
-                "operationId": "ris_publications_partial_update_2",
+                "operationId": "ris_publications_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -12861,7 +12861,7 @@
                 }
             },
             "delete": {
-                "operationId": "ris_publications_destroy_2",
+                "operationId": "ris_publications_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -12894,7 +12894,7 @@
         },
         "/api/ris/publications/{id}/form-schema/": {
             "get": {
-                "operationId": "ris_publications_form_schema_retrieve_2",
+                "operationId": "ris_publications_object_form_schema_retrieve",
                 "description": "The form for editing this object, bound to its current values.",
                 "parameters": [
                     {
@@ -13310,7 +13310,7 @@
                 }
             },
             "put": {
-                "operationId": "slurm_accounts_update",
+                "operationId": "slurm_accounts_bulk_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "slurm"
@@ -13352,7 +13352,7 @@
                 }
             },
             "patch": {
-                "operationId": "slurm_accounts_partial_update",
+                "operationId": "slurm_accounts_bulk_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "slurm"
@@ -13393,7 +13393,7 @@
                 }
             },
             "delete": {
-                "operationId": "slurm_accounts_destroy",
+                "operationId": "slurm_accounts_bulk_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "slurm"
@@ -13453,7 +13453,7 @@
                 }
             },
             "put": {
-                "operationId": "slurm_accounts_update_2",
+                "operationId": "slurm_accounts_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -13506,7 +13506,7 @@
                 }
             },
             "patch": {
-                "operationId": "slurm_accounts_partial_update_2",
+                "operationId": "slurm_accounts_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -13558,7 +13558,7 @@
                 }
             },
             "delete": {
-                "operationId": "slurm_accounts_destroy_2",
+                "operationId": "slurm_accounts_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -13591,7 +13591,7 @@
         },
         "/api/slurm/accounts/{id}/form-schema/": {
             "get": {
-                "operationId": "slurm_accounts_form_schema_retrieve_2",
+                "operationId": "slurm_accounts_object_form_schema_retrieve",
                 "description": "The form for editing this object, bound to its current values.",
                 "parameters": [
                     {
@@ -13942,7 +13942,7 @@
                 }
             },
             "put": {
-                "operationId": "slurm_associations_update",
+                "operationId": "slurm_associations_bulk_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "slurm"
@@ -13984,7 +13984,7 @@
                 }
             },
             "patch": {
-                "operationId": "slurm_associations_partial_update",
+                "operationId": "slurm_associations_bulk_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "slurm"
@@ -14025,7 +14025,7 @@
                 }
             },
             "delete": {
-                "operationId": "slurm_associations_destroy",
+                "operationId": "slurm_associations_bulk_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "slurm"
@@ -14085,7 +14085,7 @@
                 }
             },
             "put": {
-                "operationId": "slurm_associations_update_2",
+                "operationId": "slurm_associations_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -14138,7 +14138,7 @@
                 }
             },
             "patch": {
-                "operationId": "slurm_associations_partial_update_2",
+                "operationId": "slurm_associations_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -14190,7 +14190,7 @@
                 }
             },
             "delete": {
-                "operationId": "slurm_associations_destroy_2",
+                "operationId": "slurm_associations_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -14223,7 +14223,7 @@
         },
         "/api/slurm/associations/{id}/form-schema/": {
             "get": {
-                "operationId": "slurm_associations_form_schema_retrieve_2",
+                "operationId": "slurm_associations_object_form_schema_retrieve",
                 "description": "The form for editing this object, bound to its current values.",
                 "parameters": [
                     {
@@ -14618,7 +14618,7 @@
                 }
             },
             "put": {
-                "operationId": "slurm_clusters_update",
+                "operationId": "slurm_clusters_bulk_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "slurm"
@@ -14660,7 +14660,7 @@
                 }
             },
             "patch": {
-                "operationId": "slurm_clusters_partial_update",
+                "operationId": "slurm_clusters_bulk_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "slurm"
@@ -14701,7 +14701,7 @@
                 }
             },
             "delete": {
-                "operationId": "slurm_clusters_destroy",
+                "operationId": "slurm_clusters_bulk_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "slurm"
@@ -14761,7 +14761,7 @@
                 }
             },
             "put": {
-                "operationId": "slurm_clusters_update_2",
+                "operationId": "slurm_clusters_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -14814,7 +14814,7 @@
                 }
             },
             "patch": {
-                "operationId": "slurm_clusters_partial_update_2",
+                "operationId": "slurm_clusters_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -14866,7 +14866,7 @@
                 }
             },
             "delete": {
-                "operationId": "slurm_clusters_destroy_2",
+                "operationId": "slurm_clusters_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -14939,7 +14939,7 @@
         },
         "/api/slurm/clusters/{id}/form-schema/": {
             "get": {
-                "operationId": "slurm_clusters_form_schema_retrieve_2",
+                "operationId": "slurm_clusters_object_form_schema_retrieve",
                 "description": "The form for editing this object, bound to its current values.",
                 "parameters": [
                     {
@@ -15364,7 +15364,7 @@
                 }
             },
             "put": {
-                "operationId": "slurm_partitions_update",
+                "operationId": "slurm_partitions_bulk_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "slurm"
@@ -15406,7 +15406,7 @@
                 }
             },
             "patch": {
-                "operationId": "slurm_partitions_partial_update",
+                "operationId": "slurm_partitions_bulk_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "slurm"
@@ -15447,7 +15447,7 @@
                 }
             },
             "delete": {
-                "operationId": "slurm_partitions_destroy",
+                "operationId": "slurm_partitions_bulk_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "slurm"
@@ -15507,7 +15507,7 @@
                 }
             },
             "put": {
-                "operationId": "slurm_partitions_update_2",
+                "operationId": "slurm_partitions_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -15560,7 +15560,7 @@
                 }
             },
             "patch": {
-                "operationId": "slurm_partitions_partial_update_2",
+                "operationId": "slurm_partitions_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -15612,7 +15612,7 @@
                 }
             },
             "delete": {
-                "operationId": "slurm_partitions_destroy_2",
+                "operationId": "slurm_partitions_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -15645,7 +15645,7 @@
         },
         "/api/slurm/partitions/{id}/form-schema/": {
             "get": {
-                "operationId": "slurm_partitions_form_schema_retrieve_2",
+                "operationId": "slurm_partitions_object_form_schema_retrieve",
                 "description": "The form for editing this object, bound to its current values.",
                 "parameters": [
                     {
@@ -15963,7 +15963,7 @@
                 }
             },
             "put": {
-                "operationId": "slurm_qos_update",
+                "operationId": "slurm_qos_bulk_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "slurm"
@@ -16005,7 +16005,7 @@
                 }
             },
             "patch": {
-                "operationId": "slurm_qos_partial_update",
+                "operationId": "slurm_qos_bulk_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "slurm"
@@ -16046,7 +16046,7 @@
                 }
             },
             "delete": {
-                "operationId": "slurm_qos_destroy",
+                "operationId": "slurm_qos_bulk_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "slurm"
@@ -16106,7 +16106,7 @@
                 }
             },
             "put": {
-                "operationId": "slurm_qos_update_2",
+                "operationId": "slurm_qos_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -16159,7 +16159,7 @@
                 }
             },
             "patch": {
-                "operationId": "slurm_qos_partial_update_2",
+                "operationId": "slurm_qos_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -16211,7 +16211,7 @@
                 }
             },
             "delete": {
-                "operationId": "slurm_qos_destroy_2",
+                "operationId": "slurm_qos_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -16244,7 +16244,7 @@
         },
         "/api/slurm/qos/{id}/form-schema/": {
             "get": {
-                "operationId": "slurm_qos_form_schema_retrieve_2",
+                "operationId": "slurm_qos_object_form_schema_retrieve",
                 "description": "The form for editing this object, bound to its current values.",
                 "parameters": [
                     {
@@ -16615,7 +16615,7 @@
                 }
             },
             "put": {
-                "operationId": "slurm_users_update",
+                "operationId": "slurm_users_bulk_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "slurm"
@@ -16657,7 +16657,7 @@
                 }
             },
             "patch": {
-                "operationId": "slurm_users_partial_update",
+                "operationId": "slurm_users_bulk_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "slurm"
@@ -16698,7 +16698,7 @@
                 }
             },
             "delete": {
-                "operationId": "slurm_users_destroy",
+                "operationId": "slurm_users_bulk_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "slurm"
@@ -16758,7 +16758,7 @@
                 }
             },
             "put": {
-                "operationId": "slurm_users_update_2",
+                "operationId": "slurm_users_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -16811,7 +16811,7 @@
                 }
             },
             "patch": {
-                "operationId": "slurm_users_partial_update_2",
+                "operationId": "slurm_users_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -16863,7 +16863,7 @@
                 }
             },
             "delete": {
-                "operationId": "slurm_users_destroy_2",
+                "operationId": "slurm_users_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -16896,7 +16896,7 @@
         },
         "/api/slurm/users/{id}/form-schema/": {
             "get": {
-                "operationId": "slurm_users_form_schema_retrieve_2",
+                "operationId": "slurm_users_object_form_schema_retrieve",
                 "description": "The form for editing this object, bound to its current values.",
                 "parameters": [
                     {
@@ -17260,7 +17260,7 @@
                 }
             },
             "put": {
-                "operationId": "storage_clusters_update",
+                "operationId": "storage_clusters_bulk_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "storage"
@@ -17302,7 +17302,7 @@
                 }
             },
             "patch": {
-                "operationId": "storage_clusters_partial_update",
+                "operationId": "storage_clusters_bulk_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "storage"
@@ -17343,7 +17343,7 @@
                 }
             },
             "delete": {
-                "operationId": "storage_clusters_destroy",
+                "operationId": "storage_clusters_bulk_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "storage"
@@ -17403,7 +17403,7 @@
                 }
             },
             "put": {
-                "operationId": "storage_clusters_update_2",
+                "operationId": "storage_clusters_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -17456,7 +17456,7 @@
                 }
             },
             "patch": {
-                "operationId": "storage_clusters_partial_update_2",
+                "operationId": "storage_clusters_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -17508,7 +17508,7 @@
                 }
             },
             "delete": {
-                "operationId": "storage_clusters_destroy_2",
+                "operationId": "storage_clusters_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -17541,7 +17541,7 @@
         },
         "/api/storage/clusters/{id}/form-schema/": {
             "get": {
-                "operationId": "storage_clusters_form_schema_retrieve_2",
+                "operationId": "storage_clusters_object_form_schema_retrieve",
                 "description": "The form for editing this object, bound to its current values.",
                 "parameters": [
                     {
@@ -17924,7 +17924,7 @@
                 }
             },
             "put": {
-                "operationId": "storage_quotas_update",
+                "operationId": "storage_quotas_bulk_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "storage"
@@ -17966,7 +17966,7 @@
                 }
             },
             "patch": {
-                "operationId": "storage_quotas_partial_update",
+                "operationId": "storage_quotas_bulk_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "storage"
@@ -18007,7 +18007,7 @@
                 }
             },
             "delete": {
-                "operationId": "storage_quotas_destroy",
+                "operationId": "storage_quotas_bulk_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "storage"
@@ -18067,7 +18067,7 @@
                 }
             },
             "put": {
-                "operationId": "storage_quotas_update_2",
+                "operationId": "storage_quotas_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -18120,7 +18120,7 @@
                 }
             },
             "patch": {
-                "operationId": "storage_quotas_partial_update_2",
+                "operationId": "storage_quotas_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -18172,7 +18172,7 @@
                 }
             },
             "delete": {
-                "operationId": "storage_quotas_destroy_2",
+                "operationId": "storage_quotas_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -18205,7 +18205,7 @@
         },
         "/api/storage/quotas/{id}/form-schema/": {
             "get": {
-                "operationId": "storage_quotas_form_schema_retrieve_2",
+                "operationId": "storage_quotas_object_form_schema_retrieve",
                 "description": "The form for editing this object, bound to its current values.",
                 "parameters": [
                     {
@@ -18597,7 +18597,7 @@
                 }
             },
             "put": {
-                "operationId": "storage_resources_update",
+                "operationId": "storage_resources_bulk_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "storage"
@@ -18639,7 +18639,7 @@
                 }
             },
             "patch": {
-                "operationId": "storage_resources_partial_update",
+                "operationId": "storage_resources_bulk_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "storage"
@@ -18680,7 +18680,7 @@
                 }
             },
             "delete": {
-                "operationId": "storage_resources_destroy",
+                "operationId": "storage_resources_bulk_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "storage"
@@ -18740,7 +18740,7 @@
                 }
             },
             "put": {
-                "operationId": "storage_resources_update_2",
+                "operationId": "storage_resources_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -18793,7 +18793,7 @@
                 }
             },
             "patch": {
-                "operationId": "storage_resources_partial_update_2",
+                "operationId": "storage_resources_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -18845,7 +18845,7 @@
                 }
             },
             "delete": {
-                "operationId": "storage_resources_destroy_2",
+                "operationId": "storage_resources_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -18878,7 +18878,7 @@
         },
         "/api/storage/resources/{id}/form-schema/": {
             "get": {
-                "operationId": "storage_resources_form_schema_retrieve_2",
+                "operationId": "storage_resources_object_form_schema_retrieve",
                 "description": "The form for editing this object, bound to its current values.",
                 "parameters": [
                     {
@@ -19239,7 +19239,7 @@
                 }
             },
             "put": {
-                "operationId": "storage_snapshot_policies_update",
+                "operationId": "storage_snapshot_policies_bulk_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "storage"
@@ -19281,7 +19281,7 @@
                 }
             },
             "patch": {
-                "operationId": "storage_snapshot_policies_partial_update",
+                "operationId": "storage_snapshot_policies_bulk_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "storage"
@@ -19322,7 +19322,7 @@
                 }
             },
             "delete": {
-                "operationId": "storage_snapshot_policies_destroy",
+                "operationId": "storage_snapshot_policies_bulk_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "storage"
@@ -19382,7 +19382,7 @@
                 }
             },
             "put": {
-                "operationId": "storage_snapshot_policies_update_2",
+                "operationId": "storage_snapshot_policies_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -19435,7 +19435,7 @@
                 }
             },
             "patch": {
-                "operationId": "storage_snapshot_policies_partial_update_2",
+                "operationId": "storage_snapshot_policies_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -19487,7 +19487,7 @@
                 }
             },
             "delete": {
-                "operationId": "storage_snapshot_policies_destroy_2",
+                "operationId": "storage_snapshot_policies_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -19520,7 +19520,7 @@
         },
         "/api/storage/snapshot-policies/{id}/form-schema/": {
             "get": {
-                "operationId": "storage_snapshot_policies_form_schema_retrieve_2",
+                "operationId": "storage_snapshot_policies_object_form_schema_retrieve",
                 "description": "The form for editing this object, bound to its current values.",
                 "parameters": [
                     {
@@ -19898,7 +19898,7 @@
                 }
             },
             "put": {
-                "operationId": "tenancy_tenant_groups_update",
+                "operationId": "tenancy_tenant_groups_bulk_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "tenancy"
@@ -19940,7 +19940,7 @@
                 }
             },
             "patch": {
-                "operationId": "tenancy_tenant_groups_partial_update",
+                "operationId": "tenancy_tenant_groups_bulk_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "tenancy"
@@ -19981,7 +19981,7 @@
                 }
             },
             "delete": {
-                "operationId": "tenancy_tenant_groups_destroy",
+                "operationId": "tenancy_tenant_groups_bulk_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "tenancy"
@@ -20041,7 +20041,7 @@
                 }
             },
             "put": {
-                "operationId": "tenancy_tenant_groups_update_2",
+                "operationId": "tenancy_tenant_groups_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -20094,7 +20094,7 @@
                 }
             },
             "patch": {
-                "operationId": "tenancy_tenant_groups_partial_update_2",
+                "operationId": "tenancy_tenant_groups_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -20146,7 +20146,7 @@
                 }
             },
             "delete": {
-                "operationId": "tenancy_tenant_groups_destroy_2",
+                "operationId": "tenancy_tenant_groups_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -20179,7 +20179,7 @@
         },
         "/api/tenancy/tenant-groups/{id}/form-schema/": {
             "get": {
-                "operationId": "tenancy_tenant_groups_form_schema_retrieve_2",
+                "operationId": "tenancy_tenant_groups_object_form_schema_retrieve",
                 "description": "The form for editing this object, bound to its current values.",
                 "parameters": [
                     {
@@ -20530,7 +20530,7 @@
                 }
             },
             "put": {
-                "operationId": "tenancy_tenants_update",
+                "operationId": "tenancy_tenants_bulk_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "tenancy"
@@ -20572,7 +20572,7 @@
                 }
             },
             "patch": {
-                "operationId": "tenancy_tenants_partial_update",
+                "operationId": "tenancy_tenants_bulk_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "tenancy"
@@ -20613,7 +20613,7 @@
                 }
             },
             "delete": {
-                "operationId": "tenancy_tenants_destroy",
+                "operationId": "tenancy_tenants_bulk_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "tenancy"
@@ -20673,7 +20673,7 @@
                 }
             },
             "put": {
-                "operationId": "tenancy_tenants_update_2",
+                "operationId": "tenancy_tenants_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -20726,7 +20726,7 @@
                 }
             },
             "patch": {
-                "operationId": "tenancy_tenants_partial_update_2",
+                "operationId": "tenancy_tenants_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -20778,7 +20778,7 @@
                 }
             },
             "delete": {
-                "operationId": "tenancy_tenants_destroy_2",
+                "operationId": "tenancy_tenants_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -20811,7 +20811,7 @@
         },
         "/api/tenancy/tenants/{id}/form-schema/": {
             "get": {
-                "operationId": "tenancy_tenants_form_schema_retrieve_2",
+                "operationId": "tenancy_tenants_object_form_schema_retrieve",
                 "description": "The form for editing this object, bound to its current values.",
                 "parameters": [
                     {
@@ -21213,7 +21213,7 @@
                 }
             },
             "put": {
-                "operationId": "users_groups_update",
+                "operationId": "users_groups_bulk_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "users"
@@ -21255,7 +21255,7 @@
                 }
             },
             "patch": {
-                "operationId": "users_groups_partial_update",
+                "operationId": "users_groups_bulk_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "users"
@@ -21296,7 +21296,7 @@
                 }
             },
             "delete": {
-                "operationId": "users_groups_destroy",
+                "operationId": "users_groups_bulk_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "users"
@@ -21356,7 +21356,7 @@
                 }
             },
             "put": {
-                "operationId": "users_groups_update_2",
+                "operationId": "users_groups_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -21409,7 +21409,7 @@
                 }
             },
             "patch": {
-                "operationId": "users_groups_partial_update_2",
+                "operationId": "users_groups_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -21461,7 +21461,7 @@
                 }
             },
             "delete": {
-                "operationId": "users_groups_destroy_2",
+                "operationId": "users_groups_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -21494,7 +21494,7 @@
         },
         "/api/users/groups/{id}/form-schema/": {
             "get": {
-                "operationId": "users_groups_form_schema_retrieve_2",
+                "operationId": "users_groups_object_form_schema_retrieve",
                 "description": "The form for editing this object, bound to its current values.",
                 "parameters": [
                     {
@@ -21866,7 +21866,7 @@
                 }
             },
             "put": {
-                "operationId": "users_permissions_update",
+                "operationId": "users_permissions_bulk_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "users"
@@ -21908,7 +21908,7 @@
                 }
             },
             "patch": {
-                "operationId": "users_permissions_partial_update",
+                "operationId": "users_permissions_bulk_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "users"
@@ -21949,7 +21949,7 @@
                 }
             },
             "delete": {
-                "operationId": "users_permissions_destroy",
+                "operationId": "users_permissions_bulk_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "users"
@@ -22009,7 +22009,7 @@
                 }
             },
             "put": {
-                "operationId": "users_permissions_update_2",
+                "operationId": "users_permissions_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -22062,7 +22062,7 @@
                 }
             },
             "patch": {
-                "operationId": "users_permissions_partial_update_2",
+                "operationId": "users_permissions_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -22114,7 +22114,7 @@
                 }
             },
             "delete": {
-                "operationId": "users_permissions_destroy_2",
+                "operationId": "users_permissions_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -22147,7 +22147,7 @@
         },
         "/api/users/permissions/{id}/form-schema/": {
             "get": {
-                "operationId": "users_permissions_form_schema_retrieve_2",
+                "operationId": "users_permissions_object_form_schema_retrieve",
                 "description": "The form for editing this object, bound to its current values.",
                 "parameters": [
                     {
@@ -22421,7 +22421,7 @@
                 }
             },
             "put": {
-                "operationId": "users_roles_update",
+                "operationId": "users_roles_bulk_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "users"
@@ -22463,7 +22463,7 @@
                 }
             },
             "patch": {
-                "operationId": "users_roles_partial_update",
+                "operationId": "users_roles_bulk_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "users"
@@ -22504,7 +22504,7 @@
                 }
             },
             "delete": {
-                "operationId": "users_roles_destroy",
+                "operationId": "users_roles_bulk_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "users"
@@ -22564,7 +22564,7 @@
                 }
             },
             "put": {
-                "operationId": "users_roles_update_2",
+                "operationId": "users_roles_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -22617,7 +22617,7 @@
                 }
             },
             "patch": {
-                "operationId": "users_roles_partial_update_2",
+                "operationId": "users_roles_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -22669,7 +22669,7 @@
                 }
             },
             "delete": {
-                "operationId": "users_roles_destroy_2",
+                "operationId": "users_roles_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -22702,7 +22702,7 @@
         },
         "/api/users/roles/{id}/form-schema/": {
             "get": {
-                "operationId": "users_roles_form_schema_retrieve_2",
+                "operationId": "users_roles_object_form_schema_retrieve",
                 "description": "The form for editing this object, bound to its current values.",
                 "parameters": [
                     {
@@ -23075,7 +23075,7 @@
                 }
             },
             "put": {
-                "operationId": "users_tokens_update",
+                "operationId": "users_tokens_bulk_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "users"
@@ -23117,7 +23117,7 @@
                 }
             },
             "patch": {
-                "operationId": "users_tokens_partial_update",
+                "operationId": "users_tokens_bulk_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "users"
@@ -23158,7 +23158,7 @@
                 }
             },
             "delete": {
-                "operationId": "users_tokens_destroy",
+                "operationId": "users_tokens_bulk_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "users"
@@ -23218,7 +23218,7 @@
                 }
             },
             "put": {
-                "operationId": "users_tokens_update_2",
+                "operationId": "users_tokens_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -23271,7 +23271,7 @@
                 }
             },
             "patch": {
-                "operationId": "users_tokens_partial_update_2",
+                "operationId": "users_tokens_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -23323,7 +23323,7 @@
                 }
             },
             "delete": {
-                "operationId": "users_tokens_destroy_2",
+                "operationId": "users_tokens_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -23356,7 +23356,7 @@
         },
         "/api/users/tokens/{id}/form-schema/": {
             "get": {
-                "operationId": "users_tokens_form_schema_retrieve_2",
+                "operationId": "users_tokens_object_form_schema_retrieve",
                 "description": "The form for editing this object, bound to its current values.",
                 "parameters": [
                     {
@@ -23781,7 +23781,7 @@
                 }
             },
             "put": {
-                "operationId": "users_users_update",
+                "operationId": "users_users_bulk_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "users"
@@ -23823,7 +23823,7 @@
                 }
             },
             "patch": {
-                "operationId": "users_users_partial_update",
+                "operationId": "users_users_bulk_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "users"
@@ -23864,7 +23864,7 @@
                 }
             },
             "delete": {
-                "operationId": "users_users_destroy",
+                "operationId": "users_users_bulk_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "tags": [
                     "users"
@@ -23924,7 +23924,7 @@
                 }
             },
             "put": {
-                "operationId": "users_users_update_2",
+                "operationId": "users_users_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -23977,7 +23977,7 @@
                 }
             },
             "patch": {
-                "operationId": "users_users_partial_update_2",
+                "operationId": "users_users_partial_update",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -24029,7 +24029,7 @@
                 }
             },
             "delete": {
-                "operationId": "users_users_destroy_2",
+                "operationId": "users_users_destroy",
                 "description": "Extend DRF's ModelViewSet to support bulk update and delete functions.",
                 "parameters": [
                     {
@@ -24062,7 +24062,7 @@
         },
         "/api/users/users/{id}/form-schema/": {
             "get": {
-                "operationId": "users_users_form_schema_retrieve_2",
+                "operationId": "users_users_object_form_schema_retrieve",
                 "description": "The form for editing this object, bound to its current values.",
                 "parameters": [
                     {
