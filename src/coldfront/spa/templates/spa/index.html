@@ -27,6 +27,7 @@
         <script>
             window.__COLDFRONT__ = JSON.parse(document.getElementById('coldfront-bootstrap').textContent);
         </script>
+        {% for href in plugin_stylesheets %}<link rel="stylesheet" href="{{ href }}">{% endfor %}
         {% if dev_server %}
             {% comment %}
                 Development against the Vite dev server. Module resolution differs from a
@@ -53,6 +54,7 @@
             </script>
             {% for href in stylesheets %}<link rel="stylesheet" href="{{ href }}">{% endfor %}
             {% for href in preloads %}<link rel="modulepreload" href="{{ href }}">{% endfor %}
+            {% for href in plugin_preloads %}<link rel="modulepreload" href="{{ href }}">{% endfor %}
             <script type="module" src="{{ entry_url }}"></script>
         {% endif %}
     </head>

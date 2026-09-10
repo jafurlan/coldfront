@@ -8,11 +8,13 @@ from collections import OrderedDict
 from django.apps import apps
 from django.urls.exceptions import NoReverseMatch
 from drf_spectacular.utils import extend_schema
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.reverse import reverse
 from rest_framework.views import APIView
 
 from coldfront.api.utils import IsSuperuser
+from coldfront.plugins.ui import SDK_VERSION, get_ui_entries
 from coldfront.registry import registry
 
 
@@ -84,3 +86,55 @@ class PluginsAPIRootView(APIView):
                 (("installed-plugins", reverse("plugins-api:plugins-list", request=request, format=format)), *entries)
             )
         )
+
+
+PLUGIN_UI_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "sdk": {"type": "string", "description": "The plugin SDK version this ColdFront implements."},
+        "plugins": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "id": {"type": "string"},
+                    "package": {"type": "string"},
+                    "label": {"type": "string"},
+                    "name": {"type": "string"},
+                    "version": {"type": "string"},
+                    "base_url": {"type": "string"},
+                    "sdk": {"type": "string"},
+                    "compatible": {"type": "boolean"},
+                    "reason": {"type": "string", "nullable": True},
+                    "module": {"type": "string"},
+                    "css": {"type": "array", "items": {"type": "string"}},
+                    "config": {"type": "object", "additionalProperties": True},
+                },
+            },
+        },
+    },
+}
+
+
+class PluginUIView(APIView):
+    """
+    The React bundles installed plugins contribute to the SPA.
+
+    Authenticated rather than superuser-only, unlike the installed-plugins view above: every user
+    of the SPA loads these, so every user must be able to see what was offered and why something
+    was skipped.
+
+    The shell inlines this same payload, so the SPA does not call this endpoint during boot -- a
+    round trip before `createRouter` would blank the page on every entry into the app. It exists
+    for tooling and for an operator asking why a plugin did not appear.
+    """
+
+    permission_classes = [IsAuthenticated]
+    _ignore_model_permissions = True
+
+    def get_view_name(self):
+        return "Plugin UI"
+
+    @extend_schema(responses={200: PLUGIN_UI_SCHEMA}, operation_id="plugins_ui_retrieve")
+    def get(self, request, format=None):
+        return Response({"sdk": SDK_VERSION, "plugins": get_ui_entries()})

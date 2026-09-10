@@ -16,6 +16,7 @@ from coldfront.registry import registry
 
 from .registration import register_menu, register_menu_items, register_template_extensions
 from .templates import PluginTemplateExtension
+from .ui import PluginUIEntry, register_ui_entries
 
 # Initialize plugin registry
 registry["plugins"].update(
@@ -24,6 +25,7 @@ registry["plugins"].update(
         "menus": [],
         "menu_items": {},
         "template_extensions": collections.defaultdict(list),
+        "ui_entries": {},
     }
 )
 
@@ -70,6 +72,13 @@ class PluginConfig(AppConfig):
     menu_items = None
     template_extensions = None
 
+    # React bundles this plugin contributes to the SPA, as PluginUIEntry instances.
+    ui = []
+
+    # Keys of this plugin's PLUGINS_CONFIG entry to expose to its browser code. Empty by default:
+    # PLUGINS_CONFIG is where credentials live, so nothing reaches the browser unless it is named.
+    ui_settings = []
+
     def _load_resource(self, name):
         # Import from the configured path, if defined.
         if path := getattr(self, name, None):
@@ -99,6 +108,9 @@ class PluginConfig(AppConfig):
             register_menu(menu)
         if menu_items := self._load_resource("menu_items"):
             register_menu_items(self.verbose_name, menu_items)
+
+        # Register React UI entries (if defined)
+        register_ui_entries(self)
 
     @classmethod
     def validate(cls, user_config, coldfront_version):
@@ -135,6 +147,7 @@ class PluginConfig(AppConfig):
 
 
 __all__ = (
-    "PluginTemplateExtension",
     "PluginConfig",
+    "PluginTemplateExtension",
+    "PluginUIEntry",
 )

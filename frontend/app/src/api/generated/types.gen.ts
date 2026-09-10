@@ -8012,6 +8012,41 @@ export type NavigationRetrieveResponses = {
 export type NavigationRetrieveResponse =
   NavigationRetrieveResponses[keyof NavigationRetrieveResponses];
 
+export type PluginsUiRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/plugins/ui/';
+};
+
+export type PluginsUiRetrieveResponses = {
+  200: {
+    /**
+     * The plugin SDK version this ColdFront implements.
+     */
+    sdk?: string;
+    plugins?: Array<{
+      id?: string;
+      package?: string;
+      label?: string;
+      name?: string;
+      version?: string;
+      base_url?: string;
+      sdk?: string;
+      compatible?: boolean;
+      reason?: string | null;
+      module?: string;
+      css?: Array<string>;
+      config?: {
+        [key: string]: unknown;
+      };
+    }>;
+  };
+};
+
+export type PluginsUiRetrieveResponse =
+  PluginsUiRetrieveResponses[keyof PluginsUiRetrieveResponses];
+
 export type RasAllocationsDestroyData = {
   body?: never;
   path?: never;

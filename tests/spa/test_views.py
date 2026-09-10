@@ -85,7 +85,19 @@ class SPAShellViewTest(TestCase):
         self.assertEqual(payload["user"]["username"], "spauser")
         self.assertEqual(payload["user"]["id"], self.user.pk)
         self.assertTrue(payload["csrfToken"])
-        self.assertEqual(payload["plugins"], [])
+
+    def test_bootstrap_carries_what_the_plugin_loader_reads(self):
+        """
+        Inlined rather than fetched from /api/plugins/ui/: the loader runs before the first route
+        resolves, so a round trip there would blank the page on every entry into the app.
+        """
+        response = self.client.get("/app/")
+
+        payload = bootstrap_from(response.content.decode())
+        dummy = next(plugin for plugin in payload["plugins"] if plugin["id"] == "dummy_plugin")
+        for key in ("module", "css", "sdk", "compatible", "base_url", "config"):
+            with self.subTest(key=key):
+                self.assertIn(key, dummy)
 
     @override_settings(BASE_PATH="cf/")
     def test_bootstrap_honours_base_path(self):

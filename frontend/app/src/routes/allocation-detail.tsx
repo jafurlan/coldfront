@@ -26,6 +26,7 @@ import type { ObjectTab } from '../api/types.js';
 import { GenericObjectLink } from '../components/generic-object-link.js';
 import { StatusBadge } from '../components/status-badge.js';
 import { ObjectTabOutlet, mergeTabs, type MergedTab } from '../features/object-tabs.js';
+import { Slot } from '../plugins/slots.js';
 import { Route as rootRoute } from './root.js';
 
 const MODEL = 'ras.allocation';
@@ -203,12 +204,15 @@ function AllocationDetail({ activeTab }: { activeTab?: string }) {
         </div>
         <div className="flex-1" />
         {state !== undefined && <StatusBadge label={state.label} color={state.color} />}
+        <Slot name="object.detail.actions" model={MODEL} object={object} />
         {permitted.change === true && (
           <Button variant="outline" size="sm" asChild>
             <a href={`${object.display_url}edit/`}>Edit</a>
           </Button>
         )}
       </div>
+
+      <Slot name="object.detail.alerts" model={MODEL} object={object} />
 
       <TransitionButtons allocation={object} />
 
@@ -219,33 +223,18 @@ function AllocationDetail({ activeTab }: { activeTab?: string }) {
       {current !== undefined ? (
         <ObjectTabOutlet tab={current} object={object} model={MODEL} />
       ) : (
-        <Card>
-          <CardHeader>
-            <CardTitle>Details</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <dl className="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
-              <Field label="Slug">{object.slug}</Field>
-              <Field label="Project">{object.project?.display}</Field>
-              <Field label="Owner">{object.owner?.display}</Field>
-              <Field label="Resource">
-                <GenericObjectLink value={object.resource_object} />
-              </Field>
-              <Field label="Start date">{object.start_date}</Field>
-              <Field label="End date">{object.end_date}</Field>
-              <Field label="Justification">{object.justification}</Field>
-              <Field label="Tags">
-                <span className="flex flex-wrap gap-1">
-                  {(object.tags ?? []).map((tag) => (
-                    <Badge key={tag.id} variant="outline">
-                      {tag.display}
-                    </Badge>
-                  ))}
-                </span>
-              </Field>
-            </dl>
-          </CardContent>
-        </Card>
+        <div className="flex flex-col gap-6">
+          <div className="grid gap-6 lg:grid-cols-2">
+            <div className="flex flex-col gap-6">
+              <DetailCard object={object} />
+              <Slot name="object.detail.left" model={MODEL} object={object} />
+            </div>
+            <div className="flex flex-col gap-6">
+              <Slot name="object.detail.right" model={MODEL} object={object} />
+            </div>
+          </div>
+          <Slot name="object.detail.full" model={MODEL} object={object} />
+        </div>
       )}
 
       {/* Keeping the classic page one click away for the length of the strangler window. */}
@@ -263,6 +252,39 @@ function AllocationDetail({ activeTab }: { activeTab?: string }) {
         </button>
       </p>
     </div>
+  );
+}
+
+/** The object's own fields. A tab replaces it; the detail slots surround it. */
+function DetailCard({ object }: { object: Allocation }) {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Details</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <dl className="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+          <Field label="Slug">{object.slug}</Field>
+          <Field label="Project">{object.project?.display}</Field>
+          <Field label="Owner">{object.owner?.display}</Field>
+          <Field label="Resource">
+            <GenericObjectLink value={object.resource_object} />
+          </Field>
+          <Field label="Start date">{object.start_date}</Field>
+          <Field label="End date">{object.end_date}</Field>
+          <Field label="Justification">{object.justification}</Field>
+          <Field label="Tags">
+            <span className="flex flex-wrap gap-1">
+              {(object.tags ?? []).map((tag) => (
+                <Badge key={tag.id} variant="outline">
+                  {tag.display}
+                </Badge>
+              ))}
+            </span>
+          </Field>
+        </dl>
+      </CardContent>
+    </Card>
   );
 }
 

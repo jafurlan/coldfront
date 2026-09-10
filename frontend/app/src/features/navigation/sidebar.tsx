@@ -8,8 +8,9 @@ import { useMemo, useState } from 'react';
 import { ChevronIcon, LeavesAppIcon, PlusIcon, SearchIcon, Skeleton, cn } from '@coldfront/ui';
 
 import { navigationQuery } from '../../api/queries.js';
-import type { NavigationItem, NavigationMenu, NavigationTarget } from '../../api/types.js';
-import { spaPath } from './routes.js';
+
+import { fromNavigation, fromPlugins, type SidebarItem, type SidebarMenu } from './menus.js';
+import { type PortedPath } from './routes.js';
 
 const OPEN_SECTIONS_KEY = 'coldfront.nav.open';
 
@@ -31,24 +32,17 @@ function writeOpenSections(value: Record<string, boolean>) {
   }
 }
 
-function targetHref(target: NavigationTarget): string | undefined {
-  if (target.kind === 'url') {
-    return target.url ?? undefined;
-  }
-  return target.legacy_url ?? undefined;
-}
-
 /** One destination. In-app when its page has landed, a full page load into Django otherwise. */
 function ItemLink({
   item,
   currentPath,
   onNavigate,
 }: {
-  item: NavigationItem;
+  item: SidebarItem;
   currentPath: string;
   onNavigate: () => void;
 }) {
-  const path = spaPath(item.target);
+  const path = item.path;
   const isActive = path !== null && currentPath.startsWith(path);
 
   const className = cn(
@@ -60,12 +54,14 @@ function ItemLink({
   return (
     <li className="group/item flex items-center gap-0.5">
       {path === null ? (
-        <a href={targetHref(item.target)} className={className} onClick={onNavigate}>
+        <a href={item.href} className={className} onClick={onNavigate}>
           {item.label}
         </a>
       ) : (
         <Link
-          to={path}
+          // Core routes are typed; a plugin's are only known once its bundle has registered, so
+          // they are deliberately absent from the route tree's type. See plugins/routes.tsx.
+          to={path as PortedPath}
           className={className}
           onClick={onNavigate}
           aria-current={isActive ? 'page' : undefined}
@@ -89,7 +85,7 @@ function ItemLink({
       {item.buttons.map((button) => (
         <a
           key={button.label}
-          href={targetHref(button.target)}
+          href={button.href}
           title={button.label}
           onClick={onNavigate}
           className={cn(
@@ -117,7 +113,7 @@ function MenuSection({
   currentPath,
   onNavigate,
 }: {
-  menu: NavigationMenu;
+  menu: SidebarMenu;
   isOpen: boolean;
   onToggle: () => void;
   currentPath: string;
@@ -184,7 +180,12 @@ export function AppSidebar({ onNavigate = () => {} }: { onNavigate?: () => void 
     readOpenSections,
   );
 
-  const menus = useMemo(() => nav.data?.menus ?? [], [nav.data]);
+  // Server menus first, then any a plugin registered in the browser: a React plugin's menu is
+  // not in /api/navigation/, which only knows about the Django side.
+  const menus = useMemo(
+    () => [...fromNavigation(nav.data?.menus ?? []), ...fromPlugins()],
+    [nav.data],
+  );
 
   /**
    * Which section holds the page you are on. It is the one that opens on a first visit, in place
@@ -194,8 +195,7 @@ export function AppSidebar({ onNavigate = () => {} }: { onNavigate?: () => void 
     for (const menu of menus) {
       for (const group of menu.groups) {
         for (const item of group.items) {
-          const path = spaPath(item.target);
-          if (path !== null && currentPath.startsWith(path)) {
+          if (item.path !== null && currentPath.startsWith(item.path)) {
             return menu.name;
           }
         }

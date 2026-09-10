@@ -11,6 +11,8 @@ from django.utils.cache import patch_vary_headers
 from django.utils.safestring import mark_safe
 from django.views.generic import TemplateView
 
+from coldfront.plugins.ui import SDK_VERSION, get_ui_entries
+
 from .manifest import dev_server_url, get_manifest
 
 __all__ = ("SPAShellView",)
@@ -52,9 +54,21 @@ class SPAShellView(LoginRequiredMixin, TemplateView):
         context = super().get_context_data(**kwargs)
         dev_server = dev_server_url()
 
-        context["bootstrap"] = self.get_bootstrap()
+        plugins = get_ui_entries()
+        loadable = [plugin for plugin in plugins if plugin["compatible"]]
+
+        context["bootstrap"] = self.get_bootstrap(plugins)
         context["base_path"] = f"/{settings.BASE_PATH}"
         context["dev_server"] = dev_server
+
+        # Stylesheets come from the shell rather than the loader so a plugin's components are
+        # never painted unstyled, and so a plugin needs no `head()` slot to ship CSS.
+        context["plugin_stylesheets"] = [href for plugin in loadable for href in plugin["css"]]
+
+        # This preload is the reason blocking boot on plugin loading is acceptable: the bundles
+        # download in parallel with the app's own chunks, so by the time main.tsx calls import()
+        # they are already in the module map.
+        context["plugin_preloads"] = [plugin["module"] for plugin in loadable]
 
         if dev_server is None:
             manifest = get_manifest()
@@ -65,7 +79,7 @@ class SPAShellView(LoginRequiredMixin, TemplateView):
 
         return context
 
-    def get_bootstrap(self):
+    def get_bootstrap(self, plugins):
         """
         The payload inlined into the shell.
 
@@ -92,8 +106,14 @@ class SPAShellView(LoginRequiredMixin, TemplateView):
             },
             "version": settings.VERSION,
             "debug": settings.DEBUG,
-            # Populated once plugin UI entries land; the loader reads this, not a second request.
-            "plugins": [],
+            "sdk": SDK_VERSION,
+            "pluginTimeouts": {
+                "import": settings.SPA_PLUGIN_IMPORT_TIMEOUT,
+                "register": settings.SPA_PLUGIN_REGISTER_TIMEOUT,
+            },
+            # Inlined rather than fetched from /api/plugins/ui/: the loader runs before the first
+            # route resolves, and a round trip there would blank the page on every entry.
+            "plugins": plugins,
         }
 
     def render_to_response(self, context, **response_kwargs):

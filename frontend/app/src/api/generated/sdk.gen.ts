@@ -215,6 +215,8 @@ import type {
   CoreTagsUpdateResponses,
   NavigationRetrieveData,
   NavigationRetrieveResponses,
+  PluginsUiRetrieveData,
+  PluginsUiRetrieveResponses,
   RasAllocationsActivateCreateData,
   RasAllocationsActivateCreateResponses,
   RasAllocationsApproveCreateData,
@@ -3089,6 +3091,33 @@ export const navigationRetrieve = <ThrowOnError extends boolean = false>(
       { name: 'Authorization', type: 'apiKey' },
     ],
     url: '/api/navigation/',
+    ...options,
+  });
+
+/**
+ * The React bundles installed plugins contribute to the SPA.
+ *
+ * Authenticated rather than superuser-only, unlike the installed-plugins view above: every user
+ * of the SPA loads these, so every user must be able to see what was offered and why something
+ * was skipped.
+ *
+ * The shell inlines this same payload, so the SPA does not call this endpoint during boot -- a
+ * round trip before `createRouter` would blank the page on every entry into the app. It exists
+ * for tooling and for an operator asking why a plugin did not appear.
+ */
+export const pluginsUiRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<PluginsUiRetrieveData, ThrowOnError>,
+): RequestResult<PluginsUiRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<PluginsUiRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/plugins/ui/',
     ...options,
   });
 

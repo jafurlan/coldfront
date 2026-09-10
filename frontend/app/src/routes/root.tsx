@@ -8,6 +8,7 @@ import { Alert, AlertDescription, AlertTitle, Button, MenuIcon, cn } from '@cold
 import { useState } from 'react';
 
 import { AppSidebar } from '../features/navigation/sidebar.js';
+import { Slot } from '../plugins/slots.js';
 import { getBootstrap } from '../lib/bootstrap.js';
 
 export interface RouterContext {
@@ -44,6 +45,8 @@ function AppLayout() {
         </Link>
 
         <div className="flex-1" />
+
+        <Slot name="app.navbar.items" />
 
         <span className="hidden text-sm text-muted-foreground sm:inline">
           {user.display || user.username}

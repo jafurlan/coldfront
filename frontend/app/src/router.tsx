@@ -6,6 +6,8 @@ import { QueryClient } from '@tanstack/react-query';
 import { createRouter } from '@tanstack/react-router';
 
 import { getBootstrap } from './lib/bootstrap.js';
+import { hostServices } from './plugins/loader.js';
+import { buildPluginAnchor } from './plugins/routes.js';
 import { detailRoute, detailTabRoute } from './routes/allocation-detail.js';
 import { Route as allocationsRoute } from './routes/allocations.js';
 import { Route as indexRoute } from './routes/index.js';
@@ -25,13 +27,15 @@ export function createAppRouter() {
   });
 
   // The route tree is assembled here, once, rather than mutated after creation. Plugin routes
-  // are merged into this tree before createRouter runs (see the loader in a later phase); adding
-  // them afterwards via router.update() would break match stability and deep links.
+  // are merged in below -- they are already registered, because the loader runs to completion
+  // before this is called. Adding them afterwards via router.update() would break match
+  // stability and 404 deep links for as long as the window lasted.
   const routeTree = rootRoute.addChildren([
     indexRoute,
     allocationsRoute,
     detailRoute,
     detailTabRoute,
+    buildPluginAnchor(),
   ]);
 
   const router = createRouter({
@@ -42,6 +46,12 @@ export function createAppRouter() {
     basepath: getBootstrap().appPath,
     defaultPreload: 'intent',
   });
+
+  // Now that both exist, fill in what the plugin hosts were handed lazily. A plugin that
+  // captured host.navigate during register() can use it from here on; one that called it during
+  // register() already got an explanatory error instead of undefined.
+  hostServices.navigate = (to: string) => void router.navigate({ to });
+  hostServices.queryClient = queryClient;
 
   return { router, queryClient };
 }

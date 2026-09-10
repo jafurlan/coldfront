@@ -11,6 +11,8 @@ import { createRoot } from 'react-dom/client';
 import './index.css';
 import { configureApiClient } from './api/client.js';
 import { registerAllocationTabs } from './features/allocations/tabs.js';
+import { registerStorageTabs } from './features/storage/quota-tab.js';
+import { loadPlugins } from './plugins/loader.js';
 import { createAppRouter } from './router.js';
 
 // Record the host's React before anything else runs, so a plugin bundling its own copy is caught
@@ -24,11 +26,18 @@ configureApiClient();
 // Core detail tabs register through the same call plugins will use, so the two are
 // indistinguishable by the time the router renders one.
 registerAllocationTabs();
+registerStorageTabs();
 
 const container = document.getElementById('root');
 if (container === null) {
   throw new Error('SPA mount point #root is missing from the shell template.');
 }
+
+// Boot blocks here on purpose. Plugin routes are part of the tree createAppRouter builds, so
+// they have to be registered first; and the shell has already emitted a modulepreload for each
+// bundle, so they are in the module map by now and this costs a tick rather than a round trip.
+// Nothing here can reject -- the loader turns every plugin failure into a diagnostic.
+await loadPlugins();
 
 const { router, queryClient } = createAppRouter();
 

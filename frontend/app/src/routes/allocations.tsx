@@ -4,7 +4,7 @@
 
 import { createRoute } from '@tanstack/react-router';
 import { useQuery } from '@tanstack/react-query';
-import { Alert, AlertDescription, AlertTitle, Badge, Button } from '@coldfront/ui';
+import { Alert, AlertDescription, AlertTitle, Badge, Button, ErrorBoundary } from '@coldfront/ui';
 import { useMemo } from 'react';
 
 import { allocationListQuery, modelMetaQuery } from '../api/queries.js';
@@ -12,9 +12,13 @@ import type { Allocation } from '../api/generated/types.gen.js';
 import type { ModelColumnMeta } from '../api/types.js';
 import { DataTable, createTableColumnHelper, type SortState } from '../components/data-table.js';
 import { renderCell } from '../features/allocations/columns.js';
+import { getPluginColumns } from '../plugins/registry.js';
+import { Slot } from '../plugins/slots.js';
 import { Route as rootRoute } from './root.js';
 
 const PAGE_SIZE = 50;
+
+const MODEL = 'ras.allocation';
 
 /**
  * All optional, so a link into the list does not have to spell out its state. The validator still
@@ -73,8 +77,8 @@ function AllocationList() {
   });
 
   const columns = useMemo(
-    () =>
-      visibleColumns.map((column) =>
+    () => [
+      ...visibleColumns.map((column) =>
         columnHelper.display({
           id: column.id,
           header: column.label,
@@ -83,6 +87,23 @@ function AllocationList() {
           cell: ({ row }) => renderCell(column.id, row.original),
         }),
       ),
+      // Plugin columns come last and are never sortable: the ordering terms the API accepts come
+      // from the model's own fields, and a control that silently does nothing is worse than none.
+      ...getPluginColumns(MODEL).map((column) => {
+        const Cell = column.cell;
+        return columnHelper.display({
+          id: column.id,
+          header: column.header,
+          enableSorting: false,
+          cell: ({ row }) =>
+            Cell === undefined ? null : (
+              <ErrorBoundary label={`${column.source} column`} fallback={() => null}>
+                <Cell row={row.original} />
+              </ErrorBoundary>
+            ),
+        });
+      }),
+    ],
     [visibleColumns],
   );
 
@@ -109,6 +130,7 @@ function AllocationList() {
           )}
         </div>
         <div className="flex-1" />
+        <Slot name="object.list.actions" model={MODEL} />
         {/* Add still goes to the Django form; the form-schema work that replaces it is a later stage. */}
         {addAction?.permitted === true && meta.data?.legacy_list_url != null && (
           <Button asChild size="sm">

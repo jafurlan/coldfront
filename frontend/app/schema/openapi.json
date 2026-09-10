@@ -5805,6 +5805,90 @@
                 }
             }
         },
+        "/api/plugins/ui/": {
+            "get": {
+                "operationId": "plugins_ui_retrieve",
+                "description": "The React bundles installed plugins contribute to the SPA.\n\nAuthenticated rather than superuser-only, unlike the installed-plugins view above: every user\nof the SPA loads these, so every user must be able to see what was offered and why something\nwas skipped.\n\nThe shell inlines this same payload, so the SPA does not call this endpoint during boot -- a\nround trip before `createRouter` would blank the page on every entry into the app. It exists\nfor tooling and for an operator asking why a plugin did not appear.",
+                "tags": [
+                    "plugins"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "sdk": {
+                                            "type": "string",
+                                            "description": "The plugin SDK version this ColdFront implements."
+                                        },
+                                        "plugins": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "package": {
+                                                        "type": "string"
+                                                    },
+                                                    "label": {
+                                                        "type": "string"
+                                                    },
+                                                    "name": {
+                                                        "type": "string"
+                                                    },
+                                                    "version": {
+                                                        "type": "string"
+                                                    },
+                                                    "base_url": {
+                                                        "type": "string"
+                                                    },
+                                                    "sdk": {
+                                                        "type": "string"
+                                                    },
+                                                    "compatible": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "reason": {
+                                                        "type": "string",
+                                                        "nullable": true
+                                                    },
+                                                    "module": {
+                                                        "type": "string"
+                                                    },
+                                                    "css": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "config": {
+                                                        "type": "object",
+                                                        "additionalProperties": true
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/ras/allocations/": {
             "get": {
                 "operationId": "ras_allocations_list",

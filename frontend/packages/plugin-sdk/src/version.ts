@@ -16,14 +16,25 @@ interface Version {
   patch: number;
 }
 
-function parse(version: string): Version | null {
-  const match = /^(\d+)\.(\d+)(?:\.(\d+))?/.exec(version.trim());
+/**
+ * Parse a version.
+ *
+ * `allowPartial` accepts omitted components, and is used only after an explicit operator --
+ * `>=1.2`, `<2`, `^1`. A bare `1` stays a parse failure: npm reads it as `1.x` and a reader may
+ * well read it as `=1.0.0`, and choosing wrong is worse than asking the author to say which.
+ *
+ * Kept in step with `_parse` in coldfront/plugins/ui.py; the two must agree or the server will
+ * advertise compatibility the browser rejects after paying for the download.
+ */
+function parse(version: string, allowPartial = false): Version | null {
+  const pattern = allowPartial ? /^(\d+)(?:\.(\d+))?(?:\.(\d+))?$/ : /^(\d+)\.(\d+)(?:\.(\d+))?/;
+  const match = pattern.exec(version.trim());
   if (match === null) {
     return null;
   }
   return {
     major: Number(match[1]),
-    minor: Number(match[2]),
+    minor: Number(match[2] ?? 0),
     patch: Number(match[3] ?? 0),
   };
 }
@@ -85,7 +96,8 @@ function satisfiesClause(version: Version, clause: string): boolean {
     return wildcard[2] === undefined || Number(wildcard[2]) === version.minor;
   }
 
-  const target = parse(rest);
+  // A comparator is unambiguous about what an omitted component means; a bare version is not.
+  const target = parse(rest, operator !== '=');
   if (target === null) {
     return false;
   }

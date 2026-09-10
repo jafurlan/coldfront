@@ -20,6 +20,10 @@ export interface BootstrapUser {
 
 export interface BootstrapPlugin {
   id: string;
+  /** Python dotted path, e.g. `"coldfront.plugins.slurm"`. */
+  package: string;
+  label: string;
+  name: string;
   version: string;
   base_url: string;
   sdk: string;
@@ -43,6 +47,10 @@ export interface Bootstrap {
   user: BootstrapUser;
   version: string;
   debug: boolean;
+  /** The plugin SDK version the server implements. */
+  sdk: string;
+  /** Milliseconds the loader allows for a bundle to download and for its register() to return. */
+  pluginTimeouts?: { import: number; register: number };
   plugins: BootstrapPlugin[];
 }
 

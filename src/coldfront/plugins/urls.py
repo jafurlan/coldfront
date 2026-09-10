@@ -17,6 +17,7 @@ plugin_patterns = []
 plugin_api_patterns = [
     path("", views.PluginsAPIRootView.as_view(), name="api-root"),
     path("installed-plugins/", views.InstalledPluginsAPIView.as_view(), name="plugins-list"),
+    path("ui/", views.PluginUIView.as_view(), name="plugins-ui"),
 ]
 
 # Register base/API URL patterns for each plugin

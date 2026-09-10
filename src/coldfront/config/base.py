@@ -255,6 +255,11 @@ if DEBUG and not DJANGO_VITE["default"]["dev_mode"]:
 # production build.
 SPA_DEV_SERVER_URL = ENV.str("SPA_DEV_SERVER_URL", default="")
 
+# How long the SPA waits for a plugin bundle to download, and for its register() to return.
+# The defaults suit a LAN; a deployment behind a slow reverse proxy will want more. Milliseconds.
+SPA_PLUGIN_IMPORT_TIMEOUT = ENV.int("SPA_PLUGIN_IMPORT_TIMEOUT", default=8000)
+SPA_PLUGIN_REGISTER_TIMEOUT = ENV.int("SPA_PLUGIN_REGISTER_TIMEOUT", default=3000)
+
 STATIC_ROOT = ENV.str("STATIC_ROOT", default=PROJECT_ROOT("static_root"))
 STATICFILES_DIRS = [
     PROJECT_ROOT("coldfront/static/bundles"),
