@@ -61,7 +61,12 @@ def serialize_extra(value, request, target=None):
     if isinstance(value, type) and issubclass(value, ObjectAction):
         # Views expose extra buttons as ObjectAction classes -- workflow transitions, most often.
         # They carry a URL, so serialize them the way the `actions` key is serialized.
-        return serialize_actions([value], target, request, return_url=request.get_full_path())[0] if target else None
+        if target is None:
+            return None
+        # serialize_actions() drops an action whose URL will not reverse, so this can come back
+        # empty -- the button simply is not offered.
+        serialized = serialize_actions([value], target, request, return_url=request.get_full_path())
+        return serialized[0] if serialized else None
     if isinstance(value, ModelBase):
         return serialize_model(value)
     if isinstance(value, Model):

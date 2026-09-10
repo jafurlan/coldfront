@@ -6,7 +6,7 @@ from django.conf import settings
 from django.contrib.contenttypes.fields import GenericForeignKey
 from django.core.validators import ValidationError
 from django.db import models
-from django.urls import reverse
+from django.urls import NoReverseMatch, reverse
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
@@ -64,7 +64,12 @@ class CommentEntry(CustomFieldsMixin, TagsMixin, ChangeLoggedModel):
         )
 
     def get_absolute_url(self):
-        return reverse("core:commententry", args=[self.pk])
+        # None when the model has no page. Only the views ported to Inertia are
+        # registered on this branch, so most models have none.
+        try:
+            return reverse("core:commententry", args=[self.pk])
+        except NoReverseMatch:
+            return None
 
     def clean(self):
         super().clean()

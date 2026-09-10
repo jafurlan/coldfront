@@ -54,8 +54,6 @@ USE_I18N = True
 USE_TZ = True
 
 LANGUAGES = (("en", _("English")),)
-LOCALE_PATHS = (BASE_DIR + "/coldfront/translations",)
-
 # ------------------------------------------------------------------------------
 # Django Apps
 # ------------------------------------------------------------------------------
@@ -65,24 +63,21 @@ LOCALE_PATHS = (BASE_DIR + "/coldfront/translations",)
 DEFAULT_AUTO_FIELD = "django.db.models.AutoField"
 
 INSTALLED_APPS = [
-    "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "django.contrib.humanize",
-    "django.forms",
 ]
 
 INSTALLED_APPS += [
+    # crispy_forms stays because `form.helper.layout` is what serialize_form() walks. No template
+    # pack: nothing on this branch renders a form server-side.
     "crispy_forms",
-    "crispy_bootstrap5",
     "django_vite",
-    "django_htmx",
     "django_tables2",
     "django_jsonform",
-    "django_cotton.apps.SimpleAppConfig",
     "rest_framework",
     "drf_spectacular",
     "drf_spectacular_sidecar",
@@ -107,7 +102,6 @@ INSTALLED_APPS += [
     "coldfront.slurm",
     "coldfront.storage",
     "coldfront.ris",
-    "coldfront.billing",
 ]
 
 # ------------------------------------------------------------------------------
@@ -121,10 +115,8 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
-    "django_htmx.middleware.HtmxMiddleware",
     "coldfront.auth.middleware.RemoteUserMiddleware",
     "coldfront.middleware.ColdFrontMiddleware",
-    "coldfront.auth.middleware.HtmxAuthRedirectMiddleware",
 ]
 
 # ------------------------------------------------------------------------------
@@ -194,15 +186,13 @@ TEMPLATES = [
                 (
                     "django.template.loaders.cached.Loader",
                     [
-                        "django_cotton.cotton_loader.Loader",
                         "django.template.loaders.filesystem.Loader",
+                        # inertia-django ships inertia/inertia.html, which extends INERTIA_LAYOUT.
+                        # The cotton loader used to reach app templates; with it gone this is
+                        # what finds them.
+                        "django.template.loaders.app_directories.Loader",
                     ],
                 )
-            ],
-            "builtins": [
-                "coldfront.core.templatetags.builtins.filters",
-                "coldfront.core.templatetags.builtins.tags",
-                "django_cotton.templatetags.cotton",
             ],
             "context_processors": [
                 "django.template.context_processors.debug",
@@ -224,12 +214,6 @@ if len(SITE_TEMPLATES) > 0:
         TEMPLATES[0]["DIRS"].insert(0, SITE_TEMPLATES)
     else:
         raise ImproperlyConfigured("SITE_TEMPLATES should be a path to a directory")
-
-CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
-CRISPY_TEMPLATE_PACK = "bootstrap5"
-
-# This allows us to override Django's stock form widget templates
-FORM_RENDERER = "django.forms.renderers.TemplatesSetting"
 
 SETTINGS_EXPORT = []
 

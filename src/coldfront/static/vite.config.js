@@ -26,20 +26,12 @@ export default defineConfig(({ mode, command }) => {
     root: path.resolve(__dirname, "src"),
     resolve: {
       alias: {
-        "~bootstrap": path.resolve(__dirname, "node_modules/bootstrap"),
-        "~tomselect": path.resolve(__dirname, "node_modules/tom-select"),
-        "~fontawesome": path.resolve(
-          __dirname,
-          "node_modules/@fortawesome/fontawesome-free",
-        ),
         "@coldfront/ui": path.resolve(__dirname, "src/inertia/ui/index.ts"),
         // shadcn/ui generates components that import through "@/", so the CLI and the build
         // have to agree on it. Mirrored in tsconfig.json "paths".
         "@": path.resolve(__dirname, "src"),
       },
     },
-    // tailwindcss() only transforms CSS that imports Tailwind, so scss/coldfront.scss -- and
-    // therefore the byte-identical coldfront.css guarantee -- is untouched. Verified by diff.
     plugins: [eslint(), react(), tailwindcss()],
     base: command === "serve" ? "/static/" : "",
     build: {
@@ -54,7 +46,6 @@ export default defineConfig(({ mode, command }) => {
         external: SHARED,
         preserveEntrySignatures: "exports-only",
         input: {
-          coldfront: path.resolve(__dirname, "src/coldfront.ts"),
           inertia: path.resolve(__dirname, "src/inertia/main.tsx"),
         },
         output: {

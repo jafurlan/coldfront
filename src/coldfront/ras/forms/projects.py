@@ -9,13 +9,11 @@ from django.utils.translation import gettext_lazy as _
 from coldfront.forms import (
     OrganizationalModelForm,
     PrimaryModelForm,
-    PrimaryModelImportForm,
     TenancyForm,
-    TenancyImportForm,
 )
-from coldfront.forms.fields import CSVModelChoiceField, DynamicModelChoiceField
+from coldfront.forms.fields import DynamicModelChoiceField
 from coldfront.ras.models import Project, ProjectUser
-from coldfront.users.models import Group, User
+from coldfront.users.models import User
 from coldfront.utils.forms import get_field_value
 
 
@@ -89,65 +87,3 @@ class ProjectUserForm(PrimaryModelForm):
                 self.fields["project"].widget.attrs["data-readonly"] = "readonly"
             except ObjectDoesNotExist:
                 pass
-
-
-class ProjectImportForm(TenancyImportForm, PrimaryModelImportForm):
-    owner = CSVModelChoiceField(
-        label=_("Owner"),
-        queryset=User.objects.all(),
-        required=True,
-        to_field_name="username",
-        help_text=_("Owner of the project"),
-        error_messages={
-            "invalid_choice": _("User not found."),
-        },
-    )
-
-    group = CSVModelChoiceField(
-        label=_("Group"),
-        queryset=Group.objects.all(),
-        required=False,
-        to_field_name="name",
-        help_text=_("Group that maps to this project"),
-    )
-
-    class Meta:
-        model = Project
-        fields = [
-            "name",
-            "owner",
-            "description",
-            "group",
-            "tags",
-            "tenant",
-        ]
-
-
-class ProjectUserImportForm(PrimaryModelImportForm):
-    user = CSVModelChoiceField(
-        label=_("User"),
-        queryset=User.objects.all(),
-        required=True,
-        to_field_name="username",
-        help_text=_("User to add to project"),
-        error_messages={
-            "invalid_choice": _("User not found."),
-        },
-    )
-
-    project = CSVModelChoiceField(
-        label=_("Project"),
-        queryset=Project.objects.all(),
-        required=True,
-        to_field_name="name",
-        error_messages={
-            "invalid_choice": _("Project not found."),
-        },
-    )
-
-    class Meta:
-        model = ProjectUser
-        fields = [
-            "user",
-            "project",
-        ]

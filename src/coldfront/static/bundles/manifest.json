@@ -59,8 +59,8 @@
     "name": "ObjectHeader",
     "imports": [
       "inertia/main.tsx",
-      "_index2.js",
-      "_index.js"
+      "_index.js",
+      "_Card.js"
     ]
   },
   "_TableSearch.js": {
@@ -70,23 +70,15 @@
       "_Card.js",
       "_select.js",
       "inertia/main.tsx",
-      "_index.js",
-      "_index2.js"
+      "_index.js"
     ]
   },
   "_index.js": {
     "file": "index.js",
     "name": "index",
     "imports": [
-      "inertia/main.tsx"
-    ]
-  },
-  "_index2.js": {
-    "file": "index2.js",
-    "name": "index",
-    "imports": [
       "inertia/main.tsx",
-      "_index.js"
+      "_Card.js"
     ]
   },
   "_select.js": {
@@ -94,21 +86,7 @@
     "name": "select",
     "imports": [
       "inertia/main.tsx",
-      "_index.js"
-    ]
-  },
-  "coldfront.ts": {
-    "file": "coldfront.js",
-    "name": "coldfront",
-    "src": "coldfront.ts",
-    "isEntry": true,
-    "css": [
-      "coldfront.css"
-    ],
-    "assets": [
-      "fa-solid-900.woff2",
-      "fa-brands-400.woff2",
-      "fa-regular-400.woff2"
+      "_Card.js"
     ]
   },
   "inertia/main.tsx": {
@@ -120,8 +98,7 @@
       "inertia/pages/Generic/Children.tsx",
       "inertia/pages/Generic/Detail.tsx",
       "inertia/pages/Generic/Edit.tsx",
-      "inertia/pages/Generic/List.tsx",
-      "inertia/pages/Hello.tsx"
+      "inertia/pages/Generic/List.tsx"
     ],
     "css": [
       "inertia.css"
@@ -152,8 +129,7 @@
       "inertia/main.tsx",
       "_Card.js",
       "_select.js",
-      "_index.js",
-      "_index2.js"
+      "_index.js"
     ]
   },
   "inertia/pages/Generic/Detail.tsx": {
@@ -165,7 +141,6 @@
       "_ObjectHeader.js",
       "inertia/main.tsx",
       "_Card.js",
-      "_index2.js",
       "_index.js"
     ]
   },
@@ -177,8 +152,7 @@
     "imports": [
       "inertia/main.tsx",
       "_select.js",
-      "_Card.js",
-      "_index.js"
+      "_Card.js"
     ]
   },
   "inertia/pages/Generic/List.tsx": {
@@ -191,18 +165,7 @@
       "inertia/main.tsx",
       "_Card.js",
       "_select.js",
-      "_index.js",
-      "_index2.js"
-    ]
-  },
-  "inertia/pages/Hello.tsx": {
-    "file": "Hello.js",
-    "name": "Hello",
-    "src": "inertia/pages/Hello.tsx",
-    "isDynamicEntry": true,
-    "imports": [
-      "_Card.js",
-      "inertia/main.tsx"
+      "_index.js"
     ]
   }
 }

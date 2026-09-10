@@ -5,6 +5,7 @@
 
 from django.contrib.contenttypes.models import ContentType
 from django.core.exceptions import ObjectDoesNotExist
+from django.urls import NoReverseMatch
 from django.utils.translation import gettext_lazy as _
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import extend_schema_field
@@ -42,7 +43,13 @@ class BaseColdFrontHyperlinkedIdentityField(serializers.HyperlinkedIdentityField
         kwargs = {self.lookup_url_kwarg: lookup_value}
 
         view_name = self.get_view_name(obj)
-        return self.reverse(view_name, kwargs=kwargs, request=request, format=format)
+        try:
+            return self.reverse(view_name, kwargs=kwargs, request=request, format=format)
+        except NoReverseMatch:
+            # The object has no page. Only the views ported to Inertia are registered on this
+            # branch, so this is the common case rather than a misconfiguration -- DRF would
+            # otherwise re-raise it as ImproperlyConfigured and fail the whole response.
+            return None
 
     def get_view_name(self, model):
         raise NotImplementedError(

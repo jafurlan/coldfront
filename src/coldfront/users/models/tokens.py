@@ -12,7 +12,7 @@ from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.validators import MinLengthValidator
 from django.db import models
-from django.urls import reverse
+from django.urls import NoReverseMatch, reverse
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
@@ -102,7 +102,12 @@ class Token(models.Model):
         return self.key
 
     def get_absolute_url(self):
-        return reverse("users:token", args=[self.pk])
+        # None when the model has no page. Only the views ported to Inertia are
+        # registered on this branch, so most models have none.
+        try:
+            return reverse("users:token", args=[self.pk])
+        except NoReverseMatch:
+            return None
 
     @property
     def token(self):

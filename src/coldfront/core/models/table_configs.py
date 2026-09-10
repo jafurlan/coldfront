@@ -6,7 +6,7 @@
 from django.conf import settings
 from django.core.validators import ValidationError
 from django.db import models
-from django.urls import reverse
+from django.urls import NoReverseMatch, reverse
 from django.utils.translation import gettext_lazy as _
 
 from coldfront.core.models import ObjectType
@@ -86,7 +86,12 @@ class TableConfig(CloningMixin, ChangeLoggedModel):
         return self.name
 
     def get_absolute_url(self):
-        return reverse("core:tableconfig", args=[self.pk])
+        # None when the model has no page. Only the views ported to Inertia are
+        # registered on this branch, so most models have none.
+        try:
+            return reverse("core:tableconfig", args=[self.pk])
+        except NoReverseMatch:
+            return None
 
     @property
     def table_class(self):

@@ -6,7 +6,6 @@ from .allocations import AllocationTable
 from .change_requests import AllocationChangeRequestTable
 from .invites import ProjectInviteTable
 from .projects import ProjectTable, ProjectUserTable
-from .resources import ResourceTable, ResourceTypeTable
 
 __all__ = (
     "AllocationChangeRequestTable",
@@ -14,6 +13,4 @@ __all__ = (
     "ProjectInviteTable",
     "ProjectTable",
     "ProjectUserTable",
-    "ResourceTable",
-    "ResourceTypeTable",
 )

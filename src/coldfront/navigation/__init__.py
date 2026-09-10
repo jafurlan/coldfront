@@ -112,14 +112,4 @@ def get_model_buttons(app_label, model_name, actions=("add",)):
                 permissions=[f"{app_label}.add_{model_name}"],
             )
         )
-    if "bulk_import" in actions:
-        buttons.append(
-            MenuItemButton(
-                link=f"{app_label}:{model_name}_bulk_import",
-                title="Import",
-                icon_class="fa-solid fa-upload",
-                permissions=[f"{app_label}.add_{model_name}"],
-            )
-        )
-
     return buttons

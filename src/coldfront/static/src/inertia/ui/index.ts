@@ -11,7 +11,7 @@
  *
  * Styling has a matching contract that this file cannot carry, because CSS is not a module:
  * a plugin compiling its own Tailwind imports `static/src/inertia/theme.css` for the design
- * tokens. See docs/plugins/react-frontend.md.
+ * tokens. See docs/react-frontend.md.
  */
 
 /* ColdFront components. */

@@ -2,70 +2,29 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-from django.contrib import messages
-from django.shortcuts import get_object_or_404, redirect, render
-from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 
-from coldfront.forms import BulkDeleteForm
 from coldfront.ras import filtersets, forms, tables
 from coldfront.ras.models import Allocation, Project, ProjectUser
 from coldfront.registry import register_model_view
-from coldfront.users.permissions import get_permission_for_model
 from coldfront.utils.query import count_related
-from coldfront.views import ViewTab, generic, header_action
+from coldfront.views import ViewTab, generic
 from coldfront.views.mixins import GetRelatedModelsMixin
-from coldfront.views.object_actions import BulkDelete, BulkExport
-
-
-def project_header_actions(request, project) -> list[dict]:
-    """
-    The buttons ``ras/project.html`` adds to the header of every project page.
-
-    The Django UI declares these in an ``extra_controls`` template block, which an Inertia page
-    never renders -- so without this they would simply vanish from the React pages. Describing a
-    button as data instead of markup is the same trade the rest of this port makes: it works for
-    both UIs, and it can be tested.
-    """
-    if not request.user.has_perm("ras.request_allocation"):
-        return []
-    return [
-        header_action(
-            "request_allocation",
-            _("Request Allocation"),
-            reverse("ras:project_allocationrequest", kwargs={"pk": project.pk}),
-            return_url=reverse("ras:project_allocations", kwargs={"pk": project.pk}),
-        )
-    ]
+from coldfront.views.object_actions import BulkExport
 
 
 class ProjectTabMixin:
     """
     Shared chrome for a project's child-object tabs.
 
-    Each tab template overrides ``extra_controls`` with its own buttons on top of the ones
-    ``ras/project.html`` contributes to every project page. This reproduces both halves of that
-    for the React pages: subclasses supply ``get_tab_actions()``, and the project-wide buttons
-    are added here.
+    Each tab used to add its own header buttons -- "Add User", "Invite User", "Add Publication"
+    -- built with ``header_action()`` from what the Django templates declared in an
+    ``extra_controls`` block. Every one of those buttons opened an add form that was a Django
+    template page, so none of them are offered here. ``header_action()`` itself is still part of
+    the props contract; it just has no caller left in this tree.
     """
 
     inertia = True
-
-    def get_tab_actions(self, request, instance) -> list[dict]:
-        """
-        Return the header buttons specific to this tab.
-
-        Args:
-            request: The current request.
-            instance: The parent project.
-        """
-        return []
-
-    def get_extra_context(self, request, instance):
-        return {
-            **super().get_extra_context(request, instance),
-            "extra_actions": project_header_actions(request, instance) + self.get_tab_actions(request, instance),
-        }
 
 
 def _sync_add_member(project, user):
@@ -103,10 +62,7 @@ class ProjectView(GetRelatedModelsMixin, generic.ObjectView):
     queryset = Project.objects.all()
 
     def get_extra_context(self, request, instance):
-        return {
-            "related_models": self.get_related_models(request, instance),
-            "extra_actions": project_header_actions(request, instance),
-        }
+        return {"related_models": self.get_related_models(request, instance)}
 
 
 @register_model_view(Project, "add", detail=False)
@@ -123,35 +79,9 @@ class ProjectEditView(generic.ObjectEditView):
         return super().alter_object(obj, request, url_args, url_kwargs)
 
 
-@register_model_view(Project, "delete")
-class ProjectDeleteView(generic.ObjectDeleteView):
-    queryset = Project.objects.all()
-
-
-@register_model_view(Project, "bulk_import", path="import", detail=False)
-class ProjectBulkImportView(generic.BulkImportView):
-    queryset = Project.objects.all()
-    model_form = forms.ProjectImportForm
-
-
-@register_model_view(Project, "bulk_edit", path="edit", detail=False)
-class ProjectBulkEditView(generic.BulkEditView):
-    queryset = Project.objects.all()
-    filterset = filtersets.ProjectFilterSet
-    table = tables.ProjectTable
-    form = forms.ProjectBulkEditForm
-
-
-@register_model_view(Project, "bulk_delete", path="delete", detail=False)
-class ProjectBulkDeleteView(generic.BulkDeleteView):
-    queryset = Project.objects.all()
-    filterset = filtersets.ProjectFilterSet
-    table = tables.ProjectTable
-
-
 @register_model_view(Project, "users")
 class ProjectUserTabView(ProjectTabMixin, generic.ObjectChildrenView):
-    actions = (BulkExport, BulkDelete)
+    actions = (BulkExport,)
     queryset = Project.objects.all()
     child_model = ProjectUser
     table = tables.ProjectUserTable
@@ -164,24 +94,6 @@ class ProjectUserTabView(ProjectTabMixin, generic.ObjectChildrenView):
         permission="ras.view_project",
         weight=100,
     )
-
-    def get_tab_actions(self, request, instance):
-        if not request.user.has_perm("ras.add_projectuser"):
-            return []
-        params = {"project": instance.pk}
-        return_url = reverse("ras:project_users", kwargs={"pk": instance.pk})
-        return [
-            header_action(
-                "add_user", _("Add User"), reverse("ras:projectuser_add"), params=params, return_url=return_url
-            ),
-            header_action(
-                "import_users",
-                _("Import Users"),
-                reverse("ras:projectuser_bulk_import"),
-                params=params,
-                return_url=return_url,
-            ),
-        ]
 
     def get_children(self, request, parent):
         return parent.users.restrict(request.user, "view")
@@ -196,7 +108,7 @@ class ProjectUserTabView(ProjectTabMixin, generic.ObjectChildrenView):
 
 @register_model_view(Project, "allocations")
 class ProjectAllocationTabView(ProjectTabMixin, generic.ObjectChildrenView):
-    actions = (BulkExport, BulkDelete)
+    actions = (BulkExport,)
     queryset = Project.objects.all()
     child_model = Allocation
     table = tables.AllocationTable
@@ -219,179 +131,6 @@ class ProjectAllocationTabView(ProjectTabMixin, generic.ObjectChildrenView):
 #
 
 
-class ProjectBulkUnlinkView(generic.BulkDeleteView):
-    """
-    Base view for removing selected child records' links to the current project.
-
-    Unlike ``BulkDeleteView``, which calls ``obj.delete()`` and destroys the global
-    child instance, this view only removes the child objects from the current
-    project's ``projects`` relation. The global record (and its links to other
-    projects) is left untouched.
-
-    Requires the custom ``unlink`` permission on the child model.
-    """
-
-    template_name = "ras/project/unlink.html"
-    return_url_name = None
-    child_relation = None
-
-    def get_required_permission(self):
-        return get_permission_for_model(self.queryset.model, "unlink")
-
-    def get_queryset(self, request):
-        self.project = get_object_or_404(Project, pk=request.resolver_match.kwargs["pk"])
-        return self.queryset.model.objects.filter(projects=self.project)
-
-    def get_return_url(self, request, obj=None):
-        if request.GET.get("return_url") or request.POST.get("return_url"):
-            return super().get_return_url(request, obj)
-        return reverse(self.return_url_name, kwargs={"pk": self.project.pk})
-
-    def post(self, request, **kwargs):
-        model = self.queryset.model
-
-        # Resolve the selected child objects. The queryset is already scoped to the
-        # current project and restricted by the ``unlink`` permission.
-        if request.POST.get("_all"):
-            qs = self.queryset
-            if self.filterset is not None:
-                qs = self.filterset(request.GET, qs, request=request).qs
-            pk_list = list(qs.only("pk").values_list("pk", flat=True))
-        else:
-            pk_list = [int(pk) for pk in request.POST.getlist("pk")]
-
-        if "_confirm" in request.POST:
-            form = BulkDeleteForm(model, request.POST)
-            if form.is_valid():
-                # Sever the links only; do not delete the child instances.
-                queryset = self.queryset.filter(pk__in=pk_list)
-                unlinked = queryset.count()
-                getattr(self.project, self.child_relation).remove(*pk_list)
-
-                msg = _("Removed {count} {object_type} from the project.").format(
-                    count=unlinked,
-                    object_type=model._meta.verbose_name_plural,
-                )
-                messages.success(request, msg)
-                return redirect(self.get_return_url(request))
-        else:
-            form = BulkDeleteForm(
-                model,
-                initial={"pk": pk_list, "return_url": self.get_return_url(request)},
-            )
-
-        # Render the confirmation page listing the selected child objects.
-        table = self.table(self.queryset.filter(pk__in=pk_list), orderable=False)
-        if not table.rows:
-            messages.warning(
-                request,
-                _("No {object_type} were selected.").format(object_type=model._meta.verbose_name_plural),
-            )
-            return redirect(self.get_return_url(request))
-
-        return render(
-            request,
-            self.template_name,
-            {
-                "model": model,
-                "form": form,
-                "table": table,
-                "return_url": self.get_return_url(request),
-                **self.get_extra_context(request),
-            },
-        )
-
-
 #
 # Project Users
 #
-
-
-@register_model_view(ProjectUser, "list", path="", detail=False)
-class ProjectUserListView(generic.ObjectListView):
-    queryset = ProjectUser.objects.all()
-    filterset = filtersets.ProjectUserFilterSet
-    filterset_form = forms.ProjectUserFilterSetForm
-    table = tables.ProjectUserTable
-
-
-@register_model_view(ProjectUser)
-class ProjectUserView(generic.ObjectView):
-    queryset = ProjectUser.objects.all()
-
-
-@register_model_view(ProjectUser, "add", detail=False)
-@register_model_view(ProjectUser, "edit")
-class ProjectUserEditView(generic.ObjectEditView):
-    queryset = ProjectUser.objects.all()
-    form = forms.ProjectUserForm
-
-    def alter_object(self, obj, request, url_args, url_kwargs):
-        obj = super().alter_object(obj, request, url_args, url_kwargs)
-        return obj
-
-    def post(self, request, *args, **kwargs):
-        response = super().post(request, *args, **kwargs)
-        # Sync group membership after successful save
-        obj = self.get_object(**kwargs)
-        if obj.pk:
-            _sync_add_member(obj.project, obj.user)
-        return response
-
-
-@register_model_view(ProjectUser, "delete")
-class ProjectUserDeleteView(generic.ObjectDeleteView):
-    queryset = ProjectUser.objects.all()
-
-    def post(self, request, *args, **kwargs):
-        obj = self.get_object(**kwargs)
-        project = obj.project
-        user = obj.user
-        response = super().post(request, *args, **kwargs)
-        _sync_remove_member(project, user)
-        return response
-
-
-@register_model_view(ProjectUser, "bulk_import", path="import", detail=False)
-class ProjectUserBulkImportView(generic.BulkImportView):
-    queryset = ProjectUser.objects.all()
-    model_form = forms.ProjectUserImportForm
-
-    def create_and_update_objects(self, form, request):
-        saved_objects = super().create_and_update_objects(form, request)
-        # Sync group membership for each newly created ProjectUser
-        for pu in saved_objects:
-            _sync_add_member(pu.project, pu.user)
-        return saved_objects
-
-
-@register_model_view(ProjectUser, "bulk_edit", path="edit", detail=False)
-class ProjectUserBulkEditView(generic.BulkEditView):
-    queryset = ProjectUser.objects.all()
-    filterset = filtersets.ProjectUserFilterSet
-    table = tables.ProjectUserTable
-    form = forms.ProjectUserBulkEditForm
-
-
-@register_model_view(ProjectUser, "bulk_delete", path="delete", detail=False)
-class ProjectUserBulkDeleteView(generic.BulkDeleteView):
-    queryset = ProjectUser.objects.all()
-    filterset = filtersets.ProjectUserFilterSet
-    table = tables.ProjectUserTable
-
-    def post(self, request, **kwargs):
-        # Collect project+user pairs before deletion
-        deleted = []
-        if request.POST.get("_all"):
-            qs = self.queryset.model.objects.all()
-            if self.filterset is not None:
-                qs = self.filterset(request.GET, qs, request=request).qs
-            pk_list = qs.only("pk").values_list("pk", flat=True)
-        else:
-            pk_list = [int(pk) for pk in request.POST.getlist("pk")]
-        for pu in self.queryset.filter(pk__in=pk_list):
-            deleted.append((pu.project, pu.user))
-        response = super().post(request, **kwargs)
-        for project, user in deleted:
-            _sync_remove_member(project, user)
-        return response

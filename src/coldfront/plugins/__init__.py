@@ -92,7 +92,7 @@ class PluginConfig(AppConfig):
     # Path (relative to a static files directory) of a prebuilt stylesheet for the components in
     # `inertia_bundle`, e.g. "myplugin/inertia/plugin.css". Only needed if the plugin writes its
     # own Tailwind utility classes: components imported from `@coldfront/ui` are already covered
-    # by the host stylesheet. See docs/plugins/react-frontend.md.
+    # by the host stylesheet. See docs/react-frontend.md.
     inertia_styles = None
 
     def _load_resource(self, name):

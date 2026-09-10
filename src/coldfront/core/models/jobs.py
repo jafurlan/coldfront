@@ -18,7 +18,7 @@ from django.core.validators import MinValueValidator
 from django.db import models
 from django.db.models import Q
 from django.tasks import Task
-from django.urls import reverse
+from django.urls import NoReverseMatch, reverse
 from django.utils import timezone
 from django.utils.module_loading import import_string
 from django.utils.translation import gettext_lazy as _
@@ -259,7 +259,12 @@ class Job(models.Model):
         return self.name
 
     def get_absolute_url(self):
-        return reverse("core:job", args=[self.pk])
+        # None when the model has no page. Only the views ported to Inertia are
+        # registered on this branch, so most models have none.
+        try:
+            return reverse("core:job", args=[self.pk])
+        except NoReverseMatch:
+            return None
 
     def get_status_color(self):
         return JobStatusChoices.colors.get(self.status)

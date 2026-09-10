@@ -8,7 +8,7 @@ import urllib.parse
 from django.conf import settings
 from django.contrib.contenttypes.models import ContentType
 from django.db import models
-from django.urls import reverse
+from django.urls import NoReverseMatch, reverse
 from django.utils.translation import gettext_lazy as _
 
 from coldfront.core.choices import CustomLinkButtonClassChoices
@@ -89,7 +89,12 @@ class CustomLink(CloningMixin, ChangeLoggedModel):
         return self.name
 
     def get_absolute_url(self):
-        return reverse("core:customlink", args=[self.pk])
+        # None when the model has no page. Only the views ported to Inertia are
+        # registered on this branch, so most models have none.
+        try:
+            return reverse("core:customlink", args=[self.pk])
+        except NoReverseMatch:
+            return None
 
     def render(self, context):
         """

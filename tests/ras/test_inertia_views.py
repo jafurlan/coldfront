@@ -19,6 +19,8 @@ from django.urls import reverse
 
 from coldfront.ras.choices import AllocationStatusChoices
 from coldfront.ras.models import Allocation, Project, Resource, ResourceType
+from coldfront.storage.models import StorageQuota
+from coldfront.storage.views import AllocationStorageQuotaView
 from coldfront.users.models import User
 from coldfront.utils.testing import TestCase
 
@@ -97,10 +99,9 @@ class AllocationInertiaTestCase(TestCase):
 
         self.assertIn("table", props)
         self.assertIn("filter_form", props)
-        self.assertEqual(
-            {action["name"] for action in props["actions"]},
-            {"add", "bulk_import", "bulk_edit", "bulk_delete"},
-        )
+        # Only "add" survives: the bulk pages were Django templates, and export has no URL of
+        # its own (it is the list URL with ?export=), so serialize_actions drops it.
+        self.assertEqual({action["name"] for action in props["actions"]}, {"add"})
 
     def test_table_rows_carry_typed_cells(self):
         table = self.inertia_get(reverse("ras:allocation_list"))["props"]["table"]
@@ -125,7 +126,8 @@ class AllocationInertiaTestCase(TestCase):
 
         pk = table["rows"][0]["pk"]
         self.assertEqual(actions["edit"], f"/ras/allocations/{pk}/edit/")
-        self.assertEqual(actions["delete"], f"/ras/allocations/{pk}/delete/")
+        # Clone and Delete were Django template pages, so they are not offered here.
+        self.assertNotIn("delete", actions)
 
     def test_table_pagination_is_serialized(self):
         pagination = self.inertia_get(reverse("ras:allocation_list"))["props"]["table"]["pagination"]
@@ -187,8 +189,9 @@ class AllocationInertiaTestCase(TestCase):
     def test_detail_tabs_come_from_registered_views(self):
         props = self.inertia_get(self.allocation.get_absolute_url())["props"]
 
-        # Tabs are @register_model_view registrations, which is also how a plugin adds one.
-        self.assertIn("changelog", {tab["name"] for tab in props["tabs"]})
+        # Tabs are @register_model_view registrations, which is also how a plugin adds one --
+        # demo_usage here is the demo plugin's.
+        self.assertIn("demo_usage", {tab["name"] for tab in props["tabs"]})
         for tab in props["tabs"]:
             self.assertTrue(tab["url"].startswith(self.allocation.get_absolute_url()))
 
@@ -205,22 +208,14 @@ class AllocationInertiaTestCase(TestCase):
         """
         The flag that decides between a client-side visit and a full page load.
 
-        A template-rendered tab must be marked False: Inertia's client rejects an HTML response,
-        so visiting one with `<Link>` would break the page rather than merely reload it.
+        A template-rendered tab must be marked False, because Inertia's client rejects an HTML
+        response. Every tab on this branch is a React page, so they are all True -- the flag is
+        still emitted, and is what would keep a re-added template tab working.
         """
-        by_name = {tab["name"]: tab for tab in self.inertia_get(self.allocation.get_absolute_url())["props"]["tabs"]}
+        tabs = self.inertia_get(self.allocation.get_absolute_url())["props"]["tabs"]
 
-        # ObjectChangeLogView is a plain Django View -- not opted in, and not opt-in-able as-is.
-        self.assertFalse(by_name["changelog"]["inertia"])
-        # The object's own page is opted in, so returning to it costs no reload.
-        self.assertTrue(by_name["__detail__"]["inertia"])
-
-    def test_detail_serializes_workflow_transitions_as_actions(self):
-        props = self.inertia_get(self.allocation.get_absolute_url())["props"]
-
-        # ObjectAction subclasses in extra context become {name, label, url}, not repr strings.
-        transitions = {action["name"]: action["url"] for action in props["transitions"]}
-        self.assertEqual(transitions["approve"], f"/ras/allocations/{self.allocation.pk}/approve/")
+        self.assertTrue(all(tab["inertia"] for tab in tabs))
+        self.assertTrue({tab["name"] for tab in tabs} >= {"__detail__", "demo_usage"})
 
     #
     # Edit
@@ -343,34 +338,14 @@ class InertiaProtocolTestCase(TestCase):
         self.assertEqual(response.status_code, 409)
         self.assertTrue(response.headers["X-Inertia-Location"].endswith(reverse("ras:allocation_list")))
 
-    def test_vary_header_is_not_clobbered_by_coldfront_middleware(self):
+    def test_vary_header_survives_coldfront_middleware(self):
         """
         ColdFrontMiddleware used to assign Vary rather than patch it, which destroyed Inertia's
         own Vary: X-Inertia and would have let a proxy serve JSON to a browser expecting HTML.
         """
         response = self.client.get(reverse("ras:allocation_list"))
-        vary = response.headers["Vary"]
 
-        self.assertIn("X-Inertia", vary)
-        self.assertIn("HX-Request", vary)
-
-    def test_views_not_opted_in_still_render_django_templates(self):
-        """
-        The coexistence guarantee: a view without ``inertia = True`` is untouched by any of this.
-
-        Uses ProjectUser, which has not been migrated. When it is, point this at another
-        template-rendered view rather than deleting the test -- proving the two UIs still run
-        side by side is the whole reason the migration can be incremental.
-        """
-        response = self.client.get(
-            reverse("ras:projectuser_list"),
-            HTTP_X_INERTIA="true",
-            HTTP_X_INERTIA_VERSION=settings.INERTIA_VERSION,
-        )
-
-        self.assertEqual(response.status_code, 200)
-        self.assertTrue(response.headers["Content-Type"].startswith("text/html"))
-        self.assertNotIn("X-Inertia", response.headers)
+        self.assertIn("X-Inertia", response.headers["Vary"])
 
 
 class ProjectInertiaTestCase(TestCase):
@@ -444,30 +419,17 @@ class ProjectInertiaTestCase(TestCase):
             ["projects", self.project.name],
         )
 
-    def test_template_only_header_buttons_survive_as_props(self):
+    def test_a_child_tab_offers_no_header_buttons(self):
         """
-        ``extra_controls`` is a template block, which an Inertia page never renders.
-
-        Every project page carries the buttons ``ras/project.html`` contributes, and each tab
-        adds its own on top. Without ``extra_actions`` these would simply disappear from the
-        React pages -- silently, since nothing else references them.
+        Every project tab used to carry ``extra_actions`` -- "Add User", "Import Users",
+        "Request Allocation" -- lifted out of the templates' ``extra_controls`` block by
+        ``header_action()``. Each one opened a Django template add form, so none is offered on
+        this branch. The mechanism survives in ``coldfront.views.utils``; only the callers are
+        gone.
         """
         props = self.inertia_get(reverse("ras:project_users", kwargs={"pk": self.project.pk}))["props"]
-        names = [action["name"] for action in props["extra_actions"]]
 
-        self.assertIn("add_user", names)
-        self.assertIn("import_users", names)
-        # The add form needs to know which project it is adding to, and where to return.
-        add_user = next(action for action in props["extra_actions"] if action["name"] == "add_user")
-        self.assertIn(f"project={self.project.pk}", add_user["url"])
-        self.assertIn("return_url=", add_user["url"])
-
-    def test_tab_buttons_respect_permissions(self):
-        """A user without add_projectuser gets no Add User button, as the template `if` ensures."""
-        self.remove_permissions("ras.add_projectuser")
-        props = self.inertia_get(reverse("ras:project_users", kwargs={"pk": self.project.pk}))["props"]
-
-        self.assertEqual([action["name"] for action in props["extra_actions"]], [])
+        self.assertEqual(props.get("extra_actions", []), [])
 
 
 class AllocationTabInertiaTestCase(TestCase):
@@ -569,9 +531,10 @@ class AllocationTabInertiaTestCase(TestCase):
         """
         ``tab.inertia`` is what ``ObjectHeader`` reads to pick ``<Link>`` over ``<a>``.
 
-        Asserting it per tab rather than in aggregate is deliberate: the two that stay False are
-        the plain Django views, and if one of those ever flipped True the client would ask
-        Inertia to swallow an HTML response and the tab would break rather than merely reload.
+        Asserting it per tab rather than in aggregate is deliberate: a tab that answered with
+        HTML must be marked False, or the client would ask Inertia to swallow an HTML response
+        and the tab would break rather than merely reload. On this branch there are no such
+        tabs -- Changelog and Comments were plain Django views and are not registered.
         """
         props = self.inertia_get(self.allocation.get_absolute_url())["props"]
         by_name = {tab["name"]: tab["inertia"] for tab in props["tabs"]}
@@ -579,9 +542,8 @@ class AllocationTabInertiaTestCase(TestCase):
         for name in ("__detail__", "change_requests", "storage-quota", "slurm-association"):
             with self.subTest(tab=name):
                 self.assertIs(by_name[name], True)
-        for name in ("changelog", "comments"):
-            with self.subTest(tab=name):
-                self.assertIs(by_name[name], False)
+        self.assertNotIn("changelog", by_name)
+        self.assertNotIn("comments", by_name)
 
     #
     # Change Requests: a table of child records
@@ -595,25 +557,6 @@ class AllocationTabInertiaTestCase(TestCase):
         self.assertEqual(props["object"]["id"], self.allocation.pk)
         self.assertEqual(props["child_model"]["label"], "ras.allocationchangerequest")
         self.assertEqual([tab["name"] for tab in props["tabs"] if tab["is_active"]], ["change_requests"])
-
-    def test_change_requests_tab_keeps_its_request_change_button(self):
-        """
-        ``ras/allocation/change_requests.html`` declares this button in an ``extra_controls``
-        block, which an Inertia page never renders. Without ``extra_actions`` it would vanish.
-        """
-        props = self.inertia_get(self.tab_url("change_requests"))["props"]
-        button = next(action for action in props["extra_actions"] if action["name"] == "request_change")
-
-        self.assertEqual(button["url"].split("?")[0], reverse("ras:allocationchangerequest_add"))
-        # The add form needs to know which allocation it is changing, and where to return.
-        self.assertIn(f"allocation={self.allocation.pk}", button["url"])
-        self.assertIn("return_url=", button["url"])
-
-    def test_request_change_button_respects_permission(self):
-        self.remove_permissions("ras.add_allocationchangerequest")
-        props = self.inertia_get(self.tab_url("change_requests"))["props"]
-
-        self.assertEqual(props.get("extra_actions", []), [])
 
     #
     # Storage Quota and Slurm Association: a tab about a related record
@@ -638,11 +581,16 @@ class AllocationTabInertiaTestCase(TestCase):
         """
         The Django template passes the quota to ``action_buttons``, not the page's object. Get
         this wrong and Edit silently opens the *allocation's* form from the quota's tab.
-        """
-        props = self.inertia_get(self.tab_url("storage-quota"))["props"]
-        edit = next(action for action in props["actions"] if action["name"] == "edit")
 
-        self.assertEqual(edit["url"], reverse("storage:storagequota_edit", kwargs={"pk": self.quota.pk}))
+        Asserted against ``get_actions_target()`` rather than a rendered URL, because the
+        quota's own edit page was a Django template and is not registered here -- so the button
+        resolves to nothing and ``serialize_actions()`` drops it.
+        """
+        view = AllocationStorageQuotaView()
+        context = {"object": self.allocation, "record": self.quota, "model": StorageQuota}
+
+        self.assertIs(view.get_actions_target(context), self.quota)
+        self.assertEqual(self.inertia_get(self.tab_url("storage-quota"))["props"]["actions"], [])
 
     def test_related_record_tab_offers_nothing_to_act_on_when_there_is_no_record(self):
         """

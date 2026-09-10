@@ -16,7 +16,7 @@ from django.contrib.auth.models import (
 from django.contrib.auth.validators import UnicodeUsernameValidator
 from django.core.mail import send_mail
 from django.db import models
-from django.urls import reverse
+from django.urls import NoReverseMatch, reverse
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
@@ -116,7 +116,12 @@ class User(AbstractBaseUser, PermissionsMixin):
         verbose_name_plural = _("users")
 
     def get_absolute_url(self):
-        return reverse("users:user", args=[self.pk])
+        # None when the model has no page. Only the views ported to Inertia are
+        # registered on this branch, so most models have none.
+        try:
+            return reverse("users:user", args=[self.pk])
+        except NoReverseMatch:
+            return None
 
     def clean(self):
         super().clean()
@@ -192,7 +197,12 @@ class Group(models.Model):
         return self.name
 
     def get_absolute_url(self):
-        return reverse("users:group", args=[self.pk])
+        # None when the model has no page. Only the views ported to Inertia are
+        # registered on this branch, so most models have none.
+        try:
+            return reverse("users:group", args=[self.pk])
+        except NoReverseMatch:
+            return None
 
     def natural_key(self):
         return (self.name,)

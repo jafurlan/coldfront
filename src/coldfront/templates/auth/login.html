@@ -1,82 +1,97 @@
-{% extends 'base/base.html' %}
 {% load i18n %}
-{% block title %}
-    Login
-{% endblock title %}
+{% load static %}
 
-{% block head %}
-    <style>
-        .bd-placeholder-img {
-            font-size: 1.125rem;
-            text-anchor: middle;
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            user-select: none;
-        }
+{% comment %}
+The one page on this branch that is not React.
 
-        @media (min-width: 768px) {
-            .bd-placeholder-img-lg {
-                font-size: 3.5rem;
-            }
-        }
-        html,
-        body {
-            height: 100%;
-        }
+Login runs before there is a session, so it cannot be an Inertia page without the React bundle
+becoming a prerequisite for signing in. It is written as a standalone document against
+inertia.css -- the same Tailwind build and the same design tokens as the React shell -- rather
+than against the Bootstrap base template, which this branch does not have.
+{% endcomment %}
 
-        body {
-            display: flex;
-            align-items: center;
-            padding-top: 40px;
-            padding-bottom: 40px;
-        }
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{% trans "Log in" %} &middot; ColdFront</title>
 
-        .form-signin {
-            width: 100%;
-            max-width: 430px;
-            margin: auto;
-            padding: 15px;
-        }
-    </style>
-{% endblock head %}
+        {# Set the theme before first paint so the page does not flash the wrong colours #}
+        <script>
+            (function() {
+              var theme = localStorage.getItem('theme');
+              var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+              document.documentElement.setAttribute('data-bs-theme', theme || (prefersDark ? 'dark' : 'light'));
+            })();
+        </script>
 
-{% block layout %}
-    <main class="form-signin">
-        <div class="text-center">
-            <h1 class="h3 mb-3 fw-normal">
-                <i class="fa-solid fa-snowflake fa-xl fa-fw me-2" style="color: #f39c12"></i>ColdFront
+        <link rel="shortcut icon" type="image/png" href="{% static 'images/favicon.ico' %}">
+        <link rel="stylesheet" href='{% static "inertia.css" %}?v={{ settings.VERSION }}'>
+    </head>
+
+    <body class="bg-background text-foreground min-h-screen">
+        <main class="mx-auto flex min-h-screen w-full max-w-sm flex-col justify-center gap-6 px-4 py-10">
+            <h1 class="flex items-center gap-2 text-lg font-semibold">
+                <i class="fa-solid fa-snowflake" style="color: var(--brand)" aria-hidden="true"></i>
+                ColdFront
             </h1>
-        </div>
-        <div class="card">
-            <div class="card-header text-center">
-                <h2 class="h5"><i class="fas fa-lock" aria-hidden="true"></i> Log In</h2>
-            </div>
-            <div class="card-body">
-                {% include "auth/login_form.html" %}
-            </div>
 
-            {# SSO login #}
-            {% if auth_backends %}
-                {% if not login_form_hidden %}
-                    <div class="text-center">{% trans "Or" context "Denotes an alternative option" %}</div>
-                {% endif %}
-                <div class="card-body">
-                    {% if login_form_hidden %}
-                        <h2 class="text-center mb-4">{% trans "Log In" %}</h2>
+            <div class="bg-card border-border rounded-md border">
+                <div class="border-border border-b px-4 py-3">
+                    <h2 class="text-sm font-medium">{% trans "Log in" %}</h2>
+                </div>
+
+                <form method="post" class="flex flex-col gap-4 px-4 py-4">
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                        <div class="border-destructive/40 bg-destructive/5 text-destructive rounded-sm border px-3 py-2 text-sm">
+                            {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+                        </div>
                     {% endif %}
-                    <div class="row">
+
+                    {% for field in form %}
+                        <div class="flex flex-col gap-1.5">
+                            <label for="{{ field.id_for_label }}" class="text-sm font-medium">{{ field.label }}</label>
+                            <input
+                                type="{% if field.name == 'password' %}password{% else %}text{% endif %}"
+                                name="{{ field.name }}"
+                                id="{{ field.id_for_label }}"
+                                value="{{ field.value|default_if_none:'' }}"
+                                autocomplete="{% if field.name == 'password' %}current-password{% else %}username{% endif %}"
+                                class="border-input bg-background focus-visible:ring-ring h-9 rounded-sm border px-3 text-sm focus-visible:ring-2 focus-visible:outline-none"
+                                {% if field.field.required %}required{% endif %}
+                            >
+                            {% for error in field.errors %}
+                                <p class="text-destructive text-xs">{{ error }}</p>
+                            {% endfor %}
+                        </div>
+                    {% endfor %}
+
+                    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+
+                    <button
+                        type="submit"
+                        class="bg-primary text-primary-foreground hover:bg-primary/90 h-9 rounded-sm px-3 text-sm font-medium"
+                    >
+                        {% trans "Log in" %}
+                    </button>
+                </form>
+
+                {% if auth_backends %}
+                    <div class="border-border flex flex-col gap-2 border-t px-4 py-4">
                         {% for backend in auth_backends %}
-                            <div class="d-grid gap-2">
-                                <a
-                                    href="{{ backend.url }}"
-                                    class="btn btn-primary"
-                                    role="button"
-                                >{{ backend.display_name }}</a>
-                            </div>
+                            <a
+                                href="{{ backend.url }}"
+                                class="border-input hover:bg-muted flex h-9 items-center justify-center rounded-sm border px-3 text-sm"
+                            >
+                                {{ backend.display_name }}
+                            </a>
                         {% endfor %}
                     </div>
-                </div>
-            {% endif %}
-        </div>
-    </main>
-{% endblock layout %}
+                {% endif %}
+            </div>
+        </main>
+    </body>
+</html>

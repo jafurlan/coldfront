@@ -6,13 +6,11 @@ from crispy_forms.layout import Fieldset
 from django import forms
 from django.utils.translation import gettext_lazy as _
 
-from coldfront.forms import ColdFrontModelFilterSetForm, ColdFrontModelForm, CSVModelForm
-from coldfront.forms.fields import CSVModelChoiceField
+from coldfront.forms import ColdFrontModelFilterSetForm, ColdFrontModelForm
 from coldfront.ras.models import Project, ProjectInvite
 
 __all__ = (
     "ProjectInviteForm",
-    "ProjectInviteImportForm",
     "ProjectInviteFilterSetForm",
 )
 
@@ -48,31 +46,6 @@ class ProjectInviteForm(ColdFrontModelForm):
             "project",
         ),
     )
-
-
-class ProjectInviteImportForm(CSVModelForm):
-    """Bulk-import project invites from CSV (email,project columns)."""
-
-    project = CSVModelChoiceField(
-        label=_("Project"),
-        queryset=Project.objects.all(),
-        required=True,
-        to_field_name="name",
-        error_messages={
-            "invalid_choice": _("Project not found."),
-        },
-    )
-
-    class Meta:
-        model = ProjectInvite
-        fields = [
-            "email",
-            "project",
-        ]
-
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        self.fields.pop("id", None)
 
 
 class ProjectInviteFilterSetForm(ColdFrontModelFilterSetForm):

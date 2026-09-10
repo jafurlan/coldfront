@@ -47,11 +47,6 @@ class WidgetEditView(generic.ObjectEditView):
     form = forms.WidgetForm
 
 
-@register_model_view(Widget, "delete")
-class WidgetDeleteView(generic.ObjectDeleteView):
-    queryset = Widget.objects.all()
-
-
 #
 # A tab on a core model. Routing stays in Django, so there is no client-side route registry and
 # no way for two plugins to collide.

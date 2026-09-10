@@ -36,8 +36,7 @@
       "inertia/pages/Generic/Children.tsx",
       "inertia/pages/Generic/Detail.tsx",
       "inertia/pages/Generic/Edit.tsx",
-      "inertia/pages/Generic/List.tsx",
-      "inertia/pages/Hello.tsx"
+      "inertia/pages/Generic/List.tsx"
     ]
   },
   "_vendor.chunk.jsx-runtime.js": {
@@ -143,23 +142,6 @@
       "inertia/vendor/inertia.js",
       "_vendor.chunk.index.js",
       "_vendor.chunk.TableSearch.js",
-      "_vendor.chunk.react.js",
-      "_vendor.chunk._commonjsHelpers.js",
-      "_vendor2.chunk.index.js",
-      "_vendor.chunk.react-dom.js",
-      "_vendor3.chunk.index.js",
-      "_vendor.chunk.react-dom-client.js"
-    ]
-  },
-  "inertia/pages/Hello.tsx": {
-    "file": "vendor.chunk.Hello.js",
-    "name": "Hello",
-    "src": "inertia/pages/Hello.tsx",
-    "isDynamicEntry": true,
-    "imports": [
-      "_vendor.chunk.jsx-runtime.js",
-      "inertia/vendor/inertia.js",
-      "_vendor.chunk.index.js",
       "_vendor.chunk.react.js",
       "_vendor.chunk._commonjsHelpers.js",
       "_vendor2.chunk.index.js",

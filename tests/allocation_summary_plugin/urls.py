@@ -15,7 +15,7 @@ otherwise hand to ``reverse()``.
 deliberate: ``ObjectChangeLogView`` renders into "<app_label>/<model_name>.html" and ColdFront
 loads templates only from its own directories, never from an app's, so no plugin model can supply
 that file. Offering the tab would mean shipping a link that raises TemplateDoesNotExist. See the
-note in docs/plugins/react-frontend.md.
+note in docs/react-frontend.md.
 """
 
 from django.urls import include, path

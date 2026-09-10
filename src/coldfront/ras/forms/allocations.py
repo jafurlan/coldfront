@@ -13,14 +13,10 @@ from coldfront.core.choices import CommentKindChoices
 from coldfront.core.models import CommentEntry, ObjectType
 from coldfront.forms import (
     PrimaryModelForm,
-    PrimaryModelImportForm,
     TenancyForm,
-    TenancyImportForm,
 )
 from coldfront.forms.fields import (
     CommentField,
-    CSVContentTypeObjectField,
-    CSVModelChoiceField,
     DynamicModelChoiceField,
 )
 from coldfront.forms.layouts import DateTime
@@ -462,84 +458,3 @@ class AllocationActivateForm(AllocationBaseForm, PrimaryModelForm):
             if field_names:
                 fieldsets.append(Fieldset(header, *field_names))
         return fieldsets
-
-
-class AllocationImportForm(TenancyImportForm, PrimaryModelImportForm):
-    attribute_data = forms.JSONField(
-        label=_("Attributes"),
-        required=False,
-        help_text=_("Attribute values for the assigned allocation type, passed as a dictionary"),
-    )
-
-    owner = CSVModelChoiceField(
-        label=_("Owner"),
-        queryset=User.objects.all(),
-        required=True,
-        to_field_name="username",
-        help_text=_("The owner of the allocation"),
-        error_messages={
-            "invalid_choice": _("User not found."),
-        },
-    )
-
-    project = CSVModelChoiceField(
-        label=_("Project"),
-        queryset=Project.objects.all(),
-        required=True,
-        to_field_name="name",
-        error_messages={
-            "invalid_choice": _("Project not found."),
-        },
-    )
-
-    resource_object = CSVContentTypeObjectField(
-        label=_("Resource"),
-        required=True,
-        to_field_name="name",
-        help_text=_("Resource in the format <app_label>.<model>:<name> (e.g. ras.resource:My Cluster)"),
-        error_messages={
-            "invalid_choice": _("Resource not found."),
-        },
-    )
-
-    class Meta:
-        model = Allocation
-        # resource_object is handled explicitly by CSVContentTypeObjectField
-        fields = [
-            "project",
-            "owner",
-            "start_date",
-            "end_date",
-            "status",
-            "description",
-            "justification",
-            "tags",
-            "tenant",
-        ]
-
-    def clean(self):
-        super().clean()
-
-        # Attribute data may be included only if a resource object is specified
-        if self.cleaned_data.get("attribute_data") and not self.cleaned_data.get("resource_object"):
-            raise forms.ValidationError(
-                _(f"{self._get_profile_field_name()} must be specified if attribute data is provided.")
-            )
-
-        # Default attribute_data to an empty dictionary if a resource object is specified (to enforce schema validation)
-        if self.cleaned_data.get("resource_object") and not self.cleaned_data.get("attribute_data"):
-            self.cleaned_data["attribute_data"] = {}
-
-    def save(self, commit=True):
-        instance = super().save(commit=False)
-
-        # Map the resolved resource_object to the GenericForeignKey fields
-        resource_obj = self.cleaned_data.get("resource_object")
-        if resource_obj:
-            instance.resource_object_type = ContentType.objects.get_for_model(resource_obj)
-            instance.resource_object_id = resource_obj.pk
-
-        if commit:
-            instance.save()
-            self.save_m2m()
-        return instance

@@ -9,29 +9,20 @@ ColdFront URL Configuration
 import environ
 import split_settings
 from django.conf import settings
-from django.contrib import admin
-from django.core import serializers
-from django.http import HttpResponse
 from django.urls import include, path
 from django.views.decorators.cache import cache_page
-from django.views.generic import TemplateView
+from django.views.generic import RedirectView
 from drf_spectacular.views import SpectacularAPIView, SpectacularRedocView, SpectacularSwaggerView
 
 from coldfront.account.views import ColdFrontLoginView, HtmxLogoutView
 from coldfront.api.views import APIRootView, AuthenticationCheckView, StatusView
 from coldfront.config.env import ENV, PROJECT_ROOT
-from coldfront.inertia.views import InertiaHelloView
 from coldfront.plugins.urls import plugin_api_patterns, plugin_patterns
-from coldfront.views import HomeView, ObjectSelectorView
-
-admin.site.site_header = "ColdFront Administration"
-admin.site.site_title = "ColdFront Administration"
 
 urlpatterns = [
-    path("admin/", admin.site.urls),
-    path("robots.txt", TemplateView.as_view(template_name="robots.txt", content_type="text/plain"), name="robots"),
-    # Base views
-    path("", HomeView.as_view(), name="home"),
+    # There is no dashboard on this branch -- the home page was a Django template. "/" lands on
+    # the first React page instead, so LOGIN_REDIRECT_URL still has somewhere to go.
+    path("", RedirectView.as_view(pattern_name="ras:allocation_list"), name="home"),
     # Login/logout
     path(
         "login",
@@ -39,22 +30,11 @@ urlpatterns = [
         name="login",
     ),
     path("logout/", HtmxLogoutView.as_view(), name="logout"),
-    # TODO: scaffolding for the React frontend; remove once real Inertia pages land.
-    path("inertia/hello/", InertiaHelloView.as_view(), name="inertia_hello"),
     path("oauth/", include("social_django.urls", namespace="social")),
-    # User profile views
-    # HTMX views
-    path("htmx/object-selector/", ObjectSelectorView.as_view(), name="htmx_object_selector"),
-    path("user/", include("coldfront.account.urls")),
-    # ColdFront core apps
-    path("users/", include("coldfront.users.urls")),
-    path("core/", include("coldfront.core.urls")),
-    path("tenancy/", include("coldfront.tenancy.urls")),
+    # ColdFront core apps. Only ras registers page URLs: the allocation and project views are the
+    # ones ported to Inertia, and the slurm/storage/ris tabs hang off ras.Allocation and
+    # ras.Project rather than off their own apps' paths.
     path("ras/", include("coldfront.ras.urls")),
-    path("slurm/", include("coldfront.slurm.urls")),
-    path("storage/", include("coldfront.storage.urls")),
-    path("ris/", include("coldfront.ris.urls")),
-    path("billing/", include("coldfront.billing.urls")),
     # REST API
     path("api/", APIRootView.as_view(), name="api-root"),
     path("api/status/", StatusView.as_view(), name="api-status"),
@@ -66,7 +46,6 @@ urlpatterns = [
     path("api/ris/", include("coldfront.ris.api.urls")),
     path("api/slurm/", include("coldfront.slurm.api.urls")),
     path("api/storage/", include("coldfront.storage.api.urls")),
-    path("api/billing/", include("coldfront.billing.api.urls")),
     # REST API schema
     path(
         "api/schema/",
@@ -82,15 +61,6 @@ urlpatterns = [
 
 if "mozilla_django_oidc" in settings.INSTALLED_APPS:
     urlpatterns.append(path("oidc/", include("mozilla_django_oidc.urls")))
-
-
-def export_as_json(modeladmin, request, queryset):
-    response = HttpResponse(content_type="application/json")
-    serializers.serialize("json", queryset, stream=response)
-    return response
-
-
-admin.site.add_action(export_as_json, "export_as_json")
 
 # Local urls overrides
 local_urls = [

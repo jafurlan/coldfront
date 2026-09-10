@@ -2,25 +2,12 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-from .bulk_views import BulkDeleteView, BulkEditView, BulkImportView, ObjectListView
-from .feature_views import ObjectChangeLogView
-from .object_views import (
-    ObjectChildrenView,
-    ObjectDeleteView,
-    ObjectEditView,
-    ObjectFlowView,
-    ObjectView,
-)
+from .bulk_views import ObjectListView
+from .object_views import ObjectChildrenView, ObjectEditView, ObjectView
 
 __all__ = (
-    "ObjectDeleteView",
-    "ObjectEditView",
-    "ObjectView",
-    "ObjectFlowView",
     "ObjectChildrenView",
+    "ObjectEditView",
     "ObjectListView",
-    "ObjectChangeLogView",
-    "BulkEditView",
-    "BulkImportView",
-    "BulkDeleteView",
+    "ObjectView",
 )

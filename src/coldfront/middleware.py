@@ -5,8 +5,6 @@
 
 import uuid
 
-from django.utils.cache import patch_vary_headers
-
 from .registry import apply_request_processors
 
 
@@ -25,10 +23,5 @@ class ColdFrontMiddleware:
 
         # Attach the unique request ID as an HTTP header.
         response["X-Request-ID"] = request.id
-
-        # Enable the Vary header to help with caching of HTMX responses. Use patch_vary_headers()
-        # rather than assignment so we do not clobber Vary values set by other middleware
-        # (e.g. Inertia sets Vary: X-Inertia).
-        patch_vary_headers(response, ["HX-Request"])
 
         return response

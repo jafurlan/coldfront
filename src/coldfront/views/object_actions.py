@@ -3,25 +3,16 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-from django.db.models import ForeignKey
 from django.urls.exceptions import NoReverseMatch
 from django.utils.translation import gettext_lazy as _
-from django_cotton import render_component
 
 from coldfront.core.models import ObjectType
-from coldfront.utils.querydict import prepare_cloned_fields
 
 from .utils import get_action_url
 
 __all__ = (
     "AddObject",
-    "BulkDelete",
-    "BulkEdit",
     "BulkExport",
-    "BulkImport",
-    "BulkRename",
-    "CloneObject",
-    "DeleteObject",
     "EditObject",
     "ObjectAction",
 )
@@ -35,7 +26,6 @@ class ObjectAction:
         name: The action name appended to the module for view resolution
         transition: The transition name if this action is associated with a workflow
         label: Human-friendly label for the rendered button
-        template_name: Name of the HTML template which renders the button
         multi: Set to True if this action is performed by selecting multiple objects (i.e. using a table)
         permissions_required: The set of permissions a user must have to perform the action
         url_kwargs: The set of URL keyword arguments to pass when resolving the view's URL
@@ -44,7 +34,6 @@ class ObjectAction:
     name = ""
     transition = None
     label = None
-    template_name = None
     multi = False
     permissions_required = set()
     url_kwargs = []
@@ -81,27 +70,6 @@ class ObjectAction:
             params["return_url"] = context["return_url"]
         return params
 
-    @classmethod
-    def get_context(cls, context, obj):
-        """
-        Return any additional context data needed to render the button.
-        """
-        return {}
-
-    @classmethod
-    def render(cls, context, obj, **kwargs):
-        ctx = {
-            "perms": context["perms"],
-            "request": context["request"],
-            "url": cls.get_url(obj),
-            "url_params": cls.get_url_params(context),
-            "label": cls.label,
-            **cls.get_context(context, obj),
-            **kwargs,
-        }
-
-        return render_component(ctx["request"], cls.template_name, ctx)
-
 
 class AddObject(ObjectAction):
     """
@@ -111,24 +79,6 @@ class AddObject(ObjectAction):
     name = "add"
     label = _("Add")
     permissions_required = {"add"}
-    template_name = "button.add"
-
-
-class CloneObject(ObjectAction):
-    """
-    Populate the new object form with select details from an existing object.
-    """
-
-    name = "add"
-    label = _("Clone")
-    permissions_required = {"add"}
-    template_name = "button.clone"
-
-    @classmethod
-    def get_url(cls, obj):
-        url = super().get_url(obj)
-        param_string = prepare_cloned_fields(obj).urlencode()
-        return f"{url}?{param_string}" if param_string else None
 
 
 class EditObject(ObjectAction):
@@ -140,30 +90,6 @@ class EditObject(ObjectAction):
     label = _("Edit")
     permissions_required = {"change"}
     url_kwargs = ["pk"]
-    template_name = "button.edit"
-
-
-class DeleteObject(ObjectAction):
-    """
-    Delete a single object.
-    """
-
-    name = "delete"
-    label = _("Delete")
-    permissions_required = {"delete"}
-    url_kwargs = ["pk"]
-    template_name = "button.delete"
-
-
-class BulkImport(ObjectAction):
-    """
-    Import multiple objects at once.
-    """
-
-    name = "bulk_import"
-    label = _("Import")
-    permissions_required = {"add"}
-    template_name = "button.import"
 
 
 class BulkExport(ObjectAction):
@@ -174,7 +100,6 @@ class BulkExport(ObjectAction):
     name = "export"
     label = _("Export")
     permissions_required = {"view"}
-    template_name = "button.export"
 
     @classmethod
     def get_context(cls, context, model):
@@ -188,54 +113,3 @@ class BulkExport(ObjectAction):
             "url_params": context["request"].GET.urlencode() if context["request"].GET else "",
             "data_format": data_format,
         }
-
-
-class BulkEdit(ObjectAction):
-    """
-    Change the value of one or more fields on a set of objects.
-    """
-
-    name = "bulk_edit"
-    label = _("Edit Selected")
-    multi = True
-    permissions_required = {"change"}
-    template_name = "button.bulk_edit"
-
-    @classmethod
-    def get_context(cls, context, model):
-        url_params = super().get_url_params(context)
-
-        # If this is a child object, pass the parent's PK as a URL parameter
-        if parent := context.get("object"):
-            for field in model._meta.get_fields():
-                if isinstance(field, ForeignKey) and field.remote_field.model == parent.__class__:
-                    url_params[field.name] = parent.pk
-                    break
-
-        return {
-            "url_params": url_params,
-        }
-
-
-class BulkRename(ObjectAction):
-    """
-    Rename multiple objects at once.
-    """
-
-    name = "bulk_rename"
-    label = _("Rename Selected")
-    multi = True
-    permissions_required = {"change"}
-    template_name = "button.bulk_rename"
-
-
-class BulkDelete(ObjectAction):
-    """
-    Delete each of a set of objects.
-    """
-
-    name = "bulk_delete"
-    label = _("Delete Selected")
-    multi = True
-    permissions_required = {"delete"}
-    template_name = "button.bulk_delete"

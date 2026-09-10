@@ -7,7 +7,7 @@ from django.contrib.contenttypes.fields import GenericForeignKey
 from django.core.exceptions import ObjectDoesNotExist
 from django.core.validators import ValidationError
 from django.db import models
-from django.urls import reverse
+from django.urls import NoReverseMatch, reverse
 from django.utils.translation import gettext_lazy as _
 from mptt.models import MPTTModel, TreeForeignKey
 
@@ -28,7 +28,18 @@ class ColdFrontFeatureSet(
         abstract = True
 
     def get_absolute_url(self):
-        return reverse(get_viewname(self), args=[self.pk])
+        """
+        Return the object's detail page, or None when it has none.
+
+        Most models on this branch have no page: only the ones whose views were ported to
+        Inertia are registered. Returning None rather than raising is what lets a linkified
+        table column and a nested serializer render such an object as plain text instead of
+        failing the whole page.
+        """
+        try:
+            return reverse(get_viewname(self), args=[self.pk])
+        except NoReverseMatch:
+            return None
 
 
 class BaseModel(models.Model):

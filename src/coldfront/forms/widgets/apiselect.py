@@ -26,8 +26,6 @@ class APISelectWidget(forms.Select):
         context = super().get_context(name, value, attrs)
 
         # Add quick-add context data, if enabled for the widget
-        if hasattr(self, "quick_add_context"):
-            context["quick_add"] = self.quick_add_context
 
         return context
 

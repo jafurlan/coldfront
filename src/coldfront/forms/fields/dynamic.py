@@ -66,12 +66,6 @@ class DynamicModelChoiceMixin:
             choice (DEPRECATED: pass `context={'disabled': '$fieldname'}` instead)
         context: A mapping of <option> template variables to their API data keys (optional; see below)
         selector: Include an advanced object selection widget to assist the user in identifying the desired object
-        quick_add: Include a widget to quickly create a new related object for assignment. NOTE: Nested usage of
-            quick-add fields is not currently supported.
-        quick_add_params: A dictionary of initial data to include when launching the quick-add form (optional). The
-            token string "$pk" will be replaced with the primary key of the form's instance, if any.
-
-    Context keys:
         value: The name of the attribute which contains the option's value (default: 'id')
         label: The name of the attribute used as the option's human-friendly label (default: 'display')
         description: The name of the attribute to use as a description (default: 'description')
@@ -95,8 +89,6 @@ class DynamicModelChoiceMixin:
         disabled_indicator=None,
         context=None,
         selector=False,
-        quick_add=False,
-        quick_add_params=None,
         **kwargs,
     ):
         self.model = queryset.model
@@ -106,8 +98,6 @@ class DynamicModelChoiceMixin:
         self.disabled_indicator = disabled_indicator
         self.context = context or {}
         self.selector = selector
-        self.quick_add = quick_add
-        self.quick_add_params = quick_add_params or {}
 
         super().__init__(queryset, **kwargs)
 
@@ -172,20 +162,6 @@ class DynamicModelChoiceMixin:
         # Set the data URL on the APISelect widget (if not already set)
         if not widget.attrs.get("data-url"):
             widget.attrs["data-url"] = get_action_url(self.queryset.model, action="list", rest_api=True)
-
-        # Include quick add?
-        if self.quick_add:
-            widget.quick_add_context = {
-                "url": get_action_url(self.model, action="add"),
-                "params": {},
-            }
-            for k, v in self.quick_add_params.items():
-                if v == "$pk":
-                    # Replace "$pk" token with the primary key of the form's instance (if any)
-                    if getattr(form.instance, "pk", None):
-                        widget.quick_add_context["params"][k] = form.instance.pk
-                else:
-                    widget.quick_add_context["params"][k] = v
 
         return bound_field
 

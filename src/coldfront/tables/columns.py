@@ -40,7 +40,6 @@ __all__ = (
     "ContentTypesColumn",
     "ChoiceFieldColumn",
     "LinkedCountColumn",
-    "MPTTColumn",
     "MarkdownColumn",
     "ManyToManyColumn",
     "TagColumn",
@@ -162,25 +161,6 @@ class ToggleColumn(tables.CheckBoxColumn):
     def header(self):
         title_text = _("Toggle all")
         return format_html('<input type="checkbox" class="toggle form-check-input" title="{}" />', title_text)
-
-
-class MPTTColumn(tables.TemplateColumn):
-    """
-    Display a nested hierarchy for MPTT-enabled models.
-    """
-
-    template_code = """
-        {% if not table.order_by %}
-          {% for i in record.level|as_range %}<i class="fa-regular fa-circle-dot"></i>{% endfor %}
-        {% endif %}
-        <a href="{{ record.get_absolute_url }}">{{ record.name }}</a>
-    """
-
-    def __init__(self, *args, **kwargs):
-        super().__init__(template_code=self.template_code, attrs={"td": {"class": "text-nowrap"}}, *args, **kwargs)
-
-    def value(self, value):
-        return value
 
 
 class LinkedCountColumn(tables.Column):

@@ -59,7 +59,9 @@ class ProjectTable(TenancyColumnsMixin, OrganizationalModelTable):
 
 class ProjectUserTable(PrimaryModelTable):
     user = tables.Column(
-        linkify=("ras:projectuser", {"pk": tables.A("id")}),
+        # Not linkified: ProjectUser has no page on this branch. A named-viewname linkify does
+        # not degrade the way `linkify=True` does -- django-tables2 reverses it eagerly and the
+        # NoReverseMatch takes the whole table down.
         verbose_name=_("User"),
     )
 

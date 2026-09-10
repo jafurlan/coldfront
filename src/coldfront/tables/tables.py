@@ -4,7 +4,6 @@
 # SPDX-License-Identifier: Apache-2.0
 
 from copy import deepcopy
-from functools import cached_property
 from urllib.parse import urlencode
 
 import django_tables2 as tables
@@ -13,8 +12,6 @@ from django.contrib.contenttypes.fields import GenericForeignKey
 from django.core.exceptions import FieldDoesNotExist
 from django.db.models.fields.related import RelatedField
 from django.db.models.fields.reverse_related import ManyToOneRel
-from django.urls.exceptions import NoReverseMatch
-from django.utils.safestring import mark_safe
 from django.utils.translation import gettext_lazy as _
 from django_tables2.data import TableQuerysetData
 
@@ -22,21 +19,14 @@ from coldfront.core.choices import CustomFieldUIVisibleChoices
 from coldfront.core.models import CustomField, ObjectType
 from coldfront.registry import registry
 from coldfront.tables import columns
-from coldfront.utils.html import highlight
-from coldfront.utils.strings import title
-from coldfront.views import get_action_url
 
-from .constants import EMPTY_TABLE_TEXT
 from .paginator import EnhancedPaginator, get_paginate_count
-from .template_code import SEARCH_RESULT_ATTRS
 
 __all__ = (
     "BaseTable",
-    "NestedGroupModelTable",
     "ColdFrontTable",
     "OrganizationalModelTable",
     "PrimaryModelTable",
-    "SearchTable",
 )
 
 
@@ -236,7 +226,6 @@ class ColdFrontTable(BaseTable):
     actions = columns.ActionsColumn()
 
     exempt_columns = ("pk", "actions")
-    embedded = False
 
     class Meta(BaseTable.Meta):
         pass
@@ -264,18 +253,6 @@ class ColdFrontTable(BaseTable):
 
         super().__init__(*args, extra_columns=extra_columns, **kwargs)
 
-    @cached_property
-    def htmx_url(self):
-        """
-        Return the base HTML request URL for embedded tables.
-        """
-        if self.embedded:
-            try:
-                return get_action_url(self._meta.model, action="list")
-            except NoReverseMatch:
-                pass
-        return ""
-
 
 class PrimaryModelTable(ColdFrontTable):
     pass
@@ -283,53 +260,3 @@ class PrimaryModelTable(ColdFrontTable):
 
 class OrganizationalModelTable(ColdFrontTable):
     pass
-
-
-class NestedGroupModelTable(ColdFrontTable):
-    name = columns.MPTTColumn(verbose_name=_("Name"), linkify=True)
-    parent = tables.Column(
-        verbose_name=_("Parent"),
-        linkify=True,
-    )
-
-
-class SearchTable(tables.Table):
-    object_type = columns.ContentTypeColumn(
-        verbose_name=_("Type"),
-        order_by="object___meta__verbose_name",
-    )
-    object = tables.Column(verbose_name=_("Object"), linkify=True, order_by=("name",))
-    field = tables.Column(
-        verbose_name=_("Field"),
-    )
-    value = tables.Column(
-        verbose_name=_("Value"),
-    )
-    attrs = columns.TemplateColumn(template_code=SEARCH_RESULT_ATTRS, verbose_name=_("Attributes"))
-
-    trim_length = 30
-
-    class Meta:
-        attrs = {
-            "class": "table table-hover object-list",
-        }
-        empty_text = _(EMPTY_TABLE_TEXT)
-
-    def __init__(self, data, highlight=None, **kwargs):
-        self.highlight = highlight
-        super().__init__(data, **kwargs)
-
-    def render_field(self, value, record):
-        try:
-            model_field = record.object._meta.get_field(value)
-            return title(model_field.verbose_name)
-        except FieldDoesNotExist:
-            return value
-
-    def render_value(self, value):
-        if not self.highlight:
-            return value
-
-        value = highlight(value, self.highlight, trim_pre=self.trim_length, trim_post=self.trim_length)
-
-        return mark_safe(value)

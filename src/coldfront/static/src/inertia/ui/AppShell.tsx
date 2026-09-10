@@ -239,6 +239,31 @@ function AppSidebar() {
   );
 }
 
+/**
+ * Sign out.
+ *
+ * A native form post rather than an Inertia visit: Django's LogoutView answers with a redirect to
+ * a page that is not an Inertia response, which the client would refuse. The form gives it the
+ * full-page navigation it expects, and carries the CSRF token the way a Django form does.
+ */
+function LogoutButton() {
+  return (
+    <form method="post" action="/logout/">
+      <input
+        type="hidden"
+        name="csrfmiddlewaretoken"
+        value={document.cookie.match(/(?:^|;\s*)csrftoken=([^;]*)/)?.[1] ?? ''}
+      />
+      <button
+        type="submit"
+        className="text-muted-foreground hover:text-foreground text-xs transition-colors"
+      >
+        Log out
+      </button>
+    </form>
+  );
+}
+
 function Topbar() {
   const { auth } = usePage<SharedProps>().props;
   return (
@@ -251,6 +276,7 @@ function Topbar() {
         <span className="text-muted-foreground text-xs">
           {auth.user ? auth.user.display : 'Anonymous'}
         </span>
+        {auth.user ? <LogoutButton /> : null}
       </div>
     </header>
   );
