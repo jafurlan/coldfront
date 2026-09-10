@@ -101,12 +101,16 @@ class ContentTypeField(RelatedField):
         return f"{obj.app_label}.{obj.model}"
 
 
-@extend_schema_field(OpenApiTypes.STR)
+@extend_schema_field(OpenApiTypes.INT)
 class RelatedObjectCountField(serializers.ReadOnlyField):
     """
     Represents a read-only integer count of related objects (e.g. the number of allocations assigned to a project). This field
     is detected by get_annotations_for_serializer() when determining the annotations to be added to a queryset
     depending on the serializer fields selected for inclusion in the response.
+
+    Declared as an integer because that is what the ``Count`` annotation renders. It was
+    annotated as a string from the field's first commit, matching the ``ContentTypeField`` just
+    above it, and nothing read the schema closely enough to notice until the SPA did.
     """
 
     def __init__(self, relation, **kwargs):

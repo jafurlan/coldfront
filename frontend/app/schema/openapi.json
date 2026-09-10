@@ -20816,10 +20816,10 @@
                         "x-spec-enum-id": "08382b05396fb006"
                     },
                     "owner": {
-                        "$ref": "#/components/schemas/User"
+                        "$ref": "#/components/schemas/UserBrief"
                     },
                     "project": {
-                        "$ref": "#/components/schemas/Project"
+                        "$ref": "#/components/schemas/ProjectBrief"
                     },
                     "resource_object": {
                         "allOf": [
@@ -21013,12 +21013,12 @@
                         "x-spec-enum-id": "ffa14acd49d1a42c"
                     },
                     "requested_by": {
-                        "$ref": "#/components/schemas/User"
+                        "$ref": "#/components/schemas/UserBrief"
                     },
                     "reviewer": {
                         "allOf": [
                             {
-                                "$ref": "#/components/schemas/User"
+                                "$ref": "#/components/schemas/UserBrief"
                             }
                         ],
                         "nullable": true
@@ -21142,12 +21142,12 @@
                         "x-spec-enum-id": "ffa14acd49d1a42c"
                     },
                     "requested_by": {
-                        "$ref": "#/components/schemas/UserRequest"
+                        "$ref": "#/components/schemas/UserBriefRequest"
                     },
                     "reviewer": {
                         "allOf": [
                             {
-                                "$ref": "#/components/schemas/UserRequest"
+                                "$ref": "#/components/schemas/UserBriefRequest"
                             }
                         ],
                         "nullable": true
@@ -21221,10 +21221,10 @@
                         "x-spec-enum-id": "08382b05396fb006"
                     },
                     "owner": {
-                        "$ref": "#/components/schemas/UserRequest"
+                        "$ref": "#/components/schemas/UserBriefRequest"
                     },
                     "project": {
-                        "$ref": "#/components/schemas/ProjectRequest"
+                        "$ref": "#/components/schemas/ProjectBriefRequest"
                     },
                     "resource_object_type": {
                         "type": "string"
@@ -21395,7 +21395,7 @@
                     "choice_set": {
                         "allOf": [
                             {
-                                "$ref": "#/components/schemas/CustomFieldChoiceSet"
+                                "$ref": "#/components/schemas/CustomFieldChoiceSetBrief"
                             }
                         ],
                         "nullable": true
@@ -21577,6 +21577,62 @@
                     "url"
                 ]
             },
+            "CustomFieldChoiceSetBrief": {
+                "type": "object",
+                "description": "Extends the built-in ModelSerializer to enforce calling full_clean() on a copy of the associated instance during\nvalidation. (DRF does not do this by default; see https://github.com/encode/django-rest-framework/issues/3144)",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "url": {
+                        "type": "string",
+                        "format": "uri",
+                        "readOnly": true
+                    },
+                    "display": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "name": {
+                        "type": "string",
+                        "maxLength": 100
+                    },
+                    "description": {
+                        "type": "string",
+                        "maxLength": 200
+                    },
+                    "choices_count": {
+                        "type": "integer",
+                        "readOnly": true
+                    }
+                },
+                "required": [
+                    "choices_count",
+                    "display",
+                    "id",
+                    "name",
+                    "url"
+                ]
+            },
+            "CustomFieldChoiceSetBriefRequest": {
+                "type": "object",
+                "description": "Extends the built-in ModelSerializer to enforce calling full_clean() on a copy of the associated instance during\nvalidation. (DRF does not do this by default; see https://github.com/encode/django-rest-framework/issues/3144)",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100
+                    },
+                    "description": {
+                        "type": "string",
+                        "maxLength": 200
+                    }
+                },
+                "required": [
+                    "name"
+                ]
+            },
             "CustomFieldChoiceSetRequest": {
                 "type": "object",
                 "description": "Extends the built-in ModelSerializer to enforce calling full_clean() on a copy of the associated instance during\nvalidation. (DRF does not do this by default; see https://github.com/encode/django-rest-framework/issues/3144)",
@@ -21720,7 +21776,7 @@
                     "choice_set": {
                         "allOf": [
                             {
-                                "$ref": "#/components/schemas/CustomFieldChoiceSetRequest"
+                                "$ref": "#/components/schemas/CustomFieldChoiceSetBriefRequest"
                             }
                         ],
                         "nullable": true
@@ -21761,7 +21817,7 @@
                     "owner": {
                         "allOf": [
                             {
-                                "$ref": "#/components/schemas/User"
+                                "$ref": "#/components/schemas/UserBrief"
                             }
                         ],
                         "nullable": true
@@ -21884,7 +21940,7 @@
                     "owner": {
                         "allOf": [
                             {
-                                "$ref": "#/components/schemas/UserRequest"
+                                "$ref": "#/components/schemas/UserBriefRequest"
                             }
                         ],
                         "nullable": true
@@ -21951,7 +22007,7 @@
                         "maxLength": 100
                     },
                     "owner": {
-                        "$ref": "#/components/schemas/User"
+                        "$ref": "#/components/schemas/UserBrief"
                     },
                     "scope_object": {
                         "allOf": [
@@ -22087,7 +22143,7 @@
                         "maxLength": 100
                     },
                     "owner": {
-                        "$ref": "#/components/schemas/UserRequest"
+                        "$ref": "#/components/schemas/UserBriefRequest"
                     },
                     "scope_object_type": {
                         "type": "string"
@@ -22212,7 +22268,7 @@
                     "projects": {
                         "type": "array",
                         "items": {
-                            "$ref": "#/components/schemas/Project"
+                            "$ref": "#/components/schemas/ProjectBrief"
                         },
                         "readOnly": true
                     },
@@ -22402,6 +22458,103 @@
                         "format": "uri",
                         "readOnly": true
                     },
+                    "display_url": {
+                        "type": "string",
+                        "format": "uri",
+                        "readOnly": true
+                    },
+                    "display": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "name": {
+                        "type": "string",
+                        "maxLength": 150
+                    },
+                    "description": {
+                        "type": "string",
+                        "maxLength": 200
+                    },
+                    "permissions": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer"
+                        }
+                    },
+                    "roles": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer"
+                        }
+                    },
+                    "user_count": {
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "permitted_actions": {
+                        "type": "object",
+                        "nullable": true,
+                        "readOnly": true,
+                        "additionalProperties": {
+                            "type": "boolean"
+                        },
+                        "description": "What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`."
+                    },
+                    "tabs": {
+                        "type": "array",
+                        "nullable": true,
+                        "readOnly": true,
+                        "description": "Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "path": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "badge": {
+                                    "nullable": true
+                                },
+                                "weight": {
+                                    "type": "integer"
+                                },
+                                "legacy_url": {
+                                    "type": "string",
+                                    "nullable": true
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": [
+                    "display",
+                    "display_url",
+                    "id",
+                    "name",
+                    "permitted_actions",
+                    "tabs",
+                    "url",
+                    "user_count"
+                ]
+            },
+            "GroupBrief": {
+                "type": "object",
+                "description": "Extends the built-in ModelSerializer to enforce calling full_clean() on a copy of the associated instance during\nvalidation. (DRF does not do this by default; see https://github.com/encode/django-rest-framework/issues/3144)",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "url": {
+                        "type": "string",
+                        "format": "uri",
+                        "readOnly": true
+                    },
                     "display": {
                         "type": "string",
                         "readOnly": true
@@ -22422,6 +22575,24 @@
                     "url"
                 ]
             },
+            "GroupBriefRequest": {
+                "type": "object",
+                "description": "Extends the built-in ModelSerializer to enforce calling full_clean() on a copy of the associated instance during\nvalidation. (DRF does not do this by default; see https://github.com/encode/django-rest-framework/issues/3144)",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 150
+                    },
+                    "description": {
+                        "type": "string",
+                        "maxLength": 200
+                    }
+                },
+                "required": [
+                    "name"
+                ]
+            },
             "GroupRequest": {
                 "type": "object",
                 "description": "Extends the built-in ModelSerializer to enforce calling full_clean() on a copy of the associated instance during\nvalidation. (DRF does not do this by default; see https://github.com/encode/django-rest-framework/issues/3144)",
@@ -22434,6 +22605,18 @@
                     "description": {
                         "type": "string",
                         "maxLength": 200
+                    },
+                    "permissions": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer"
+                        }
+                    },
+                    "roles": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer"
+                        }
                     }
                 },
                 "required": [
@@ -22477,7 +22660,7 @@
                         ]
                     },
                     "owner": {
-                        "$ref": "#/components/schemas/User"
+                        "$ref": "#/components/schemas/UserBrief"
                     },
                     "source_types": {
                         "type": "array",
@@ -22847,7 +23030,7 @@
                         ]
                     },
                     "owner": {
-                        "$ref": "#/components/schemas/UserRequest"
+                        "$ref": "#/components/schemas/UserBriefRequest"
                     },
                     "start_date": {
                         "type": "string",
@@ -24815,12 +24998,12 @@
                         "x-spec-enum-id": "ffa14acd49d1a42c"
                     },
                     "requested_by": {
-                        "$ref": "#/components/schemas/UserRequest"
+                        "$ref": "#/components/schemas/UserBriefRequest"
                     },
                     "reviewer": {
                         "allOf": [
                             {
-                                "$ref": "#/components/schemas/UserRequest"
+                                "$ref": "#/components/schemas/UserBriefRequest"
                             }
                         ],
                         "nullable": true
@@ -24890,10 +25073,10 @@
                         "x-spec-enum-id": "08382b05396fb006"
                     },
                     "owner": {
-                        "$ref": "#/components/schemas/UserRequest"
+                        "$ref": "#/components/schemas/UserBriefRequest"
                     },
                     "project": {
-                        "$ref": "#/components/schemas/ProjectRequest"
+                        "$ref": "#/components/schemas/ProjectBriefRequest"
                     },
                     "resource_object_type": {
                         "type": "string"
@@ -25065,7 +25248,7 @@
                     "choice_set": {
                         "allOf": [
                             {
-                                "$ref": "#/components/schemas/CustomFieldChoiceSetRequest"
+                                "$ref": "#/components/schemas/CustomFieldChoiceSetBriefRequest"
                             }
                         ],
                         "nullable": true
@@ -25084,7 +25267,7 @@
                     "owner": {
                         "allOf": [
                             {
-                                "$ref": "#/components/schemas/UserRequest"
+                                "$ref": "#/components/schemas/UserBriefRequest"
                             }
                         ],
                         "nullable": true
@@ -25134,7 +25317,7 @@
                         "maxLength": 100
                     },
                     "owner": {
-                        "$ref": "#/components/schemas/UserRequest"
+                        "$ref": "#/components/schemas/UserBriefRequest"
                     },
                     "scope_object_type": {
                         "type": "string"
@@ -25338,7 +25521,7 @@
                         ]
                     },
                     "owner": {
-                        "$ref": "#/components/schemas/UserRequest"
+                        "$ref": "#/components/schemas/UserBriefRequest"
                     },
                     "start_date": {
                         "type": "string",
@@ -25453,12 +25636,12 @@
                         "maxLength": 254
                     },
                     "project": {
-                        "$ref": "#/components/schemas/ProjectRequest"
+                        "$ref": "#/components/schemas/ProjectBriefRequest"
                     },
                     "invited_by": {
                         "allOf": [
                             {
-                                "$ref": "#/components/schemas/UserRequest"
+                                "$ref": "#/components/schemas/UserBriefRequest"
                             }
                         ],
                         "nullable": true
@@ -25501,7 +25684,7 @@
                     "group": {
                         "allOf": [
                             {
-                                "$ref": "#/components/schemas/GroupRequest"
+                                "$ref": "#/components/schemas/GroupBriefRequest"
                             }
                         ],
                         "nullable": true
@@ -25513,12 +25696,12 @@
                         }
                     },
                     "owner": {
-                        "$ref": "#/components/schemas/UserRequest"
+                        "$ref": "#/components/schemas/UserBriefRequest"
                     },
                     "tenant": {
                         "allOf": [
                             {
-                                "$ref": "#/components/schemas/TenantRequest"
+                                "$ref": "#/components/schemas/TenantBriefRequest"
                             }
                         ],
                         "nullable": true
@@ -25534,10 +25717,10 @@
                 "description": "Base serializer class for models inheriting from PrimaryModel.",
                 "properties": {
                     "user": {
-                        "$ref": "#/components/schemas/UserRequest"
+                        "$ref": "#/components/schemas/UserBriefRequest"
                     },
                     "project": {
-                        "$ref": "#/components/schemas/ProjectRequest"
+                        "$ref": "#/components/schemas/ProjectBriefRequest"
                     },
                     "custom_fields": {
                         "type": "object",
@@ -25694,7 +25877,7 @@
                         "description": "Prevent users from submitting allocations for this resource."
                     },
                     "resource_type": {
-                        "$ref": "#/components/schemas/ResourceTypeRequest"
+                        "$ref": "#/components/schemas/ResourceTypeBriefRequest"
                     },
                     "tags": {
                         "type": "array",
@@ -25996,7 +26179,7 @@
                     "tenant": {
                         "allOf": [
                             {
-                                "$ref": "#/components/schemas/TenantRequest"
+                                "$ref": "#/components/schemas/TenantBriefRequest"
                             }
                         ],
                         "nullable": true
@@ -26446,10 +26629,10 @@
                         "maxLength": 500
                     },
                     "owning_user": {
-                        "$ref": "#/components/schemas/UserRequest"
+                        "$ref": "#/components/schemas/UserBriefRequest"
                     },
                     "owning_group": {
-                        "$ref": "#/components/schemas/GroupRequest"
+                        "$ref": "#/components/schemas/GroupBriefRequest"
                     },
                     "path_mode": {
                         "type": "integer",
@@ -26557,7 +26740,7 @@
                     "tenant": {
                         "allOf": [
                             {
-                                "$ref": "#/components/schemas/TenantRequest"
+                                "$ref": "#/components/schemas/TenantBriefRequest"
                             }
                         ],
                         "nullable": true
@@ -26796,7 +26979,7 @@
                     "group": {
                         "allOf": [
                             {
-                                "$ref": "#/components/schemas/TenantGroupRequest"
+                                "$ref": "#/components/schemas/TenantGroupBriefRequest"
                             }
                         ],
                         "nullable": true
@@ -26822,7 +27005,7 @@
                 "description": "Extends the built-in ModelSerializer to enforce calling full_clean() on a copy of the associated instance during\nvalidation. (DRF does not do this by default; see https://github.com/encode/django-rest-framework/issues/3144)",
                 "properties": {
                     "user": {
-                        "$ref": "#/components/schemas/UserRequest"
+                        "$ref": "#/components/schemas/UserBriefRequest"
                     },
                     "description": {
                         "type": "string",
@@ -26946,6 +27129,154 @@
                         "format": "uri",
                         "readOnly": true
                     },
+                    "display_url": {
+                        "type": "string",
+                        "format": "uri",
+                        "readOnly": true
+                    },
+                    "display": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "name": {
+                        "type": "string",
+                        "maxLength": 100
+                    },
+                    "slug": {
+                        "description": "Unique slug. Leave blank and one will be auto generated.",
+                        "oneOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 50,
+                                "pattern": "^[-a-zA-Z0-9_]+$"
+                            },
+                            {
+                                "type": "string",
+                                "maxLength": 0
+                            }
+                        ]
+                    },
+                    "description": {
+                        "type": "string",
+                        "maxLength": 200
+                    },
+                    "group": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/GroupBrief"
+                            }
+                        ],
+                        "nullable": true
+                    },
+                    "tags": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/NestedTag"
+                        }
+                    },
+                    "owner": {
+                        "$ref": "#/components/schemas/UserBrief"
+                    },
+                    "tenant": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/TenantBrief"
+                            }
+                        ],
+                        "nullable": true
+                    },
+                    "custom_fields": {
+                        "type": "object",
+                        "additionalProperties": {}
+                    },
+                    "created": {
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true,
+                        "nullable": true
+                    },
+                    "last_updated": {
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true,
+                        "nullable": true
+                    },
+                    "allocation_count": {
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "user_count": {
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "permitted_actions": {
+                        "type": "object",
+                        "nullable": true,
+                        "readOnly": true,
+                        "additionalProperties": {
+                            "type": "boolean"
+                        },
+                        "description": "What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`."
+                    },
+                    "tabs": {
+                        "type": "array",
+                        "nullable": true,
+                        "readOnly": true,
+                        "description": "Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "path": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "badge": {
+                                    "nullable": true
+                                },
+                                "weight": {
+                                    "type": "integer"
+                                },
+                                "legacy_url": {
+                                    "type": "string",
+                                    "nullable": true
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": [
+                    "allocation_count",
+                    "created",
+                    "display",
+                    "display_url",
+                    "id",
+                    "last_updated",
+                    "name",
+                    "owner",
+                    "permitted_actions",
+                    "tabs",
+                    "url",
+                    "user_count"
+                ]
+            },
+            "ProjectBrief": {
+                "type": "object",
+                "description": "Base serializer class for models inheriting from OrganizationalModel.",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "url": {
+                        "type": "string",
+                        "format": "uri",
+                        "readOnly": true
+                    },
                     "display": {
                         "type": "string",
                         "readOnly": true
@@ -26980,6 +27311,38 @@
                     "url"
                 ]
             },
+            "ProjectBriefRequest": {
+                "type": "object",
+                "description": "Base serializer class for models inheriting from OrganizationalModel.",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100
+                    },
+                    "slug": {
+                        "description": "Unique slug. Leave blank and one will be auto generated.",
+                        "oneOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 50,
+                                "pattern": "^[-a-zA-Z0-9_]+$"
+                            },
+                            {
+                                "type": "string",
+                                "maxLength": 0
+                            }
+                        ]
+                    },
+                    "description": {
+                        "type": "string",
+                        "maxLength": 200
+                    }
+                },
+                "required": [
+                    "name"
+                ]
+            },
             "ProjectInvite": {
                 "type": "object",
                 "description": "Extends the built-in ModelSerializer to enforce calling full_clean() on a copy of the associated instance during\nvalidation. (DRF does not do this by default; see https://github.com/encode/django-rest-framework/issues/3144)",
@@ -27009,15 +27372,26 @@
                         "maxLength": 254
                     },
                     "project": {
-                        "$ref": "#/components/schemas/Project"
+                        "$ref": "#/components/schemas/ProjectBrief"
                     },
                     "invited_by": {
                         "allOf": [
                             {
-                                "$ref": "#/components/schemas/User"
+                                "$ref": "#/components/schemas/UserBrief"
                             }
                         ],
                         "nullable": true
+                    },
+                    "status": {
+                        "enum": [
+                            "pending",
+                            "expired",
+                            "accepted"
+                        ],
+                        "type": "string",
+                        "description": "* `pending` - pending\n* `expired` - expired\n* `accepted` - accepted",
+                        "x-spec-enum-id": "6aa9f1cfa72e215a",
+                        "readOnly": true
                     },
                     "accepted_at": {
                         "type": "string",
@@ -27086,6 +27460,7 @@
                     "last_updated",
                     "permitted_actions",
                     "project",
+                    "status",
                     "tabs",
                     "url"
                 ]
@@ -27102,12 +27477,12 @@
                         "maxLength": 254
                     },
                     "project": {
-                        "$ref": "#/components/schemas/ProjectRequest"
+                        "$ref": "#/components/schemas/ProjectBriefRequest"
                     },
                     "invited_by": {
                         "allOf": [
                             {
-                                "$ref": "#/components/schemas/UserRequest"
+                                "$ref": "#/components/schemas/UserBriefRequest"
                             }
                         ],
                         "nullable": true
@@ -27150,10 +27525,40 @@
                     "description": {
                         "type": "string",
                         "maxLength": 200
+                    },
+                    "group": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/GroupBriefRequest"
+                            }
+                        ],
+                        "nullable": true
+                    },
+                    "tags": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/NestedTagRequest"
+                        }
+                    },
+                    "owner": {
+                        "$ref": "#/components/schemas/UserBriefRequest"
+                    },
+                    "tenant": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/TenantBriefRequest"
+                            }
+                        ],
+                        "nullable": true
+                    },
+                    "custom_fields": {
+                        "type": "object",
+                        "additionalProperties": {}
                     }
                 },
                 "required": [
-                    "name"
+                    "name",
+                    "owner"
                 ]
             },
             "ProjectUser": {
@@ -27179,10 +27584,10 @@
                         "readOnly": true
                     },
                     "user": {
-                        "$ref": "#/components/schemas/User"
+                        "$ref": "#/components/schemas/UserBrief"
                     },
                     "project": {
-                        "$ref": "#/components/schemas/Project"
+                        "$ref": "#/components/schemas/ProjectBrief"
                     },
                     "custom_fields": {
                         "type": "object",
@@ -27258,10 +27663,10 @@
                 "description": "Base serializer class for models inheriting from PrimaryModel.",
                 "properties": {
                     "user": {
-                        "$ref": "#/components/schemas/UserRequest"
+                        "$ref": "#/components/schemas/UserBriefRequest"
                     },
                     "project": {
-                        "$ref": "#/components/schemas/ProjectRequest"
+                        "$ref": "#/components/schemas/ProjectBriefRequest"
                     },
                     "custom_fields": {
                         "type": "object",
@@ -27331,7 +27736,7 @@
                     "projects": {
                         "type": "array",
                         "items": {
-                            "$ref": "#/components/schemas/Project"
+                            "$ref": "#/components/schemas/ProjectBrief"
                         },
                         "readOnly": true
                     },
@@ -27733,7 +28138,7 @@
                         "description": "Prevent users from submitting allocations for this resource."
                     },
                     "resource_type": {
-                        "$ref": "#/components/schemas/ResourceType"
+                        "$ref": "#/components/schemas/ResourceTypeBrief"
                     },
                     "tags": {
                         "type": "array",
@@ -27761,7 +28166,7 @@
                         "nullable": true
                     },
                     "allocation_count": {
-                        "type": "string",
+                        "type": "integer",
                         "readOnly": true
                     },
                     "permitted_actions": {
@@ -27864,7 +28269,7 @@
                         "description": "Prevent users from submitting allocations for this resource."
                     },
                     "resource_type": {
-                        "$ref": "#/components/schemas/ResourceTypeRequest"
+                        "$ref": "#/components/schemas/ResourceTypeBriefRequest"
                     },
                     "tags": {
                         "type": "array",
@@ -27949,7 +28354,7 @@
                         "nullable": true
                     },
                     "resource_count": {
-                        "type": "string",
+                        "type": "integer",
                         "readOnly": true
                     },
                     "permitted_actions": {
@@ -28004,6 +28409,70 @@
                     "slug",
                     "tabs",
                     "url"
+                ]
+            },
+            "ResourceTypeBrief": {
+                "type": "object",
+                "description": "Base serializer class for models inheriting from OrganizationalModel.",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "url": {
+                        "type": "string",
+                        "format": "uri",
+                        "readOnly": true
+                    },
+                    "display": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "name": {
+                        "type": "string",
+                        "maxLength": 100
+                    },
+                    "slug": {
+                        "type": "string",
+                        "maxLength": 100,
+                        "pattern": "^[-a-zA-Z0-9_]+$"
+                    },
+                    "description": {
+                        "type": "string",
+                        "maxLength": 200
+                    }
+                },
+                "required": [
+                    "display",
+                    "id",
+                    "name",
+                    "slug",
+                    "url"
+                ]
+            },
+            "ResourceTypeBriefRequest": {
+                "type": "object",
+                "description": "Base serializer class for models inheriting from OrganizationalModel.",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100
+                    },
+                    "slug": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100,
+                        "pattern": "^[-a-zA-Z0-9_]+$"
+                    },
+                    "description": {
+                        "type": "string",
+                        "maxLength": 200
+                    }
+                },
+                "required": [
+                    "name",
+                    "slug"
                 ]
             },
             "ResourceTypeRequest": {
@@ -28870,7 +29339,7 @@
                     "tenant": {
                         "allOf": [
                             {
-                                "$ref": "#/components/schemas/Tenant"
+                                "$ref": "#/components/schemas/TenantBrief"
                             }
                         ],
                         "nullable": true
@@ -28906,7 +29375,7 @@
                         "nullable": true
                     },
                     "partition_count": {
-                        "type": "string",
+                        "type": "integer",
                         "readOnly": true
                     },
                     "schema": {
@@ -29008,7 +29477,7 @@
                     "tenant": {
                         "allOf": [
                             {
-                                "$ref": "#/components/schemas/TenantRequest"
+                                "$ref": "#/components/schemas/TenantBriefRequest"
                             }
                         ],
                         "nullable": true
@@ -30050,11 +30519,11 @@
                         "nullable": true
                     },
                     "quota_count": {
-                        "type": "string",
+                        "type": "integer",
                         "readOnly": true
                     },
                     "snapshot_policy_count": {
-                        "type": "string",
+                        "type": "integer",
                         "readOnly": true
                     },
                     "permitted_actions": {
@@ -30204,10 +30673,10 @@
                         "maxLength": 500
                     },
                     "owning_user": {
-                        "$ref": "#/components/schemas/User"
+                        "$ref": "#/components/schemas/UserBrief"
                     },
                     "owning_group": {
-                        "$ref": "#/components/schemas/Group"
+                        "$ref": "#/components/schemas/GroupBrief"
                     },
                     "path_mode": {
                         "type": "integer",
@@ -30391,10 +30860,10 @@
                         "maxLength": 500
                     },
                     "owning_user": {
-                        "$ref": "#/components/schemas/UserRequest"
+                        "$ref": "#/components/schemas/UserBriefRequest"
                     },
                     "owning_group": {
-                        "$ref": "#/components/schemas/GroupRequest"
+                        "$ref": "#/components/schemas/GroupBriefRequest"
                     },
                     "path_mode": {
                         "type": "integer",
@@ -30526,7 +30995,7 @@
                     "tenant": {
                         "allOf": [
                             {
-                                "$ref": "#/components/schemas/Tenant"
+                                "$ref": "#/components/schemas/TenantBrief"
                             }
                         ],
                         "nullable": true
@@ -30597,7 +31066,7 @@
                         "nullable": true
                     },
                     "quota_count": {
-                        "type": "string",
+                        "type": "integer",
                         "readOnly": true
                     },
                     "permitted_actions": {
@@ -30667,7 +31136,7 @@
                     "tenant": {
                         "allOf": [
                             {
-                                "$ref": "#/components/schemas/TenantRequest"
+                                "$ref": "#/components/schemas/TenantBriefRequest"
                             }
                         ],
                         "nullable": true
@@ -31093,6 +31562,128 @@
                         "format": "uri",
                         "readOnly": true
                     },
+                    "display_url": {
+                        "type": "string",
+                        "format": "uri",
+                        "readOnly": true
+                    },
+                    "display": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "name": {
+                        "type": "string",
+                        "maxLength": 100
+                    },
+                    "slug": {
+                        "type": "string",
+                        "pattern": "^[-\\w]+$",
+                        "maxLength": 100
+                    },
+                    "color": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{6}$",
+                        "maxLength": 6
+                    },
+                    "description": {
+                        "type": "string",
+                        "maxLength": 200
+                    },
+                    "weight": {
+                        "type": "integer",
+                        "maximum": 9223372036854775807,
+                        "minimum": 0,
+                        "format": "int64"
+                    },
+                    "object_types": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "tagged_items": {
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "created": {
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true,
+                        "nullable": true
+                    },
+                    "last_updated": {
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true,
+                        "nullable": true
+                    },
+                    "permitted_actions": {
+                        "type": "object",
+                        "nullable": true,
+                        "readOnly": true,
+                        "additionalProperties": {
+                            "type": "boolean"
+                        },
+                        "description": "What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`."
+                    },
+                    "tabs": {
+                        "type": "array",
+                        "nullable": true,
+                        "readOnly": true,
+                        "description": "Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "path": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "badge": {
+                                    "nullable": true
+                                },
+                                "weight": {
+                                    "type": "integer"
+                                },
+                                "legacy_url": {
+                                    "type": "string",
+                                    "nullable": true
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": [
+                    "created",
+                    "display",
+                    "display_url",
+                    "id",
+                    "last_updated",
+                    "name",
+                    "permitted_actions",
+                    "slug",
+                    "tabs",
+                    "tagged_items",
+                    "url"
+                ]
+            },
+            "TagBrief": {
+                "type": "object",
+                "description": "Extends the built-in ModelSerializer to enforce calling full_clean() on a copy of the associated instance during\nvalidation. (DRF does not do this by default; see https://github.com/encode/django-rest-framework/issues/3144)",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "url": {
+                        "type": "string",
+                        "format": "uri",
+                        "readOnly": true
+                    },
                     "display": {
                         "type": "string",
                         "readOnly": true
@@ -31199,7 +31790,7 @@
                     "tag": {
                         "allOf": [
                             {
-                                "$ref": "#/components/schemas/Tag"
+                                "$ref": "#/components/schemas/TagBrief"
                             }
                         ],
                         "readOnly": true
@@ -31269,6 +31860,129 @@
                         "format": "uri",
                         "readOnly": true
                     },
+                    "display_url": {
+                        "type": "string",
+                        "format": "uri",
+                        "readOnly": true
+                    },
+                    "display": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "name": {
+                        "type": "string",
+                        "maxLength": 100
+                    },
+                    "slug": {
+                        "type": "string",
+                        "maxLength": 100,
+                        "pattern": "^[-a-zA-Z0-9_]+$"
+                    },
+                    "group": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/TenantGroupBrief"
+                            }
+                        ],
+                        "nullable": true
+                    },
+                    "description": {
+                        "type": "string",
+                        "maxLength": 200
+                    },
+                    "tags": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/NestedTag"
+                        }
+                    },
+                    "custom_fields": {
+                        "type": "object",
+                        "additionalProperties": {}
+                    },
+                    "created": {
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true,
+                        "nullable": true
+                    },
+                    "last_updated": {
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true,
+                        "nullable": true
+                    },
+                    "project_count": {
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "permitted_actions": {
+                        "type": "object",
+                        "nullable": true,
+                        "readOnly": true,
+                        "additionalProperties": {
+                            "type": "boolean"
+                        },
+                        "description": "What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`."
+                    },
+                    "tabs": {
+                        "type": "array",
+                        "nullable": true,
+                        "readOnly": true,
+                        "description": "Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "path": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "badge": {
+                                    "nullable": true
+                                },
+                                "weight": {
+                                    "type": "integer"
+                                },
+                                "legacy_url": {
+                                    "type": "string",
+                                    "nullable": true
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": [
+                    "created",
+                    "display",
+                    "display_url",
+                    "id",
+                    "last_updated",
+                    "name",
+                    "permitted_actions",
+                    "project_count",
+                    "slug",
+                    "tabs",
+                    "url"
+                ]
+            },
+            "TenantBrief": {
+                "type": "object",
+                "description": "Base serializer class for models inheriting from PrimaryModel.",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "url": {
+                        "type": "string",
+                        "format": "uri",
+                        "readOnly": true
+                    },
                     "display": {
                         "type": "string",
                         "readOnly": true
@@ -31293,6 +32007,31 @@
                     "name",
                     "slug",
                     "url"
+                ]
+            },
+            "TenantBriefRequest": {
+                "type": "object",
+                "description": "Base serializer class for models inheriting from PrimaryModel.",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100
+                    },
+                    "slug": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100,
+                        "pattern": "^[-a-zA-Z0-9_]+$"
+                    },
+                    "description": {
+                        "type": "string",
+                        "maxLength": 200
+                    }
+                },
+                "required": [
+                    "name",
+                    "slug"
                 ]
             },
             "TenantGroup": {
@@ -31425,6 +32164,82 @@
                     "url"
                 ]
             },
+            "TenantGroupBrief": {
+                "type": "object",
+                "description": "Base serializer class for models inheriting from NestedGroupModel.",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "url": {
+                        "type": "string",
+                        "format": "uri",
+                        "readOnly": true
+                    },
+                    "display": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "name": {
+                        "type": "string",
+                        "maxLength": 100
+                    },
+                    "slug": {
+                        "type": "string",
+                        "maxLength": 100,
+                        "pattern": "^[-a-zA-Z0-9_]+$"
+                    },
+                    "description": {
+                        "type": "string",
+                        "maxLength": 200
+                    },
+                    "tenant_count": {
+                        "type": "integer",
+                        "readOnly": true,
+                        "default": 0
+                    },
+                    "_depth": {
+                        "type": "integer",
+                        "readOnly": true,
+                        "title": " depth"
+                    }
+                },
+                "required": [
+                    "_depth",
+                    "display",
+                    "id",
+                    "name",
+                    "slug",
+                    "tenant_count",
+                    "url"
+                ]
+            },
+            "TenantGroupBriefRequest": {
+                "type": "object",
+                "description": "Base serializer class for models inheriting from NestedGroupModel.",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100
+                    },
+                    "slug": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100,
+                        "pattern": "^[-a-zA-Z0-9_]+$"
+                    },
+                    "description": {
+                        "type": "string",
+                        "maxLength": 200
+                    }
+                },
+                "required": [
+                    "name",
+                    "slug"
+                ]
+            },
             "TenantGroupRequest": {
                 "type": "object",
                 "description": "Base serializer class for models inheriting from NestedGroupModel.",
@@ -31483,9 +32298,27 @@
                         "maxLength": 100,
                         "pattern": "^[-a-zA-Z0-9_]+$"
                     },
+                    "group": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/TenantGroupBriefRequest"
+                            }
+                        ],
+                        "nullable": true
+                    },
                     "description": {
                         "type": "string",
                         "maxLength": 200
+                    },
+                    "tags": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/NestedTagRequest"
+                        }
+                    },
+                    "custom_fields": {
+                        "type": "object",
+                        "additionalProperties": {}
                     }
                 },
                 "required": [
@@ -31521,7 +32354,7 @@
                         "description": "v2 token identification key"
                     },
                     "user": {
-                        "$ref": "#/components/schemas/User"
+                        "$ref": "#/components/schemas/UserBrief"
                     },
                     "description": {
                         "type": "string",
@@ -31638,7 +32471,7 @@
                     "user": {
                         "allOf": [
                             {
-                                "$ref": "#/components/schemas/User"
+                                "$ref": "#/components/schemas/UserBrief"
                             }
                         ],
                         "readOnly": true
@@ -31776,7 +32609,7 @@
                 "description": "Extends the built-in ModelSerializer to enforce calling full_clean() on a copy of the associated instance during\nvalidation. (DRF does not do this by default; see https://github.com/encode/django-rest-framework/issues/3144)",
                 "properties": {
                     "user": {
-                        "$ref": "#/components/schemas/UserRequest"
+                        "$ref": "#/components/schemas/UserBriefRequest"
                     },
                     "description": {
                         "type": "string",
@@ -31830,6 +32663,138 @@
                         "format": "uri",
                         "readOnly": true
                     },
+                    "display_url": {
+                        "type": "string",
+                        "format": "uri",
+                        "readOnly": true
+                    },
+                    "display": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "username": {
+                        "type": "string",
+                        "description": "Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.",
+                        "pattern": "^[\\w.@+-]+$",
+                        "maxLength": 150
+                    },
+                    "first_name": {
+                        "type": "string",
+                        "maxLength": 150
+                    },
+                    "last_name": {
+                        "type": "string",
+                        "maxLength": 150
+                    },
+                    "email": {
+                        "title": "Email address",
+                        "oneOf": [
+                            {
+                                "type": "string",
+                                "format": "email",
+                                "maxLength": 254
+                            },
+                            {
+                                "type": "string",
+                                "maxLength": 0
+                            }
+                        ]
+                    },
+                    "is_active": {
+                        "type": "boolean",
+                        "title": "Active",
+                        "description": "Designates whether this user should be treated as active. Unselect this instead of deleting accounts."
+                    },
+                    "date_joined": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "last_login": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "groups": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer"
+                        }
+                    },
+                    "roles": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer"
+                        }
+                    },
+                    "permissions": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer"
+                        }
+                    },
+                    "permitted_actions": {
+                        "type": "object",
+                        "nullable": true,
+                        "readOnly": true,
+                        "additionalProperties": {
+                            "type": "boolean"
+                        },
+                        "description": "What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`."
+                    },
+                    "tabs": {
+                        "type": "array",
+                        "nullable": true,
+                        "readOnly": true,
+                        "description": "Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "path": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "badge": {
+                                    "nullable": true
+                                },
+                                "weight": {
+                                    "type": "integer"
+                                },
+                                "legacy_url": {
+                                    "type": "string",
+                                    "nullable": true
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": [
+                    "display",
+                    "display_url",
+                    "id",
+                    "permitted_actions",
+                    "tabs",
+                    "url",
+                    "username"
+                ]
+            },
+            "UserBrief": {
+                "type": "object",
+                "description": "Extends the built-in ModelSerializer to enforce calling full_clean() on a copy of the associated instance during\nvalidation. (DRF does not do this by default; see https://github.com/encode/django-rest-framework/issues/3144)",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "url": {
+                        "type": "string",
+                        "format": "uri",
+                        "readOnly": true
+                    },
                     "display": {
                         "type": "string",
                         "readOnly": true
@@ -31870,7 +32835,7 @@
                     "username"
                 ]
             },
-            "UserRequest": {
+            "UserBriefRequest": {
                 "type": "object",
                 "description": "Extends the built-in ModelSerializer to enforce calling full_clean() on a copy of the associated instance during\nvalidation. (DRF does not do this by default; see https://github.com/encode/django-rest-framework/issues/3144)",
                 "properties": {
@@ -31905,6 +32870,83 @@
                     }
                 },
                 "required": [
+                    "username"
+                ]
+            },
+            "UserRequest": {
+                "type": "object",
+                "description": "Extends the built-in ModelSerializer to enforce calling full_clean() on a copy of the associated instance during\nvalidation. (DRF does not do this by default; see https://github.com/encode/django-rest-framework/issues/3144)",
+                "properties": {
+                    "username": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.",
+                        "pattern": "^[\\w.@+-]+$",
+                        "maxLength": 150
+                    },
+                    "password": {
+                        "type": "string",
+                        "writeOnly": true,
+                        "minLength": 1,
+                        "maxLength": 128
+                    },
+                    "first_name": {
+                        "type": "string",
+                        "maxLength": 150
+                    },
+                    "last_name": {
+                        "type": "string",
+                        "maxLength": 150
+                    },
+                    "email": {
+                        "title": "Email address",
+                        "oneOf": [
+                            {
+                                "type": "string",
+                                "format": "email",
+                                "maxLength": 254
+                            },
+                            {
+                                "type": "string",
+                                "maxLength": 0
+                            }
+                        ]
+                    },
+                    "is_active": {
+                        "type": "boolean",
+                        "title": "Active",
+                        "description": "Designates whether this user should be treated as active. Unselect this instead of deleting accounts."
+                    },
+                    "date_joined": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "last_login": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "groups": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer"
+                        }
+                    },
+                    "roles": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer"
+                        }
+                    },
+                    "permissions": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer"
+                        }
+                    }
+                },
+                "required": [
+                    "password",
                     "username"
                 ]
             }

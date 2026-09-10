@@ -19,6 +19,7 @@ import type { NavigationTarget } from '../../api/types.js';
  */
 export const PORTED_ROUTES = {
   'ras.allocation': '/ras/allocations',
+  'ras.project': '/ras/projects',
 } as const;
 
 export type PortedModel = keyof typeof PORTED_ROUTES;

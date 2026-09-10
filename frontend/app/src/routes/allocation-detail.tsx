@@ -2,13 +2,12 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { Link, createRoute, useNavigate, useParams } from '@tanstack/react-router';
+import { Link, createRoute, useNavigate } from '@tanstack/react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   Alert,
   AlertDescription,
   AlertTitle,
-  Badge,
   Button,
   Card,
   CardContent,
@@ -16,7 +15,6 @@ import {
   CardTitle,
   Separator,
   Skeleton,
-  cn,
 } from '@coldfront/ui';
 
 import { apiRequest } from '../lib/api.js';
@@ -24,21 +22,14 @@ import { allocationQuery, modelMetaQuery, workflowsQuery } from '../api/queries.
 import type { Allocation } from '../api/generated/types.gen.js';
 import type { ObjectTab } from '../api/types.js';
 import { GenericObjectLink } from '../components/generic-object-link.js';
+import { ProjectRef, TagList } from '../components/object-link.js';
 import { StatusBadge } from '../components/status-badge.js';
-import { ObjectTabOutlet, mergeTabs, type MergedTab } from '../features/object-tabs.js';
+import { Field, TabBar, useActiveTab } from '../features/object-detail.js';
+import { ObjectTabOutlet, mergeTabs } from '../features/object-tabs.js';
 import { Slot } from '../plugins/slots.js';
 import { Route as rootRoute } from './root.js';
 
 const MODEL = 'ras.allocation';
-
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <div className="flex flex-col gap-1">
-      <dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{label}</dt>
-      <dd className="text-sm">{children ?? '—'}</dd>
-    </div>
-  );
-}
 
 function TransitionButtons({ allocation }: { allocation: Allocation }) {
   const queryClient = useQueryClient();
@@ -80,77 +71,6 @@ function TransitionButtons({ allocation }: { allocation: Allocation }) {
   );
 }
 
-function TabBar({
-  tabs,
-  activeTab,
-  allocationId,
-}: {
-  tabs: MergedTab[];
-  activeTab: string | undefined;
-  allocationId: number;
-}) {
-  if (tabs.length === 0) {
-    return null;
-  }
-
-  return (
-    <div className="flex flex-wrap items-center gap-1 border-b border-border">
-      <Link
-        to="/ras/allocations/$id"
-        params={{ id: String(allocationId) }}
-        className={cn(
-          'rounded-t-md px-3 py-2 text-sm',
-          activeTab === undefined
-            ? 'border-b-2 border-primary font-medium text-foreground'
-            : 'text-muted-foreground hover:text-foreground',
-        )}
-      >
-        Overview
-      </Link>
-      {tabs.map((tab) =>
-        // A tab with no React component is still a real page in the Django UI; linking out to it
-        // keeps it reachable rather than pretending it does not exist.
-        tab.component === undefined ? (
-          <a
-            key={tab.id}
-            href={tab.legacyUrl ?? '#'}
-            className="rounded-t-md px-3 py-2 text-sm text-muted-foreground hover:text-foreground"
-          >
-            {tab.label}
-            {tab.badge !== null && (
-              <Badge variant="secondary" className="ml-2">
-                {tab.badge}
-              </Badge>
-            )}
-            <span aria-hidden className="ml-1 text-xs opacity-60">
-              ↗
-            </span>
-          </a>
-        ) : (
-          <Link
-            key={tab.id}
-            to="/ras/allocations/$id/$tab"
-            params={{ id: String(allocationId), tab: tab.id }}
-            className={cn(
-              'rounded-t-md px-3 py-2 text-sm',
-              activeTab === tab.id
-                ? 'border-b-2 border-primary font-medium text-foreground'
-                : 'text-muted-foreground hover:text-foreground',
-            )}
-          >
-            {tab.label}
-            {tab.badge !== null && (
-              <Badge variant="secondary" className="ml-2">
-                {tab.badge}
-              </Badge>
-            )}
-          </Link>
-        ),
-      )}
-    </div>
-  );
-}
-
 /**
  * The allocation detail page: everything that does not change between tabs.
  *
@@ -160,7 +80,7 @@ function TabBar({
  */
 function AllocationDetail() {
   const { id } = detailRoute.useParams();
-  const activeTab = useChildMatch();
+  const activeTab = useActiveTab();
   const navigate = useNavigate();
   const allocationId = Number(id);
 
@@ -230,7 +150,13 @@ function AllocationDetail() {
 
       <Separator />
 
-      <TabBar tabs={tabs} activeTab={activeTab} allocationId={allocationId} />
+      <TabBar
+        tabs={tabs}
+        activeTab={activeTab}
+        detailTo="/ras/allocations/$id"
+        tabTo="/ras/allocations/$id/$tab"
+        id={allocationId}
+      />
 
       {current !== undefined ? (
         <ObjectTabOutlet tab={current} object={object} model={MODEL} />
@@ -287,8 +213,10 @@ function DetailCard({ object }: { object: Allocation }) {
       <CardContent>
         <dl className="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
           <Field label="Slug">{object.slug}</Field>
-          <Field label="Project">{object.project?.display}</Field>
-          <Field label="Owner">{object.owner?.display}</Field>
+          <Field label="Project">
+            <ProjectRef value={object.project} />
+          </Field>
+          <Field label="Owner">{object.owner.display}</Field>
           <Field label="Resource">
             <GenericObjectLink value={object.resource_object} />
           </Field>
@@ -296,23 +224,12 @@ function DetailCard({ object }: { object: Allocation }) {
           <Field label="End date">{object.end_date}</Field>
           <Field label="Justification">{object.justification}</Field>
           <Field label="Tags">
-            <span className="flex flex-wrap gap-1">
-              {(object.tags ?? []).map((tag) => (
-                <Badge key={tag.id} variant="outline">
-                  {tag.display}
-                </Badge>
-              ))}
-            </span>
+            <TagList tags={object.tags} />
           </Field>
         </dl>
       </CardContent>
     </Card>
   );
-}
-
-/** The `$tab` segment of the active URL, or undefined when the details page itself is showing. */
-function useChildMatch(): string | undefined {
-  return useParams({ strict: false }).tab;
 }
 
 export const detailRoute = createRoute({

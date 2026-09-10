@@ -32,8 +32,8 @@ export type Allocation = {
    * * `renew` - Renew
    */
   status?: 'requested' | 'active' | 'denied' | 'expired' | 'approved' | 'revoked' | 'renew';
-  owner: User;
-  project: Project;
+  owner: UserBrief;
+  project: ProjectBrief;
   resource_object: GenericObject | null;
   resource_object_type?: string;
   resource_object_id?: number;
@@ -97,8 +97,8 @@ export type AllocationChangeRequest = {
    * * `applied` - Applied
    */
   status?: 'requested' | 'approved' | 'denied' | 'applied';
-  requested_by: User;
-  reviewer?: User | null;
+  requested_by: UserBrief;
+  reviewer?: UserBrief | null;
   justification?: string;
   extension_days?: number | null;
   attribute_changes?: unknown;
@@ -144,8 +144,8 @@ export type AllocationChangeRequestRequest = {
    * * `applied` - Applied
    */
   status?: 'requested' | 'approved' | 'denied' | 'applied';
-  requested_by: UserRequest;
-  reviewer?: UserRequest | null;
+  requested_by: UserBriefRequest;
+  reviewer?: UserBriefRequest | null;
   justification?: string;
   extension_days?: number | null;
   attribute_changes?: unknown;
@@ -180,8 +180,8 @@ export type AllocationRequest = {
    * * `renew` - Renew
    */
   status?: 'requested' | 'active' | 'denied' | 'expired' | 'approved' | 'revoked' | 'renew';
-  owner: UserRequest;
-  project: ProjectRequest;
+  owner: UserBriefRequest;
+  project: ProjectBriefRequest;
   resource_object_type?: string;
   resource_object_id?: number;
   start_date?: string | null;
@@ -270,7 +270,7 @@ export type CustomField = {
    * Regular expression to enforce on text field values. Use ^ and $ to force matching of entire string. For example, <code>^[A-Z]{3}$</code> will limit values to exactly three uppercase letters.
    */
   validation_regex?: string;
-  choice_set?: CustomFieldChoiceSet | null;
+  choice_set?: CustomFieldChoiceSetBrief | null;
   readonly created: string | null;
   readonly last_updated: string | null;
   /**
@@ -328,6 +328,28 @@ export type CustomFieldChoiceSet = {
     weight?: number;
     legacy_url?: string | null;
   }> | null;
+};
+
+/**
+ * Extends the built-in ModelSerializer to enforce calling full_clean() on a copy of the associated instance during
+ * validation. (DRF does not do this by default; see https://github.com/encode/django-rest-framework/issues/3144)
+ */
+export type CustomFieldChoiceSetBrief = {
+  readonly id: number;
+  readonly url: string;
+  readonly display: string;
+  name: string;
+  description?: string;
+  readonly choices_count: number;
+};
+
+/**
+ * Extends the built-in ModelSerializer to enforce calling full_clean() on a copy of the associated instance during
+ * validation. (DRF does not do this by default; see https://github.com/encode/django-rest-framework/issues/3144)
+ */
+export type CustomFieldChoiceSetBriefRequest = {
+  name: string;
+  description?: string;
 };
 
 /**
@@ -416,7 +438,7 @@ export type CustomFieldRequest = {
    * Regular expression to enforce on text field values. Use ^ and $ to force matching of entire string. For example, <code>^[A-Z]{3}$</code> will limit values to exactly three uppercase letters.
    */
   validation_regex?: string;
-  choice_set?: CustomFieldChoiceSetRequest | null;
+  choice_set?: CustomFieldChoiceSetBriefRequest | null;
 };
 
 /**
@@ -428,7 +450,7 @@ export type Discount = {
   readonly display_url: string;
   readonly display: string;
   name?: string;
-  owner?: User | null;
+  owner?: UserBrief | null;
   scope_object: GenericObject | null;
   scope_object_type?: string;
   scope_object_id?: number;
@@ -468,7 +490,7 @@ export type Discount = {
  */
 export type DiscountRequest = {
   name?: string;
-  owner?: UserRequest | null;
+  owner?: UserBriefRequest | null;
   scope_object_type?: string;
   scope_object_id?: number;
   type?: string;
@@ -492,7 +514,7 @@ export type FreeAllowance = {
   readonly display_url: string;
   readonly display: string;
   name?: string;
-  owner: User;
+  owner: UserBrief;
   scope_object: GenericObject | null;
   scope_object_type?: string;
   scope_object_id?: number;
@@ -540,7 +562,7 @@ export type FreeAllowance = {
  */
 export type FreeAllowanceRequest = {
   name?: string;
-  owner: UserRequest;
+  owner: UserBriefRequest;
   scope_object_type?: string;
   scope_object_id?: number;
   unit_format: string;
@@ -587,7 +609,7 @@ export type Funding = {
    * Provider-specific identifier (e.g. an ORCID put code or an NSF award id) used to re-fetch metadata.
    */
   external_id?: string;
-  readonly projects: Array<Project>;
+  readonly projects: Array<ProjectBrief>;
   tags?: Array<NestedTag>;
   custom_fields?: {
     [key: string]: unknown;
@@ -664,7 +686,49 @@ export type GenericObject = {
 export type Group = {
   readonly id: number;
   readonly url: string;
+  readonly display_url: string;
   readonly display: string;
+  name: string;
+  description?: string;
+  permissions?: Array<number>;
+  roles?: Array<number>;
+  readonly user_count: number;
+  /**
+   * What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`.
+   */
+  readonly permitted_actions: {
+    [key: string]: boolean;
+  } | null;
+  /**
+   * Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.
+   */
+  readonly tabs: Array<{
+    name?: string;
+    path?: string;
+    label?: string;
+    badge?: unknown;
+    weight?: number;
+    legacy_url?: string | null;
+  }> | null;
+};
+
+/**
+ * Extends the built-in ModelSerializer to enforce calling full_clean() on a copy of the associated instance during
+ * validation. (DRF does not do this by default; see https://github.com/encode/django-rest-framework/issues/3144)
+ */
+export type GroupBrief = {
+  readonly id: number;
+  readonly url: string;
+  readonly display: string;
+  name: string;
+  description?: string;
+};
+
+/**
+ * Extends the built-in ModelSerializer to enforce calling full_clean() on a copy of the associated instance during
+ * validation. (DRF does not do this by default; see https://github.com/encode/django-rest-framework/issues/3144)
+ */
+export type GroupBriefRequest = {
   name: string;
   description?: string;
 };
@@ -676,6 +740,8 @@ export type Group = {
 export type GroupRequest = {
   name: string;
   description?: string;
+  permissions?: Array<number>;
+  roles?: Array<number>;
 };
 
 /**
@@ -690,7 +756,7 @@ export type Invoice = {
    * Unique slug. Leave blank and one will be auto generated.
    */
   slug?: string | string;
-  owner: User;
+  owner: UserBrief;
   readonly source_types: Array<string>;
   start_date?: string | null;
   end_date?: string | null;
@@ -820,7 +886,7 @@ export type InvoiceRequest = {
    * Unique slug. Leave blank and one will be auto generated.
    */
   slug?: string | string;
-  owner: UserRequest;
+  owner: UserBriefRequest;
   start_date?: string | null;
   end_date?: string | null;
   due_date?: string | null;
@@ -1433,8 +1499,8 @@ export type PatchedAllocationChangeRequestRequest = {
    * * `applied` - Applied
    */
   status?: 'requested' | 'approved' | 'denied' | 'applied';
-  requested_by?: UserRequest;
-  reviewer?: UserRequest | null;
+  requested_by?: UserBriefRequest;
+  reviewer?: UserBriefRequest | null;
   justification?: string;
   extension_days?: number | null;
   attribute_changes?: unknown;
@@ -1469,8 +1535,8 @@ export type PatchedAllocationRequest = {
    * * `renew` - Renew
    */
   status?: 'requested' | 'active' | 'denied' | 'expired' | 'approved' | 'revoked' | 'renew';
-  owner?: UserRequest;
-  project?: ProjectRequest;
+  owner?: UserBriefRequest;
+  project?: ProjectBriefRequest;
   resource_object_type?: string;
   resource_object_id?: number;
   start_date?: string | null;
@@ -1568,7 +1634,7 @@ export type PatchedCustomFieldRequest = {
    * Regular expression to enforce on text field values. Use ^ and $ to force matching of entire string. For example, <code>^[A-Z]{3}$</code> will limit values to exactly three uppercase letters.
    */
   validation_regex?: string;
-  choice_set?: CustomFieldChoiceSetRequest | null;
+  choice_set?: CustomFieldChoiceSetBriefRequest | null;
 };
 
 /**
@@ -1576,7 +1642,7 @@ export type PatchedCustomFieldRequest = {
  */
 export type PatchedDiscountRequest = {
   name?: string;
-  owner?: UserRequest | null;
+  owner?: UserBriefRequest | null;
   scope_object_type?: string;
   scope_object_id?: number;
   type?: string;
@@ -1596,7 +1662,7 @@ export type PatchedDiscountRequest = {
  */
 export type PatchedFreeAllowanceRequest = {
   name?: string;
-  owner?: UserRequest;
+  owner?: UserBriefRequest;
   scope_object_type?: string;
   scope_object_id?: number;
   unit_format?: string;
@@ -1689,7 +1755,7 @@ export type PatchedInvoiceRequest = {
    * Unique slug. Leave blank and one will be auto generated.
    */
   slug?: string | string;
-  owner?: UserRequest;
+  owner?: UserBriefRequest;
   start_date?: string | null;
   end_date?: string | null;
   due_date?: string | null;
@@ -1738,8 +1804,8 @@ export type PatchedProjectInviteRequest = {
    * Email address
    */
   email?: string;
-  project?: ProjectRequest;
-  invited_by?: UserRequest | null;
+  project?: ProjectBriefRequest;
+  invited_by?: UserBriefRequest | null;
   /**
    * Accepted
    */
@@ -1756,10 +1822,10 @@ export type PatchedProjectRequest = {
    */
   slug?: string | string;
   description?: string;
-  group?: GroupRequest | null;
+  group?: GroupBriefRequest | null;
   tags?: Array<NestedTagRequest>;
-  owner?: UserRequest;
-  tenant?: TenantRequest | null;
+  owner?: UserBriefRequest;
+  tenant?: TenantBriefRequest | null;
   custom_fields?: {
     [key: string]: unknown;
   };
@@ -1769,8 +1835,8 @@ export type PatchedProjectRequest = {
  * Base serializer class for models inheriting from PrimaryModel.
  */
 export type PatchedProjectUserRequest = {
-  user?: UserRequest;
-  project?: ProjectRequest;
+  user?: UserBriefRequest;
+  project?: ProjectBriefRequest;
   custom_fields?: {
     [key: string]: unknown;
   };
@@ -1845,7 +1911,7 @@ export type PatchedResourceRequest = {
    * Prevent users from submitting allocations for this resource.
    */
   locked?: boolean;
-  resource_type?: ResourceTypeRequest;
+  resource_type?: ResourceTypeBriefRequest;
   tags?: Array<NestedTagRequest>;
   schema?: unknown;
   custom_fields?: {
@@ -1975,7 +2041,7 @@ export type PatchedSlurmAssociationRequest = {
  */
 export type PatchedSlurmClusterRequest = {
   name?: string;
-  tenant?: TenantRequest | null;
+  tenant?: TenantBriefRequest | null;
   description?: string;
   /**
    * Prevent users from submitting allocations for this resource.
@@ -2207,8 +2273,8 @@ export type PatchedStorageQuotaRequest = {
   storage?: NestedStorageResourceRequest;
   clusters?: Array<NestedStorageClusterRequest>;
   path?: string;
-  owning_user?: UserRequest;
-  owning_group?: GroupRequest;
+  owning_user?: UserBriefRequest;
+  owning_group?: GroupBriefRequest;
   path_mode?: number;
   /**
    * Hard limit
@@ -2258,7 +2324,7 @@ export type PatchedStorageQuotaRequest = {
  */
 export type PatchedStorageResourceRequest = {
   name?: string;
-  tenant?: TenantRequest | null;
+  tenant?: TenantBriefRequest | null;
   description?: string;
   /**
    * Prevent users from submitting allocations for this resource.
@@ -2360,7 +2426,7 @@ export type PatchedTenantGroupRequest = {
 export type PatchedTenantRequest = {
   name?: string;
   slug?: string;
-  group?: TenantGroupRequest | null;
+  group?: TenantGroupBriefRequest | null;
   description?: string;
   tags?: Array<NestedTagRequest>;
   custom_fields?: {
@@ -2373,7 +2439,7 @@ export type PatchedTenantRequest = {
  * validation. (DRF does not do this by default; see https://github.com/encode/django-rest-framework/issues/3144)
  */
 export type PatchedTokenRequest = {
-  user?: UserRequest;
+  user?: UserBriefRequest;
   description?: string;
   expires?: string | null;
   last_used?: string | null;
@@ -2426,7 +2492,63 @@ export type PatchedUserRequest = {
 export type Project = {
   readonly id: number;
   readonly url: string;
+  readonly display_url: string;
   readonly display: string;
+  name: string;
+  /**
+   * Unique slug. Leave blank and one will be auto generated.
+   */
+  slug?: string | string;
+  description?: string;
+  group?: GroupBrief | null;
+  tags?: Array<NestedTag>;
+  owner: UserBrief;
+  tenant?: TenantBrief | null;
+  custom_fields?: {
+    [key: string]: unknown;
+  };
+  readonly created: string | null;
+  readonly last_updated: string | null;
+  readonly allocation_count: number;
+  readonly user_count: number;
+  /**
+   * What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`.
+   */
+  readonly permitted_actions: {
+    [key: string]: boolean;
+  } | null;
+  /**
+   * Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.
+   */
+  readonly tabs: Array<{
+    name?: string;
+    path?: string;
+    label?: string;
+    badge?: unknown;
+    weight?: number;
+    legacy_url?: string | null;
+  }> | null;
+};
+
+/**
+ * Base serializer class for models inheriting from OrganizationalModel.
+ */
+export type ProjectBrief = {
+  readonly id: number;
+  readonly url: string;
+  readonly display: string;
+  name: string;
+  /**
+   * Unique slug. Leave blank and one will be auto generated.
+   */
+  slug?: string | string;
+  description?: string;
+};
+
+/**
+ * Base serializer class for models inheriting from OrganizationalModel.
+ */
+export type ProjectBriefRequest = {
   name: string;
   /**
    * Unique slug. Leave blank and one will be auto generated.
@@ -2448,8 +2570,14 @@ export type ProjectInvite = {
    * Email address
    */
   email: string;
-  project: Project;
-  invited_by?: User | null;
+  project: ProjectBrief;
+  invited_by?: UserBrief | null;
+  /**
+   * * `pending` - pending
+   * * `expired` - expired
+   * * `accepted` - accepted
+   */
+  readonly status: 'pending' | 'expired' | 'accepted';
   /**
    * Accepted
    */
@@ -2484,8 +2612,8 @@ export type ProjectInviteRequest = {
    * Email address
    */
   email: string;
-  project: ProjectRequest;
-  invited_by?: UserRequest | null;
+  project: ProjectBriefRequest;
+  invited_by?: UserBriefRequest | null;
   /**
    * Accepted
    */
@@ -2502,6 +2630,13 @@ export type ProjectRequest = {
    */
   slug?: string | string;
   description?: string;
+  group?: GroupBriefRequest | null;
+  tags?: Array<NestedTagRequest>;
+  owner: UserBriefRequest;
+  tenant?: TenantBriefRequest | null;
+  custom_fields?: {
+    [key: string]: unknown;
+  };
 };
 
 /**
@@ -2512,8 +2647,8 @@ export type ProjectUser = {
   readonly url: string;
   readonly display_url: string;
   readonly display: string;
-  user: User;
-  project: Project;
+  user: UserBrief;
+  project: ProjectBrief;
   custom_fields?: {
     [key: string]: unknown;
   };
@@ -2542,8 +2677,8 @@ export type ProjectUser = {
  * Base serializer class for models inheriting from PrimaryModel.
  */
 export type ProjectUserRequest = {
-  user: UserRequest;
-  project: ProjectRequest;
+  user: UserBriefRequest;
+  project: ProjectBriefRequest;
   custom_fields?: {
     [key: string]: unknown;
   };
@@ -2576,7 +2711,7 @@ export type Publication = {
    * Provider-specific identifier (e.g. an ORCID put code or a Crossref DOI) used to re-fetch metadata.
    */
   external_id?: string;
-  readonly projects: Array<Project>;
+  readonly projects: Array<ProjectBrief>;
   tags?: Array<NestedTag>;
   custom_fields?: {
     [key: string]: unknown;
@@ -2724,7 +2859,7 @@ export type Resource = {
    * Prevent users from submitting allocations for this resource.
    */
   locked?: boolean;
-  resource_type: ResourceType;
+  resource_type: ResourceTypeBrief;
   tags?: Array<NestedTag>;
   schema?: unknown;
   custom_fields?: {
@@ -2732,7 +2867,7 @@ export type Resource = {
   };
   readonly created: string | null;
   readonly last_updated: string | null;
-  readonly allocation_count: string;
+  readonly allocation_count: number;
   /**
    * What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`.
    */
@@ -2772,7 +2907,7 @@ export type ResourceRequest = {
    * Prevent users from submitting allocations for this resource.
    */
   locked?: boolean;
-  resource_type: ResourceTypeRequest;
+  resource_type: ResourceTypeBriefRequest;
   tags?: Array<NestedTagRequest>;
   schema?: unknown;
   custom_fields?: {
@@ -2798,7 +2933,7 @@ export type ResourceType = {
   };
   readonly created: string | null;
   readonly last_updated: string | null;
-  readonly resource_count: string;
+  readonly resource_count: number;
   /**
    * What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`.
    */
@@ -2816,6 +2951,27 @@ export type ResourceType = {
     weight?: number;
     legacy_url?: string | null;
   }> | null;
+};
+
+/**
+ * Base serializer class for models inheriting from OrganizationalModel.
+ */
+export type ResourceTypeBrief = {
+  readonly id: number;
+  readonly url: string;
+  readonly display: string;
+  name: string;
+  slug: string;
+  description?: string;
+};
+
+/**
+ * Base serializer class for models inheriting from OrganizationalModel.
+ */
+export type ResourceTypeBriefRequest = {
+  name: string;
+  slug: string;
+  description?: string;
 };
 
 /**
@@ -3137,7 +3293,7 @@ export type SlurmCluster = {
   readonly display_url: string;
   readonly display: string;
   name: string;
-  tenant?: Tenant | null;
+  tenant?: TenantBrief | null;
   description?: string;
   /**
    * Prevent users from submitting allocations for this resource.
@@ -3149,7 +3305,7 @@ export type SlurmCluster = {
   };
   readonly created: string | null;
   readonly last_updated: string | null;
-  readonly partition_count: string;
+  readonly partition_count: number;
   schema?: unknown;
   default_qos?: NestedSlurmQos | null;
   qos_list?: Array<NestedSlurmQos>;
@@ -3189,7 +3345,7 @@ export type SlurmCluster = {
  */
 export type SlurmClusterRequest = {
   name: string;
-  tenant?: TenantRequest | null;
+  tenant?: TenantBriefRequest | null;
   description?: string;
   /**
    * Prevent users from submitting allocations for this resource.
@@ -3668,8 +3824,8 @@ export type StorageCluster = {
   };
   readonly created: string | null;
   readonly last_updated: string | null;
-  readonly quota_count: string;
-  readonly snapshot_policy_count: string;
+  readonly quota_count: number;
+  readonly snapshot_policy_count: number;
   /**
    * What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`.
    */
@@ -3728,8 +3884,8 @@ export type StorageQuota = {
   storage: NestedStorageResource;
   clusters?: Array<NestedStorageCluster>;
   path: string;
-  owning_user: User;
-  owning_group: Group;
+  owning_user: UserBrief;
+  owning_group: GroupBrief;
   path_mode?: number;
   /**
    * Hard limit
@@ -3801,8 +3957,8 @@ export type StorageQuotaRequest = {
   storage: NestedStorageResourceRequest;
   clusters?: Array<NestedStorageClusterRequest>;
   path: string;
-  owning_user: UserRequest;
-  owning_group: GroupRequest;
+  owning_user: UserBriefRequest;
+  owning_group: GroupBriefRequest;
   path_mode?: number;
   /**
    * Hard limit
@@ -3856,7 +4012,7 @@ export type StorageResource = {
   readonly display_url: string;
   readonly display: string;
   name: string;
-  tenant?: Tenant | null;
+  tenant?: TenantBrief | null;
   description?: string;
   /**
    * Prevent users from submitting allocations for this resource.
@@ -3892,7 +4048,7 @@ export type StorageResource = {
   };
   readonly created: string | null;
   readonly last_updated: string | null;
-  readonly quota_count: string;
+  readonly quota_count: number;
   /**
    * What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`.
    */
@@ -3917,7 +4073,7 @@ export type StorageResource = {
  */
 export type StorageResourceRequest = {
   name: string;
-  tenant?: TenantRequest | null;
+  tenant?: TenantBriefRequest | null;
   description?: string;
   /**
    * Prevent users from submitting allocations for this resource.
@@ -4084,6 +4240,43 @@ export type TableConfigRequest = {
 export type Tag = {
   readonly id: number;
   readonly url: string;
+  readonly display_url: string;
+  readonly display: string;
+  name: string;
+  slug: string;
+  color?: string;
+  description?: string;
+  weight?: number;
+  object_types?: Array<string>;
+  readonly tagged_items: number;
+  readonly created: string | null;
+  readonly last_updated: string | null;
+  /**
+   * What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`.
+   */
+  readonly permitted_actions: {
+    [key: string]: boolean;
+  } | null;
+  /**
+   * Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.
+   */
+  readonly tabs: Array<{
+    name?: string;
+    path?: string;
+    label?: string;
+    badge?: unknown;
+    weight?: number;
+    legacy_url?: string | null;
+  }> | null;
+};
+
+/**
+ * Extends the built-in ModelSerializer to enforce calling full_clean() on a copy of the associated instance during
+ * validation. (DRF does not do this by default; see https://github.com/encode/django-rest-framework/issues/3144)
+ */
+export type TagBrief = {
+  readonly id: number;
+  readonly url: string;
   readonly display: string;
   name: string;
   slug: string;
@@ -4111,7 +4304,7 @@ export type TaggedItem = {
   readonly object_type: string;
   object_id: number;
   readonly object: unknown;
-  tag: Tag;
+  tag: TagBrief;
   /**
    * What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`.
    */
@@ -4137,7 +4330,54 @@ export type TaggedItem = {
 export type Tenant = {
   readonly id: number;
   readonly url: string;
+  readonly display_url: string;
   readonly display: string;
+  name: string;
+  slug: string;
+  group?: TenantGroupBrief | null;
+  description?: string;
+  tags?: Array<NestedTag>;
+  custom_fields?: {
+    [key: string]: unknown;
+  };
+  readonly created: string | null;
+  readonly last_updated: string | null;
+  readonly project_count: number;
+  /**
+   * What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`.
+   */
+  readonly permitted_actions: {
+    [key: string]: boolean;
+  } | null;
+  /**
+   * Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.
+   */
+  readonly tabs: Array<{
+    name?: string;
+    path?: string;
+    label?: string;
+    badge?: unknown;
+    weight?: number;
+    legacy_url?: string | null;
+  }> | null;
+};
+
+/**
+ * Base serializer class for models inheriting from PrimaryModel.
+ */
+export type TenantBrief = {
+  readonly id: number;
+  readonly url: string;
+  readonly display: string;
+  name: string;
+  slug: string;
+  description?: string;
+};
+
+/**
+ * Base serializer class for models inheriting from PrimaryModel.
+ */
+export type TenantBriefRequest = {
   name: string;
   slug: string;
   description?: string;
@@ -4188,6 +4428,32 @@ export type TenantGroup = {
 /**
  * Base serializer class for models inheriting from NestedGroupModel.
  */
+export type TenantGroupBrief = {
+  readonly id: number;
+  readonly url: string;
+  readonly display: string;
+  name: string;
+  slug: string;
+  description?: string;
+  readonly tenant_count: number;
+  /**
+   *  depth
+   */
+  readonly _depth: number;
+};
+
+/**
+ * Base serializer class for models inheriting from NestedGroupModel.
+ */
+export type TenantGroupBriefRequest = {
+  name: string;
+  slug: string;
+  description?: string;
+};
+
+/**
+ * Base serializer class for models inheriting from NestedGroupModel.
+ */
 export type TenantGroupRequest = {
   name: string;
   slug: string;
@@ -4205,7 +4471,12 @@ export type TenantGroupRequest = {
 export type TenantRequest = {
   name: string;
   slug: string;
+  group?: TenantGroupBriefRequest | null;
   description?: string;
+  tags?: Array<NestedTagRequest>;
+  custom_fields?: {
+    [key: string]: unknown;
+  };
 };
 
 /**
@@ -4221,7 +4492,7 @@ export type Token = {
    * v2 token identification key
    */
   readonly key: string;
-  user: User;
+  user: UserBrief;
   description?: string;
   readonly created: string;
   expires?: string | null;
@@ -4267,7 +4538,7 @@ export type TokenProvision = {
   readonly url: string;
   readonly display_url: string;
   readonly display: string;
-  user: User;
+  user: UserBrief;
   readonly key: string;
   readonly created: string;
   expires?: string | null;
@@ -4324,7 +4595,7 @@ export type TokenProvisionRequest = {
  * validation. (DRF does not do this by default; see https://github.com/encode/django-rest-framework/issues/3144)
  */
 export type TokenRequest = {
-  user: UserRequest;
+  user: UserBriefRequest;
   description?: string;
   expires?: string | null;
   last_used?: string | null;
@@ -4350,7 +4621,73 @@ export type TokenRequest = {
 export type User = {
   readonly id: number;
   readonly url: string;
+  readonly display_url: string;
   readonly display: string;
+  /**
+   * Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.
+   */
+  username: string;
+  first_name?: string;
+  last_name?: string;
+  /**
+   * Email address
+   */
+  email?: string | string;
+  /**
+   * Active
+   *
+   * Designates whether this user should be treated as active. Unselect this instead of deleting accounts.
+   */
+  is_active?: boolean;
+  date_joined?: string;
+  last_login?: string | null;
+  groups?: Array<number>;
+  roles?: Array<number>;
+  permissions?: Array<number>;
+  /**
+   * What the requesting user may do with this object. Null unless asked for: always present on a single object, and on a list only with `?include=permitted_actions`.
+   */
+  readonly permitted_actions: {
+    [key: string]: boolean;
+  } | null;
+  /**
+   * Detail-page tabs that apply to this object, with per-object visibility and badges resolved. Null on list responses: a badge may query, so it is answered per object only.
+   */
+  readonly tabs: Array<{
+    name?: string;
+    path?: string;
+    label?: string;
+    badge?: unknown;
+    weight?: number;
+    legacy_url?: string | null;
+  }> | null;
+};
+
+/**
+ * Extends the built-in ModelSerializer to enforce calling full_clean() on a copy of the associated instance during
+ * validation. (DRF does not do this by default; see https://github.com/encode/django-rest-framework/issues/3144)
+ */
+export type UserBrief = {
+  readonly id: number;
+  readonly url: string;
+  readonly display: string;
+  /**
+   * Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.
+   */
+  username: string;
+  first_name?: string;
+  last_name?: string;
+  /**
+   * Email address
+   */
+  email?: string | string;
+};
+
+/**
+ * Extends the built-in ModelSerializer to enforce calling full_clean() on a copy of the associated instance during
+ * validation. (DRF does not do this by default; see https://github.com/encode/django-rest-framework/issues/3144)
+ */
+export type UserBriefRequest = {
   /**
    * Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.
    */
@@ -4378,6 +4715,17 @@ export type UserRequest = {
    * Email address
    */
   email?: string | string;
+  /**
+   * Active
+   *
+   * Designates whether this user should be treated as active. Unselect this instead of deleting accounts.
+   */
+  is_active?: boolean;
+  date_joined?: string;
+  last_login?: string | null;
+  groups?: Array<number>;
+  roles?: Array<number>;
+  permissions?: Array<number>;
 };
 
 /**
@@ -4404,8 +4752,8 @@ export type AllocationWritable = {
    * * `renew` - Renew
    */
   status?: 'requested' | 'active' | 'denied' | 'expired' | 'approved' | 'revoked' | 'renew';
-  owner: UserWritable;
-  project: ProjectWritable;
+  owner: UserBriefWritable;
+  project: ProjectBriefWritable;
   resource_object_type?: string;
   resource_object_id?: number;
   start_date?: string | null;
@@ -4433,8 +4781,8 @@ export type AllocationChangeRequestWritable = {
    * * `applied` - Applied
    */
   status?: 'requested' | 'approved' | 'denied' | 'applied';
-  requested_by: UserWritable;
-  reviewer?: UserWritable | null;
+  requested_by: UserBriefWritable;
+  reviewer?: UserBriefWritable | null;
   justification?: string;
   extension_days?: number | null;
   attribute_changes?: unknown;
@@ -4517,7 +4865,7 @@ export type CustomFieldWritable = {
    * Regular expression to enforce on text field values. Use ^ and $ to force matching of entire string. For example, <code>^[A-Z]{3}$</code> will limit values to exactly three uppercase letters.
    */
   validation_regex?: string;
-  choice_set?: CustomFieldChoiceSetWritable | null;
+  choice_set?: CustomFieldChoiceSetBriefWritable | null;
 };
 
 /**
@@ -4535,11 +4883,20 @@ export type CustomFieldChoiceSetWritable = {
 };
 
 /**
+ * Extends the built-in ModelSerializer to enforce calling full_clean() on a copy of the associated instance during
+ * validation. (DRF does not do this by default; see https://github.com/encode/django-rest-framework/issues/3144)
+ */
+export type CustomFieldChoiceSetBriefWritable = {
+  name: string;
+  description?: string;
+};
+
+/**
  * Base serializer class for models inheriting from PrimaryModel.
  */
 export type DiscountWritable = {
   name?: string;
-  owner?: UserWritable | null;
+  owner?: UserBriefWritable | null;
   scope_object_type?: string;
   scope_object_id?: number;
   type?: string;
@@ -4559,7 +4916,7 @@ export type DiscountWritable = {
  */
 export type FreeAllowanceWritable = {
   name?: string;
-  owner: UserWritable;
+  owner: UserBriefWritable;
   scope_object_type?: string;
   scope_object_id?: number;
   unit_format: string;
@@ -4614,6 +4971,17 @@ export type FundingWritable = {
 export type GroupWritable = {
   name: string;
   description?: string;
+  permissions?: Array<number>;
+  roles?: Array<number>;
+};
+
+/**
+ * Extends the built-in ModelSerializer to enforce calling full_clean() on a copy of the associated instance during
+ * validation. (DRF does not do this by default; see https://github.com/encode/django-rest-framework/issues/3144)
+ */
+export type GroupBriefWritable = {
+  name: string;
+  description?: string;
 };
 
 /**
@@ -4624,7 +4992,7 @@ export type InvoiceWritable = {
    * Unique slug. Leave blank and one will be auto generated.
    */
   slug?: string | string;
-  owner: UserWritable;
+  owner: UserBriefWritable;
   start_date?: string | null;
   end_date?: string | null;
   due_date?: string | null;
@@ -5094,6 +5462,25 @@ export type ProjectWritable = {
    */
   slug?: string | string;
   description?: string;
+  group?: GroupBriefWritable | null;
+  tags?: Array<NestedTagWritable>;
+  owner: UserBriefWritable;
+  tenant?: TenantBriefWritable | null;
+  custom_fields?: {
+    [key: string]: unknown;
+  };
+};
+
+/**
+ * Base serializer class for models inheriting from OrganizationalModel.
+ */
+export type ProjectBriefWritable = {
+  name: string;
+  /**
+   * Unique slug. Leave blank and one will be auto generated.
+   */
+  slug?: string | string;
+  description?: string;
 };
 
 /**
@@ -5105,8 +5492,8 @@ export type ProjectInviteWritable = {
    * Email address
    */
   email: string;
-  project: ProjectWritable;
-  invited_by?: UserWritable | null;
+  project: ProjectBriefWritable;
+  invited_by?: UserBriefWritable | null;
   /**
    * Accepted
    */
@@ -5117,8 +5504,8 @@ export type ProjectInviteWritable = {
  * Base serializer class for models inheriting from PrimaryModel.
  */
 export type ProjectUserWritable = {
-  user: UserWritable;
-  project: ProjectWritable;
+  user: UserBriefWritable;
+  project: ProjectBriefWritable;
   custom_fields?: {
     [key: string]: unknown;
   };
@@ -5193,7 +5580,7 @@ export type ResourceWritable = {
    * Prevent users from submitting allocations for this resource.
    */
   locked?: boolean;
-  resource_type: ResourceTypeWritable;
+  resource_type: ResourceTypeBriefWritable;
   tags?: Array<NestedTagWritable>;
   schema?: unknown;
   custom_fields?: {
@@ -5213,6 +5600,15 @@ export type ResourceTypeWritable = {
   custom_fields?: {
     [key: string]: unknown;
   };
+};
+
+/**
+ * Base serializer class for models inheriting from OrganizationalModel.
+ */
+export type ResourceTypeBriefWritable = {
+  name: string;
+  slug: string;
+  description?: string;
 };
 
 /**
@@ -5323,7 +5719,7 @@ export type SlurmAssociationWritable = {
  */
 export type SlurmClusterWritable = {
   name: string;
-  tenant?: TenantWritable | null;
+  tenant?: TenantBriefWritable | null;
   description?: string;
   /**
    * Prevent users from submitting allocations for this resource.
@@ -5555,8 +5951,8 @@ export type StorageQuotaWritable = {
   storage: NestedStorageResourceWritable;
   clusters?: Array<NestedStorageClusterWritable>;
   path: string;
-  owning_user: UserWritable;
-  owning_group: GroupWritable;
+  owning_user: UserBriefWritable;
+  owning_group: GroupBriefWritable;
   path_mode?: number;
   /**
    * Hard limit
@@ -5606,7 +6002,7 @@ export type StorageQuotaWritable = {
  */
 export type StorageResourceWritable = {
   name: string;
-  tenant?: TenantWritable | null;
+  tenant?: TenantBriefWritable | null;
   description?: string;
   /**
    * Prevent users from submitting allocations for this resource.
@@ -5684,6 +6080,19 @@ export type TagWritable = {
   slug: string;
   color?: string;
   description?: string;
+  weight?: number;
+  object_types?: Array<string>;
+};
+
+/**
+ * Extends the built-in ModelSerializer to enforce calling full_clean() on a copy of the associated instance during
+ * validation. (DRF does not do this by default; see https://github.com/encode/django-rest-framework/issues/3144)
+ */
+export type TagBriefWritable = {
+  name: string;
+  slug: string;
+  color?: string;
+  description?: string;
 };
 
 export type TaggedItemWritable = {
@@ -5694,6 +6103,20 @@ export type TaggedItemWritable = {
  * Base serializer class for models inheriting from PrimaryModel.
  */
 export type TenantWritable = {
+  name: string;
+  slug: string;
+  group?: TenantGroupBriefWritable | null;
+  description?: string;
+  tags?: Array<NestedTagWritable>;
+  custom_fields?: {
+    [key: string]: unknown;
+  };
+};
+
+/**
+ * Base serializer class for models inheriting from PrimaryModel.
+ */
+export type TenantBriefWritable = {
   name: string;
   slug: string;
   description?: string;
@@ -5714,11 +6137,20 @@ export type TenantGroupWritable = {
 };
 
 /**
+ * Base serializer class for models inheriting from NestedGroupModel.
+ */
+export type TenantGroupBriefWritable = {
+  name: string;
+  slug: string;
+  description?: string;
+};
+
+/**
  * Extends the built-in ModelSerializer to enforce calling full_clean() on a copy of the associated instance during
  * validation. (DRF does not do this by default; see https://github.com/encode/django-rest-framework/issues/3144)
  */
 export type TokenWritable = {
-  user: UserWritable;
+  user: UserBriefWritable;
   description?: string;
   expires?: string | null;
   last_used?: string | null;
@@ -5790,6 +6222,63 @@ export type UserWritable = {
    * Email address
    */
   email?: string | string;
+  /**
+   * Active
+   *
+   * Designates whether this user should be treated as active. Unselect this instead of deleting accounts.
+   */
+  is_active?: boolean;
+  date_joined?: string;
+  last_login?: string | null;
+  groups?: Array<number>;
+  roles?: Array<number>;
+  permissions?: Array<number>;
+};
+
+/**
+ * Extends the built-in ModelSerializer to enforce calling full_clean() on a copy of the associated instance during
+ * validation. (DRF does not do this by default; see https://github.com/encode/django-rest-framework/issues/3144)
+ */
+export type UserBriefWritable = {
+  /**
+   * Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.
+   */
+  username: string;
+  first_name?: string;
+  last_name?: string;
+  /**
+   * Email address
+   */
+  email?: string | string;
+};
+
+/**
+ * Extends the built-in ModelSerializer to enforce calling full_clean() on a copy of the associated instance during
+ * validation. (DRF does not do this by default; see https://github.com/encode/django-rest-framework/issues/3144)
+ */
+export type UserRequestWritable = {
+  /**
+   * Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.
+   */
+  username: string;
+  password: string;
+  first_name?: string;
+  last_name?: string;
+  /**
+   * Email address
+   */
+  email?: string | string;
+  /**
+   * Active
+   *
+   * Designates whether this user should be treated as active. Unselect this instead of deleting accounts.
+   */
+  is_active?: boolean;
+  date_joined?: string;
+  last_login?: string | null;
+  groups?: Array<number>;
+  roles?: Array<number>;
+  permissions?: Array<number>;
 };
 
 export type AuthenticationCheckRetrieveData = {
@@ -13719,7 +14208,7 @@ export type UsersUsersPartialUpdateResponse =
   UsersUsersPartialUpdateResponses[keyof UsersUsersPartialUpdateResponses];
 
 export type UsersUsersCreateData = {
-  body: UserRequest;
+  body: UserRequestWritable;
   path?: never;
   query?: never;
   url: '/api/users/users/';
@@ -13732,7 +14221,7 @@ export type UsersUsersCreateResponses = {
 export type UsersUsersCreateResponse = UsersUsersCreateResponses[keyof UsersUsersCreateResponses];
 
 export type UsersUsersUpdateData = {
-  body: UserRequest;
+  body: UserRequestWritable;
   path?: never;
   query?: never;
   url: '/api/users/users/';
@@ -13805,7 +14294,7 @@ export type UsersUsersPartialUpdate2Response =
   UsersUsersPartialUpdate2Responses[keyof UsersUsersPartialUpdate2Responses];
 
 export type UsersUsersUpdate2Data = {
-  body: UserRequest;
+  body: UserRequestWritable;
   path: {
     /**
      * A unique integer value identifying this user.

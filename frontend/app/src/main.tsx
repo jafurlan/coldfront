@@ -10,7 +10,10 @@ import { createRoot } from 'react-dom/client';
 
 import './index.css';
 import { configureApiClient } from './api/client.js';
+import { registerAllocationCells } from './features/allocations/columns.js';
 import { registerAllocationTabs } from './features/allocations/tabs.js';
+import { registerProjectCells } from './features/projects/columns.js';
+import { registerProjectTabs } from './features/projects/tabs.js';
 import { registerStorageTabs } from './features/storage/quota-tab.js';
 import { loadPlugins } from './plugins/loader.js';
 import { createAppRouter } from './router.js';
@@ -24,8 +27,12 @@ claimReactIdentity();
 configureApiClient();
 
 // Core detail tabs register through the same call plugins will use, so the two are
-// indistinguishable by the time the router renders one.
+// indistinguishable by the time the router renders one. Cell renderers register the same way, so
+// a model's table reads identically on its own list page and as a child table elsewhere.
+registerAllocationCells();
+registerProjectCells();
 registerAllocationTabs();
+registerProjectTabs();
 registerStorageTabs();
 
 const container = document.getElementById('root');

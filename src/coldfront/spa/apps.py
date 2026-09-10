@@ -24,7 +24,10 @@ class SpaConfig(AppConfig):
     #: load. Add a model here in the same change that lands its page -- a model listed without a
     #: page routes users to a 404, and a page that lands without being listed is unreachable from
     #: anywhere but its own URL. The attribute and its registry entry both go at cutover.
-    ported_models = ("ras.allocation",)
+    ported_models = (
+        "ras.allocation",
+        "ras.project",
+    )
 
     def ready(self):
         # Imported here rather than at module scope: apps.py is loaded before the app registry is

@@ -8,9 +8,17 @@ import { createRouter } from '@tanstack/react-router';
 import { getBootstrap } from './lib/bootstrap.js';
 import { hostServices } from './plugins/loader.js';
 import { buildPluginAnchor } from './plugins/routes.js';
-import { detailRoute, detailTabRoute } from './routes/allocation-detail.js';
+import {
+  detailRoute as allocationDetailRoute,
+  detailTabRoute as allocationDetailTabRoute,
+} from './routes/allocation-detail.js';
 import { Route as allocationsRoute } from './routes/allocations.js';
 import { Route as indexRoute } from './routes/index.js';
+import {
+  detailRoute as projectDetailRoute,
+  detailTabRoute as projectDetailTabRoute,
+} from './routes/project-detail.js';
+import { Route as projectsRoute } from './routes/projects.js';
 import { Route as rootRoute } from './routes/root.js';
 
 export function createAppRouter() {
@@ -33,7 +41,9 @@ export function createAppRouter() {
   const routeTree = rootRoute.addChildren([
     indexRoute,
     allocationsRoute,
-    detailRoute.addChildren([detailTabRoute]),
+    allocationDetailRoute.addChildren([allocationDetailTabRoute]),
+    projectsRoute,
+    projectDetailRoute.addChildren([projectDetailTabRoute]),
     buildPluginAnchor(),
   ]);
 

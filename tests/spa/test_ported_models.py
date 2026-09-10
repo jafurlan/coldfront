@@ -30,8 +30,21 @@ class PortedModelsTest(TestCase):
                 app_label, _, model_name = label.partition(".")
                 self.assertIsNotNone(apps.get_model(app_label, model_name))
 
-    def test_allocation_is_ported(self):
-        self.assertTrue(is_ported(apps.get_model("ras", "allocation")))
+    def test_every_declared_model_reads_as_ported(self):
+        for label in apps.get_app_config("spa").ported_models:
+            with self.subTest(model=label):
+                app_label, _, model_name = label.partition(".")
+                self.assertTrue(is_ported(apps.get_model(app_label, model_name)))
 
     def test_a_model_without_a_page_is_not(self):
-        self.assertFalse(is_ported(apps.get_model("ras", "project")))
+        """
+        Derived rather than named.
+
+        Naming one meant this test had to be rewritten each time a page landed -- and rewriting a
+        test to make it pass is exactly the moment its meaning gets lost. Whatever is left
+        unported still has to read False.
+        """
+        declared = set(apps.get_app_config("spa").ported_models)
+        unported = next(model for model in apps.get_models() if model._meta.label_lower not in declared)
+
+        self.assertFalse(is_ported(unported))

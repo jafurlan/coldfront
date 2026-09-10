@@ -2,6 +2,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
+import { ApiError } from '../lib/api.js';
 import { getBootstrap } from '../lib/bootstrap.js';
 import { UNSAFE_METHODS, csrfToken, redirectToLogin } from '../lib/session.js';
 import { client } from './generated/client.gen.js';
@@ -37,4 +38,28 @@ export function configureApiClient(): void {
     }
     return response;
   });
+
+  // The generated client throws the parsed error *body* -- a DRF `{"detail": ...}` object, which
+  // has no `message`, so every `error.message` in the UI rendered as blank, and no status, so a
+  // caller could not tell "you may not see this" from "the server is down". Both matter: a 403 on
+  // a detail-page tab is an empty state, not a failure.
+  client.interceptors.error.use((error, response) => {
+    if (response === undefined) {
+      return error;
+    }
+    return new ApiError(response.status, error, describe(error, response));
+  });
+}
+
+function describe(body: unknown, response: Response): string {
+  if (typeof body === 'string' && body !== '') {
+    return body;
+  }
+  if (typeof body === 'object' && body !== null) {
+    const detail = (body as { detail?: unknown }).detail;
+    if (typeof detail === 'string') {
+      return detail;
+    }
+  }
+  return `The request failed (${response.status}).`;
 }

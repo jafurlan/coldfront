@@ -9,23 +9,57 @@ import {
   rasAllocationsList,
   rasAllocationsMetaRetrieve,
   rasAllocationsRetrieve,
+  rasProjectInvitesList,
+  rasProjectInvitesMetaRetrieve,
+  rasProjectUsersList,
+  rasProjectUsersMetaRetrieve,
+  rasProjectsList,
+  rasProjectsMetaRetrieve,
+  rasProjectsRetrieve,
   workflowsRetrieve,
 } from './generated/sdk.gen.js';
-import type { RasAllocationsListData } from './generated/types.gen.js';
+import type {
+  RasAllocationsListData,
+  RasProjectInvitesListData,
+  RasProjectUsersListData,
+  RasProjectsListData,
+} from './generated/types.gen.js';
 import type { ModelMeta, Navigation, Workflows } from './types.js';
 
 type AllocationListQuery = NonNullable<RasAllocationsListData['query']>;
+type ProjectListQuery = NonNullable<RasProjectsListData['query']>;
+type ProjectUserListQuery = NonNullable<RasProjectUsersListData['query']>;
+type ProjectInviteListQuery = NonNullable<RasProjectInvitesListData['query']>;
+
+/**
+ * The `meta` endpoint for each model the SPA renders.
+ *
+ * `/meta/` is one action on the shared viewset base, so every model in every app has it -- but
+ * hey-api generates a separate function per path, and the path is only known from the model. This
+ * is that mapping, and it is the one place a newly ported model has to be named on the data side.
+ *
+ * A model missing here is a programming error rather than a runtime condition: `modelMetaQuery`
+ * is only ever called with a literal from a page that was written against that model.
+ */
+const META_ENDPOINTS = {
+  'ras.allocation': rasAllocationsMetaRetrieve,
+  'ras.project': rasProjectsMetaRetrieve,
+  'ras.projectuser': rasProjectUsersMetaRetrieve,
+  'ras.projectinvite': rasProjectInvitesMetaRetrieve,
+} as const;
+
+export type MetaModel = keyof typeof META_ENDPOINTS;
 
 /**
  * Model metadata changes only when the deployment restarts -- it is assembled from registries
  * populated at import time -- so it is cached hard and shared by every screen for that model.
  */
-export function modelMetaQuery(model: string) {
+export function modelMetaQuery(model: MetaModel) {
   return queryOptions({
     queryKey: ['meta', model],
     staleTime: Infinity,
     queryFn: async (): Promise<ModelMeta> => {
-      const { data } = await rasAllocationsMetaRetrieve();
+      const { data } = await META_ENDPOINTS[model]();
       return data as unknown as ModelMeta;
     },
   });
@@ -58,6 +92,46 @@ export function allocationQuery(id: number) {
     queryKey: ['ras.allocation', 'detail', id],
     queryFn: async () => {
       const { data } = await rasAllocationsRetrieve({ path: { id } });
+      return data;
+    },
+  });
+}
+
+export function projectListQuery(query: ProjectListQuery) {
+  return queryOptions({
+    queryKey: ['ras.project', 'list', query],
+    queryFn: async () => {
+      const { data } = await rasProjectsList({ query });
+      return data;
+    },
+  });
+}
+
+export function projectQuery(id: number) {
+  return queryOptions({
+    queryKey: ['ras.project', 'detail', id],
+    queryFn: async () => {
+      const { data } = await rasProjectsRetrieve({ path: { id } });
+      return data;
+    },
+  });
+}
+
+export function projectUserListQuery(query: ProjectUserListQuery) {
+  return queryOptions({
+    queryKey: ['ras.projectuser', 'list', query],
+    queryFn: async () => {
+      const { data } = await rasProjectUsersList({ query });
+      return data;
+    },
+  });
+}
+
+export function projectInviteListQuery(query: ProjectInviteListQuery) {
+  return queryOptions({
+    queryKey: ['ras.projectinvite', 'list', query],
+    queryFn: async () => {
+      const { data } = await rasProjectInvitesList({ query });
       return data;
     },
   });
