@@ -8,6 +8,7 @@ import { Alert, AlertDescription, AlertTitle, Button, MenuIcon, cn } from '@cold
 import { useState } from 'react';
 
 import { AppSidebar } from '../features/navigation/sidebar.js';
+import { PluginDiagnostics } from '../plugins/diagnostics.js';
 import { Slot } from '../plugins/slots.js';
 import { getBootstrap } from '../lib/bootstrap.js';
 
@@ -84,6 +85,7 @@ function AppLayout() {
 
         <main className="min-w-0 flex-1 px-6 py-8">
           <div className="mx-auto w-full max-w-6xl">
+            <PluginDiagnostics />
             <Outlet />
           </div>
         </main>

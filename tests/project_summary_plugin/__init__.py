@@ -59,7 +59,15 @@ class ProjectSummaryConfig(PluginConfig):
     #: Hand-written ESM, for the same reason `tests/dummy_plugin`'s bundle is: a build step would
     #: make this example depend on tooling that Phase 6 has not shipped yet, and the point is to
     #: show what the runtime contract actually requires of a bundle.
-    ui = [PluginUIEntry(module="project_summary/ui/index.js", sdk="^1.1")]
+    ui = [
+        PluginUIEntry(
+            module="project_summary/ui/index.js",
+            # Emitted by the plugin's own Tailwind build. The shell links it, rather than the
+            # loader injecting it, so a plugin's components are never painted unstyled.
+            css=["project_summary/ui/index.css"],
+            sdk="^1.1",
+        )
+    ]
 
 
 config = ProjectSummaryConfig

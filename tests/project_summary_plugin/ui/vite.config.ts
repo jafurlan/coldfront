@@ -19,4 +19,7 @@ import { coldfrontPlugin } from '@coldfront/vite-preset';
 export default coldfrontPlugin({
   id: 'project_summary_plugin',
   outDir: '../static/project_summary/ui',
+  // This plugin writes its own Tailwind classes, so it needs its own Tailwind build; see
+  // `src/index.css` for why the host's stylesheet cannot be relied on for them.
+  css: true,
 });

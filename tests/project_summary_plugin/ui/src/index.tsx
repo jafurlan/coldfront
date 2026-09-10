@@ -20,6 +20,7 @@
 import type { PluginHost, PluginManifest } from '@coldfront/plugin-sdk';
 import type { ComponentType } from 'react';
 
+import './index.css';
 import { SettingsPage } from './settings-page.js';
 import { SummaryCard } from './summary-card.js';
 

@@ -77,6 +77,20 @@ interface PluginModule {
 }
 
 /**
+ * Resolve a plugin's module path against the page, not against whatever served this script.
+ *
+ * The server hands out a root-relative static path -- `/static/myplugin/ui/index.js`, already
+ * carrying BASE_PATH -- and a relative specifier in `import()` resolves against the *importing
+ * module's* URL. In a production build that is the same origin as the page and the two agree. Run
+ * against the Vite dev server they do not: this module is served from localhost:5173, so every
+ * plugin bundle was fetched from the dev server, which has never heard of `/static/`, and every
+ * plugin in development failed to import and was quarantined for the session.
+ */
+function moduleUrl(module: string): string {
+  return new URL(module, window.location.origin).href;
+}
+
+/**
  * The services a plugin can reach once the app is running.
  *
  * Populated after `createRouter`, which is after every plugin has registered -- so this object is
@@ -100,19 +114,23 @@ async function prepareOne(
     return null;
   }
 
-  // Layer 4: it broke earlier in this session.
-  if (isQuarantined(plugin.id)) {
-    diag(plugin.id, 'skipped', 'Quarantined after failing to load earlier in this session.');
+  // Layer 4: it broke earlier in this session, and the bundle has not changed since.
+  const url = moduleUrl(plugin.module);
+  if (isQuarantined(plugin.id, url)) {
+    diag(
+      plugin.id,
+      'skipped',
+      'Quarantined after failing to load earlier in this session. Use Retry once it is fixed.',
+    );
     return null;
   }
 
   try {
     // Layer 2: the bundle may not arrive. `@vite-ignore` keeps the bundler from trying to
-    // resolve a URL that only exists at runtime.
-    // A runtime URL, so the bundler cannot type it -- and should not try to resolve it either,
-    // hence @vite-ignore. What comes back is asserted, then immediately checked below.
+    // resolve a URL that only exists at runtime. What comes back is asserted, then immediately
+    // checked below.
     const imported: unknown = await withTimeout(
-      import(/* @vite-ignore */ plugin.module) as Promise<unknown>,
+      import(/* @vite-ignore */ url) as Promise<unknown>,
       timeouts.import,
       'Loading the plugin bundle',
     );
@@ -144,7 +162,7 @@ async function prepareOne(
     );
     return staging;
   } catch (error) {
-    quarantine(plugin.id);
+    quarantine(plugin.id, url);
     diag(plugin.id, 'error', error instanceof Error ? error.message : String(error));
     return null;
   }
