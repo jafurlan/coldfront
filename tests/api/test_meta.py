@@ -118,12 +118,16 @@ class ModelMetaTest(TestCase):
         self.assertIn("custom_fields", features)
 
     def test_ported_reflects_the_registry(self):
-        self.assertFalse(self.get_meta()["ported"])
-
-        spa_ported_models().add("ras.allocation")
-        self.addCleanup(spa_ported_models().discard, "ras.allocation")
-
+        """
+        Toggled off rather than on: SpaConfig lists Allocation, so the registry is the thing
+        under test either way, and this stays meaningful as more models are ported.
+        """
         self.assertTrue(self.get_meta()["ported"])
+
+        spa_ported_models().discard("ras.allocation")
+        self.addCleanup(spa_ported_models().add, "ras.allocation")
+
+        self.assertFalse(self.get_meta()["ported"])
 
     def test_available_on_every_model(self):
         """One endpoint, every model -- the point of driving it from the registries."""

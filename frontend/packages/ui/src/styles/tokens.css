@@ -34,6 +34,10 @@
   --color-border: var(--cf-border);
   --color-input: var(--cf-input);
   --color-ring: var(--cf-ring);
+  --color-sidebar: var(--cf-sidebar);
+  --color-sidebar-foreground: var(--cf-sidebar-foreground);
+  --color-sidebar-accent: var(--cf-sidebar-accent);
+  --color-sidebar-border: var(--cf-sidebar-border);
   --radius-sm: calc(var(--cf-radius) - 2px);
   --radius-md: var(--cf-radius);
   --radius-lg: calc(var(--cf-radius) + 2px);
@@ -65,6 +69,16 @@
   --cf-border: oklch(0.92 0.01 255);
   --cf-input: oklch(0.92 0.01 255);
   --cf-ring: oklch(0.48 0.13 252);
+
+  /*
+   * The navigation surface. Separate tokens rather than a reuse of --cf-muted because plugins
+   * render into the nav through the app.navbar.items slot and need to match whatever the host
+   * paints there, without guessing which general-purpose token it happened to pick.
+   */
+  --cf-sidebar: oklch(0.985 0.002 255);
+  --cf-sidebar-foreground: oklch(0.21 0.02 260);
+  --cf-sidebar-accent: oklch(0.94 0.01 255);
+  --cf-sidebar-border: oklch(0.92 0.01 255);
 }
 
 /*
@@ -96,6 +110,11 @@
     --cf-border: oklch(0.32 0.02 259);
     --cf-input: oklch(0.32 0.02 259);
     --cf-ring: oklch(0.68 0.13 250);
+
+    --cf-sidebar: oklch(0.16 0.02 260);
+    --cf-sidebar-foreground: oklch(0.96 0.01 255);
+    --cf-sidebar-accent: oklch(0.27 0.02 259);
+    --cf-sidebar-border: oklch(0.28 0.02 259);
   }
 }
 
@@ -123,4 +142,9 @@
   --cf-border: oklch(0.32 0.02 259);
   --cf-input: oklch(0.32 0.02 259);
   --cf-ring: oklch(0.68 0.13 250);
+
+  --cf-sidebar: oklch(0.16 0.02 260);
+  --cf-sidebar-foreground: oklch(0.96 0.01 255);
+  --cf-sidebar-accent: oklch(0.27 0.02 259);
+  --cf-sidebar-border: oklch(0.28 0.02 259);
 }

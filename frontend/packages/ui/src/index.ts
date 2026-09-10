@@ -19,6 +19,7 @@ export {
   type AlertProps,
 } from './components/alert.js';
 export { Badge, badgeVariants, type BadgeProps } from './components/badge.js';
+export { ChevronIcon, LeavesAppIcon, MenuIcon, PlusIcon, SearchIcon } from './components/icons.js';
 export { Button, buttonVariants, type ButtonProps } from './components/button.js';
 export {
   Card,

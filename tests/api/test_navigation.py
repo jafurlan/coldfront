@@ -58,12 +58,19 @@ class NavigationTest(TestCase):
         self.assertEqual(add["target"]["legacy_url"], "/ras/allocations/add/")
 
     def test_ported_says_which_link_to_use(self):
+        self.assertTrue(items_by_label(self.get_nav(self.admin))["Allocations"]["target"]["ported"])
+
+        spa_ported_models().discard("ras.allocation")
+        self.addCleanup(spa_ported_models().add, "ras.allocation")
+
         self.assertFalse(items_by_label(self.get_nav(self.admin))["Allocations"]["target"]["ported"])
 
-        spa_ported_models().add("ras.allocation")
-        self.addCleanup(spa_ported_models().discard, "ras.allocation")
+    def test_an_unported_model_keeps_its_django_link(self):
+        """Most of the menu is still the Django UI, and has to say so."""
+        project = items_by_label(self.get_nav(self.admin))["Projects"]["target"]
 
-        self.assertTrue(items_by_label(self.get_nav(self.admin))["Allocations"]["target"]["ported"])
+        self.assertFalse(project["ported"])
+        self.assertEqual(project["legacy_url"], "/ras/projects/")
 
     def test_filtered_per_user(self):
         admin_items = items_by_label(self.get_nav(self.admin))
