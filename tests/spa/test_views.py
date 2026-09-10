@@ -137,7 +137,33 @@ class SPAShellViewTest(TestCase):
         html = response.content.decode()
         self.assertIn("http://localhost:5273/src/main.tsx", html)
         self.assertIn("http://localhost:5273/@vite/client", html)
-        self.assertNotIn('<script type="importmap">', html)
+        self.assertNotIn("/static/spa/assets/", html)
+
+    @override_settings(SPA_DEV_SERVER_URL="http://localhost:5273/")
+    def test_the_dev_server_still_gets_an_import_map(self):
+        """
+        Without one, no plugin can load under `vite dev`.
+
+        A plugin bundle is a built file in either mode: it imports `react` and `@coldfront/ui` by
+        bare specifier, and only an import map can resolve those. This used to be emitted for
+        production builds alone, so plugin UI could not be developed against the dev server at all
+        -- every bundle failed to import and was quarantined.
+
+        The targets are the shim modules, served by Vite. Each shim re-exports the real package,
+        which Vite resolves to the same pre-bundled dependency the app itself imports, so the page
+        still ends up with one React.
+        """
+        html = self.client.get("/app/").content.decode()
+
+        self.assertIn('<script type="importmap">', html)
+        self.assertIn('"react":"http://localhost:5273/src/shared/react.ts"', html)
+        self.assertIn('"@coldfront/ui":"http://localhost:5273/src/shared/ui.ts"', html)
+
+    @override_settings(SPA_DEV_SERVER_URL="http://localhost:5273/")
+    def test_plugin_bundles_are_preloaded_in_both_modes(self):
+        html = self.client.get("/app/").content.decode()
+
+        self.assertIn('<link rel="modulepreload" href="/static/dummy_plugin/ui/index.js">', html)
 
     @override_settings(SPA_MANIFEST_PATH="/nonexistent/manifest.json")
     def test_missing_build_says_how_to_fix_it(self):

@@ -16,8 +16,9 @@ class DummyPluginConfig(PluginConfig):
     max_version = "9.0"
     middleware = ["tests.dummy_plugin.middleware.DummyMiddleware"]
 
-    # The reference React bundle. Hand-written ESM, so it proves the runtime contract without
-    # depending on the build tooling that Phase 6 adds.
+    # The reference React bundle: every extension point exercised once, so none of them is
+    # unproven. Built from ``ui/`` by ``@coldfront/vite-preset``, exactly as an out-of-tree plugin
+    # is, so the fixture covers the build path as well as the runtime one.
     ui = [PluginUIEntry(module="dummy_plugin/ui/index.js", sdk="^1.0")]
 
     # Only this key reaches the browser; anything else in PLUGINS_CONFIG stays server-side.

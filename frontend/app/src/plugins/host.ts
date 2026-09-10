@@ -10,12 +10,14 @@
 
 import type {
   ObjectTab,
+  PluginApi,
   PluginHost,
   PluginLogger,
   SlotEntry,
   TableColumn,
 } from '@coldfront/plugin-sdk';
 
+import { apiRequest } from '../lib/api.js';
 import type { BootstrapPlugin } from '../lib/bootstrap.js';
 import type { StagingRegistry } from './registry.js';
 
@@ -44,6 +46,35 @@ function notYet(id: string, what: string): never {
   );
 }
 
+/**
+ * The API, as the plugin sees it.
+ *
+ * A thin binding over the host's own request helper rather than a second client: session auth,
+ * CSRF, the `BASE_PATH` prefix and the 401 redirect are all decisions the deployment makes once,
+ * and a plugin reimplementing them with bare `fetch` would get at least one of them wrong.
+ *
+ * A leading `/` is rejected. Plugin pages are confined to the plugin's anchor and its API calls
+ * are confined to the API root for the same reason -- and `apiRequest` treats an absolute path as
+ * "follow this server-supplied URL", which is not something a caller should be able to ask for
+ * with a string it built itself.
+ */
+function makeApi(id: string): PluginApi {
+  const request = <T>(path: string, options: Parameters<PluginApi['request']>[1] = {}) => {
+    if (path.startsWith('/')) {
+      throw new Error(
+        `Plugin "${id}" requested the absolute path "${path}". host.api paths are relative to ` +
+          `the API root, e.g. "ras/allocations/".`,
+      );
+    }
+    return apiRequest<T>(path, options);
+  };
+
+  return {
+    request,
+    get: (path, params) => request(path, { params }),
+  };
+}
+
 export interface HostServices {
   navigate: (to: string) => void;
   queryClient: unknown;
@@ -65,6 +96,7 @@ export function makeHost(
     baseUrl: appPath,
     config: Object.freeze({ ...plugin.config }),
     log: makeLogger(plugin.id),
+    api: makeApi(plugin.id),
 
     routes: {
       add: (route) => staging.addRoute(route),
@@ -83,6 +115,7 @@ export function makeHost(
     },
     nav: {
       addMenu: (menu) => staging.addMenu(menu),
+      addItem: (group, item) => staging.addNavItem(group, item),
     },
 
     get navigate() {

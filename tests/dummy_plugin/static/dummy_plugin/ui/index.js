@@ -1,94 +1,62 @@
-// SPDX-FileCopyrightText: (C) University at Buffalo
-//
-// SPDX-License-Identifier: Apache-2.0
-
-/**
- * The reference plugin UI bundle: every extension point the SDK offers, exercised once.
- *
- * Deliberately hand-written ESM rather than a Vite build. A fixture that needs a build step can
- * only prove the contract when the toolchain is working, and the toolchain is what Phase 6 adds;
- * this proves the runtime contract on its own. It is also the clearest statement of what the host
- * actually requires of a bundle: bare specifiers resolved through the host's import map, a
- * `manifest` export, and a default `register`.
- *
- * `createElement` rather than JSX for the same reason -- no build step, no transform.
- */
-
-import { createElement as h } from 'react';
-import { Badge, Button } from '@coldfront/ui';
-
-export const manifest = {
-  id: 'dummy_plugin',
-  version: '0.0',
-  sdk: '^1.0',
+import { jsxs as a, jsx as t } from "react/jsx-runtime";
+import { Button as n, Badge as r } from "@coldfront/ui";
+const g = {
+  id: "dummy_plugin",
+  version: "0.0",
+  sdk: "^1.0"
 };
-
-function DummyPage() {
-  return h(
-    'div',
-    { className: 'flex flex-col gap-4' },
-    h('h1', { className: 'text-2xl font-semibold' }, 'Dummy plugin page'),
-    h('p', { 'data-testid': 'dummy-page' }, 'PLUGIN ROUTE'),
-  );
+function i() {
+  return /* @__PURE__ */ a("div", { className: "flex flex-col gap-4", children: [
+    /* @__PURE__ */ t("h1", { className: "text-2xl font-semibold", children: "Dummy plugin page" }),
+    /* @__PURE__ */ t("p", { "data-testid": "dummy-page", children: "PLUGIN ROUTE" })
+  ] });
 }
-
-function DummyNestedPage() {
-  return h('p', { 'data-testid': 'dummy-nested' }, 'PLUGIN NESTED ROUTE');
+function l() {
+  return /* @__PURE__ */ t("p", { "data-testid": "dummy-nested", children: "PLUGIN NESTED ROUTE" });
 }
-
-function DummyTab({ object }) {
-  return h('div', { 'data-testid': 'dummy-tab' }, `PLUGIN TAB for ${String(object?.id)}`);
+function d({ object: e }) {
+  return /* @__PURE__ */ a("div", { "data-testid": "dummy-tab", children: [
+    "PLUGIN TAB for ",
+    e.id
+  ] });
 }
-
-function NavbarItem() {
-  return h(Button, { variant: 'ghost', size: 'sm' }, 'PLUGIN NAVBAR');
+function o() {
+  return /* @__PURE__ */ t(n, { variant: "ghost", size: "sm", children: "PLUGIN NAVBAR" });
 }
-
-function DetailAlert() {
-  return h('div', { 'data-testid': 'dummy-alert' }, 'PLUGIN ALERT');
+function m() {
+  return /* @__PURE__ */ t("div", { "data-testid": "dummy-alert", children: "PLUGIN ALERT" });
 }
-
-function CostCell({ row }) {
-  return h(Badge, { variant: 'outline' }, `#${String(row?.id)}`);
+function s({ row: e }) {
+  return /* @__PURE__ */ a(r, { variant: "outline", children: [
+    "#",
+    e.id
+  ] });
 }
-
-/** Registration that throws, to prove the staging registry rolls back. Off unless asked for. */
-function shouldFail(host) {
-  return host.config.fail_registration === true;
+function u(e) {
+  return e.config.fail_registration === !0;
 }
-
-export default function register(host) {
-  host.log.debug('registering');
-
-  host.routes.add({
-    path: 'reports',
-    component: DummyPage,
-    children: [{ path: 'detail', component: DummyNestedPage }],
-  });
-
-  host.objectTabs.add({
-    id: 'dummy',
-    model: 'ras.allocation',
-    label: 'Dummy',
-    component: DummyTab,
-    weight: 5000,
-  });
-
-  host.slots.add('app.navbar.items', { id: 'navbar', component: NavbarItem });
-  host.slots.add('object.detail.alerts', {
-    id: 'alert',
-    models: ['ras.allocation'],
-    component: DetailAlert,
-  });
-
-  host.tables.addColumn('ras.allocation', { id: 'cost', header: 'Cost', cell: CostCell });
-
-  host.nav.addMenu({
-    label: 'Dummy Plugin UI',
-    groups: [{ label: 'Reports', items: [{ label: 'Reports', path: 'reports' }] }],
-  });
-
-  if (shouldFail(host)) {
-    throw new Error('Deliberate registration failure');
-  }
+function f(e) {
+  if (e.log.debug("registering"), e.routes.add({
+    path: "reports",
+    component: i,
+    children: [{ path: "detail", component: l }]
+  }), e.objectTabs.add({
+    id: "dummy",
+    model: "ras.allocation",
+    label: "Dummy",
+    component: d,
+    weight: 5e3
+  }), e.slots.add("app.navbar.items", { id: "navbar", component: o }), e.slots.add("object.detail.alerts", {
+    id: "alert",
+    models: ["ras.allocation"],
+    component: m
+  }), e.tables.addColumn("ras.allocation", { id: "cost", header: "Cost", cell: s }), e.nav.addMenu({
+    label: "Dummy Plugin UI",
+    groups: [{ label: "Reports", items: [{ label: "Reports", path: "reports" }] }]
+  }), e.nav.addItem("Dummy plugin", { label: "Dummy settings", path: "reports" }), u(e))
+    throw new Error("Deliberate registration failure");
 }
+export {
+  f as default,
+  g as manifest
+};

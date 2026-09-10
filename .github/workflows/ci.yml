@@ -102,6 +102,23 @@ jobs:
       - name: Build the SPA
         run: npm --prefix frontend run build
 
+      # The plugin bundles ARE committed, unlike the SPA's: a plugin ships its built UI inside its
+      # Python distribution, so installing one is `pip install` and `collectstatic` with no Node
+      # anywhere. Each is built here from its own npm project -- never as part of the host build,
+      # which is the property that keeps that true -- and the tree must come back clean.
+      - name: Check the plugin UI bundles are current
+        run: |
+          for ui in tests/*/ui; do
+            npm --prefix "$ui" install
+            npm --prefix "$ui" run typecheck
+            npm --prefix "$ui" run build
+          done
+          if [[ `git status --porcelain tests` ]]; then
+            echo "Error: a plugin UI bundle is out of date. Rebuild it and commit the result."
+            git status --porcelain tests
+            exit 1
+          fi
+
       - name: Check licence with reuse
         run: uv run reuse lint
 

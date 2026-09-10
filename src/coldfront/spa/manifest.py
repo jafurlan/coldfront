@@ -137,3 +137,20 @@ def dev_server_url():
     """The Vite dev server origin, when one is configured, else None."""
     url = getattr(settings, "SPA_DEV_SERVER_URL", "")
     return url.rstrip("/") if url else None
+
+
+def dev_import_map(dev_server):
+    """
+    The import map for a page served against the Vite dev server.
+
+    A plugin bundle is a built file whatever mode the host is in: it imports ``react`` and
+    ``@coldfront/ui`` by bare specifier, and the browser can only resolve those through an import
+    map. Without one, every plugin fails to import under ``vite dev`` -- correctly quarantined, but
+    it means plugin UI could only ever be tested against a production build.
+
+    The targets are the shim modules themselves, served by the dev server. Vite resolves each
+    shim's own ``export * from "react"`` to the same pre-bundled dependency the app gets, so both
+    halves of the page end up on one copy of React -- which is the property the whole shared-module
+    scheme exists to preserve.
+    """
+    return {"imports": {specifier: f"{dev_server}/{path}" for specifier, path in SHARED_MODULES.items()}}

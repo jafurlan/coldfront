@@ -16,6 +16,7 @@
 
 import type {
   ModelKey,
+  NavItem,
   NavMenu,
   ObjectTab,
   PluginRoute,
@@ -35,6 +36,11 @@ export interface Sourced {
 export type RegisteredSlotEntry = SlotEntry & Sourced;
 export type RegisteredColumn = TableColumn & Sourced;
 export type RegisteredNavMenu = NavMenu & Sourced;
+/** One entry in the shared Plugins menu: the heading it sits under, plus the item itself. */
+export interface RegisteredNavItem extends Sourced {
+  group: string;
+  item: NavItem;
+}
 export interface RegisteredRoute extends Sourced {
   /** The plugin's anchor segment under /app/plugins/. */
   baseUrl: string;
@@ -44,6 +50,7 @@ export interface RegisteredRoute extends Sourced {
 const slots = new Map<SlotName, RegisteredSlotEntry[]>();
 const tableColumns = new Map<ModelKey, RegisteredColumn[]>();
 const navMenus: RegisteredNavMenu[] = [];
+const navItems: RegisteredNavItem[] = [];
 const routes: RegisteredRoute[] = [];
 
 function byWeight<T extends { weight?: number }>(a: T, b: T) {
@@ -62,6 +69,10 @@ export function getPluginNavMenus(): RegisteredNavMenu[] {
   return [...navMenus].sort(byWeight);
 }
 
+export function getPluginNavItems(): RegisteredNavItem[] {
+  return [...navItems].sort((a, b) => (a.item.weight ?? 1000) - (b.item.weight ?? 1000));
+}
+
 export function getPluginRoutes(): RegisteredRoute[] {
   return [...routes];
 }
@@ -71,6 +82,7 @@ export function resetPluginRegistry(): void {
   slots.clear();
   tableColumns.clear();
   navMenus.length = 0;
+  navItems.length = 0;
   routes.length = 0;
 }
 
@@ -79,6 +91,7 @@ export interface StagedRegistrations {
   slots: [SlotName, RegisteredSlotEntry][];
   columns: [ModelKey, RegisteredColumn][];
   menus: RegisteredNavMenu[];
+  navItems: RegisteredNavItem[];
   routes: RegisteredRoute[];
 }
 
@@ -90,6 +103,7 @@ export interface StagingRegistry {
   addSlot(slot: SlotName, entry: SlotEntry): void;
   addColumn(model: ModelKey, column: TableColumn): void;
   addMenu(menu: NavMenu): void;
+  addNavItem(group: string, item: NavItem): void;
   addRoute(route: PluginRoute): void;
   commit(): void;
 }
@@ -97,7 +111,14 @@ export interface StagingRegistry {
 const SLOT_SET = new Set<string>(SLOT_NAMES);
 
 export function createStagingRegistry(source: string, baseUrl: string): StagingRegistry {
-  const staged: StagedRegistrations = { tabs: [], slots: [], columns: [], menus: [], routes: [] };
+  const staged: StagedRegistrations = {
+    tabs: [],
+    slots: [],
+    columns: [],
+    menus: [],
+    navItems: [],
+    routes: [],
+  };
   let sealed = false;
 
   function guard(what: string) {
@@ -149,6 +170,18 @@ export function createStagingRegistry(source: string, baseUrl: string): StagingR
       staged.menus.push({ ...menu, source });
     },
 
+    addNavItem(group, item) {
+      guard('a nav item');
+      if (item.path.startsWith('/')) {
+        // Same confinement as routes: a nav item points at one of the plugin's own pages.
+        throw new Error(
+          `Plugin "${source}" registered an absolute nav item path "${item.path}". Plugin nav ` +
+            `items are relative to /app/plugins/${baseUrl}/.`,
+        );
+      }
+      staged.navItems.push({ source, group, item });
+    },
+
     addRoute(route) {
       guard('a route');
       if (route.path.startsWith('/')) {
@@ -187,6 +220,7 @@ export function createStagingRegistry(source: string, baseUrl: string): StagingR
         tableColumns.set(model, [...(tableColumns.get(model) ?? []), column]);
       }
       navMenus.push(...staged.menus);
+      navItems.push(...staged.navItems);
       routes.push(...staged.routes);
     },
   };

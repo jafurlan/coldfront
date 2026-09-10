@@ -142,6 +142,33 @@ export interface NavMenu extends Weighted {
 }
 
 //
+// Reading the API
+//
+
+export interface PluginRequestOptions {
+  method?: string;
+  body?: unknown;
+  /** Query parameters; `undefined` and `null` values are dropped. */
+  params?: Record<string, string | number | boolean | undefined | null>;
+}
+
+/**
+ * The ColdFront API, as the logged-in user.
+ *
+ * Paths are relative to the API root -- `"ras/allocations/"`, not `"/api/ras/allocations/"` --
+ * so a plugin never has to know the deployment prefix. Requests carry the session cookie and,
+ * for writes, the CSRF token; a 401 redirects to the login page, because an expired session is a
+ * whole-page concern rather than something one caller can retry its way out of.
+ *
+ * A rejected request throws an `ApiError` carrying `status`, so a plugin can tell "you may not
+ * see this" from "the server is down".
+ */
+export interface PluginApi {
+  request<T>(path: string, options?: PluginRequestOptions): Promise<T>;
+  get<T>(path: string, params?: PluginRequestOptions['params']): Promise<T>;
+}
+
+//
 // The host handed to `register`
 //
 
@@ -158,6 +185,8 @@ export interface PluginHost {
   /** The `ui_settings` allowlisted subset of this plugin's `PLUGINS_CONFIG` entry. */
   readonly config: Readonly<Record<string, unknown>>;
   readonly log: PluginLogger;
+  /** The ColdFront API, authenticated as the current user. Safe to call during `register`. */
+  readonly api: PluginApi;
 
   routes: {
     add(route: PluginRoute): void;
@@ -172,7 +201,17 @@ export interface PluginHost {
     addColumn<T>(model: ModelKey, column: TableColumn<T>): void;
   };
   nav: {
+    /** A top-level sidebar menu of the plugin's own, like Python's `PluginMenu`. */
     addMenu(menu: NavMenu): void;
+    /**
+     * One item inside the shared "Plugins" menu, like Python's `menu_items`.
+     *
+     * The Python side has had both shapes since the beginning: a plugin big enough to deserve its
+     * own sidebar section registers a `PluginMenu`, and everything else lands in one shared
+     * Plugins menu grouped by heading. Most plugins want the second -- a settings page does not
+     * merit a section of its own -- and having only `addMenu` pushed every plugin into the first.
+     */
+    addItem(group: string, item: NavItem): void;
   };
 
   /**

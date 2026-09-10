@@ -18,7 +18,7 @@
  */
 
 import type { NavigationItem, NavigationMenu, NavigationTarget } from '../../api/types.js';
-import { getPluginNavMenus, getPluginRoutes } from '../../plugins/registry.js';
+import { getPluginNavItems, getPluginNavMenus, getPluginRoutes } from '../../plugins/registry.js';
 import { spaPath } from './routes.js';
 
 export interface SidebarButton {
@@ -81,23 +81,61 @@ function anchorFor(source: string): string {
   return getPluginRoutes().find((route) => route.source === source)?.baseUrl ?? source;
 }
 
+/** A plugin page's in-app path, under that plugin's own anchor. */
+function pluginPath(source: string, path: string): string {
+  return `/plugins/${anchorFor(source)}/${path}`.replace(/\/{2,}/g, '/').replace(/\/$/, '');
+}
+
 export function fromPlugins(): SidebarMenu[] {
-  return getPluginNavMenus().map((menu) => {
-    const anchor = anchorFor(menu.source);
-    return {
-      // Namespaced so a plugin cannot collide with a core menu's remembered open/closed state.
-      name: `plugin:${menu.source}:${menu.label}`,
-      label: menu.label,
-      groups: menu.groups.map((group) => ({
-        label: group.label,
-        items: group.items.map((item) => ({
-          label: item.label,
-          // Always in-app: these point at routes the plugin registered under its own anchor.
-          path: `/plugins/${anchor}/${item.path}`.replace(/\/{2,}/g, '/').replace(/\/$/, ''),
-          href: undefined,
-          buttons: [],
-        })),
+  const menus = getPluginNavMenus().map((menu) => ({
+    // Namespaced so a plugin cannot collide with a core menu's remembered open/closed state.
+    name: `plugin:${menu.source}:${menu.label}`,
+    label: menu.label,
+    groups: menu.groups.map((group) => ({
+      label: group.label,
+      items: group.items.map((item) => ({
+        label: item.label,
+        // Always in-app: these point at routes the plugin registered under its own anchor.
+        path: pluginPath(menu.source, item.path),
+        href: undefined,
+        buttons: [],
       })),
-    };
-  });
+    })),
+  }));
+
+  const shared = sharedPluginsMenu();
+  return shared === null ? menus : [...menus, shared];
+}
+
+/**
+ * The one "Plugins" menu that `host.nav.addItem` entries land in, grouped by heading.
+ *
+ * The mirror of `get_menus()` building a single Plugins menu out of
+ * `registry["plugins"]["menu_items"]`. A plugin contributing one page should show up as one line
+ * in a shared section rather than claiming a sidebar section of its own, and without this the
+ * only way in was `addMenu`, which is the other shape.
+ */
+function sharedPluginsMenu(): SidebarMenu | null {
+  const entries = getPluginNavItems();
+  if (entries.length === 0) {
+    return null;
+  }
+
+  const groups = new Map<string, SidebarItem[]>();
+  for (const entry of entries) {
+    const items = groups.get(entry.group) ?? [];
+    items.push({
+      label: entry.item.label,
+      path: pluginPath(entry.source, entry.item.path),
+      href: undefined,
+      buttons: [],
+    });
+    groups.set(entry.group, items);
+  }
+
+  return {
+    name: 'plugin:shared',
+    label: 'Plugins',
+    groups: [...groups].map(([label, items]) => ({ label, items })),
+  };
 }

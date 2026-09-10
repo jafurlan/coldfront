@@ -8,7 +8,7 @@
  *
  * This constant is kept in lockstep with `coldfront.plugins.ui.SDK_VERSION` on the Python side.
  */
-export const SDK_VERSION = '1.0.0';
+export const SDK_VERSION = '1.1.0';
 
 interface Version {
   major: number;

@@ -44,7 +44,7 @@ __all__ = (
 #: Kept in lockstep with ``SDK_VERSION`` in ``frontend/packages/plugin-sdk/src/version.ts``; a test
 #: asserts the two match, because a drift between them means the server advertises compatibility
 #: the browser will not honour.
-SDK_VERSION = "1.0.0"
+SDK_VERSION = "1.1.0"
 
 #: What a plugin gets if it does not say. Deliberately a caret range: a plugin built against 1.0
 #: keeps working across additive SDK releases and stops at the next major.

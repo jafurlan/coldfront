@@ -28,12 +28,21 @@
             window.__COLDFRONT__ = JSON.parse(document.getElementById('coldfront-bootstrap').textContent);
         </script>
         {% for href in plugin_stylesheets %}<link rel="stylesheet" href="{{ href }}">{% endfor %}
+        {% comment %}
+            Exactly one import map, before every module load it governs. Multiple import maps are
+            Chrome 133+ only and unsupported in Safari and Firefox, so plugin specifiers are merged
+            into this one rather than appended as a second map.
+
+            Emitted in both modes. A plugin bundle is a built file either way and imports `react`
+            and `@coldfront/ui` by bare specifier, so without a map here no plugin can load under
+            the dev server. The targets differ -- dev-server shim URLs against hashed chunks -- so
+            anything import-map dependent still has to be confirmed against `npm run build`.
+        {% endcomment %}
+        <script type="importmap">
+            {{ import_map_json }}
+        </script>
+        {% for href in plugin_preloads %}<link rel="modulepreload" href="{{ href }}">{% endfor %}
         {% if dev_server %}
-            {% comment %}
-                Development against the Vite dev server. Module resolution differs from a
-                production build here, so anything import-map dependent -- plugin bundles above
-                all -- must be verified against `npm run build` before it is believed.
-            {% endcomment %}
             <script type="module">
                 import RefreshRuntime from "{{ dev_server }}/@react-refresh";
                 RefreshRuntime.injectIntoGlobalHook(window);
@@ -44,17 +53,8 @@
             <script type="module" src="{{ dev_server }}/@vite/client"></script>
             <script type="module" src="{{ dev_server }}/src/main.tsx"></script>
         {% else %}
-            {% comment %}
-                Exactly one import map, and it must precede every module load it governs. Multiple
-                import maps are Chrome 133+ only and unsupported in Safari and Firefox, so plugin
-                specifiers are merged into this one rather than appended as a second map.
-            {% endcomment %}
-            <script type="importmap">
-                {{ import_map_json }}
-            </script>
             {% for href in stylesheets %}<link rel="stylesheet" href="{{ href }}">{% endfor %}
             {% for href in preloads %}<link rel="modulepreload" href="{{ href }}">{% endfor %}
-            {% for href in plugin_preloads %}<link rel="modulepreload" href="{{ href }}">{% endfor %}
             <script type="module" src="{{ entry_url }}"></script>
         {% endif %}
     </head>

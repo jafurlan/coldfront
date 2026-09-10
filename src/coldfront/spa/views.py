@@ -13,7 +13,7 @@ from django.views.generic import TemplateView
 
 from coldfront.plugins.ui import SDK_VERSION, get_ui_entries
 
-from .manifest import dev_server_url, get_manifest
+from .manifest import dev_import_map, dev_server_url, get_manifest
 
 __all__ = ("SPAShellView",)
 
@@ -76,6 +76,9 @@ class SPAShellView(LoginRequiredMixin, TemplateView):
             context["stylesheets"] = manifest.stylesheets
             context["preloads"] = manifest.preloads
             context["import_map_json"] = script_json(manifest.import_map())
+        else:
+            # Plugin bundles are built files in either mode, so they need the map here too.
+            context["import_map_json"] = script_json(dev_import_map(dev_server))
 
         return context
 
