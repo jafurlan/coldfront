@@ -162,6 +162,11 @@ class AllocationBaseForm(AllocationExtensionFormMixin, PrimaryModelForm):
         the form per the selected resource object allocation attributes.
         """
 
+        # Keyed by attribute name. Kept so a description of this form can report the original
+        # JSON Schema rather than what survived the round trip into a Django field -- `multipleOf`
+        # and `pattern` arrive as validators, which a client cannot read back out.
+        self.attr_properties = {}
+
         schema = self._get_schema()
         if not schema:
             return {}
@@ -184,6 +189,7 @@ class AllocationBaseForm(AllocationExtensionFormMixin, PrimaryModelForm):
                 if not self.user.has_perms([perm]):
                     continue
 
+            self.attr_properties[name] = prop
             attr_fields[name] = prop.to_form_field(name, required=name in required_fields)
 
         return dict(sorted(attr_fields.items()))

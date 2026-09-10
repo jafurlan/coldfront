@@ -19,6 +19,7 @@ from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 from rest_framework.viewsets import GenericViewSet
 
+from coldfront.api.forms import UnknownFormError, get_form_schema
 from coldfront.api.meta import get_model_meta
 from coldfront.api.permissions import PERMITTED_ACTIONS_FIELD
 from coldfront.api.serializers.features import ChangeLogMessageSerializer
@@ -27,8 +28,19 @@ from coldfront.api.transitions import TRANSITIONS_FIELD
 from coldfront.api.utils import get_annotations_for_serializer, get_prefetches_for_serializer
 from coldfront.exceptions import AbortRequest
 from coldfront.utils.query import reapply_model_ordering
+from coldfront.utils.querydict import normalize_querydict
 
 from . import mixins
+
+#: Which of the model's registered views to describe. `add` and `edit` are the defaults for the
+#: list and detail routes; naming another registered view is how the allocation request, review and
+#: change forms are reached, without this endpoint knowing anything about them.
+FORM_VIEW_PARAMETER = OpenApiParameter(
+    name="view",
+    type=OpenApiTypes.STR,
+    location=OpenApiParameter.QUERY,
+    description="Name of the registered model view whose form to describe. Defaults to `add` or `edit`.",
+)
 
 HTTP_ACTIONS = {
     "GET": "view",
@@ -181,6 +193,40 @@ class BaseViewSet(GenericViewSet):
         the same registries the Django UI drives itself from.
         """
         return Response(get_model_meta(self.queryset.model, request.user, self.get_serializer_class()))
+
+    def _form_schema(self, request, instance=None):
+        """
+        Describe one of this model's forms by instantiating the real thing.
+
+        Every query parameter other than `view` is handed to the form as its current values. That
+        is what drives the dynamic half: which attribute and extension fields exist depends on the
+        resource selected so far, exactly as it does when HTMX re-requests the form.
+        """
+        initial = {key: value for key, value in normalize_querydict(request.query_params).items() if key != "view"}
+        view_name = request.query_params.get("view") or ("edit" if instance is not None else "add")
+
+        try:
+            schema = get_form_schema(self.queryset.model, request.user, view_name, instance=instance, initial=initial)
+        except UnknownFormError as error:
+            raise ValidationError({"view": str(error)}) from error
+
+        return Response(schema)
+
+    @extend_schema(parameters=[FORM_VIEW_PARAMETER], responses={200: OpenApiTypes.OBJECT})
+    @action(detail=False, methods=["get"], url_path="form-schema")
+    def form_schema(self, request):
+        """
+        The form for creating one of these, as the requesting user would be shown it.
+        """
+        return self._form_schema(request)
+
+    @extend_schema(parameters=[FORM_VIEW_PARAMETER], responses={200: OpenApiTypes.OBJECT})
+    @action(detail=True, methods=["get"], url_path="form-schema")
+    def object_form_schema(self, request, pk=None):
+        """
+        The form for editing this object, bound to its current values.
+        """
+        return self._form_schema(request, instance=self.get_object())
 
 
 class DocumentedIncludeMixin:

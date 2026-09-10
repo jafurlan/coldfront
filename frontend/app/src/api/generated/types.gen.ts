@@ -6544,6 +6544,53 @@ export type BillingDiscountsUpdate2Responses = {
 export type BillingDiscountsUpdate2Response =
   BillingDiscountsUpdate2Responses[keyof BillingDiscountsUpdate2Responses];
 
+export type BillingDiscountsFormSchemaRetrieve2Data = {
+  body?: never;
+  path: {
+    /**
+     * A unique integer value identifying this discount.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/billing/discounts/{id}/form-schema/';
+};
+
+export type BillingDiscountsFormSchemaRetrieve2Responses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type BillingDiscountsFormSchemaRetrieve2Response =
+  BillingDiscountsFormSchemaRetrieve2Responses[keyof BillingDiscountsFormSchemaRetrieve2Responses];
+
+export type BillingDiscountsFormSchemaRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/billing/discounts/form-schema/';
+};
+
+export type BillingDiscountsFormSchemaRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type BillingDiscountsFormSchemaRetrieveResponse =
+  BillingDiscountsFormSchemaRetrieveResponses[keyof BillingDiscountsFormSchemaRetrieveResponses];
+
 export type BillingDiscountsMetaRetrieveData = {
   body?: never;
   path?: never;
@@ -6754,6 +6801,53 @@ export type BillingFreeAllowancesUpdate2Responses = {
 export type BillingFreeAllowancesUpdate2Response =
   BillingFreeAllowancesUpdate2Responses[keyof BillingFreeAllowancesUpdate2Responses];
 
+export type BillingFreeAllowancesFormSchemaRetrieve2Data = {
+  body?: never;
+  path: {
+    /**
+     * A unique integer value identifying this free allowance.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/billing/free-allowances/{id}/form-schema/';
+};
+
+export type BillingFreeAllowancesFormSchemaRetrieve2Responses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type BillingFreeAllowancesFormSchemaRetrieve2Response =
+  BillingFreeAllowancesFormSchemaRetrieve2Responses[keyof BillingFreeAllowancesFormSchemaRetrieve2Responses];
+
+export type BillingFreeAllowancesFormSchemaRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/billing/free-allowances/form-schema/';
+};
+
+export type BillingFreeAllowancesFormSchemaRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type BillingFreeAllowancesFormSchemaRetrieveResponse =
+  BillingFreeAllowancesFormSchemaRetrieveResponses[keyof BillingFreeAllowancesFormSchemaRetrieveResponses];
+
 export type BillingFreeAllowancesMetaRetrieveData = {
   body?: never;
   path?: never;
@@ -6953,6 +7047,53 @@ export type BillingInvoiceLineItemsUpdate2Responses = {
 
 export type BillingInvoiceLineItemsUpdate2Response =
   BillingInvoiceLineItemsUpdate2Responses[keyof BillingInvoiceLineItemsUpdate2Responses];
+
+export type BillingInvoiceLineItemsFormSchemaRetrieve2Data = {
+  body?: never;
+  path: {
+    /**
+     * A unique integer value identifying this invoice line item.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/billing/invoice-line-items/{id}/form-schema/';
+};
+
+export type BillingInvoiceLineItemsFormSchemaRetrieve2Responses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type BillingInvoiceLineItemsFormSchemaRetrieve2Response =
+  BillingInvoiceLineItemsFormSchemaRetrieve2Responses[keyof BillingInvoiceLineItemsFormSchemaRetrieve2Responses];
+
+export type BillingInvoiceLineItemsFormSchemaRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/billing/invoice-line-items/form-schema/';
+};
+
+export type BillingInvoiceLineItemsFormSchemaRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type BillingInvoiceLineItemsFormSchemaRetrieveResponse =
+  BillingInvoiceLineItemsFormSchemaRetrieveResponses[keyof BillingInvoiceLineItemsFormSchemaRetrieveResponses];
 
 export type BillingInvoiceLineItemsMetaRetrieveData = {
   body?: never;
@@ -7163,6 +7304,53 @@ export type BillingInvoicesUpdate2Responses = {
 export type BillingInvoicesUpdate2Response =
   BillingInvoicesUpdate2Responses[keyof BillingInvoicesUpdate2Responses];
 
+export type BillingInvoicesFormSchemaRetrieve2Data = {
+  body?: never;
+  path: {
+    /**
+     * A unique integer value identifying this invoice.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/billing/invoices/{id}/form-schema/';
+};
+
+export type BillingInvoicesFormSchemaRetrieve2Responses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type BillingInvoicesFormSchemaRetrieve2Response =
+  BillingInvoicesFormSchemaRetrieve2Responses[keyof BillingInvoicesFormSchemaRetrieve2Responses];
+
+export type BillingInvoicesFormSchemaRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/billing/invoices/form-schema/';
+};
+
+export type BillingInvoicesFormSchemaRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type BillingInvoicesFormSchemaRetrieveResponse =
+  BillingInvoicesFormSchemaRetrieveResponses[keyof BillingInvoicesFormSchemaRetrieveResponses];
+
 export type BillingInvoicesMetaRetrieveData = {
   body?: never;
   path?: never;
@@ -7364,6 +7552,53 @@ export type BillingRatesUpdate2Responses = {
 
 export type BillingRatesUpdate2Response =
   BillingRatesUpdate2Responses[keyof BillingRatesUpdate2Responses];
+
+export type BillingRatesFormSchemaRetrieve2Data = {
+  body?: never;
+  path: {
+    /**
+     * A unique integer value identifying this rate.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/billing/rates/{id}/form-schema/';
+};
+
+export type BillingRatesFormSchemaRetrieve2Responses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type BillingRatesFormSchemaRetrieve2Response =
+  BillingRatesFormSchemaRetrieve2Responses[keyof BillingRatesFormSchemaRetrieve2Responses];
+
+export type BillingRatesFormSchemaRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/billing/rates/form-schema/';
+};
+
+export type BillingRatesFormSchemaRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type BillingRatesFormSchemaRetrieveResponse =
+  BillingRatesFormSchemaRetrieveResponses[keyof BillingRatesFormSchemaRetrieveResponses];
 
 export type BillingRatesMetaRetrieveData = {
   body?: never;
@@ -7582,6 +7817,53 @@ export type CoreCustomFieldChoiceSetsChoicesRetrieveResponses = {
 
 export type CoreCustomFieldChoiceSetsChoicesRetrieveResponse =
   CoreCustomFieldChoiceSetsChoicesRetrieveResponses[keyof CoreCustomFieldChoiceSetsChoicesRetrieveResponses];
+
+export type CoreCustomFieldChoiceSetsFormSchemaRetrieve2Data = {
+  body?: never;
+  path: {
+    /**
+     * A unique integer value identifying this custom field choice set.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/core/custom-field-choice-sets/{id}/form-schema/';
+};
+
+export type CoreCustomFieldChoiceSetsFormSchemaRetrieve2Responses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type CoreCustomFieldChoiceSetsFormSchemaRetrieve2Response =
+  CoreCustomFieldChoiceSetsFormSchemaRetrieve2Responses[keyof CoreCustomFieldChoiceSetsFormSchemaRetrieve2Responses];
+
+export type CoreCustomFieldChoiceSetsFormSchemaRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/core/custom-field-choice-sets/form-schema/';
+};
+
+export type CoreCustomFieldChoiceSetsFormSchemaRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type CoreCustomFieldChoiceSetsFormSchemaRetrieveResponse =
+  CoreCustomFieldChoiceSetsFormSchemaRetrieveResponses[keyof CoreCustomFieldChoiceSetsFormSchemaRetrieveResponses];
 
 export type CoreCustomFieldChoiceSetsMetaRetrieveData = {
   body?: never;
@@ -7824,6 +8106,53 @@ export type CoreCustomFieldsUpdate2Responses = {
 export type CoreCustomFieldsUpdate2Response =
   CoreCustomFieldsUpdate2Responses[keyof CoreCustomFieldsUpdate2Responses];
 
+export type CoreCustomFieldsFormSchemaRetrieve2Data = {
+  body?: never;
+  path: {
+    /**
+     * A unique integer value identifying this custom field.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/core/custom-fields/{id}/form-schema/';
+};
+
+export type CoreCustomFieldsFormSchemaRetrieve2Responses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type CoreCustomFieldsFormSchemaRetrieve2Response =
+  CoreCustomFieldsFormSchemaRetrieve2Responses[keyof CoreCustomFieldsFormSchemaRetrieve2Responses];
+
+export type CoreCustomFieldsFormSchemaRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/core/custom-fields/form-schema/';
+};
+
+export type CoreCustomFieldsFormSchemaRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type CoreCustomFieldsFormSchemaRetrieveResponse =
+  CoreCustomFieldsFormSchemaRetrieveResponses[keyof CoreCustomFieldsFormSchemaRetrieveResponses];
+
 export type CoreCustomFieldsMetaRetrieveData = {
   body?: never;
   path?: never;
@@ -8035,6 +8364,53 @@ export type CoreSavedFiltersUpdate2Responses = {
 
 export type CoreSavedFiltersUpdate2Response =
   CoreSavedFiltersUpdate2Responses[keyof CoreSavedFiltersUpdate2Responses];
+
+export type CoreSavedFiltersFormSchemaRetrieve2Data = {
+  body?: never;
+  path: {
+    /**
+     * A unique integer value identifying this saved filter.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/core/saved-filters/{id}/form-schema/';
+};
+
+export type CoreSavedFiltersFormSchemaRetrieve2Responses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type CoreSavedFiltersFormSchemaRetrieve2Response =
+  CoreSavedFiltersFormSchemaRetrieve2Responses[keyof CoreSavedFiltersFormSchemaRetrieve2Responses];
+
+export type CoreSavedFiltersFormSchemaRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/core/saved-filters/form-schema/';
+};
+
+export type CoreSavedFiltersFormSchemaRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type CoreSavedFiltersFormSchemaRetrieveResponse =
+  CoreSavedFiltersFormSchemaRetrieveResponses[keyof CoreSavedFiltersFormSchemaRetrieveResponses];
 
 export type CoreSavedFiltersMetaRetrieveData = {
   body?: never;
@@ -8248,6 +8624,53 @@ export type CoreTableConfigsUpdate2Responses = {
 export type CoreTableConfigsUpdate2Response =
   CoreTableConfigsUpdate2Responses[keyof CoreTableConfigsUpdate2Responses];
 
+export type CoreTableConfigsFormSchemaRetrieve2Data = {
+  body?: never;
+  path: {
+    /**
+     * A unique integer value identifying this table config.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/core/table-configs/{id}/form-schema/';
+};
+
+export type CoreTableConfigsFormSchemaRetrieve2Responses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type CoreTableConfigsFormSchemaRetrieve2Response =
+  CoreTableConfigsFormSchemaRetrieve2Responses[keyof CoreTableConfigsFormSchemaRetrieve2Responses];
+
+export type CoreTableConfigsFormSchemaRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/core/table-configs/form-schema/';
+};
+
+export type CoreTableConfigsFormSchemaRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type CoreTableConfigsFormSchemaRetrieveResponse =
+  CoreTableConfigsFormSchemaRetrieveResponses[keyof CoreTableConfigsFormSchemaRetrieveResponses];
+
 export type CoreTableConfigsMetaRetrieveData = {
   body?: never;
   path?: never;
@@ -8319,6 +8742,53 @@ export type CoreTaggedObjectsRetrieveResponses = {
 
 export type CoreTaggedObjectsRetrieveResponse =
   CoreTaggedObjectsRetrieveResponses[keyof CoreTaggedObjectsRetrieveResponses];
+
+export type CoreTaggedObjectsFormSchemaRetrieve2Data = {
+  body?: never;
+  path: {
+    /**
+     * A unique integer value identifying this tagged item.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/core/tagged-objects/{id}/form-schema/';
+};
+
+export type CoreTaggedObjectsFormSchemaRetrieve2Responses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type CoreTaggedObjectsFormSchemaRetrieve2Response =
+  CoreTaggedObjectsFormSchemaRetrieve2Responses[keyof CoreTaggedObjectsFormSchemaRetrieve2Responses];
+
+export type CoreTaggedObjectsFormSchemaRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/core/tagged-objects/form-schema/';
+};
+
+export type CoreTaggedObjectsFormSchemaRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type CoreTaggedObjectsFormSchemaRetrieveResponse =
+  CoreTaggedObjectsFormSchemaRetrieveResponses[keyof CoreTaggedObjectsFormSchemaRetrieveResponses];
 
 export type CoreTaggedObjectsMetaRetrieveData = {
   body?: never;
@@ -8516,6 +8986,53 @@ export type CoreTagsUpdate2Responses = {
 };
 
 export type CoreTagsUpdate2Response = CoreTagsUpdate2Responses[keyof CoreTagsUpdate2Responses];
+
+export type CoreTagsFormSchemaRetrieve2Data = {
+  body?: never;
+  path: {
+    /**
+     * A unique integer value identifying this tag.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/core/tags/{id}/form-schema/';
+};
+
+export type CoreTagsFormSchemaRetrieve2Responses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type CoreTagsFormSchemaRetrieve2Response =
+  CoreTagsFormSchemaRetrieve2Responses[keyof CoreTagsFormSchemaRetrieve2Responses];
+
+export type CoreTagsFormSchemaRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/core/tags/form-schema/';
+};
+
+export type CoreTagsFormSchemaRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type CoreTagsFormSchemaRetrieveResponse =
+  CoreTagsFormSchemaRetrieveResponses[keyof CoreTagsFormSchemaRetrieveResponses];
 
 export type CoreTagsMetaRetrieveData = {
   body?: never;
@@ -8900,6 +9417,32 @@ export type RasAllocationsDenyCreateResponses = {
 export type RasAllocationsDenyCreateResponse =
   RasAllocationsDenyCreateResponses[keyof RasAllocationsDenyCreateResponses];
 
+export type RasAllocationsFormSchemaRetrieve2Data = {
+  body?: never;
+  path: {
+    /**
+     * A unique integer value identifying this allocation.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/ras/allocations/{id}/form-schema/';
+};
+
+export type RasAllocationsFormSchemaRetrieve2Responses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type RasAllocationsFormSchemaRetrieve2Response =
+  RasAllocationsFormSchemaRetrieve2Responses[keyof RasAllocationsFormSchemaRetrieve2Responses];
+
 export type RasAllocationsRenewCreateData = {
   body: AllocationRequest;
   path: {
@@ -8937,6 +9480,27 @@ export type RasAllocationsRevokeCreateResponses = {
 
 export type RasAllocationsRevokeCreateResponse =
   RasAllocationsRevokeCreateResponses[keyof RasAllocationsRevokeCreateResponses];
+
+export type RasAllocationsFormSchemaRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/ras/allocations/form-schema/';
+};
+
+export type RasAllocationsFormSchemaRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type RasAllocationsFormSchemaRetrieveResponse =
+  RasAllocationsFormSchemaRetrieveResponses[keyof RasAllocationsFormSchemaRetrieveResponses];
 
 export type RasAllocationsMetaRetrieveData = {
   body?: never;
@@ -9150,6 +9714,53 @@ export type RasChangeRequestsUpdate2Responses = {
 export type RasChangeRequestsUpdate2Response =
   RasChangeRequestsUpdate2Responses[keyof RasChangeRequestsUpdate2Responses];
 
+export type RasChangeRequestsFormSchemaRetrieve2Data = {
+  body?: never;
+  path: {
+    /**
+     * A unique integer value identifying this allocation change request.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/ras/change-requests/{id}/form-schema/';
+};
+
+export type RasChangeRequestsFormSchemaRetrieve2Responses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type RasChangeRequestsFormSchemaRetrieve2Response =
+  RasChangeRequestsFormSchemaRetrieve2Responses[keyof RasChangeRequestsFormSchemaRetrieve2Responses];
+
+export type RasChangeRequestsFormSchemaRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/ras/change-requests/form-schema/';
+};
+
+export type RasChangeRequestsFormSchemaRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type RasChangeRequestsFormSchemaRetrieveResponse =
+  RasChangeRequestsFormSchemaRetrieveResponses[keyof RasChangeRequestsFormSchemaRetrieveResponses];
+
 export type RasChangeRequestsMetaRetrieveData = {
   body?: never;
   path?: never;
@@ -9354,6 +9965,53 @@ export type RasProjectInvitesUpdate2Responses = {
 export type RasProjectInvitesUpdate2Response =
   RasProjectInvitesUpdate2Responses[keyof RasProjectInvitesUpdate2Responses];
 
+export type RasProjectInvitesFormSchemaRetrieve2Data = {
+  body?: never;
+  path: {
+    /**
+     * A unique integer value identifying this project invite.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/ras/project-invites/{id}/form-schema/';
+};
+
+export type RasProjectInvitesFormSchemaRetrieve2Responses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type RasProjectInvitesFormSchemaRetrieve2Response =
+  RasProjectInvitesFormSchemaRetrieve2Responses[keyof RasProjectInvitesFormSchemaRetrieve2Responses];
+
+export type RasProjectInvitesFormSchemaRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/ras/project-invites/form-schema/';
+};
+
+export type RasProjectInvitesFormSchemaRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type RasProjectInvitesFormSchemaRetrieveResponse =
+  RasProjectInvitesFormSchemaRetrieveResponses[keyof RasProjectInvitesFormSchemaRetrieveResponses];
+
 export type RasProjectInvitesMetaRetrieveData = {
   body?: never;
   path?: never;
@@ -9555,6 +10213,53 @@ export type RasProjectUsersUpdate2Responses = {
 
 export type RasProjectUsersUpdate2Response =
   RasProjectUsersUpdate2Responses[keyof RasProjectUsersUpdate2Responses];
+
+export type RasProjectUsersFormSchemaRetrieve2Data = {
+  body?: never;
+  path: {
+    /**
+     * A unique integer value identifying this project user.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/ras/project-users/{id}/form-schema/';
+};
+
+export type RasProjectUsersFormSchemaRetrieve2Responses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type RasProjectUsersFormSchemaRetrieve2Response =
+  RasProjectUsersFormSchemaRetrieve2Responses[keyof RasProjectUsersFormSchemaRetrieve2Responses];
+
+export type RasProjectUsersFormSchemaRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/ras/project-users/form-schema/';
+};
+
+export type RasProjectUsersFormSchemaRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type RasProjectUsersFormSchemaRetrieveResponse =
+  RasProjectUsersFormSchemaRetrieveResponses[keyof RasProjectUsersFormSchemaRetrieveResponses];
 
 export type RasProjectUsersMetaRetrieveData = {
   body?: never;
@@ -9774,6 +10479,53 @@ export type RasProjectsUpdate2Responses = {
 
 export type RasProjectsUpdate2Response =
   RasProjectsUpdate2Responses[keyof RasProjectsUpdate2Responses];
+
+export type RasProjectsFormSchemaRetrieve2Data = {
+  body?: never;
+  path: {
+    /**
+     * A unique integer value identifying this project.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/ras/projects/{id}/form-schema/';
+};
+
+export type RasProjectsFormSchemaRetrieve2Responses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type RasProjectsFormSchemaRetrieve2Response =
+  RasProjectsFormSchemaRetrieve2Responses[keyof RasProjectsFormSchemaRetrieve2Responses];
+
+export type RasProjectsFormSchemaRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/ras/projects/form-schema/';
+};
+
+export type RasProjectsFormSchemaRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type RasProjectsFormSchemaRetrieveResponse =
+  RasProjectsFormSchemaRetrieveResponses[keyof RasProjectsFormSchemaRetrieveResponses];
 
 export type RasProjectsMetaRetrieveData = {
   body?: never;
@@ -10034,6 +10786,53 @@ export type RasResourceTypesUpdate2Responses = {
 export type RasResourceTypesUpdate2Response =
   RasResourceTypesUpdate2Responses[keyof RasResourceTypesUpdate2Responses];
 
+export type RasResourceTypesFormSchemaRetrieve2Data = {
+  body?: never;
+  path: {
+    /**
+     * A unique integer value identifying this resource type.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/ras/resource-types/{id}/form-schema/';
+};
+
+export type RasResourceTypesFormSchemaRetrieve2Responses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type RasResourceTypesFormSchemaRetrieve2Response =
+  RasResourceTypesFormSchemaRetrieve2Responses[keyof RasResourceTypesFormSchemaRetrieve2Responses];
+
+export type RasResourceTypesFormSchemaRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/ras/resource-types/form-schema/';
+};
+
+export type RasResourceTypesFormSchemaRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type RasResourceTypesFormSchemaRetrieveResponse =
+  RasResourceTypesFormSchemaRetrieveResponses[keyof RasResourceTypesFormSchemaRetrieveResponses];
+
 export type RasResourceTypesMetaRetrieveData = {
   body?: never;
   path?: never;
@@ -10267,6 +11066,53 @@ export type RasResourcesUpdate2Responses = {
 export type RasResourcesUpdate2Response =
   RasResourcesUpdate2Responses[keyof RasResourcesUpdate2Responses];
 
+export type RasResourcesFormSchemaRetrieve2Data = {
+  body?: never;
+  path: {
+    /**
+     * A unique integer value identifying this generic resource.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/ras/resources/{id}/form-schema/';
+};
+
+export type RasResourcesFormSchemaRetrieve2Responses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type RasResourcesFormSchemaRetrieve2Response =
+  RasResourcesFormSchemaRetrieve2Responses[keyof RasResourcesFormSchemaRetrieve2Responses];
+
+export type RasResourcesFormSchemaRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/ras/resources/form-schema/';
+};
+
+export type RasResourcesFormSchemaRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type RasResourcesFormSchemaRetrieveResponse =
+  RasResourcesFormSchemaRetrieveResponses[keyof RasResourcesFormSchemaRetrieveResponses];
+
 export type RasResourcesMetaRetrieveData = {
   body?: never;
   path?: never;
@@ -10463,6 +11309,53 @@ export type RisFundingUpdate2Responses = {
 
 export type RisFundingUpdate2Response =
   RisFundingUpdate2Responses[keyof RisFundingUpdate2Responses];
+
+export type RisFundingFormSchemaRetrieve2Data = {
+  body?: never;
+  path: {
+    /**
+     * A unique integer value identifying this funding.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/ris/funding/{id}/form-schema/';
+};
+
+export type RisFundingFormSchemaRetrieve2Responses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type RisFundingFormSchemaRetrieve2Response =
+  RisFundingFormSchemaRetrieve2Responses[keyof RisFundingFormSchemaRetrieve2Responses];
+
+export type RisFundingFormSchemaRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/ris/funding/form-schema/';
+};
+
+export type RisFundingFormSchemaRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type RisFundingFormSchemaRetrieveResponse =
+  RisFundingFormSchemaRetrieveResponses[keyof RisFundingFormSchemaRetrieveResponses];
 
 export type RisFundingMetaRetrieveData = {
   body?: never;
@@ -10668,6 +11561,53 @@ export type RisPublicationsUpdate2Responses = {
 
 export type RisPublicationsUpdate2Response =
   RisPublicationsUpdate2Responses[keyof RisPublicationsUpdate2Responses];
+
+export type RisPublicationsFormSchemaRetrieve2Data = {
+  body?: never;
+  path: {
+    /**
+     * A unique integer value identifying this publication.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/ris/publications/{id}/form-schema/';
+};
+
+export type RisPublicationsFormSchemaRetrieve2Responses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type RisPublicationsFormSchemaRetrieve2Response =
+  RisPublicationsFormSchemaRetrieve2Responses[keyof RisPublicationsFormSchemaRetrieve2Responses];
+
+export type RisPublicationsFormSchemaRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/ris/publications/form-schema/';
+};
+
+export type RisPublicationsFormSchemaRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type RisPublicationsFormSchemaRetrieveResponse =
+  RisPublicationsFormSchemaRetrieveResponses[keyof RisPublicationsFormSchemaRetrieveResponses];
 
 export type RisPublicationsMetaRetrieveData = {
   body?: never;
@@ -10894,6 +11834,53 @@ export type SlurmAccountsUpdate2Responses = {
 export type SlurmAccountsUpdate2Response =
   SlurmAccountsUpdate2Responses[keyof SlurmAccountsUpdate2Responses];
 
+export type SlurmAccountsFormSchemaRetrieve2Data = {
+  body?: never;
+  path: {
+    /**
+     * A unique integer value identifying this slurm account.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/slurm/accounts/{id}/form-schema/';
+};
+
+export type SlurmAccountsFormSchemaRetrieve2Responses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type SlurmAccountsFormSchemaRetrieve2Response =
+  SlurmAccountsFormSchemaRetrieve2Responses[keyof SlurmAccountsFormSchemaRetrieve2Responses];
+
+export type SlurmAccountsFormSchemaRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/slurm/accounts/form-schema/';
+};
+
+export type SlurmAccountsFormSchemaRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type SlurmAccountsFormSchemaRetrieveResponse =
+  SlurmAccountsFormSchemaRetrieveResponses[keyof SlurmAccountsFormSchemaRetrieveResponses];
+
 export type SlurmAccountsMetaRetrieveData = {
   body?: never;
   path?: never;
@@ -11108,6 +12095,53 @@ export type SlurmAssociationsUpdate2Responses = {
 
 export type SlurmAssociationsUpdate2Response =
   SlurmAssociationsUpdate2Responses[keyof SlurmAssociationsUpdate2Responses];
+
+export type SlurmAssociationsFormSchemaRetrieve2Data = {
+  body?: never;
+  path: {
+    /**
+     * A unique integer value identifying this slurm association.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/slurm/associations/{id}/form-schema/';
+};
+
+export type SlurmAssociationsFormSchemaRetrieve2Responses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type SlurmAssociationsFormSchemaRetrieve2Response =
+  SlurmAssociationsFormSchemaRetrieve2Responses[keyof SlurmAssociationsFormSchemaRetrieve2Responses];
+
+export type SlurmAssociationsFormSchemaRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/slurm/associations/form-schema/';
+};
+
+export type SlurmAssociationsFormSchemaRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type SlurmAssociationsFormSchemaRetrieveResponse =
+  SlurmAssociationsFormSchemaRetrieveResponses[keyof SlurmAssociationsFormSchemaRetrieveResponses];
 
 export type SlurmAssociationsMetaRetrieveData = {
   body?: never;
@@ -11355,6 +12389,53 @@ export type SlurmClustersDumpRetrieveResponses = {
 export type SlurmClustersDumpRetrieveResponse =
   SlurmClustersDumpRetrieveResponses[keyof SlurmClustersDumpRetrieveResponses];
 
+export type SlurmClustersFormSchemaRetrieve2Data = {
+  body?: never;
+  path: {
+    /**
+     * A unique integer value identifying this slurm cluster.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/slurm/clusters/{id}/form-schema/';
+};
+
+export type SlurmClustersFormSchemaRetrieve2Responses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type SlurmClustersFormSchemaRetrieve2Response =
+  SlurmClustersFormSchemaRetrieve2Responses[keyof SlurmClustersFormSchemaRetrieve2Responses];
+
+export type SlurmClustersFormSchemaRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/slurm/clusters/form-schema/';
+};
+
+export type SlurmClustersFormSchemaRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type SlurmClustersFormSchemaRetrieveResponse =
+  SlurmClustersFormSchemaRetrieveResponses[keyof SlurmClustersFormSchemaRetrieveResponses];
+
 export type SlurmClustersMetaRetrieveData = {
   body?: never;
   path?: never;
@@ -11596,6 +12677,53 @@ export type SlurmPartitionsUpdate2Responses = {
 export type SlurmPartitionsUpdate2Response =
   SlurmPartitionsUpdate2Responses[keyof SlurmPartitionsUpdate2Responses];
 
+export type SlurmPartitionsFormSchemaRetrieve2Data = {
+  body?: never;
+  path: {
+    /**
+     * A unique integer value identifying this slurm partition.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/slurm/partitions/{id}/form-schema/';
+};
+
+export type SlurmPartitionsFormSchemaRetrieve2Responses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type SlurmPartitionsFormSchemaRetrieve2Response =
+  SlurmPartitionsFormSchemaRetrieve2Responses[keyof SlurmPartitionsFormSchemaRetrieve2Responses];
+
+export type SlurmPartitionsFormSchemaRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/slurm/partitions/form-schema/';
+};
+
+export type SlurmPartitionsFormSchemaRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type SlurmPartitionsFormSchemaRetrieveResponse =
+  SlurmPartitionsFormSchemaRetrieveResponses[keyof SlurmPartitionsFormSchemaRetrieveResponses];
+
 export type SlurmPartitionsMetaRetrieveData = {
   body?: never;
   path?: never;
@@ -11787,6 +12915,53 @@ export type SlurmQosUpdate2Responses = {
 };
 
 export type SlurmQosUpdate2Response = SlurmQosUpdate2Responses[keyof SlurmQosUpdate2Responses];
+
+export type SlurmQosFormSchemaRetrieve2Data = {
+  body?: never;
+  path: {
+    /**
+     * A unique integer value identifying this slurm qos.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/slurm/qos/{id}/form-schema/';
+};
+
+export type SlurmQosFormSchemaRetrieve2Responses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type SlurmQosFormSchemaRetrieve2Response =
+  SlurmQosFormSchemaRetrieve2Responses[keyof SlurmQosFormSchemaRetrieve2Responses];
+
+export type SlurmQosFormSchemaRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/slurm/qos/form-schema/';
+};
+
+export type SlurmQosFormSchemaRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type SlurmQosFormSchemaRetrieveResponse =
+  SlurmQosFormSchemaRetrieveResponses[keyof SlurmQosFormSchemaRetrieveResponses];
 
 export type SlurmQosMetaRetrieveData = {
   body?: never;
@@ -12011,6 +13186,53 @@ export type SlurmUsersUpdate2Responses = {
 export type SlurmUsersUpdate2Response =
   SlurmUsersUpdate2Responses[keyof SlurmUsersUpdate2Responses];
 
+export type SlurmUsersFormSchemaRetrieve2Data = {
+  body?: never;
+  path: {
+    /**
+     * A unique integer value identifying this slurm user.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/slurm/users/{id}/form-schema/';
+};
+
+export type SlurmUsersFormSchemaRetrieve2Responses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type SlurmUsersFormSchemaRetrieve2Response =
+  SlurmUsersFormSchemaRetrieve2Responses[keyof SlurmUsersFormSchemaRetrieve2Responses];
+
+export type SlurmUsersFormSchemaRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/slurm/users/form-schema/';
+};
+
+export type SlurmUsersFormSchemaRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type SlurmUsersFormSchemaRetrieveResponse =
+  SlurmUsersFormSchemaRetrieveResponses[keyof SlurmUsersFormSchemaRetrieveResponses];
+
 export type SlurmUsersMetaRetrieveData = {
   body?: never;
   path?: never;
@@ -12233,6 +13455,53 @@ export type StorageClustersUpdate2Responses = {
 export type StorageClustersUpdate2Response =
   StorageClustersUpdate2Responses[keyof StorageClustersUpdate2Responses];
 
+export type StorageClustersFormSchemaRetrieve2Data = {
+  body?: never;
+  path: {
+    /**
+     * A unique integer value identifying this storage cluster.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/storage/clusters/{id}/form-schema/';
+};
+
+export type StorageClustersFormSchemaRetrieve2Responses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type StorageClustersFormSchemaRetrieve2Response =
+  StorageClustersFormSchemaRetrieve2Responses[keyof StorageClustersFormSchemaRetrieve2Responses];
+
+export type StorageClustersFormSchemaRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/storage/clusters/form-schema/';
+};
+
+export type StorageClustersFormSchemaRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type StorageClustersFormSchemaRetrieveResponse =
+  StorageClustersFormSchemaRetrieveResponses[keyof StorageClustersFormSchemaRetrieveResponses];
+
 export type StorageClustersMetaRetrieveData = {
   body?: never;
   path?: never;
@@ -12450,6 +13719,53 @@ export type StorageQuotasUpdate2Responses = {
 
 export type StorageQuotasUpdate2Response =
   StorageQuotasUpdate2Responses[keyof StorageQuotasUpdate2Responses];
+
+export type StorageQuotasFormSchemaRetrieve2Data = {
+  body?: never;
+  path: {
+    /**
+     * A unique integer value identifying this storage quota.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/storage/quotas/{id}/form-schema/';
+};
+
+export type StorageQuotasFormSchemaRetrieve2Responses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type StorageQuotasFormSchemaRetrieve2Response =
+  StorageQuotasFormSchemaRetrieve2Responses[keyof StorageQuotasFormSchemaRetrieve2Responses];
+
+export type StorageQuotasFormSchemaRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/storage/quotas/form-schema/';
+};
+
+export type StorageQuotasFormSchemaRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type StorageQuotasFormSchemaRetrieveResponse =
+  StorageQuotasFormSchemaRetrieveResponses[keyof StorageQuotasFormSchemaRetrieveResponses];
 
 export type StorageQuotasMetaRetrieveData = {
   body?: never;
@@ -12674,6 +13990,53 @@ export type StorageResourcesUpdate2Responses = {
 export type StorageResourcesUpdate2Response =
   StorageResourcesUpdate2Responses[keyof StorageResourcesUpdate2Responses];
 
+export type StorageResourcesFormSchemaRetrieve2Data = {
+  body?: never;
+  path: {
+    /**
+     * A unique integer value identifying this storage resource.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/storage/resources/{id}/form-schema/';
+};
+
+export type StorageResourcesFormSchemaRetrieve2Responses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type StorageResourcesFormSchemaRetrieve2Response =
+  StorageResourcesFormSchemaRetrieve2Responses[keyof StorageResourcesFormSchemaRetrieve2Responses];
+
+export type StorageResourcesFormSchemaRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/storage/resources/form-schema/';
+};
+
+export type StorageResourcesFormSchemaRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type StorageResourcesFormSchemaRetrieveResponse =
+  StorageResourcesFormSchemaRetrieveResponses[keyof StorageResourcesFormSchemaRetrieveResponses];
+
 export type StorageResourcesMetaRetrieveData = {
   body?: never;
   path?: never;
@@ -12891,6 +14254,53 @@ export type StorageSnapshotPoliciesUpdate2Responses = {
 export type StorageSnapshotPoliciesUpdate2Response =
   StorageSnapshotPoliciesUpdate2Responses[keyof StorageSnapshotPoliciesUpdate2Responses];
 
+export type StorageSnapshotPoliciesFormSchemaRetrieve2Data = {
+  body?: never;
+  path: {
+    /**
+     * A unique integer value identifying this storage snapshot policy.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/storage/snapshot-policies/{id}/form-schema/';
+};
+
+export type StorageSnapshotPoliciesFormSchemaRetrieve2Responses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type StorageSnapshotPoliciesFormSchemaRetrieve2Response =
+  StorageSnapshotPoliciesFormSchemaRetrieve2Responses[keyof StorageSnapshotPoliciesFormSchemaRetrieve2Responses];
+
+export type StorageSnapshotPoliciesFormSchemaRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/storage/snapshot-policies/form-schema/';
+};
+
+export type StorageSnapshotPoliciesFormSchemaRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type StorageSnapshotPoliciesFormSchemaRetrieveResponse =
+  StorageSnapshotPoliciesFormSchemaRetrieveResponses[keyof StorageSnapshotPoliciesFormSchemaRetrieveResponses];
+
 export type StorageSnapshotPoliciesMetaRetrieveData = {
   body?: never;
   path?: never;
@@ -13107,6 +14517,53 @@ export type TenancyTenantGroupsUpdate2Responses = {
 export type TenancyTenantGroupsUpdate2Response =
   TenancyTenantGroupsUpdate2Responses[keyof TenancyTenantGroupsUpdate2Responses];
 
+export type TenancyTenantGroupsFormSchemaRetrieve2Data = {
+  body?: never;
+  path: {
+    /**
+     * A unique integer value identifying this tenant group.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/tenancy/tenant-groups/{id}/form-schema/';
+};
+
+export type TenancyTenantGroupsFormSchemaRetrieve2Responses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type TenancyTenantGroupsFormSchemaRetrieve2Response =
+  TenancyTenantGroupsFormSchemaRetrieve2Responses[keyof TenancyTenantGroupsFormSchemaRetrieve2Responses];
+
+export type TenancyTenantGroupsFormSchemaRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/tenancy/tenant-groups/form-schema/';
+};
+
+export type TenancyTenantGroupsFormSchemaRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type TenancyTenantGroupsFormSchemaRetrieveResponse =
+  TenancyTenantGroupsFormSchemaRetrieveResponses[keyof TenancyTenantGroupsFormSchemaRetrieveResponses];
+
 export type TenancyTenantGroupsMetaRetrieveData = {
   body?: never;
   path?: never;
@@ -13314,6 +14771,53 @@ export type TenancyTenantsUpdate2Responses = {
 
 export type TenancyTenantsUpdate2Response =
   TenancyTenantsUpdate2Responses[keyof TenancyTenantsUpdate2Responses];
+
+export type TenancyTenantsFormSchemaRetrieve2Data = {
+  body?: never;
+  path: {
+    /**
+     * A unique integer value identifying this tenant.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/tenancy/tenants/{id}/form-schema/';
+};
+
+export type TenancyTenantsFormSchemaRetrieve2Responses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type TenancyTenantsFormSchemaRetrieve2Response =
+  TenancyTenantsFormSchemaRetrieve2Responses[keyof TenancyTenantsFormSchemaRetrieve2Responses];
+
+export type TenancyTenantsFormSchemaRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/tenancy/tenants/form-schema/';
+};
+
+export type TenancyTenantsFormSchemaRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type TenancyTenantsFormSchemaRetrieveResponse =
+  TenancyTenantsFormSchemaRetrieveResponses[keyof TenancyTenantsFormSchemaRetrieveResponses];
 
 export type TenancyTenantsMetaRetrieveData = {
   body?: never;
@@ -13574,6 +15078,53 @@ export type UsersGroupsUpdate2Responses = {
 export type UsersGroupsUpdate2Response =
   UsersGroupsUpdate2Responses[keyof UsersGroupsUpdate2Responses];
 
+export type UsersGroupsFormSchemaRetrieve2Data = {
+  body?: never;
+  path: {
+    /**
+     * A unique integer value identifying this group.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/users/groups/{id}/form-schema/';
+};
+
+export type UsersGroupsFormSchemaRetrieve2Responses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type UsersGroupsFormSchemaRetrieve2Response =
+  UsersGroupsFormSchemaRetrieve2Responses[keyof UsersGroupsFormSchemaRetrieve2Responses];
+
+export type UsersGroupsFormSchemaRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/users/groups/form-schema/';
+};
+
+export type UsersGroupsFormSchemaRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type UsersGroupsFormSchemaRetrieveResponse =
+  UsersGroupsFormSchemaRetrieveResponses[keyof UsersGroupsFormSchemaRetrieveResponses];
+
 export type UsersGroupsMetaRetrieveData = {
   body?: never;
   path?: never;
@@ -13790,6 +15341,53 @@ export type UsersPermissionsUpdate2Responses = {
 export type UsersPermissionsUpdate2Response =
   UsersPermissionsUpdate2Responses[keyof UsersPermissionsUpdate2Responses];
 
+export type UsersPermissionsFormSchemaRetrieve2Data = {
+  body?: never;
+  path: {
+    /**
+     * A unique integer value identifying this permission.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/users/permissions/{id}/form-schema/';
+};
+
+export type UsersPermissionsFormSchemaRetrieve2Responses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type UsersPermissionsFormSchemaRetrieve2Response =
+  UsersPermissionsFormSchemaRetrieve2Responses[keyof UsersPermissionsFormSchemaRetrieve2Responses];
+
+export type UsersPermissionsFormSchemaRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/users/permissions/form-schema/';
+};
+
+export type UsersPermissionsFormSchemaRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type UsersPermissionsFormSchemaRetrieveResponse =
+  UsersPermissionsFormSchemaRetrieveResponses[keyof UsersPermissionsFormSchemaRetrieveResponses];
+
 export type UsersPermissionsMetaRetrieveData = {
   body?: never;
   path?: never;
@@ -13983,6 +15581,53 @@ export type UsersRolesUpdate2Responses = {
 
 export type UsersRolesUpdate2Response =
   UsersRolesUpdate2Responses[keyof UsersRolesUpdate2Responses];
+
+export type UsersRolesFormSchemaRetrieve2Data = {
+  body?: never;
+  path: {
+    /**
+     * A unique integer value identifying this role.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/users/roles/{id}/form-schema/';
+};
+
+export type UsersRolesFormSchemaRetrieve2Responses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type UsersRolesFormSchemaRetrieve2Response =
+  UsersRolesFormSchemaRetrieve2Responses[keyof UsersRolesFormSchemaRetrieve2Responses];
+
+export type UsersRolesFormSchemaRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/users/roles/form-schema/';
+};
+
+export type UsersRolesFormSchemaRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type UsersRolesFormSchemaRetrieveResponse =
+  UsersRolesFormSchemaRetrieveResponses[keyof UsersRolesFormSchemaRetrieveResponses];
 
 export type UsersRolesMetaRetrieveData = {
   body?: never;
@@ -14194,6 +15839,53 @@ export type UsersTokensUpdate2Responses = {
 
 export type UsersTokensUpdate2Response =
   UsersTokensUpdate2Responses[keyof UsersTokensUpdate2Responses];
+
+export type UsersTokensFormSchemaRetrieve2Data = {
+  body?: never;
+  path: {
+    /**
+     * A unique integer value identifying this token.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/users/tokens/{id}/form-schema/';
+};
+
+export type UsersTokensFormSchemaRetrieve2Responses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type UsersTokensFormSchemaRetrieve2Response =
+  UsersTokensFormSchemaRetrieve2Responses[keyof UsersTokensFormSchemaRetrieve2Responses];
+
+export type UsersTokensFormSchemaRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/users/tokens/form-schema/';
+};
+
+export type UsersTokensFormSchemaRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type UsersTokensFormSchemaRetrieveResponse =
+  UsersTokensFormSchemaRetrieveResponses[keyof UsersTokensFormSchemaRetrieveResponses];
 
 export type UsersTokensMetaRetrieveData = {
   body?: never;
@@ -14433,6 +16125,53 @@ export type UsersUsersUpdate2Responses = {
 
 export type UsersUsersUpdate2Response =
   UsersUsersUpdate2Responses[keyof UsersUsersUpdate2Responses];
+
+export type UsersUsersFormSchemaRetrieve2Data = {
+  body?: never;
+  path: {
+    /**
+     * A unique integer value identifying this user.
+     */
+    id: number;
+  };
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/users/users/{id}/form-schema/';
+};
+
+export type UsersUsersFormSchemaRetrieve2Responses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type UsersUsersFormSchemaRetrieve2Response =
+  UsersUsersFormSchemaRetrieve2Responses[keyof UsersUsersFormSchemaRetrieve2Responses];
+
+export type UsersUsersFormSchemaRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: {
+    /**
+     * Name of the registered model view whose form to describe. Defaults to `add` or `edit`.
+     */
+    view?: string;
+  };
+  url: '/api/users/users/form-schema/';
+};
+
+export type UsersUsersFormSchemaRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type UsersUsersFormSchemaRetrieveResponse =
+  UsersUsersFormSchemaRetrieveResponses[keyof UsersUsersFormSchemaRetrieveResponses];
 
 export type UsersUsersMetaRetrieveData = {
   body?: never;

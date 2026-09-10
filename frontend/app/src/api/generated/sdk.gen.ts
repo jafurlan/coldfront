@@ -11,6 +11,10 @@ import type {
   BillingDiscountsDestroy2Responses,
   BillingDiscountsDestroyData,
   BillingDiscountsDestroyResponses,
+  BillingDiscountsFormSchemaRetrieve2Data,
+  BillingDiscountsFormSchemaRetrieve2Responses,
+  BillingDiscountsFormSchemaRetrieveData,
+  BillingDiscountsFormSchemaRetrieveResponses,
   BillingDiscountsListData,
   BillingDiscountsListResponses,
   BillingDiscountsMetaRetrieveData,
@@ -31,6 +35,10 @@ import type {
   BillingFreeAllowancesDestroy2Responses,
   BillingFreeAllowancesDestroyData,
   BillingFreeAllowancesDestroyResponses,
+  BillingFreeAllowancesFormSchemaRetrieve2Data,
+  BillingFreeAllowancesFormSchemaRetrieve2Responses,
+  BillingFreeAllowancesFormSchemaRetrieveData,
+  BillingFreeAllowancesFormSchemaRetrieveResponses,
   BillingFreeAllowancesListData,
   BillingFreeAllowancesListResponses,
   BillingFreeAllowancesMetaRetrieveData,
@@ -51,6 +59,10 @@ import type {
   BillingInvoiceLineItemsDestroy2Responses,
   BillingInvoiceLineItemsDestroyData,
   BillingInvoiceLineItemsDestroyResponses,
+  BillingInvoiceLineItemsFormSchemaRetrieve2Data,
+  BillingInvoiceLineItemsFormSchemaRetrieve2Responses,
+  BillingInvoiceLineItemsFormSchemaRetrieveData,
+  BillingInvoiceLineItemsFormSchemaRetrieveResponses,
   BillingInvoiceLineItemsListData,
   BillingInvoiceLineItemsListResponses,
   BillingInvoiceLineItemsMetaRetrieveData,
@@ -71,6 +83,10 @@ import type {
   BillingInvoicesDestroy2Responses,
   BillingInvoicesDestroyData,
   BillingInvoicesDestroyResponses,
+  BillingInvoicesFormSchemaRetrieve2Data,
+  BillingInvoicesFormSchemaRetrieve2Responses,
+  BillingInvoicesFormSchemaRetrieveData,
+  BillingInvoicesFormSchemaRetrieveResponses,
   BillingInvoicesListData,
   BillingInvoicesListResponses,
   BillingInvoicesMetaRetrieveData,
@@ -91,6 +107,10 @@ import type {
   BillingRatesDestroy2Responses,
   BillingRatesDestroyData,
   BillingRatesDestroyResponses,
+  BillingRatesFormSchemaRetrieve2Data,
+  BillingRatesFormSchemaRetrieve2Responses,
+  BillingRatesFormSchemaRetrieveData,
+  BillingRatesFormSchemaRetrieveResponses,
   BillingRatesListData,
   BillingRatesListResponses,
   BillingRatesMetaRetrieveData,
@@ -113,6 +133,10 @@ import type {
   CoreCustomFieldChoiceSetsDestroy2Responses,
   CoreCustomFieldChoiceSetsDestroyData,
   CoreCustomFieldChoiceSetsDestroyResponses,
+  CoreCustomFieldChoiceSetsFormSchemaRetrieve2Data,
+  CoreCustomFieldChoiceSetsFormSchemaRetrieve2Responses,
+  CoreCustomFieldChoiceSetsFormSchemaRetrieveData,
+  CoreCustomFieldChoiceSetsFormSchemaRetrieveResponses,
   CoreCustomFieldChoiceSetsListData,
   CoreCustomFieldChoiceSetsListResponses,
   CoreCustomFieldChoiceSetsMetaRetrieveData,
@@ -133,6 +157,10 @@ import type {
   CoreCustomFieldsDestroy2Responses,
   CoreCustomFieldsDestroyData,
   CoreCustomFieldsDestroyResponses,
+  CoreCustomFieldsFormSchemaRetrieve2Data,
+  CoreCustomFieldsFormSchemaRetrieve2Responses,
+  CoreCustomFieldsFormSchemaRetrieveData,
+  CoreCustomFieldsFormSchemaRetrieveResponses,
   CoreCustomFieldsListData,
   CoreCustomFieldsListResponses,
   CoreCustomFieldsMetaRetrieveData,
@@ -153,6 +181,10 @@ import type {
   CoreSavedFiltersDestroy2Responses,
   CoreSavedFiltersDestroyData,
   CoreSavedFiltersDestroyResponses,
+  CoreSavedFiltersFormSchemaRetrieve2Data,
+  CoreSavedFiltersFormSchemaRetrieve2Responses,
+  CoreSavedFiltersFormSchemaRetrieveData,
+  CoreSavedFiltersFormSchemaRetrieveResponses,
   CoreSavedFiltersListData,
   CoreSavedFiltersListResponses,
   CoreSavedFiltersMetaRetrieveData,
@@ -173,6 +205,10 @@ import type {
   CoreTableConfigsDestroy2Responses,
   CoreTableConfigsDestroyData,
   CoreTableConfigsDestroyResponses,
+  CoreTableConfigsFormSchemaRetrieve2Data,
+  CoreTableConfigsFormSchemaRetrieve2Responses,
+  CoreTableConfigsFormSchemaRetrieveData,
+  CoreTableConfigsFormSchemaRetrieveResponses,
   CoreTableConfigsListData,
   CoreTableConfigsListResponses,
   CoreTableConfigsMetaRetrieveData,
@@ -187,6 +223,10 @@ import type {
   CoreTableConfigsUpdate2Responses,
   CoreTableConfigsUpdateData,
   CoreTableConfigsUpdateResponses,
+  CoreTaggedObjectsFormSchemaRetrieve2Data,
+  CoreTaggedObjectsFormSchemaRetrieve2Responses,
+  CoreTaggedObjectsFormSchemaRetrieveData,
+  CoreTaggedObjectsFormSchemaRetrieveResponses,
   CoreTaggedObjectsListData,
   CoreTaggedObjectsListResponses,
   CoreTaggedObjectsMetaRetrieveData,
@@ -199,6 +239,10 @@ import type {
   CoreTagsDestroy2Responses,
   CoreTagsDestroyData,
   CoreTagsDestroyResponses,
+  CoreTagsFormSchemaRetrieve2Data,
+  CoreTagsFormSchemaRetrieve2Responses,
+  CoreTagsFormSchemaRetrieveData,
+  CoreTagsFormSchemaRetrieveResponses,
   CoreTagsListData,
   CoreTagsListResponses,
   CoreTagsMetaRetrieveData,
@@ -233,6 +277,10 @@ import type {
   RasAllocationsDestroy2Responses,
   RasAllocationsDestroyData,
   RasAllocationsDestroyResponses,
+  RasAllocationsFormSchemaRetrieve2Data,
+  RasAllocationsFormSchemaRetrieve2Responses,
+  RasAllocationsFormSchemaRetrieveData,
+  RasAllocationsFormSchemaRetrieveResponses,
   RasAllocationsListData,
   RasAllocationsListResponses,
   RasAllocationsMetaRetrieveData,
@@ -257,6 +305,10 @@ import type {
   RasChangeRequestsDestroy2Responses,
   RasChangeRequestsDestroyData,
   RasChangeRequestsDestroyResponses,
+  RasChangeRequestsFormSchemaRetrieve2Data,
+  RasChangeRequestsFormSchemaRetrieve2Responses,
+  RasChangeRequestsFormSchemaRetrieveData,
+  RasChangeRequestsFormSchemaRetrieveResponses,
   RasChangeRequestsListData,
   RasChangeRequestsListResponses,
   RasChangeRequestsMetaRetrieveData,
@@ -277,6 +329,10 @@ import type {
   RasProjectInvitesDestroy2Responses,
   RasProjectInvitesDestroyData,
   RasProjectInvitesDestroyResponses,
+  RasProjectInvitesFormSchemaRetrieve2Data,
+  RasProjectInvitesFormSchemaRetrieve2Responses,
+  RasProjectInvitesFormSchemaRetrieveData,
+  RasProjectInvitesFormSchemaRetrieveResponses,
   RasProjectInvitesListData,
   RasProjectInvitesListResponses,
   RasProjectInvitesMetaRetrieveData,
@@ -297,6 +353,10 @@ import type {
   RasProjectsDestroy2Responses,
   RasProjectsDestroyData,
   RasProjectsDestroyResponses,
+  RasProjectsFormSchemaRetrieve2Data,
+  RasProjectsFormSchemaRetrieve2Responses,
+  RasProjectsFormSchemaRetrieveData,
+  RasProjectsFormSchemaRetrieveResponses,
   RasProjectsListData,
   RasProjectsListResponses,
   RasProjectsMetaRetrieveData,
@@ -317,6 +377,10 @@ import type {
   RasProjectUsersDestroy2Responses,
   RasProjectUsersDestroyData,
   RasProjectUsersDestroyResponses,
+  RasProjectUsersFormSchemaRetrieve2Data,
+  RasProjectUsersFormSchemaRetrieve2Responses,
+  RasProjectUsersFormSchemaRetrieveData,
+  RasProjectUsersFormSchemaRetrieveResponses,
   RasProjectUsersListData,
   RasProjectUsersListResponses,
   RasProjectUsersMetaRetrieveData,
@@ -337,6 +401,10 @@ import type {
   RasResourcesDestroy2Responses,
   RasResourcesDestroyData,
   RasResourcesDestroyResponses,
+  RasResourcesFormSchemaRetrieve2Data,
+  RasResourcesFormSchemaRetrieve2Responses,
+  RasResourcesFormSchemaRetrieveData,
+  RasResourcesFormSchemaRetrieveResponses,
   RasResourcesListData,
   RasResourcesListResponses,
   RasResourcesMetaRetrieveData,
@@ -357,6 +425,10 @@ import type {
   RasResourceTypesDestroy2Responses,
   RasResourceTypesDestroyData,
   RasResourceTypesDestroyResponses,
+  RasResourceTypesFormSchemaRetrieve2Data,
+  RasResourceTypesFormSchemaRetrieve2Responses,
+  RasResourceTypesFormSchemaRetrieveData,
+  RasResourceTypesFormSchemaRetrieveResponses,
   RasResourceTypesListData,
   RasResourceTypesListResponses,
   RasResourceTypesMetaRetrieveData,
@@ -377,6 +449,10 @@ import type {
   RisFundingDestroy2Responses,
   RisFundingDestroyData,
   RisFundingDestroyResponses,
+  RisFundingFormSchemaRetrieve2Data,
+  RisFundingFormSchemaRetrieve2Responses,
+  RisFundingFormSchemaRetrieveData,
+  RisFundingFormSchemaRetrieveResponses,
   RisFundingListData,
   RisFundingListResponses,
   RisFundingMetaRetrieveData,
@@ -397,6 +473,10 @@ import type {
   RisPublicationsDestroy2Responses,
   RisPublicationsDestroyData,
   RisPublicationsDestroyResponses,
+  RisPublicationsFormSchemaRetrieve2Data,
+  RisPublicationsFormSchemaRetrieve2Responses,
+  RisPublicationsFormSchemaRetrieveData,
+  RisPublicationsFormSchemaRetrieveResponses,
   RisPublicationsListData,
   RisPublicationsListResponses,
   RisPublicationsMetaRetrieveData,
@@ -419,6 +499,10 @@ import type {
   SlurmAccountsDestroy2Responses,
   SlurmAccountsDestroyData,
   SlurmAccountsDestroyResponses,
+  SlurmAccountsFormSchemaRetrieve2Data,
+  SlurmAccountsFormSchemaRetrieve2Responses,
+  SlurmAccountsFormSchemaRetrieveData,
+  SlurmAccountsFormSchemaRetrieveResponses,
   SlurmAccountsListData,
   SlurmAccountsListResponses,
   SlurmAccountsMetaRetrieveData,
@@ -439,6 +523,10 @@ import type {
   SlurmAssociationsDestroy2Responses,
   SlurmAssociationsDestroyData,
   SlurmAssociationsDestroyResponses,
+  SlurmAssociationsFormSchemaRetrieve2Data,
+  SlurmAssociationsFormSchemaRetrieve2Responses,
+  SlurmAssociationsFormSchemaRetrieveData,
+  SlurmAssociationsFormSchemaRetrieveResponses,
   SlurmAssociationsListData,
   SlurmAssociationsListResponses,
   SlurmAssociationsMetaRetrieveData,
@@ -461,6 +549,10 @@ import type {
   SlurmClustersDestroyResponses,
   SlurmClustersDumpRetrieveData,
   SlurmClustersDumpRetrieveResponses,
+  SlurmClustersFormSchemaRetrieve2Data,
+  SlurmClustersFormSchemaRetrieve2Responses,
+  SlurmClustersFormSchemaRetrieveData,
+  SlurmClustersFormSchemaRetrieveResponses,
   SlurmClustersListData,
   SlurmClustersListResponses,
   SlurmClustersMetaRetrieveData,
@@ -481,6 +573,10 @@ import type {
   SlurmPartitionsDestroy2Responses,
   SlurmPartitionsDestroyData,
   SlurmPartitionsDestroyResponses,
+  SlurmPartitionsFormSchemaRetrieve2Data,
+  SlurmPartitionsFormSchemaRetrieve2Responses,
+  SlurmPartitionsFormSchemaRetrieveData,
+  SlurmPartitionsFormSchemaRetrieveResponses,
   SlurmPartitionsListData,
   SlurmPartitionsListResponses,
   SlurmPartitionsMetaRetrieveData,
@@ -501,6 +597,10 @@ import type {
   SlurmQosDestroy2Responses,
   SlurmQosDestroyData,
   SlurmQosDestroyResponses,
+  SlurmQosFormSchemaRetrieve2Data,
+  SlurmQosFormSchemaRetrieve2Responses,
+  SlurmQosFormSchemaRetrieveData,
+  SlurmQosFormSchemaRetrieveResponses,
   SlurmQosListData,
   SlurmQosListResponses,
   SlurmQosMetaRetrieveData,
@@ -521,6 +621,10 @@ import type {
   SlurmUsersDestroy2Responses,
   SlurmUsersDestroyData,
   SlurmUsersDestroyResponses,
+  SlurmUsersFormSchemaRetrieve2Data,
+  SlurmUsersFormSchemaRetrieve2Responses,
+  SlurmUsersFormSchemaRetrieveData,
+  SlurmUsersFormSchemaRetrieveResponses,
   SlurmUsersListData,
   SlurmUsersListResponses,
   SlurmUsersMetaRetrieveData,
@@ -543,6 +647,10 @@ import type {
   StorageClustersDestroy2Responses,
   StorageClustersDestroyData,
   StorageClustersDestroyResponses,
+  StorageClustersFormSchemaRetrieve2Data,
+  StorageClustersFormSchemaRetrieve2Responses,
+  StorageClustersFormSchemaRetrieveData,
+  StorageClustersFormSchemaRetrieveResponses,
   StorageClustersListData,
   StorageClustersListResponses,
   StorageClustersMetaRetrieveData,
@@ -563,6 +671,10 @@ import type {
   StorageQuotasDestroy2Responses,
   StorageQuotasDestroyData,
   StorageQuotasDestroyResponses,
+  StorageQuotasFormSchemaRetrieve2Data,
+  StorageQuotasFormSchemaRetrieve2Responses,
+  StorageQuotasFormSchemaRetrieveData,
+  StorageQuotasFormSchemaRetrieveResponses,
   StorageQuotasListData,
   StorageQuotasListResponses,
   StorageQuotasMetaRetrieveData,
@@ -583,6 +695,10 @@ import type {
   StorageResourcesDestroy2Responses,
   StorageResourcesDestroyData,
   StorageResourcesDestroyResponses,
+  StorageResourcesFormSchemaRetrieve2Data,
+  StorageResourcesFormSchemaRetrieve2Responses,
+  StorageResourcesFormSchemaRetrieveData,
+  StorageResourcesFormSchemaRetrieveResponses,
   StorageResourcesListData,
   StorageResourcesListResponses,
   StorageResourcesMetaRetrieveData,
@@ -603,6 +719,10 @@ import type {
   StorageSnapshotPoliciesDestroy2Responses,
   StorageSnapshotPoliciesDestroyData,
   StorageSnapshotPoliciesDestroyResponses,
+  StorageSnapshotPoliciesFormSchemaRetrieve2Data,
+  StorageSnapshotPoliciesFormSchemaRetrieve2Responses,
+  StorageSnapshotPoliciesFormSchemaRetrieveData,
+  StorageSnapshotPoliciesFormSchemaRetrieveResponses,
   StorageSnapshotPoliciesListData,
   StorageSnapshotPoliciesListResponses,
   StorageSnapshotPoliciesMetaRetrieveData,
@@ -623,6 +743,10 @@ import type {
   TenancyTenantGroupsDestroy2Responses,
   TenancyTenantGroupsDestroyData,
   TenancyTenantGroupsDestroyResponses,
+  TenancyTenantGroupsFormSchemaRetrieve2Data,
+  TenancyTenantGroupsFormSchemaRetrieve2Responses,
+  TenancyTenantGroupsFormSchemaRetrieveData,
+  TenancyTenantGroupsFormSchemaRetrieveResponses,
   TenancyTenantGroupsListData,
   TenancyTenantGroupsListResponses,
   TenancyTenantGroupsMetaRetrieveData,
@@ -643,6 +767,10 @@ import type {
   TenancyTenantsDestroy2Responses,
   TenancyTenantsDestroyData,
   TenancyTenantsDestroyResponses,
+  TenancyTenantsFormSchemaRetrieve2Data,
+  TenancyTenantsFormSchemaRetrieve2Responses,
+  TenancyTenantsFormSchemaRetrieveData,
+  TenancyTenantsFormSchemaRetrieveResponses,
   TenancyTenantsListData,
   TenancyTenantsListResponses,
   TenancyTenantsMetaRetrieveData,
@@ -669,6 +797,10 @@ import type {
   UsersGroupsDestroy2Responses,
   UsersGroupsDestroyData,
   UsersGroupsDestroyResponses,
+  UsersGroupsFormSchemaRetrieve2Data,
+  UsersGroupsFormSchemaRetrieve2Responses,
+  UsersGroupsFormSchemaRetrieveData,
+  UsersGroupsFormSchemaRetrieveResponses,
   UsersGroupsListData,
   UsersGroupsListResponses,
   UsersGroupsMetaRetrieveData,
@@ -689,6 +821,10 @@ import type {
   UsersPermissionsDestroy2Responses,
   UsersPermissionsDestroyData,
   UsersPermissionsDestroyResponses,
+  UsersPermissionsFormSchemaRetrieve2Data,
+  UsersPermissionsFormSchemaRetrieve2Responses,
+  UsersPermissionsFormSchemaRetrieveData,
+  UsersPermissionsFormSchemaRetrieveResponses,
   UsersPermissionsListData,
   UsersPermissionsListResponses,
   UsersPermissionsMetaRetrieveData,
@@ -709,6 +845,10 @@ import type {
   UsersRolesDestroy2Responses,
   UsersRolesDestroyData,
   UsersRolesDestroyResponses,
+  UsersRolesFormSchemaRetrieve2Data,
+  UsersRolesFormSchemaRetrieve2Responses,
+  UsersRolesFormSchemaRetrieveData,
+  UsersRolesFormSchemaRetrieveResponses,
   UsersRolesListData,
   UsersRolesListResponses,
   UsersRolesMetaRetrieveData,
@@ -729,6 +869,10 @@ import type {
   UsersTokensDestroy2Responses,
   UsersTokensDestroyData,
   UsersTokensDestroyResponses,
+  UsersTokensFormSchemaRetrieve2Data,
+  UsersTokensFormSchemaRetrieve2Responses,
+  UsersTokensFormSchemaRetrieveData,
+  UsersTokensFormSchemaRetrieveResponses,
   UsersTokensListData,
   UsersTokensListResponses,
   UsersTokensMetaRetrieveData,
@@ -752,6 +896,10 @@ import type {
   UsersUsersDestroy2Responses,
   UsersUsersDestroyData,
   UsersUsersDestroyResponses,
+  UsersUsersFormSchemaRetrieve2Data,
+  UsersUsersFormSchemaRetrieve2Responses,
+  UsersUsersFormSchemaRetrieveData,
+  UsersUsersFormSchemaRetrieveResponses,
   UsersUsersListData,
   UsersUsersListResponses,
   UsersUsersMetaRetrieveData,
@@ -999,6 +1147,52 @@ export const billingDiscountsUpdate2 = <ThrowOnError extends boolean = false>(
   });
 
 /**
+ * The form for editing this object, bound to its current values.
+ */
+export const billingDiscountsFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
+  options: Options<BillingDiscountsFormSchemaRetrieve2Data, ThrowOnError>,
+): RequestResult<BillingDiscountsFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<
+    BillingDiscountsFormSchemaRetrieve2Responses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/billing/discounts/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The form for creating one of these, as the requesting user would be shown it.
+ */
+export const billingDiscountsFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<BillingDiscountsFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<BillingDiscountsFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<
+    BillingDiscountsFormSchemaRetrieveResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/billing/discounts/form-schema/',
+    ...options,
+  });
+
+/**
  * Describe this model: its names, what the requesting user may do with it, the tabs on its
  * detail page, the columns of its table, and the optional features it supports.
  *
@@ -1218,6 +1412,52 @@ export const billingFreeAllowancesUpdate2 = <ThrowOnError extends boolean = fals
       'Content-Type': 'application/json',
       ...options.headers,
     },
+  });
+
+/**
+ * The form for editing this object, bound to its current values.
+ */
+export const billingFreeAllowancesFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
+  options: Options<BillingFreeAllowancesFormSchemaRetrieve2Data, ThrowOnError>,
+): RequestResult<BillingFreeAllowancesFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<
+    BillingFreeAllowancesFormSchemaRetrieve2Responses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/billing/free-allowances/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The form for creating one of these, as the requesting user would be shown it.
+ */
+export const billingFreeAllowancesFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<BillingFreeAllowancesFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<BillingFreeAllowancesFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<
+    BillingFreeAllowancesFormSchemaRetrieveResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/billing/free-allowances/form-schema/',
+    ...options,
   });
 
 /**
@@ -1455,6 +1695,52 @@ export const billingInvoiceLineItemsUpdate2 = <ThrowOnError extends boolean = fa
   });
 
 /**
+ * The form for editing this object, bound to its current values.
+ */
+export const billingInvoiceLineItemsFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
+  options: Options<BillingInvoiceLineItemsFormSchemaRetrieve2Data, ThrowOnError>,
+): RequestResult<BillingInvoiceLineItemsFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<
+    BillingInvoiceLineItemsFormSchemaRetrieve2Responses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/billing/invoice-line-items/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The form for creating one of these, as the requesting user would be shown it.
+ */
+export const billingInvoiceLineItemsFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<BillingInvoiceLineItemsFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<BillingInvoiceLineItemsFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<
+    BillingInvoiceLineItemsFormSchemaRetrieveResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/billing/invoice-line-items/form-schema/',
+    ...options,
+  });
+
+/**
  * Describe this model: its names, what the requesting user may do with it, the tabs on its
  * detail page, the columns of its table, and the optional features it supports.
  *
@@ -1673,6 +1959,52 @@ export const billingInvoicesUpdate2 = <ThrowOnError extends boolean = false>(
   });
 
 /**
+ * The form for editing this object, bound to its current values.
+ */
+export const billingInvoicesFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
+  options: Options<BillingInvoicesFormSchemaRetrieve2Data, ThrowOnError>,
+): RequestResult<BillingInvoicesFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<
+    BillingInvoicesFormSchemaRetrieve2Responses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/billing/invoices/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The form for creating one of these, as the requesting user would be shown it.
+ */
+export const billingInvoicesFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<BillingInvoicesFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<BillingInvoicesFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<
+    BillingInvoicesFormSchemaRetrieveResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/billing/invoices/form-schema/',
+    ...options,
+  });
+
+/**
  * Describe this model: its names, what the requesting user may do with it, the tabs on its
  * detail page, the columns of its table, and the optional features it supports.
  *
@@ -1884,6 +2216,44 @@ export const billingRatesUpdate2 = <ThrowOnError extends boolean = false>(
       'Content-Type': 'application/json',
       ...options.headers,
     },
+  });
+
+/**
+ * The form for editing this object, bound to its current values.
+ */
+export const billingRatesFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
+  options: Options<BillingRatesFormSchemaRetrieve2Data, ThrowOnError>,
+): RequestResult<BillingRatesFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<BillingRatesFormSchemaRetrieve2Responses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/billing/rates/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The form for creating one of these, as the requesting user would be shown it.
+ */
+export const billingRatesFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<BillingRatesFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<BillingRatesFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<BillingRatesFormSchemaRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/billing/rates/form-schema/',
+    ...options,
   });
 
 /**
@@ -2142,6 +2512,52 @@ export const coreCustomFieldChoiceSetsChoicesRetrieve = <ThrowOnError extends bo
   });
 
 /**
+ * The form for editing this object, bound to its current values.
+ */
+export const coreCustomFieldChoiceSetsFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
+  options: Options<CoreCustomFieldChoiceSetsFormSchemaRetrieve2Data, ThrowOnError>,
+): RequestResult<CoreCustomFieldChoiceSetsFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<
+    CoreCustomFieldChoiceSetsFormSchemaRetrieve2Responses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/core/custom-field-choice-sets/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The form for creating one of these, as the requesting user would be shown it.
+ */
+export const coreCustomFieldChoiceSetsFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<CoreCustomFieldChoiceSetsFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<CoreCustomFieldChoiceSetsFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<
+    CoreCustomFieldChoiceSetsFormSchemaRetrieveResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/core/custom-field-choice-sets/form-schema/',
+    ...options,
+  });
+
+/**
  * Describe this model: its names, what the requesting user may do with it, the tabs on its
  * detail page, the columns of its table, and the optional features it supports.
  *
@@ -2360,6 +2776,52 @@ export const coreCustomFieldsUpdate2 = <ThrowOnError extends boolean = false>(
   });
 
 /**
+ * The form for editing this object, bound to its current values.
+ */
+export const coreCustomFieldsFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
+  options: Options<CoreCustomFieldsFormSchemaRetrieve2Data, ThrowOnError>,
+): RequestResult<CoreCustomFieldsFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<
+    CoreCustomFieldsFormSchemaRetrieve2Responses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/core/custom-fields/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The form for creating one of these, as the requesting user would be shown it.
+ */
+export const coreCustomFieldsFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<CoreCustomFieldsFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<CoreCustomFieldsFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<
+    CoreCustomFieldsFormSchemaRetrieveResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/core/custom-fields/form-schema/',
+    ...options,
+  });
+
+/**
  * Describe this model: its names, what the requesting user may do with it, the tabs on its
  * detail page, the columns of its table, and the optional features it supports.
  *
@@ -2571,6 +3033,52 @@ export const coreSavedFiltersUpdate2 = <ThrowOnError extends boolean = false>(
       'Content-Type': 'application/json',
       ...options.headers,
     },
+  });
+
+/**
+ * The form for editing this object, bound to its current values.
+ */
+export const coreSavedFiltersFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
+  options: Options<CoreSavedFiltersFormSchemaRetrieve2Data, ThrowOnError>,
+): RequestResult<CoreSavedFiltersFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<
+    CoreSavedFiltersFormSchemaRetrieve2Responses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/core/saved-filters/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The form for creating one of these, as the requesting user would be shown it.
+ */
+export const coreSavedFiltersFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<CoreSavedFiltersFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<CoreSavedFiltersFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<
+    CoreSavedFiltersFormSchemaRetrieveResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/core/saved-filters/form-schema/',
+    ...options,
   });
 
 /**
@@ -2788,6 +3296,52 @@ export const coreTableConfigsUpdate2 = <ThrowOnError extends boolean = false>(
   });
 
 /**
+ * The form for editing this object, bound to its current values.
+ */
+export const coreTableConfigsFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
+  options: Options<CoreTableConfigsFormSchemaRetrieve2Data, ThrowOnError>,
+): RequestResult<CoreTableConfigsFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<
+    CoreTableConfigsFormSchemaRetrieve2Responses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/core/table-configs/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The form for creating one of these, as the requesting user would be shown it.
+ */
+export const coreTableConfigsFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<CoreTableConfigsFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<CoreTableConfigsFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<
+    CoreTableConfigsFormSchemaRetrieveResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/core/table-configs/form-schema/',
+    ...options,
+  });
+
+/**
  * Describe this model: its names, what the requesting user may do with it, the tabs on its
  * detail page, the columns of its table, and the optional features it supports.
  *
@@ -2839,6 +3393,52 @@ export const coreTaggedObjectsRetrieve = <ThrowOnError extends boolean = false>(
       { name: 'Authorization', type: 'apiKey' },
     ],
     url: '/api/core/tagged-objects/{id}/',
+    ...options,
+  });
+
+/**
+ * The form for editing this object, bound to its current values.
+ */
+export const coreTaggedObjectsFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
+  options: Options<CoreTaggedObjectsFormSchemaRetrieve2Data, ThrowOnError>,
+): RequestResult<CoreTaggedObjectsFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<
+    CoreTaggedObjectsFormSchemaRetrieve2Responses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/core/tagged-objects/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The form for creating one of these, as the requesting user would be shown it.
+ */
+export const coreTaggedObjectsFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<CoreTaggedObjectsFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<CoreTaggedObjectsFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<
+    CoreTaggedObjectsFormSchemaRetrieveResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/core/tagged-objects/form-schema/',
     ...options,
   });
 
@@ -3054,6 +3654,44 @@ export const coreTagsUpdate2 = <ThrowOnError extends boolean = false>(
       'Content-Type': 'application/json',
       ...options.headers,
     },
+  });
+
+/**
+ * The form for editing this object, bound to its current values.
+ */
+export const coreTagsFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
+  options: Options<CoreTagsFormSchemaRetrieve2Data, ThrowOnError>,
+): RequestResult<CoreTagsFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<CoreTagsFormSchemaRetrieve2Responses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/core/tags/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The form for creating one of these, as the requesting user would be shown it.
+ */
+export const coreTagsFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<CoreTagsFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<CoreTagsFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<CoreTagsFormSchemaRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/core/tags/form-schema/',
+    ...options,
   });
 
 /**
@@ -3587,6 +4225,27 @@ export const rasAllocationsDenyCreate = <ThrowOnError extends boolean = false>(
   });
 
 /**
+ * The form for editing this object, bound to its current values.
+ */
+export const rasAllocationsFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
+  options: Options<RasAllocationsFormSchemaRetrieve2Data, ThrowOnError>,
+): RequestResult<RasAllocationsFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<RasAllocationsFormSchemaRetrieve2Responses, unknown, ThrowOnError>(
+    {
+      security: [
+        {
+          in: 'cookie',
+          name: 'sessionid',
+          type: 'apiKey',
+        },
+        { name: 'Authorization', type: 'apiKey' },
+      ],
+      url: '/api/ras/allocations/{id}/form-schema/',
+      ...options,
+    },
+  );
+
+/**
  * Mixin for ViewSets that manage workflow-enabled models.
  *
  * Adds ``@action`` endpoints for each transition defined in ``flow_class.actions``.
@@ -3657,6 +4316,27 @@ export const rasAllocationsRevokeCreate = <ThrowOnError extends boolean = false>
       ...options.headers,
     },
   });
+
+/**
+ * The form for creating one of these, as the requesting user would be shown it.
+ */
+export const rasAllocationsFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<RasAllocationsFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<RasAllocationsFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<RasAllocationsFormSchemaRetrieveResponses, unknown, ThrowOnError>(
+    {
+      security: [
+        {
+          in: 'cookie',
+          name: 'sessionid',
+          type: 'apiKey',
+        },
+        { name: 'Authorization', type: 'apiKey' },
+      ],
+      url: '/api/ras/allocations/form-schema/',
+      ...options,
+    },
+  );
 
 /**
  * Describe this model: its names, what the requesting user may do with it, the tabs on its
@@ -3874,6 +4554,52 @@ export const rasChangeRequestsUpdate2 = <ThrowOnError extends boolean = false>(
       'Content-Type': 'application/json',
       ...options.headers,
     },
+  });
+
+/**
+ * The form for editing this object, bound to its current values.
+ */
+export const rasChangeRequestsFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
+  options: Options<RasChangeRequestsFormSchemaRetrieve2Data, ThrowOnError>,
+): RequestResult<RasChangeRequestsFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<
+    RasChangeRequestsFormSchemaRetrieve2Responses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ras/change-requests/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The form for creating one of these, as the requesting user would be shown it.
+ */
+export const rasChangeRequestsFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<RasChangeRequestsFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<RasChangeRequestsFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<
+    RasChangeRequestsFormSchemaRetrieveResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ras/change-requests/form-schema/',
+    ...options,
   });
 
 /**
@@ -4095,6 +4821,52 @@ export const rasProjectInvitesUpdate2 = <ThrowOnError extends boolean = false>(
   });
 
 /**
+ * The form for editing this object, bound to its current values.
+ */
+export const rasProjectInvitesFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
+  options: Options<RasProjectInvitesFormSchemaRetrieve2Data, ThrowOnError>,
+): RequestResult<RasProjectInvitesFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<
+    RasProjectInvitesFormSchemaRetrieve2Responses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ras/project-invites/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The form for creating one of these, as the requesting user would be shown it.
+ */
+export const rasProjectInvitesFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<RasProjectInvitesFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<RasProjectInvitesFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<
+    RasProjectInvitesFormSchemaRetrieveResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ras/project-invites/form-schema/',
+    ...options,
+  });
+
+/**
  * Describe this model: its names, what the requesting user may do with it, the tabs on its
  * detail page, the columns of its table, and the optional features it supports.
  *
@@ -4306,6 +5078,52 @@ export const rasProjectUsersUpdate2 = <ThrowOnError extends boolean = false>(
       'Content-Type': 'application/json',
       ...options.headers,
     },
+  });
+
+/**
+ * The form for editing this object, bound to its current values.
+ */
+export const rasProjectUsersFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
+  options: Options<RasProjectUsersFormSchemaRetrieve2Data, ThrowOnError>,
+): RequestResult<RasProjectUsersFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<
+    RasProjectUsersFormSchemaRetrieve2Responses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ras/project-users/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The form for creating one of these, as the requesting user would be shown it.
+ */
+export const rasProjectUsersFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<RasProjectUsersFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<RasProjectUsersFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<
+    RasProjectUsersFormSchemaRetrieveResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ras/project-users/form-schema/',
+    ...options,
   });
 
 /**
@@ -4523,6 +5341,44 @@ export const rasProjectsUpdate2 = <ThrowOnError extends boolean = false>(
   });
 
 /**
+ * The form for editing this object, bound to its current values.
+ */
+export const rasProjectsFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
+  options: Options<RasProjectsFormSchemaRetrieve2Data, ThrowOnError>,
+): RequestResult<RasProjectsFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<RasProjectsFormSchemaRetrieve2Responses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ras/projects/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The form for creating one of these, as the requesting user would be shown it.
+ */
+export const rasProjectsFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<RasProjectsFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<RasProjectsFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<RasProjectsFormSchemaRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ras/projects/form-schema/',
+    ...options,
+  });
+
+/**
  * Describe this model: its names, what the requesting user may do with it, the tabs on its
  * detail page, the columns of its table, and the optional features it supports.
  *
@@ -4734,6 +5590,52 @@ export const rasResourceTypesUpdate2 = <ThrowOnError extends boolean = false>(
       'Content-Type': 'application/json',
       ...options.headers,
     },
+  });
+
+/**
+ * The form for editing this object, bound to its current values.
+ */
+export const rasResourceTypesFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
+  options: Options<RasResourceTypesFormSchemaRetrieve2Data, ThrowOnError>,
+): RequestResult<RasResourceTypesFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<
+    RasResourceTypesFormSchemaRetrieve2Responses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ras/resource-types/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The form for creating one of these, as the requesting user would be shown it.
+ */
+export const rasResourceTypesFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<RasResourceTypesFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<RasResourceTypesFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<
+    RasResourceTypesFormSchemaRetrieveResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ras/resource-types/form-schema/',
+    ...options,
   });
 
 /**
@@ -4951,6 +5853,44 @@ export const rasResourcesUpdate2 = <ThrowOnError extends boolean = false>(
   });
 
 /**
+ * The form for editing this object, bound to its current values.
+ */
+export const rasResourcesFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
+  options: Options<RasResourcesFormSchemaRetrieve2Data, ThrowOnError>,
+): RequestResult<RasResourcesFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<RasResourcesFormSchemaRetrieve2Responses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ras/resources/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The form for creating one of these, as the requesting user would be shown it.
+ */
+export const rasResourcesFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<RasResourcesFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<RasResourcesFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<RasResourcesFormSchemaRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ras/resources/form-schema/',
+    ...options,
+  });
+
+/**
  * Describe this model: its names, what the requesting user may do with it, the tabs on its
  * detail page, the columns of its table, and the optional features it supports.
  *
@@ -5165,6 +6105,44 @@ export const risFundingUpdate2 = <ThrowOnError extends boolean = false>(
   });
 
 /**
+ * The form for editing this object, bound to its current values.
+ */
+export const risFundingFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
+  options: Options<RisFundingFormSchemaRetrieve2Data, ThrowOnError>,
+): RequestResult<RisFundingFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<RisFundingFormSchemaRetrieve2Responses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ris/funding/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The form for creating one of these, as the requesting user would be shown it.
+ */
+export const risFundingFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<RisFundingFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<RisFundingFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<RisFundingFormSchemaRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ris/funding/form-schema/',
+    ...options,
+  });
+
+/**
  * Describe this model: its names, what the requesting user may do with it, the tabs on its
  * detail page, the columns of its table, and the optional features it supports.
  *
@@ -5376,6 +6354,52 @@ export const risPublicationsUpdate2 = <ThrowOnError extends boolean = false>(
       'Content-Type': 'application/json',
       ...options.headers,
     },
+  });
+
+/**
+ * The form for editing this object, bound to its current values.
+ */
+export const risPublicationsFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
+  options: Options<RisPublicationsFormSchemaRetrieve2Data, ThrowOnError>,
+): RequestResult<RisPublicationsFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<
+    RisPublicationsFormSchemaRetrieve2Responses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ris/publications/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The form for creating one of these, as the requesting user would be shown it.
+ */
+export const risPublicationsFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<RisPublicationsFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<RisPublicationsFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<
+    RisPublicationsFormSchemaRetrieveResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ris/publications/form-schema/',
+    ...options,
   });
 
 /**
@@ -5615,6 +6639,44 @@ export const slurmAccountsUpdate2 = <ThrowOnError extends boolean = false>(
   });
 
 /**
+ * The form for editing this object, bound to its current values.
+ */
+export const slurmAccountsFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
+  options: Options<SlurmAccountsFormSchemaRetrieve2Data, ThrowOnError>,
+): RequestResult<SlurmAccountsFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<SlurmAccountsFormSchemaRetrieve2Responses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/slurm/accounts/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The form for creating one of these, as the requesting user would be shown it.
+ */
+export const slurmAccountsFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<SlurmAccountsFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<SlurmAccountsFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<SlurmAccountsFormSchemaRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/slurm/accounts/form-schema/',
+    ...options,
+  });
+
+/**
  * Describe this model: its names, what the requesting user may do with it, the tabs on its
  * detail page, the columns of its table, and the optional features it supports.
  *
@@ -5830,6 +6892,52 @@ export const slurmAssociationsUpdate2 = <ThrowOnError extends boolean = false>(
       'Content-Type': 'application/json',
       ...options.headers,
     },
+  });
+
+/**
+ * The form for editing this object, bound to its current values.
+ */
+export const slurmAssociationsFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
+  options: Options<SlurmAssociationsFormSchemaRetrieve2Data, ThrowOnError>,
+): RequestResult<SlurmAssociationsFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<
+    SlurmAssociationsFormSchemaRetrieve2Responses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/slurm/associations/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The form for creating one of these, as the requesting user would be shown it.
+ */
+export const slurmAssociationsFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<SlurmAssociationsFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<SlurmAssociationsFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<
+    SlurmAssociationsFormSchemaRetrieveResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/slurm/associations/form-schema/',
+    ...options,
   });
 
 /**
@@ -6066,6 +7174,44 @@ export const slurmClustersDumpRetrieve = <ThrowOnError extends boolean = false>(
   });
 
 /**
+ * The form for editing this object, bound to its current values.
+ */
+export const slurmClustersFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
+  options: Options<SlurmClustersFormSchemaRetrieve2Data, ThrowOnError>,
+): RequestResult<SlurmClustersFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<SlurmClustersFormSchemaRetrieve2Responses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/slurm/clusters/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The form for creating one of these, as the requesting user would be shown it.
+ */
+export const slurmClustersFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<SlurmClustersFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<SlurmClustersFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<SlurmClustersFormSchemaRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/slurm/clusters/form-schema/',
+    ...options,
+  });
+
+/**
  * Describe this model: its names, what the requesting user may do with it, the tabs on its
  * detail page, the columns of its table, and the optional features it supports.
  *
@@ -6277,6 +7423,52 @@ export const slurmPartitionsUpdate2 = <ThrowOnError extends boolean = false>(
       'Content-Type': 'application/json',
       ...options.headers,
     },
+  });
+
+/**
+ * The form for editing this object, bound to its current values.
+ */
+export const slurmPartitionsFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
+  options: Options<SlurmPartitionsFormSchemaRetrieve2Data, ThrowOnError>,
+): RequestResult<SlurmPartitionsFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<
+    SlurmPartitionsFormSchemaRetrieve2Responses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/slurm/partitions/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The form for creating one of these, as the requesting user would be shown it.
+ */
+export const slurmPartitionsFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<SlurmPartitionsFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<SlurmPartitionsFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<
+    SlurmPartitionsFormSchemaRetrieveResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/slurm/partitions/form-schema/',
+    ...options,
   });
 
 /**
@@ -6494,6 +7686,44 @@ export const slurmQosUpdate2 = <ThrowOnError extends boolean = false>(
   });
 
 /**
+ * The form for editing this object, bound to its current values.
+ */
+export const slurmQosFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
+  options: Options<SlurmQosFormSchemaRetrieve2Data, ThrowOnError>,
+): RequestResult<SlurmQosFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<SlurmQosFormSchemaRetrieve2Responses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/slurm/qos/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The form for creating one of these, as the requesting user would be shown it.
+ */
+export const slurmQosFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<SlurmQosFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<SlurmQosFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<SlurmQosFormSchemaRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/slurm/qos/form-schema/',
+    ...options,
+  });
+
+/**
  * Describe this model: its names, what the requesting user may do with it, the tabs on its
  * detail page, the columns of its table, and the optional features it supports.
  *
@@ -6705,6 +7935,44 @@ export const slurmUsersUpdate2 = <ThrowOnError extends boolean = false>(
       'Content-Type': 'application/json',
       ...options.headers,
     },
+  });
+
+/**
+ * The form for editing this object, bound to its current values.
+ */
+export const slurmUsersFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
+  options: Options<SlurmUsersFormSchemaRetrieve2Data, ThrowOnError>,
+): RequestResult<SlurmUsersFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<SlurmUsersFormSchemaRetrieve2Responses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/slurm/users/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The form for creating one of these, as the requesting user would be shown it.
+ */
+export const slurmUsersFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<SlurmUsersFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<SlurmUsersFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<SlurmUsersFormSchemaRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/slurm/users/form-schema/',
+    ...options,
   });
 
 /**
@@ -6941,6 +8209,52 @@ export const storageClustersUpdate2 = <ThrowOnError extends boolean = false>(
   });
 
 /**
+ * The form for editing this object, bound to its current values.
+ */
+export const storageClustersFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
+  options: Options<StorageClustersFormSchemaRetrieve2Data, ThrowOnError>,
+): RequestResult<StorageClustersFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<
+    StorageClustersFormSchemaRetrieve2Responses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/storage/clusters/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The form for creating one of these, as the requesting user would be shown it.
+ */
+export const storageClustersFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<StorageClustersFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<StorageClustersFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<
+    StorageClustersFormSchemaRetrieveResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/storage/clusters/form-schema/',
+    ...options,
+  });
+
+/**
  * Describe this model: its names, what the requesting user may do with it, the tabs on its
  * detail page, the columns of its table, and the optional features it supports.
  *
@@ -7155,6 +8469,44 @@ export const storageQuotasUpdate2 = <ThrowOnError extends boolean = false>(
   });
 
 /**
+ * The form for editing this object, bound to its current values.
+ */
+export const storageQuotasFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
+  options: Options<StorageQuotasFormSchemaRetrieve2Data, ThrowOnError>,
+): RequestResult<StorageQuotasFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<StorageQuotasFormSchemaRetrieve2Responses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/storage/quotas/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The form for creating one of these, as the requesting user would be shown it.
+ */
+export const storageQuotasFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<StorageQuotasFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<StorageQuotasFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<StorageQuotasFormSchemaRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/storage/quotas/form-schema/',
+    ...options,
+  });
+
+/**
  * Describe this model: its names, what the requesting user may do with it, the tabs on its
  * detail page, the columns of its table, and the optional features it supports.
  *
@@ -7366,6 +8718,52 @@ export const storageResourcesUpdate2 = <ThrowOnError extends boolean = false>(
       'Content-Type': 'application/json',
       ...options.headers,
     },
+  });
+
+/**
+ * The form for editing this object, bound to its current values.
+ */
+export const storageResourcesFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
+  options: Options<StorageResourcesFormSchemaRetrieve2Data, ThrowOnError>,
+): RequestResult<StorageResourcesFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<
+    StorageResourcesFormSchemaRetrieve2Responses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/storage/resources/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The form for creating one of these, as the requesting user would be shown it.
+ */
+export const storageResourcesFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<StorageResourcesFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<StorageResourcesFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<
+    StorageResourcesFormSchemaRetrieveResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/storage/resources/form-schema/',
+    ...options,
   });
 
 /**
@@ -7599,6 +8997,52 @@ export const storageSnapshotPoliciesUpdate2 = <ThrowOnError extends boolean = fa
   });
 
 /**
+ * The form for editing this object, bound to its current values.
+ */
+export const storageSnapshotPoliciesFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
+  options: Options<StorageSnapshotPoliciesFormSchemaRetrieve2Data, ThrowOnError>,
+): RequestResult<StorageSnapshotPoliciesFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<
+    StorageSnapshotPoliciesFormSchemaRetrieve2Responses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/storage/snapshot-policies/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The form for creating one of these, as the requesting user would be shown it.
+ */
+export const storageSnapshotPoliciesFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<StorageSnapshotPoliciesFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<StorageSnapshotPoliciesFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<
+    StorageSnapshotPoliciesFormSchemaRetrieveResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/storage/snapshot-policies/form-schema/',
+    ...options,
+  });
+
+/**
  * Describe this model: its names, what the requesting user may do with it, the tabs on its
  * detail page, the columns of its table, and the optional features it supports.
  *
@@ -7825,6 +9269,52 @@ export const tenancyTenantGroupsUpdate2 = <ThrowOnError extends boolean = false>
   });
 
 /**
+ * The form for editing this object, bound to its current values.
+ */
+export const tenancyTenantGroupsFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
+  options: Options<TenancyTenantGroupsFormSchemaRetrieve2Data, ThrowOnError>,
+): RequestResult<TenancyTenantGroupsFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<
+    TenancyTenantGroupsFormSchemaRetrieve2Responses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/tenancy/tenant-groups/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The form for creating one of these, as the requesting user would be shown it.
+ */
+export const tenancyTenantGroupsFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<TenancyTenantGroupsFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<TenancyTenantGroupsFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<
+    TenancyTenantGroupsFormSchemaRetrieveResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/tenancy/tenant-groups/form-schema/',
+    ...options,
+  });
+
+/**
  * Describe this model: its names, what the requesting user may do with it, the tabs on its
  * detail page, the columns of its table, and the optional features it supports.
  *
@@ -8037,6 +9527,48 @@ export const tenancyTenantsUpdate2 = <ThrowOnError extends boolean = false>(
       ...options.headers,
     },
   });
+
+/**
+ * The form for editing this object, bound to its current values.
+ */
+export const tenancyTenantsFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
+  options: Options<TenancyTenantsFormSchemaRetrieve2Data, ThrowOnError>,
+): RequestResult<TenancyTenantsFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<TenancyTenantsFormSchemaRetrieve2Responses, unknown, ThrowOnError>(
+    {
+      security: [
+        {
+          in: 'cookie',
+          name: 'sessionid',
+          type: 'apiKey',
+        },
+        { name: 'Authorization', type: 'apiKey' },
+      ],
+      url: '/api/tenancy/tenants/{id}/form-schema/',
+      ...options,
+    },
+  );
+
+/**
+ * The form for creating one of these, as the requesting user would be shown it.
+ */
+export const tenancyTenantsFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<TenancyTenantsFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<TenancyTenantsFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<TenancyTenantsFormSchemaRetrieveResponses, unknown, ThrowOnError>(
+    {
+      security: [
+        {
+          in: 'cookie',
+          name: 'sessionid',
+          type: 'apiKey',
+        },
+        { name: 'Authorization', type: 'apiKey' },
+      ],
+      url: '/api/tenancy/tenants/form-schema/',
+      ...options,
+    },
+  );
 
 /**
  * Describe this model: its names, what the requesting user may do with it, the tabs on its
@@ -8329,6 +9861,44 @@ export const usersGroupsUpdate2 = <ThrowOnError extends boolean = false>(
   });
 
 /**
+ * The form for editing this object, bound to its current values.
+ */
+export const usersGroupsFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
+  options: Options<UsersGroupsFormSchemaRetrieve2Data, ThrowOnError>,
+): RequestResult<UsersGroupsFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<UsersGroupsFormSchemaRetrieve2Responses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/users/groups/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The form for creating one of these, as the requesting user would be shown it.
+ */
+export const usersGroupsFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<UsersGroupsFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<UsersGroupsFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<UsersGroupsFormSchemaRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/users/groups/form-schema/',
+    ...options,
+  });
+
+/**
  * Describe this model: its names, what the requesting user may do with it, the tabs on its
  * detail page, the columns of its table, and the optional features it supports.
  *
@@ -8540,6 +10110,52 @@ export const usersPermissionsUpdate2 = <ThrowOnError extends boolean = false>(
       'Content-Type': 'application/json',
       ...options.headers,
     },
+  });
+
+/**
+ * The form for editing this object, bound to its current values.
+ */
+export const usersPermissionsFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
+  options: Options<UsersPermissionsFormSchemaRetrieve2Data, ThrowOnError>,
+): RequestResult<UsersPermissionsFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<
+    UsersPermissionsFormSchemaRetrieve2Responses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/users/permissions/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The form for creating one of these, as the requesting user would be shown it.
+ */
+export const usersPermissionsFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<UsersPermissionsFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<UsersPermissionsFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<
+    UsersPermissionsFormSchemaRetrieveResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/users/permissions/form-schema/',
+    ...options,
   });
 
 /**
@@ -8757,6 +10373,44 @@ export const usersRolesUpdate2 = <ThrowOnError extends boolean = false>(
   });
 
 /**
+ * The form for editing this object, bound to its current values.
+ */
+export const usersRolesFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
+  options: Options<UsersRolesFormSchemaRetrieve2Data, ThrowOnError>,
+): RequestResult<UsersRolesFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<UsersRolesFormSchemaRetrieve2Responses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/users/roles/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The form for creating one of these, as the requesting user would be shown it.
+ */
+export const usersRolesFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<UsersRolesFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<UsersRolesFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<UsersRolesFormSchemaRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/users/roles/form-schema/',
+    ...options,
+  });
+
+/**
  * Describe this model: its names, what the requesting user may do with it, the tabs on its
  * detail page, the columns of its table, and the optional features it supports.
  *
@@ -8968,6 +10622,44 @@ export const usersTokensUpdate2 = <ThrowOnError extends boolean = false>(
       'Content-Type': 'application/json',
       ...options.headers,
     },
+  });
+
+/**
+ * The form for editing this object, bound to its current values.
+ */
+export const usersTokensFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
+  options: Options<UsersTokensFormSchemaRetrieve2Data, ThrowOnError>,
+): RequestResult<UsersTokensFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<UsersTokensFormSchemaRetrieve2Responses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/users/tokens/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The form for creating one of these, as the requesting user would be shown it.
+ */
+export const usersTokensFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<UsersTokensFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<UsersTokensFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<UsersTokensFormSchemaRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/users/tokens/form-schema/',
+    ...options,
   });
 
 /**
@@ -9213,6 +10905,44 @@ export const usersUsersUpdate2 = <ThrowOnError extends boolean = false>(
       'Content-Type': 'application/json',
       ...options.headers,
     },
+  });
+
+/**
+ * The form for editing this object, bound to its current values.
+ */
+export const usersUsersFormSchemaRetrieve2 = <ThrowOnError extends boolean = false>(
+  options: Options<UsersUsersFormSchemaRetrieve2Data, ThrowOnError>,
+): RequestResult<UsersUsersFormSchemaRetrieve2Responses, unknown, ThrowOnError> =>
+  (options.client ?? client).get<UsersUsersFormSchemaRetrieve2Responses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/users/users/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The form for creating one of these, as the requesting user would be shown it.
+ */
+export const usersUsersFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<UsersUsersFormSchemaRetrieveData, ThrowOnError>,
+): RequestResult<UsersUsersFormSchemaRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<UsersUsersFormSchemaRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/users/users/form-schema/',
+    ...options,
   });
 
 /**

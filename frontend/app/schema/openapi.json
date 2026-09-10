@@ -559,6 +559,95 @@
                 }
             }
         },
+        "/api/billing/discounts/{id}/form-schema/": {
+            "get": {
+                "operationId": "billing_discounts_form_schema_retrieve_2",
+                "description": "The form for editing this object, bound to its current values.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this discount.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "billing"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/billing/discounts/form-schema/": {
+            "get": {
+                "operationId": "billing_discounts_form_schema_retrieve",
+                "description": "The form for creating one of these, as the requesting user would be shown it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "billing"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/billing/discounts/meta/": {
             "get": {
                 "operationId": "billing_discounts_meta_retrieve",
@@ -1097,6 +1186,95 @@
                 }
             }
         },
+        "/api/billing/free-allowances/{id}/form-schema/": {
+            "get": {
+                "operationId": "billing_free_allowances_form_schema_retrieve_2",
+                "description": "The form for editing this object, bound to its current values.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this free allowance.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "billing"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/billing/free-allowances/form-schema/": {
+            "get": {
+                "operationId": "billing_free_allowances_form_schema_retrieve",
+                "description": "The form for creating one of these, as the requesting user would be shown it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "billing"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/billing/free-allowances/meta/": {
             "get": {
                 "operationId": "billing_free_allowances_meta_retrieve",
@@ -1587,6 +1765,95 @@
                 "responses": {
                     "204": {
                         "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/billing/invoice-line-items/{id}/form-schema/": {
+            "get": {
+                "operationId": "billing_invoice_line_items_form_schema_retrieve_2",
+                "description": "The form for editing this object, bound to its current values.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this invoice line item.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "billing"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/billing/invoice-line-items/form-schema/": {
+            "get": {
+                "operationId": "billing_invoice_line_items_form_schema_retrieve",
+                "description": "The form for creating one of these, as the requesting user would be shown it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "billing"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
                     }
                 }
             }
@@ -2145,6 +2412,95 @@
                 }
             }
         },
+        "/api/billing/invoices/{id}/form-schema/": {
+            "get": {
+                "operationId": "billing_invoices_form_schema_retrieve_2",
+                "description": "The form for editing this object, bound to its current values.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this invoice.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "billing"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/billing/invoices/form-schema/": {
+            "get": {
+                "operationId": "billing_invoices_form_schema_retrieve",
+                "description": "The form for creating one of these, as the requesting user would be shown it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "billing"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/billing/invoices/meta/": {
             "get": {
                 "operationId": "billing_invoices_meta_retrieve",
@@ -2658,6 +3014,95 @@
                 "responses": {
                     "204": {
                         "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/billing/rates/{id}/form-schema/": {
+            "get": {
+                "operationId": "billing_rates_form_schema_retrieve_2",
+                "description": "The form for editing this object, bound to its current values.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this rate.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "billing"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/billing/rates/form-schema/": {
+            "get": {
+                "operationId": "billing_rates_form_schema_retrieve",
+                "description": "The form for creating one of these, as the requesting user would be shown it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "billing"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
                     }
                 }
             }
@@ -3194,6 +3639,95 @@
                             "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/CustomFieldChoiceSet"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/core/custom-field-choice-sets/{id}/form-schema/": {
+            "get": {
+                "operationId": "core_custom_field_choice_sets_form_schema_retrieve_2",
+                "description": "The form for editing this object, bound to its current values.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this custom field choice set.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "core"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/core/custom-field-choice-sets/form-schema/": {
+            "get": {
+                "operationId": "core_custom_field_choice_sets_form_schema_retrieve",
+                "description": "The form for creating one of these, as the requesting user would be shown it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "core"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
                                 }
                             }
                         },
@@ -3880,6 +4414,95 @@
                 }
             }
         },
+        "/api/core/custom-fields/{id}/form-schema/": {
+            "get": {
+                "operationId": "core_custom_fields_form_schema_retrieve_2",
+                "description": "The form for editing this object, bound to its current values.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this custom field.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "core"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/core/custom-fields/form-schema/": {
+            "get": {
+                "operationId": "core_custom_fields_form_schema_retrieve",
+                "description": "The form for creating one of these, as the requesting user would be shown it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "core"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/core/custom-fields/meta/": {
             "get": {
                 "operationId": "core_custom_fields_meta_retrieve",
@@ -4443,6 +5066,95 @@
                 "responses": {
                     "204": {
                         "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/core/saved-filters/{id}/form-schema/": {
+            "get": {
+                "operationId": "core_saved_filters_form_schema_retrieve_2",
+                "description": "The form for editing this object, bound to its current values.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this saved filter.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "core"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/core/saved-filters/form-schema/": {
+            "get": {
+                "operationId": "core_saved_filters_form_schema_retrieve",
+                "description": "The form for creating one of these, as the requesting user would be shown it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "core"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
                     }
                 }
             }
@@ -5014,6 +5726,95 @@
                 }
             }
         },
+        "/api/core/table-configs/{id}/form-schema/": {
+            "get": {
+                "operationId": "core_table_configs_form_schema_retrieve_2",
+                "description": "The form for editing this object, bound to its current values.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this table config.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "core"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/core/table-configs/form-schema/": {
+            "get": {
+                "operationId": "core_table_configs_form_schema_retrieve",
+                "description": "The form for creating one of these, as the requesting user would be shown it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "core"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/core/table-configs/meta/": {
             "get": {
                 "operationId": "core_table_configs_meta_retrieve",
@@ -5197,6 +5998,95 @@
                             "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/TaggedItem"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/core/tagged-objects/{id}/form-schema/": {
+            "get": {
+                "operationId": "core_tagged_objects_form_schema_retrieve_2",
+                "description": "The form for editing this object, bound to its current values.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this tagged item.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "core"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/core/tagged-objects/form-schema/": {
+            "get": {
+                "operationId": "core_tagged_objects_form_schema_retrieve",
+                "description": "The form for creating one of these, as the requesting user would be shown it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "core"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
                                 }
                             }
                         },
@@ -5741,6 +6631,95 @@
                 "responses": {
                     "204": {
                         "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/core/tags/{id}/form-schema/": {
+            "get": {
+                "operationId": "core_tags_form_schema_retrieve_2",
+                "description": "The form for editing this object, bound to its current values.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this tag.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "core"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/core/tags/form-schema/": {
+            "get": {
+                "operationId": "core_tags_form_schema_retrieve",
+                "description": "The form for creating one of these, as the requesting user would be shown it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "core"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
                     }
                 }
             }
@@ -6717,6 +7696,55 @@
                 }
             }
         },
+        "/api/ras/allocations/{id}/form-schema/": {
+            "get": {
+                "operationId": "ras_allocations_form_schema_retrieve_2",
+                "description": "The form for editing this object, bound to its current values.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this allocation.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "ras"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/ras/allocations/{id}/renew/": {
             "post": {
                 "operationId": "ras_allocations_renew_create",
@@ -6819,6 +7847,46 @@
                             "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/Allocation"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/ras/allocations/form-schema/": {
+            "get": {
+                "operationId": "ras_allocations_form_schema_retrieve",
+                "description": "The form for creating one of these, as the requesting user would be shown it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "ras"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
                                 }
                             }
                         },
@@ -7365,6 +8433,95 @@
                 }
             }
         },
+        "/api/ras/change-requests/{id}/form-schema/": {
+            "get": {
+                "operationId": "ras_change_requests_form_schema_retrieve_2",
+                "description": "The form for editing this object, bound to its current values.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this allocation change request.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "ras"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/ras/change-requests/form-schema/": {
+            "get": {
+                "operationId": "ras_change_requests_form_schema_retrieve",
+                "description": "The form for creating one of these, as the requesting user would be shown it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "ras"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/ras/change-requests/meta/": {
             "get": {
                 "operationId": "ras_change_requests_meta_retrieve",
@@ -7854,6 +9011,95 @@
                 "responses": {
                     "204": {
                         "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/ras/project-invites/{id}/form-schema/": {
+            "get": {
+                "operationId": "ras_project_invites_form_schema_retrieve_2",
+                "description": "The form for editing this object, bound to its current values.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this project invite.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "ras"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/ras/project-invites/form-schema/": {
+            "get": {
+                "operationId": "ras_project_invites_form_schema_retrieve",
+                "description": "The form for creating one of these, as the requesting user would be shown it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "ras"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
                     }
                 }
             }
@@ -8365,6 +9611,95 @@
                 "responses": {
                     "204": {
                         "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/ras/project-users/{id}/form-schema/": {
+            "get": {
+                "operationId": "ras_project_users_form_schema_retrieve_2",
+                "description": "The form for editing this object, bound to its current values.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this project user.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "ras"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/ras/project-users/form-schema/": {
+            "get": {
+                "operationId": "ras_project_users_form_schema_retrieve",
+                "description": "The form for creating one of these, as the requesting user would be shown it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "ras"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
                     }
                 }
             }
@@ -8948,6 +10283,95 @@
                 }
             }
         },
+        "/api/ras/projects/{id}/form-schema/": {
+            "get": {
+                "operationId": "ras_projects_form_schema_retrieve_2",
+                "description": "The form for editing this object, bound to its current values.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this project.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "ras"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/ras/projects/form-schema/": {
+            "get": {
+                "operationId": "ras_projects_form_schema_retrieve",
+                "description": "The form for creating one of these, as the requesting user would be shown it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "ras"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/ras/projects/meta/": {
             "get": {
                 "operationId": "ras_projects_meta_retrieve",
@@ -9504,6 +10928,95 @@
                 "responses": {
                     "204": {
                         "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/ras/resource-types/{id}/form-schema/": {
+            "get": {
+                "operationId": "ras_resource_types_form_schema_retrieve_2",
+                "description": "The form for editing this object, bound to its current values.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this resource type.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "ras"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/ras/resource-types/form-schema/": {
+            "get": {
+                "operationId": "ras_resource_types_form_schema_retrieve",
+                "description": "The form for creating one of these, as the requesting user would be shown it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "ras"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
                     }
                 }
             }
@@ -10152,6 +11665,95 @@
                 }
             }
         },
+        "/api/ras/resources/{id}/form-schema/": {
+            "get": {
+                "operationId": "ras_resources_form_schema_retrieve_2",
+                "description": "The form for editing this object, bound to its current values.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this generic resource.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "ras"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/ras/resources/form-schema/": {
+            "get": {
+                "operationId": "ras_resources_form_schema_retrieve",
+                "description": "The form for creating one of these, as the requesting user would be shown it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "ras"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/ras/resources/meta/": {
             "get": {
                 "operationId": "ras_resources_meta_retrieve",
@@ -10665,6 +12267,95 @@
                 "responses": {
                     "204": {
                         "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/ris/funding/{id}/form-schema/": {
+            "get": {
+                "operationId": "ris_funding_form_schema_retrieve_2",
+                "description": "The form for editing this object, bound to its current values.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this funding.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "ris"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/ris/funding/form-schema/": {
+            "get": {
+                "operationId": "ris_funding_form_schema_retrieve",
+                "description": "The form for creating one of these, as the requesting user would be shown it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "ris"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
                     }
                 }
             }
@@ -11197,6 +12888,95 @@
                 "responses": {
                     "204": {
                         "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/ris/publications/{id}/form-schema/": {
+            "get": {
+                "operationId": "ris_publications_form_schema_retrieve_2",
+                "description": "The form for editing this object, bound to its current values.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this publication.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "ris"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/ris/publications/form-schema/": {
+            "get": {
+                "operationId": "ris_publications_form_schema_retrieve",
+                "description": "The form for creating one of these, as the requesting user would be shown it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "ris"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
                     }
                 }
             }
@@ -11809,6 +13589,95 @@
                 }
             }
         },
+        "/api/slurm/accounts/{id}/form-schema/": {
+            "get": {
+                "operationId": "slurm_accounts_form_schema_retrieve_2",
+                "description": "The form for editing this object, bound to its current values.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this slurm account.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "slurm"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/slurm/accounts/form-schema/": {
+            "get": {
+                "operationId": "slurm_accounts_form_schema_retrieve",
+                "description": "The form for creating one of these, as the requesting user would be shown it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "slurm"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/slurm/accounts/meta/": {
             "get": {
                 "operationId": "slurm_accounts_meta_retrieve",
@@ -12348,6 +14217,95 @@
                 "responses": {
                     "204": {
                         "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/slurm/associations/{id}/form-schema/": {
+            "get": {
+                "operationId": "slurm_associations_form_schema_retrieve_2",
+                "description": "The form for editing this object, bound to its current values.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this slurm association.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "slurm"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/slurm/associations/form-schema/": {
+            "get": {
+                "operationId": "slurm_associations_form_schema_retrieve",
+                "description": "The form for creating one of these, as the requesting user would be shown it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "slurm"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
                     }
                 }
             }
@@ -12979,6 +14937,95 @@
                 }
             }
         },
+        "/api/slurm/clusters/{id}/form-schema/": {
+            "get": {
+                "operationId": "slurm_clusters_form_schema_retrieve_2",
+                "description": "The form for editing this object, bound to its current values.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this slurm cluster.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "slurm"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/slurm/clusters/form-schema/": {
+            "get": {
+                "operationId": "slurm_clusters_form_schema_retrieve",
+                "description": "The form for creating one of these, as the requesting user would be shown it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "slurm"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/slurm/clusters/meta/": {
             "get": {
                 "operationId": "slurm_clusters_meta_retrieve",
@@ -13596,6 +15643,95 @@
                 }
             }
         },
+        "/api/slurm/partitions/{id}/form-schema/": {
+            "get": {
+                "operationId": "slurm_partitions_form_schema_retrieve_2",
+                "description": "The form for editing this object, bound to its current values.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this slurm partition.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "slurm"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/slurm/partitions/form-schema/": {
+            "get": {
+                "operationId": "slurm_partitions_form_schema_retrieve",
+                "description": "The form for creating one of these, as the requesting user would be shown it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "slurm"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/slurm/partitions/meta/": {
             "get": {
                 "operationId": "slurm_partitions_meta_retrieve",
@@ -14102,6 +16238,95 @@
                 "responses": {
                     "204": {
                         "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/slurm/qos/{id}/form-schema/": {
+            "get": {
+                "operationId": "slurm_qos_form_schema_retrieve_2",
+                "description": "The form for editing this object, bound to its current values.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this slurm qos.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "slurm"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/slurm/qos/form-schema/": {
+            "get": {
+                "operationId": "slurm_qos_form_schema_retrieve",
+                "description": "The form for creating one of these, as the requesting user would be shown it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "slurm"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
                     }
                 }
             }
@@ -14669,6 +16894,95 @@
                 }
             }
         },
+        "/api/slurm/users/{id}/form-schema/": {
+            "get": {
+                "operationId": "slurm_users_form_schema_retrieve_2",
+                "description": "The form for editing this object, bound to its current values.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this slurm user.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "slurm"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/slurm/users/form-schema/": {
+            "get": {
+                "operationId": "slurm_users_form_schema_retrieve",
+                "description": "The form for creating one of these, as the requesting user would be shown it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "slurm"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/slurm/users/meta/": {
             "get": {
                 "operationId": "slurm_users_meta_retrieve",
@@ -15221,6 +17535,95 @@
                 "responses": {
                     "204": {
                         "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/storage/clusters/{id}/form-schema/": {
+            "get": {
+                "operationId": "storage_clusters_form_schema_retrieve_2",
+                "description": "The form for editing this object, bound to its current values.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this storage cluster.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "storage"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/storage/clusters/form-schema/": {
+            "get": {
+                "operationId": "storage_clusters_form_schema_retrieve",
+                "description": "The form for creating one of these, as the requesting user would be shown it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "storage"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
                     }
                 }
             }
@@ -15796,6 +18199,95 @@
                 "responses": {
                     "204": {
                         "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/storage/quotas/{id}/form-schema/": {
+            "get": {
+                "operationId": "storage_quotas_form_schema_retrieve_2",
+                "description": "The form for editing this object, bound to its current values.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this storage quota.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "storage"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/storage/quotas/form-schema/": {
+            "get": {
+                "operationId": "storage_quotas_form_schema_retrieve",
+                "description": "The form for creating one of these, as the requesting user would be shown it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "storage"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
                     }
                 }
             }
@@ -16384,6 +18876,95 @@
                 }
             }
         },
+        "/api/storage/resources/{id}/form-schema/": {
+            "get": {
+                "operationId": "storage_resources_form_schema_retrieve_2",
+                "description": "The form for editing this object, bound to its current values.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this storage resource.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "storage"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/storage/resources/form-schema/": {
+            "get": {
+                "operationId": "storage_resources_form_schema_retrieve",
+                "description": "The form for creating one of these, as the requesting user would be shown it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "storage"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/storage/resources/meta/": {
             "get": {
                 "operationId": "storage_resources_meta_retrieve",
@@ -16933,6 +19514,95 @@
                 "responses": {
                     "204": {
                         "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/storage/snapshot-policies/{id}/form-schema/": {
+            "get": {
+                "operationId": "storage_snapshot_policies_form_schema_retrieve_2",
+                "description": "The form for editing this object, bound to its current values.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this storage snapshot policy.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "storage"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/storage/snapshot-policies/form-schema/": {
+            "get": {
+                "operationId": "storage_snapshot_policies_form_schema_retrieve",
+                "description": "The form for creating one of these, as the requesting user would be shown it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "storage"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
                     }
                 }
             }
@@ -17507,6 +20177,95 @@
                 }
             }
         },
+        "/api/tenancy/tenant-groups/{id}/form-schema/": {
+            "get": {
+                "operationId": "tenancy_tenant_groups_form_schema_retrieve_2",
+                "description": "The form for editing this object, bound to its current values.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this tenant group.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "tenancy"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/tenancy/tenant-groups/form-schema/": {
+            "get": {
+                "operationId": "tenancy_tenant_groups_form_schema_retrieve",
+                "description": "The form for creating one of these, as the requesting user would be shown it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "tenancy"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/tenancy/tenant-groups/meta/": {
             "get": {
                 "operationId": "tenancy_tenant_groups_meta_retrieve",
@@ -18046,6 +20805,95 @@
                 "responses": {
                     "204": {
                         "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/tenancy/tenants/{id}/form-schema/": {
+            "get": {
+                "operationId": "tenancy_tenants_form_schema_retrieve_2",
+                "description": "The form for editing this object, bound to its current values.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this tenant.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "tenancy"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/tenancy/tenants/form-schema/": {
+            "get": {
+                "operationId": "tenancy_tenants_form_schema_retrieve",
+                "description": "The form for creating one of these, as the requesting user would be shown it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "tenancy"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
                     }
                 }
             }
@@ -18644,6 +21492,95 @@
                 }
             }
         },
+        "/api/users/groups/{id}/form-schema/": {
+            "get": {
+                "operationId": "users_groups_form_schema_retrieve_2",
+                "description": "The form for editing this object, bound to its current values.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this group.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "users"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/users/groups/form-schema/": {
+            "get": {
+                "operationId": "users_groups_form_schema_retrieve",
+                "description": "The form for creating one of these, as the requesting user would be shown it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "users"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/users/groups/meta/": {
             "get": {
                 "operationId": "users_groups_meta_retrieve",
@@ -19208,6 +22145,95 @@
                 }
             }
         },
+        "/api/users/permissions/{id}/form-schema/": {
+            "get": {
+                "operationId": "users_permissions_form_schema_retrieve_2",
+                "description": "The form for editing this object, bound to its current values.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this permission.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "users"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/users/permissions/form-schema/": {
+            "get": {
+                "operationId": "users_permissions_form_schema_retrieve",
+                "description": "The form for creating one of these, as the requesting user would be shown it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "users"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/users/permissions/meta/": {
             "get": {
                 "operationId": "users_permissions_meta_retrieve",
@@ -19670,6 +22696,95 @@
                 "responses": {
                     "204": {
                         "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/users/roles/{id}/form-schema/": {
+            "get": {
+                "operationId": "users_roles_form_schema_retrieve_2",
+                "description": "The form for editing this object, bound to its current values.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this role.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "users"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/users/roles/form-schema/": {
+            "get": {
+                "operationId": "users_roles_form_schema_retrieve",
+                "description": "The form for creating one of these, as the requesting user would be shown it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "users"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
                     }
                 }
             }
@@ -20235,6 +23350,95 @@
                 "responses": {
                     "204": {
                         "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/users/tokens/{id}/form-schema/": {
+            "get": {
+                "operationId": "users_tokens_form_schema_retrieve_2",
+                "description": "The form for editing this object, bound to its current values.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this token.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "users"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/users/tokens/form-schema/": {
+            "get": {
+                "operationId": "users_tokens_form_schema_retrieve",
+                "description": "The form for creating one of these, as the requesting user would be shown it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "users"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
                     }
                 }
             }
@@ -20852,6 +24056,95 @@
                 "responses": {
                     "204": {
                         "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/users/users/{id}/form-schema/": {
+            "get": {
+                "operationId": "users_users_form_schema_retrieve_2",
+                "description": "The form for editing this object, bound to its current values.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this user.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "users"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/users/users/form-schema/": {
+            "get": {
+                "operationId": "users_users_form_schema_retrieve",
+                "description": "The form for creating one of these, as the requesting user would be shown it.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "view",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
+                    }
+                ],
+                "tags": [
+                    "users"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
                     }
                 }
             }

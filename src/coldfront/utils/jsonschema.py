@@ -3,7 +3,7 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from enum import Enum
 from typing import Any
 
@@ -84,6 +84,17 @@ class JSONSchemaProperty:
 
     # Arrays
     # items: dict | None = field(default_factory=dict)
+
+    def to_json_schema(self):
+        """
+        Return this property as JSON Schema, which is most of what it already is.
+
+        The dataclass fields are the schema keywords, so this is a matter of dropping the unset
+        ones and the single keyword that is not JSON Schema: `requiredAction` is ColdFront's
+        permission gate, and a property the requesting user may not set is left out of the form
+        entirely rather than described to them.
+        """
+        return {key: value for key, value in asdict(self).items() if value is not None and key != "requiredAction"}
 
     def to_form_field(self, name, required=False):
         """
