@@ -5,7 +5,6 @@ requires-python = ">=3.12"
 description = "HPC Resource Allocation System"
 readme = "README.md"
 license = "Apache-2.0"
-license-files = ["LICENSES/*.txt"]
 keywords = ["high-performance-computing", "resource-allocation"]
 classifiers = [
     'Framework :: Django',
