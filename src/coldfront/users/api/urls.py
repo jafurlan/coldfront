@@ -17,10 +17,13 @@ router.register("groups", views.GroupViewSet)
 router.register("roles", views.RoleViewSet)
 router.register("tokens", views.TokenViewSet)
 router.register("permissions", views.ObjectPermissionViewSet)
-router.register("config", views.UserConfigViewSet, basename="userconfig")
 
 app_name = "users-api"
 urlpatterns = [
     path("tokens/provision/", views.TokenProvisionView.as_view(), name="token_provision"),
+    # Ahead of the router include, and no longer registered with it: preferences are one singleton
+    # document per user with no list, no detail and no bulk routes, which is not a shape the router
+    # can bind. Registering it there left PATCH unrouted and invisible to the schema generator.
+    path("config/", views.UserConfigView.as_view(), name="userconfig"),
     path("", include(router.urls)),
 ]

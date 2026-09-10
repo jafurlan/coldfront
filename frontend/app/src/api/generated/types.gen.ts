@@ -13331,10 +13331,36 @@ export type TenancyTenantsMetaRetrieveResponses = {
 export type TenancyTenantsMetaRetrieveResponse =
   TenancyTenantsMetaRetrieveResponses[keyof TenancyTenantsMetaRetrieveResponses];
 
+export type UsersConfigDestroyData = {
+  body?: never;
+  path?: never;
+  query?: {
+    /**
+     * Dotted path of the preference to act on, e.g. `tables.AllocationTable`. Optional on GET, where omitting it returns the whole tree. Required on DELETE.
+     */
+    path?: string;
+  };
+  url: '/api/users/config/';
+};
+
+export type UsersConfigDestroyResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type UsersConfigDestroyResponse =
+  UsersConfigDestroyResponses[keyof UsersConfigDestroyResponses];
+
 export type UsersConfigRetrieveData = {
   body?: never;
   path?: never;
-  query?: never;
+  query?: {
+    /**
+     * Dotted path of the preference to act on, e.g. `tables.AllocationTable`. Optional on GET, where omitting it returns the whole tree. Required on DELETE.
+     */
+    path?: string;
+  };
   url: '/api/users/config/';
 };
 
@@ -13346,6 +13372,24 @@ export type UsersConfigRetrieveResponses = {
 
 export type UsersConfigRetrieveResponse =
   UsersConfigRetrieveResponses[keyof UsersConfigRetrieveResponses];
+
+export type UsersConfigPartialUpdateData = {
+  body?: {
+    [key: string]: unknown;
+  };
+  path?: never;
+  query?: never;
+  url: '/api/users/config/';
+};
+
+export type UsersConfigPartialUpdateResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type UsersConfigPartialUpdateResponse =
+  UsersConfigPartialUpdateResponses[keyof UsersConfigPartialUpdateResponses];
 
 export type UsersGroupsDestroyData = {
   body?: never;

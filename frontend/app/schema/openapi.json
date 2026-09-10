@@ -18083,7 +18083,99 @@
         "/api/users/config/": {
             "get": {
                 "operationId": "users_config_retrieve",
-                "description": "Return the UserConfig for the currently authenticated User.",
+                "description": "Return the requesting user's preferences, or just the one at `path`.\n\nA scoped read answers `{\"path\": ..., \"value\": ...}` rather than the value alone. The value\nmay be an object, a list of column names, a scalar, or nothing at all -- and DRF renders a\nbare `None` as a zero-length body with no content type, which is not something a browser\nclient can call `.json()` on. The envelope makes \"this preference is unset\" expressible,\nand keeps both forms of this response an object.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "path",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Dotted path of the preference to act on, e.g. `tables.AllocationTable`. Optional on GET, where omitting it returns the whole tree. Required on DELETE."
+                    }
+                ],
+                "tags": [
+                    "users"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "users_config_partial_update",
+                "description": "Merge the request body into the requesting user's preferences.\n\nA deep merge, so writing one table's columns leaves every other table alone. It can only\nadd or replace keys; removing one is what DELETE is for.",
+                "tags": [
+                    "users"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "users_config_destroy",
+                "description": "Remove the preference at `path`, along with anything beneath it.\n\nPATCH can only blank a whole subtree, and only by accident: `deepmerge` treats an empty\ndict as a replacement rather than a merge, which is what the Django table-config form\nleans on to reset a table. It cannot remove a single key, and nothing says that quirk is\nload-bearing. This does it explicitly. Returns what is left rather than an empty 204, so a\ncaller that just reset one key does not have to ask again for the rest.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "path",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Dotted path of the preference to act on, e.g. `tables.AllocationTable`. Optional on GET, where omitting it returns the whole tree. Required on DELETE."
+                    }
+                ],
                 "tags": [
                     "users"
                 ],

@@ -657,6 +657,10 @@ import type {
   TenancyTenantsUpdate2Responses,
   TenancyTenantsUpdateData,
   TenancyTenantsUpdateResponses,
+  UsersConfigDestroyData,
+  UsersConfigDestroyResponses,
+  UsersConfigPartialUpdateData,
+  UsersConfigPartialUpdateResponses,
   UsersConfigRetrieveData,
   UsersConfigRetrieveResponses,
   UsersGroupsCreateData,
@@ -8058,7 +8062,38 @@ export const tenancyTenantsMetaRetrieve = <ThrowOnError extends boolean = false>
   });
 
 /**
- * Return the UserConfig for the currently authenticated User.
+ * Remove the preference at `path`, along with anything beneath it.
+ *
+ * PATCH can only blank a whole subtree, and only by accident: `deepmerge` treats an empty
+ * dict as a replacement rather than a merge, which is what the Django table-config form
+ * leans on to reset a table. It cannot remove a single key, and nothing says that quirk is
+ * load-bearing. This does it explicitly. Returns what is left rather than an empty 204, so a
+ * caller that just reset one key does not have to ask again for the rest.
+ */
+export const usersConfigDestroy = <ThrowOnError extends boolean = false>(
+  options?: Options<UsersConfigDestroyData, ThrowOnError>,
+): RequestResult<UsersConfigDestroyResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).delete<UsersConfigDestroyResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/users/config/',
+    ...options,
+  });
+
+/**
+ * Return the requesting user's preferences, or just the one at `path`.
+ *
+ * A scoped read answers `{"path": ..., "value": ...}` rather than the value alone. The value
+ * may be an object, a list of column names, a scalar, or nothing at all -- and DRF renders a
+ * bare `None` as a zero-length body with no content type, which is not something a browser
+ * client can call `.json()` on. The envelope makes "this preference is unset" expressible,
+ * and keeps both forms of this response an object.
  */
 export const usersConfigRetrieve = <ThrowOnError extends boolean = false>(
   options?: Options<UsersConfigRetrieveData, ThrowOnError>,
@@ -8074,6 +8109,32 @@ export const usersConfigRetrieve = <ThrowOnError extends boolean = false>(
     ],
     url: '/api/users/config/',
     ...options,
+  });
+
+/**
+ * Merge the request body into the requesting user's preferences.
+ *
+ * A deep merge, so writing one table's columns leaves every other table alone. It can only
+ * add or replace keys; removing one is what DELETE is for.
+ */
+export const usersConfigPartialUpdate = <ThrowOnError extends boolean = false>(
+  options?: Options<UsersConfigPartialUpdateData, ThrowOnError>,
+): RequestResult<UsersConfigPartialUpdateResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).patch<UsersConfigPartialUpdateResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/users/config/',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
   });
 
 /**

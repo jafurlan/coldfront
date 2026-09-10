@@ -6,14 +6,15 @@
 import logging
 
 from django.db.models import Count
+from django.utils.translation import gettext_lazy as _
 from drf_spectacular.types import OpenApiTypes
-from drf_spectacular.utils import extend_schema
+from drf_spectacular.utils import OpenApiParameter, extend_schema
+from rest_framework.exceptions import ValidationError
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.routers import APIRootView
 from rest_framework.status import HTTP_201_CREATED
 from rest_framework.views import APIView
-from rest_framework.viewsets import ViewSet
 
 from coldfront.api.viewsets import ColdFrontModelViewSet
 from coldfront.users import filtersets
@@ -93,33 +94,107 @@ class TokenProvisionView(APIView):
 #
 
 
-class UserConfigViewSet(ViewSet):
+#: Scopes a read or a reset to one branch of the preference tree, dotted as the model stores it.
+PATH_PARAMETER = OpenApiParameter(
+    name="path",
+    type=OpenApiTypes.STR,
+    location=OpenApiParameter.QUERY,
+    description=(
+        "Dotted path of the preference to act on, e.g. `tables.AllocationTable`. Optional on GET, "
+        "where omitting it returns the whole tree. Required on DELETE."
+    ),
+)
+
+
+class UserConfigView(APIView):
     """
-    An API endpoint via which a user can update his or her own UserConfig data (but no one else's).
+    The requesting user's own preferences. Nobody can read or write anyone else's.
+
+    An APIView rather than a viewset because the router could not express this one. ColdFrontRouter
+    rewrites the list route's method map for bulk operations, and `SimpleRouter.get_method_map`
+    drops every action the viewset does not define, so a plain ViewSet offering only `list` bound
+    `{"get": "list"}` and nothing else. The `patch` method was never routed as an action at all --
+    it answered only because `ViewSetMixin.as_view` leaves the class's own `patch` visible to
+    `View.dispatch`. drf-spectacular reads the router's mapping, so PATCH never reached the schema
+    and the generated client had no method for it.
     """
 
     permission_classes = [IsAuthenticated]
 
-    def get_queryset(self):
-        return UserConfig.objects.filter(user=self.request.user)
+    def get_config(self):
+        # get_or_create rather than first(): a UserConfig is created with its User by a signal, so
+        # a missing one means a user made before that signal, or one made by bulk_create. Either
+        # way this is a read of the user's own preferences and should answer with the defaults.
+        config, __ = UserConfig.objects.get_or_create(user=self.request.user)
+        return config
 
-    @extend_schema(responses={200: OpenApiTypes.OBJECT})
-    def list(self, request):
+    @extend_schema(
+        parameters=[PATH_PARAMETER],
+        responses={200: OpenApiTypes.OBJECT},
+        operation_id="users_config_retrieve",
+    )
+    def get(self, request):
         """
-        Return the UserConfig for the currently authenticated User.
-        """
-        userconfig = self.get_queryset().first()
-        return Response(userconfig.data)
+        Return the requesting user's preferences, or just the one at `path`.
 
-    @extend_schema(methods=["patch"], responses={201: OpenApiTypes.OBJECT})
+        A scoped read answers `{"path": ..., "value": ...}` rather than the value alone. The value
+        may be an object, a list of column names, a scalar, or nothing at all -- and DRF renders a
+        bare `None` as a zero-length body with no content type, which is not something a browser
+        client can call `.json()` on. The envelope makes "this preference is unset" expressible,
+        and keeps both forms of this response an object.
+        """
+        config = self.get_config()
+        path = request.query_params.get("path")
+
+        if path is None:
+            return Response(config.data)
+
+        return Response({"path": path, "value": config.get(path)})
+
+    @extend_schema(
+        request=OpenApiTypes.OBJECT,
+        responses={200: OpenApiTypes.OBJECT},
+        operation_id="users_config_partial_update",
+    )
     def patch(self, request):
         """
-        Update the UserConfig for the currently authenticated User.
+        Merge the request body into the requesting user's preferences.
+
+        A deep merge, so writing one table's columns leaves every other table alone. It can only
+        add or replace keys; removing one is what DELETE is for.
         """
-        userconfig, _ = self.get_queryset().get_or_create(user=request.user)
-        userconfig.data = deepmerge(userconfig.data, request.data)
-        userconfig.save()
-        return Response(userconfig.data)
+        if not isinstance(request.data, dict):
+            raise ValidationError(_("Preferences must be sent as an object of paths and values."))
+
+        config = self.get_config()
+        config.data = deepmerge(config.data, request.data)
+        config.save()
+
+        return Response(config.data)
+
+    @extend_schema(
+        parameters=[PATH_PARAMETER],
+        responses={200: OpenApiTypes.OBJECT},
+        operation_id="users_config_destroy",
+    )
+    def delete(self, request):
+        """
+        Remove the preference at `path`, along with anything beneath it.
+
+        PATCH can only blank a whole subtree, and only by accident: `deepmerge` treats an empty
+        dict as a replacement rather than a merge, which is what the Django table-config form
+        leans on to reset a table. It cannot remove a single key, and nothing says that quirk is
+        load-bearing. This does it explicitly. Returns what is left rather than an empty 204, so a
+        caller that just reset one key does not have to ask again for the rest.
+        """
+        path = request.query_params.get("path")
+        if not path:
+            raise ValidationError(_("A `path` is required; it says which preference to remove."))
+
+        config = self.get_config()
+        config.clear(path, commit=True)
+
+        return Response(config.data)
 
 
 #
