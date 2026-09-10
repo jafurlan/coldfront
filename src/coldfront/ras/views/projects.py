@@ -13,9 +13,59 @@ from coldfront.ras.models import Allocation, Project, ProjectUser
 from coldfront.registry import register_model_view
 from coldfront.users.permissions import get_permission_for_model
 from coldfront.utils.query import count_related
-from coldfront.views import ViewTab, generic
+from coldfront.views import ViewTab, generic, header_action
 from coldfront.views.mixins import GetRelatedModelsMixin
 from coldfront.views.object_actions import BulkDelete, BulkExport
+
+
+def project_header_actions(request, project) -> list[dict]:
+    """
+    The buttons ``ras/project.html`` adds to the header of every project page.
+
+    The Django UI declares these in an ``extra_controls`` template block, which an Inertia page
+    never renders -- so without this they would simply vanish from the React pages. Describing a
+    button as data instead of markup is the same trade the rest of this port makes: it works for
+    both UIs, and it can be tested.
+    """
+    if not request.user.has_perm("ras.request_allocation"):
+        return []
+    return [
+        header_action(
+            "request_allocation",
+            _("Request Allocation"),
+            reverse("ras:project_allocationrequest", kwargs={"pk": project.pk}),
+            return_url=reverse("ras:project_allocations", kwargs={"pk": project.pk}),
+        )
+    ]
+
+
+class ProjectTabMixin:
+    """
+    Shared chrome for a project's child-object tabs.
+
+    Each tab template overrides ``extra_controls`` with its own buttons on top of the ones
+    ``ras/project.html`` contributes to every project page. This reproduces both halves of that
+    for the React pages: subclasses supply ``get_tab_actions()``, and the project-wide buttons
+    are added here.
+    """
+
+    inertia = True
+
+    def get_tab_actions(self, request, instance) -> list[dict]:
+        """
+        Return the header buttons specific to this tab.
+
+        Args:
+            request: The current request.
+            instance: The parent project.
+        """
+        return []
+
+    def get_extra_context(self, request, instance):
+        return {
+            **super().get_extra_context(request, instance),
+            "extra_actions": project_header_actions(request, instance) + self.get_tab_actions(request, instance),
+        }
 
 
 def _sync_add_member(project, user):
@@ -37,6 +87,7 @@ def _sync_remove_member(project, user):
 
 @register_model_view(Project, "list", path="", detail=False)
 class ProjectListView(generic.ObjectListView):
+    inertia = True
     queryset = Project.objects.annotate(
         user_count=count_related(ProjectUser, "project"),
         allocation_count=count_related(Allocation, "project"),
@@ -48,17 +99,20 @@ class ProjectListView(generic.ObjectListView):
 
 @register_model_view(Project)
 class ProjectView(GetRelatedModelsMixin, generic.ObjectView):
+    inertia = True
     queryset = Project.objects.all()
 
     def get_extra_context(self, request, instance):
         return {
             "related_models": self.get_related_models(request, instance),
+            "extra_actions": project_header_actions(request, instance),
         }
 
 
 @register_model_view(Project, "add", detail=False)
 @register_model_view(Project, "edit")
 class ProjectEditView(generic.ObjectEditView):
+    inertia = True
     queryset = Project.objects.all()
     form = forms.ProjectForm
 
@@ -96,7 +150,7 @@ class ProjectBulkDeleteView(generic.BulkDeleteView):
 
 
 @register_model_view(Project, "users")
-class ProjectUserTabView(generic.ObjectChildrenView):
+class ProjectUserTabView(ProjectTabMixin, generic.ObjectChildrenView):
     actions = (BulkExport, BulkDelete)
     queryset = Project.objects.all()
     child_model = ProjectUser
@@ -111,6 +165,24 @@ class ProjectUserTabView(generic.ObjectChildrenView):
         weight=100,
     )
 
+    def get_tab_actions(self, request, instance):
+        if not request.user.has_perm("ras.add_projectuser"):
+            return []
+        params = {"project": instance.pk}
+        return_url = reverse("ras:project_users", kwargs={"pk": instance.pk})
+        return [
+            header_action(
+                "add_user", _("Add User"), reverse("ras:projectuser_add"), params=params, return_url=return_url
+            ),
+            header_action(
+                "import_users",
+                _("Import Users"),
+                reverse("ras:projectuser_bulk_import"),
+                params=params,
+                return_url=return_url,
+            ),
+        ]
+
     def get_children(self, request, parent):
         return parent.users.restrict(request.user, "view")
 
@@ -123,7 +195,7 @@ class ProjectUserTabView(generic.ObjectChildrenView):
 
 
 @register_model_view(Project, "allocations")
-class ProjectAllocationTabView(generic.ObjectChildrenView):
+class ProjectAllocationTabView(ProjectTabMixin, generic.ObjectChildrenView):
     actions = (BulkExport, BulkDelete)
     queryset = Project.objects.all()
     child_model = Allocation

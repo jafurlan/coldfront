@@ -1,0 +1,1 @@
+import{c as o}from"./vendor.chunk.react-dom-client.js";import"./vendor2.chunk.index.js";import"./vendor3.chunk.index.js";const c=o.createRoot,s=o.hydrateRoot,i=o.version;export{c as createRoot,s as hydrateRoot,i as version};

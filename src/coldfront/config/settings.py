@@ -19,6 +19,8 @@ coldfront_configs = [
     "email.py",
     "slurm.py",
     "plugins.py",
+    # Must follow plugins.py: the Inertia asset version folds in installed-plugin state.
+    "inertia.py",
 ]
 
 # Local settings overrides

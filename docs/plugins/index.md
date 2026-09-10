@@ -45,6 +45,11 @@ The ColdFront plugin architecture allows for the following:
 - **Register REST API endpoints** — Plugins can provide their own API
   viewsets and serializers under the `/api/plugins` path.
 
+- **Extend the React frontend** — Plugins can add pages and inject
+  components into core pages without rebuilding ColdFront's own frontend
+  bundle. Most plugin pages need no JavaScript at all. See
+  [React Frontend](react-frontend.md).
+
 ## Limitations
 
 A plugin may not:

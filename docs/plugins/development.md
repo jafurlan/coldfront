@@ -16,6 +16,7 @@ myplugin/
 ├── urls.py                # URL routing
 ├── navigation.py          # Navigation menu items (optional)
 ├── template_content.py    # Template extensions (optional)
+├── component_content.py   # React slot components (optional)
 ├── middleware.py          # Custom middleware (optional)
 ├── tables.py              # Custom table columns (optional)
 ├── api/
@@ -72,6 +73,8 @@ config = MyPluginConfig
 | `required_settings` | No | Required configuration parameters |
 | `middleware` | No | List of middleware classes |
 | `django_apps` | No | Additional Django apps to load |
+| `inertia_bundle` | No | Path to a prebuilt React bundle. See [React Frontend](react-frontend.md) |
+| `inertia_styles` | No | Path to a prebuilt stylesheet for that bundle. Only needed if the plugin writes its own Tailwind utility classes |
 | `author` | No | Plugin author name |
 | `author_email` | No | Plugin author email |
 
@@ -248,6 +251,10 @@ template_extensions = [GlobalContent, MyModelContent]
 
 Set `models` to a list of `"app_label.model_name"` strings to restrict
 content to specific model types. Leave it as `None` for all models.
+
+For pages rendered by the React frontend, the equivalent is
+`PluginComponentExtension`, which uses these same method names but returns
+a component instead of HTML. See [React Frontend](react-frontend.md).
 
 ## Middleware
 

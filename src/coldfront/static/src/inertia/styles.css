@@ -1,0 +1,223 @@
+/* SPDX-FileCopyrightText: (C) University at Buffalo
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
+ * The stylesheet for Inertia pages. Emitted as bundles/inertia.css from the `inertia` entry.
+ *
+ * Deliberately does NOT include Bootstrap. The Django template UI keeps coldfront.css and is not
+ * affected by anything here; the two stylesheets coexist by page, not by cascade. One visible
+ * consequence: markup the server still hands us as raw HTML (row workflow buttons in
+ * `extra_buttons_html`, and `{type: "html"}` table cells) carries Bootstrap classes and renders
+ * unstyled. That is intentional -- it makes the remaining passthrough debt impossible to overlook.
+ */
+
+@import 'tailwindcss';
+
+/* Server-supplied icon names are Font Awesome classes chosen in Python (NavItem.icon,
+   RowActionProps.icon), so Font Awesome has to come along even though the component library
+   ships lucide. lucide is used only for chrome this repo authors itself. */
+@import '@fortawesome/fontawesome-free/css/all.min.css';
+
+/*
+ * IBM Plex, self-hosted through npm exactly as Font Awesome is -- ColdFront installs run inside
+ * institutional networks where a webfont CDN is at best a privacy question and at worst blocked.
+ *
+ * Plex was drawn for technical and scientific interfaces: it keeps 1/l/I and 0/O apart at 12px,
+ * which is what a table of cluster names and job counts needs. Only the normal-width weight axis
+ * is imported; each subset carries a unicode-range, so a latin page downloads one 45 kB file.
+ */
+@import '@fontsource-variable/ibm-plex-sans/wght.css';
+@import '@fontsource/ibm-plex-mono/latin-400.css';
+
+/* Token names + the dark variant. Shared verbatim with plugin builds -- see theme.css. */
+@import './theme.css';
+
+/*
+ * Token values, declared exactly once for the whole page. Plugin stylesheets reference these
+ * through `var(--…)` and never redeclare them, so a change here reaches plugin components too.
+ *
+ * The palette is cold on purpose. ColdFront meters a scarce resource that expires, and the
+ * neutrals carry a blue cast throughout so that the one warm hue in the system reads as
+ * temperature rather than decoration: warning/amber is reserved for time running out, and for
+ * the snowflake in the sidebar. Nothing else in the interface is allowed to be warm.
+ */
+:root {
+  /* 6px, not shadcn's 10px. Panels here are instruments, and the corner scale does the
+     hierarchy: 2px on controls, 6px on panels, 10px on things that float above the page. */
+  --radius: 0.375rem;
+
+  /* The single warm hue, and the only one: ColdFront's snowflake. Amber is otherwise reserved
+     for `--warning`, which is the same idea -- heat means something in a system about
+     resources that expire. */
+  --brand: oklch(0.75 0.16 65);
+
+  --sans: 'IBM Plex Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --background: oklch(0.977 0.004 250);
+  --foreground: oklch(0.245 0.021 260);
+  /* Panels sit *lighter* than the ground, so structure reads without a shadow under everything. */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.245 0.021 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.245 0.021 260);
+
+  --primary: oklch(0.47 0.145 255);
+  --primary-foreground: oklch(0.985 0.004 250);
+  --secondary: oklch(0.945 0.008 250);
+  --secondary-foreground: oklch(0.3 0.02 260);
+  --muted: oklch(0.955 0.006 250);
+  --muted-foreground: oklch(0.505 0.021 258);
+  --accent: oklch(0.93 0.016 252);
+  --accent-foreground: oklch(0.3 0.025 260);
+  --destructive: oklch(0.545 0.208 25);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --success: oklch(0.56 0.117 165);
+  --success-foreground: oklch(0.99 0 0);
+  --warning: oklch(0.72 0.152 65);
+  --warning-foreground: oklch(0.24 0.03 60);
+  --info: oklch(0.6 0.118 235);
+  --info-foreground: oklch(0.99 0 0);
+
+  --border: oklch(0.895 0.012 252);
+  --input: oklch(0.885 0.014 252);
+  /* Focus is the primary, not a grey: on a dense page the ring has to be the loudest thing. */
+  --ring: oklch(0.47 0.145 255);
+
+  /* The sidebar is the spine of the app, so it is a distinctly cooler, darker plane than the
+     content it frames -- previously the two were within 1.5% lightness and read as one surface. */
+  --sidebar: oklch(0.955 0.01 252);
+  --sidebar-foreground: oklch(0.3 0.022 260);
+  --sidebar-primary: oklch(0.47 0.145 255);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.905 0.018 252);
+  --sidebar-accent-foreground: oklch(0.24 0.025 262);
+  --sidebar-border: oklch(0.885 0.014 252);
+  --sidebar-ring: oklch(0.47 0.145 255);
+}
+
+/* Matches the attribute src/theme.ts toggles; see the @custom-variant in theme.css. */
+[data-bs-theme='dark'] {
+  --background: oklch(0.2 0.018 262);
+  --foreground: oklch(0.93 0.008 250);
+  --card: oklch(0.245 0.02 262);
+  --card-foreground: oklch(0.93 0.008 250);
+  --popover: oklch(0.245 0.02 262);
+  --popover-foreground: oklch(0.93 0.008 250);
+
+  --primary: oklch(0.7 0.147 252);
+  --primary-foreground: oklch(0.18 0.02 262);
+  --secondary: oklch(0.29 0.02 262);
+  --secondary-foreground: oklch(0.93 0.008 250);
+  --muted: oklch(0.29 0.02 262);
+  --muted-foreground: oklch(0.7 0.016 254);
+  --accent: oklch(0.33 0.024 260);
+  --accent-foreground: oklch(0.95 0.008 250);
+  --destructive: oklch(0.66 0.212 25);
+  --destructive-foreground: oklch(0.18 0.02 262);
+
+  --success: oklch(0.68 0.134 165);
+  --success-foreground: oklch(0.18 0.02 262);
+  --warning: oklch(0.8 0.152 70);
+  --warning-foreground: oklch(0.2 0.03 60);
+  --info: oklch(0.72 0.118 235);
+  --info-foreground: oklch(0.18 0.02 262);
+
+  --border: oklch(0.99 0 0 / 12%);
+  --input: oklch(0.99 0 0 / 16%);
+  --ring: oklch(0.7 0.147 252);
+
+  --brand: oklch(0.8 0.155 68);
+
+  --sidebar: oklch(0.175 0.018 264);
+  --sidebar-foreground: oklch(0.88 0.01 252);
+  --sidebar-primary: oklch(0.7 0.147 252);
+  --sidebar-primary-foreground: oklch(0.18 0.02 262);
+  --sidebar-accent: oklch(0.27 0.022 262);
+  --sidebar-accent-foreground: oklch(0.96 0.008 250);
+  --sidebar-border: oklch(0.99 0 0 / 10%);
+  --sidebar-ring: oklch(0.7 0.147 252);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+    outline-color: color-mix(in oklab, var(--color-ring) 50%, transparent);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    /* Set here rather than through Tailwind's --default-font-family: theme.css declares the
+       family tokens `inline`, so they are substituted into utilities instead of being emitted
+       as variables, and there is nothing for Preflight's default to reference. Preflight gives
+       form controls `font: inherit`, so this one declaration reaches the whole page. */
+    font-family: var(--sans);
+    /* 14px base. Every row of a 25-row table is a line of body text here; 16px would push a
+       third of the columns off screen on a laptop. */
+    font-size: 0.875rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* `tabular-nums` itself is Tailwind's own utility -- redeclaring it here only produced a dead
+     rule the utilities layer overrode. Plex's figures are lining by default, so the utility
+     alone gives the fixed advance width that lets a column of byte counts be compared by eye. */
+
+  ::selection {
+    background-color: color-mix(
+      in oklab,
+      var(--color-primary) 22%,
+      transparent
+    );
+  }
+}
+
+/*
+ * The one piece of non-user-triggered motion in the interface is none: every animation below
+ * answers something the person just did -- a section opening, a table reloading.
+ */
+@layer base {
+  @keyframes coldfront-collapse-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-collapsible-content-height);
+    }
+  }
+
+  @keyframes coldfront-collapse-up {
+    from {
+      height: var(--radix-collapsible-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+
+  /* Targeted by data-slot so that regenerating shadcn's collapsible.tsx cannot drop it. */
+  [data-slot='collapsible-content'] {
+    overflow: hidden;
+  }
+  [data-slot='collapsible-content'][data-state='open'] {
+    animation: coldfront-collapse-down 180ms cubic-bezier(0.33, 1, 0.68, 1);
+  }
+  [data-slot='collapsible-content'][data-state='closed'] {
+    animation: coldfront-collapse-up 160ms cubic-bezier(0.32, 0, 0.67, 0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

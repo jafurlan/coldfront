@@ -20,6 +20,9 @@ from coldfront.views.mixins import GetRelatedModelsMixin
 
 @register_model_view(Allocation, "list", path="", detail=False)
 class AllocationListView(generic.ObjectListView):
+    # Opted into the React frontend. Every other view in this module still renders its Django
+    # template, which is what proves the two UIs coexist.
+    inertia = True
     queryset = Allocation.objects.all()
     filterset = filtersets.AllocationFilterSet
     filterset_form = forms.AllocationFilterSetForm
@@ -28,6 +31,7 @@ class AllocationListView(generic.ObjectListView):
 
 @register_model_view(Allocation)
 class AllocationView(GetRelatedModelsMixin, generic.ObjectView):
+    inertia = True
     queryset = Allocation.objects.all()
     flow = flows.AllocationStatusFlow
 
@@ -44,6 +48,7 @@ class AllocationView(GetRelatedModelsMixin, generic.ObjectView):
 @register_model_view(Allocation, "add", detail=False)
 @register_model_view(Allocation, "edit")
 class AllocationEditView(generic.ObjectEditView):
+    inertia = True
     queryset = Allocation.objects.all()
     form = forms.AllocationForm
 

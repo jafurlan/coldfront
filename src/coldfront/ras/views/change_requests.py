@@ -5,6 +5,7 @@
 from datetime import timedelta
 
 from django.core.exceptions import PermissionDenied
+from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
@@ -19,7 +20,7 @@ from coldfront.ras.models import Allocation
 from coldfront.ras.models.change_requests import AllocationChangeRequest
 from coldfront.registry import get_allocation_extensions, register_model_view
 from coldfront.utils.data import shallow_compare_dict
-from coldfront.views import ViewTab, generic
+from coldfront.views import ViewTab, generic, header_action
 from coldfront.views.object_actions import (
     AddObject,
     BulkDelete,
@@ -248,6 +249,7 @@ class AllocationChangeRequestApplyView(BaseAllocationChangeRequestFlowView):
 
 @register_model_view(Allocation, "change_requests", path="change-requests")
 class AllocationChangeRequestTabView(generic.ObjectChildrenView):
+    inertia = True
     actions = ()
     queryset = Allocation.objects.all()
     child_model = AllocationChangeRequest
@@ -264,3 +266,25 @@ class AllocationChangeRequestTabView(generic.ObjectChildrenView):
 
     def get_children(self, request, parent):
         return parent.change_requests.restrict(request.user, "view")
+
+    def get_extra_context(self, request, instance):
+        """
+        The "Request Change" button, which the Django UI declares in an `extra_controls` block.
+
+        An Inertia page renders no template, so without this the button would simply vanish --
+        nothing else in the codebase references it.
+        """
+        if not request.user.has_perm("ras.add_allocationchangerequest"):
+            return super().get_extra_context(request, instance)
+        return {
+            **super().get_extra_context(request, instance),
+            "extra_actions": [
+                header_action(
+                    "request_change",
+                    _("Request Change"),
+                    reverse("ras:allocationchangerequest_add"),
+                    params={"allocation": instance.pk},
+                    return_url=request.path,
+                )
+            ],
+        }

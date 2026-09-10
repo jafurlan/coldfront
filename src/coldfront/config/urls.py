@@ -20,6 +20,7 @@ from drf_spectacular.views import SpectacularAPIView, SpectacularRedocView, Spec
 from coldfront.account.views import ColdFrontLoginView, HtmxLogoutView
 from coldfront.api.views import APIRootView, AuthenticationCheckView, StatusView
 from coldfront.config.env import ENV, PROJECT_ROOT
+from coldfront.inertia.views import InertiaHelloView
 from coldfront.plugins.urls import plugin_api_patterns, plugin_patterns
 from coldfront.views import HomeView, ObjectSelectorView
 
@@ -38,6 +39,8 @@ urlpatterns = [
         name="login",
     ),
     path("logout/", HtmxLogoutView.as_view(), name="logout"),
+    # TODO: scaffolding for the React frontend; remove once real Inertia pages land.
+    path("inertia/hello/", InertiaHelloView.as_view(), name="inertia_hello"),
     path("oauth/", include("social_django.urls", namespace="social")),
     # User profile views
     # HTMX views

@@ -36,6 +36,7 @@ dependencies = [
     "formencode>=2.1.1",
     "gunicorn>=23.0.0",
     "humanize>=4.12.2",
+    "inertia-django>=2.0.0",
     "jsonschema>=4.26.0",
     "markdown>=3.10.2",
     "nh3>=0.3.3",

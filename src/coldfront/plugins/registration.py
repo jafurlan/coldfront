@@ -9,10 +9,12 @@ from django.utils.translation import gettext_lazy as _
 
 from coldfront.registry import registry
 
+from .components import PluginComponentExtension
 from .navigation import PluginMenu, PluginMenuButton, PluginMenuItem
 from .templates import PluginTemplateExtension
 
 __all__ = (
+    "register_component_extensions",
     "register_menu",
     "register_menu_items",
     "register_template_extensions",
@@ -46,6 +48,34 @@ def register_template_extensions(class_list):
             models = [None]
         for model in models:
             registry["plugins"]["template_extensions"][model].append(template_extension)
+
+
+def register_component_extensions(class_list):
+    """
+    Register a list of PluginComponentExtension classes.
+
+    Mirrors register_template_extensions() -- same keying by model label, same None entry for
+    global registrations -- so the two extension systems stay recognisably the same API.
+    """
+    for component_extension in class_list:
+        # Validation
+        if not inspect.isclass(component_extension):
+            raise TypeError(
+                _("PluginComponentExtension class {component_extension} was passed as an instance!").format(
+                    component_extension=component_extension
+                )
+            )
+        if not issubclass(component_extension, PluginComponentExtension):
+            raise TypeError(
+                _("{component_extension} is not a subclass of coldfront.plugins.PluginComponentExtension!").format(
+                    component_extension=component_extension
+                )
+            )
+
+        # Global registration (no specific models) is keyed under None
+        models = component_extension.models or [None]
+        for model in models:
+            registry["plugins"]["component_extensions"][model].append(component_extension)
 
 
 def register_menu(menu):

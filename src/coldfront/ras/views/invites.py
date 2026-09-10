@@ -6,11 +6,13 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.http import Http404
 from django.shortcuts import get_object_or_404, render
+from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import View
 
 from coldfront.ras import filtersets, forms, tables
 from coldfront.ras.models import Project, ProjectInvite
+from coldfront.ras.views.projects import ProjectTabMixin, header_action
 from coldfront.registry import register_model_view
 from coldfront.views import ViewTab, generic
 from coldfront.views.object_actions import AddObject, BulkDelete, BulkExport, DeleteObject
@@ -79,7 +81,7 @@ class ProjectInviteBulkDeleteView(generic.BulkDeleteView):
 
 
 @register_model_view(Project, "invites")
-class ProjectInviteTabView(generic.ObjectChildrenView):
+class ProjectInviteTabView(ProjectTabMixin, generic.ObjectChildrenView):
     actions = (BulkExport, BulkDelete)
     queryset = Project.objects.all()
     child_model = ProjectInvite
@@ -94,6 +96,28 @@ class ProjectInviteTabView(generic.ObjectChildrenView):
         permission="ras.view_projectinvite",
         weight=150,
     )
+
+    def get_tab_actions(self, request, instance):
+        if not request.user.has_perm("ras.add_projectinvite"):
+            return []
+        params = {"project": instance.pk}
+        return_url = reverse("ras:project_invites", kwargs={"pk": instance.pk})
+        return [
+            header_action(
+                "add_invite",
+                _("Invite User"),
+                reverse("ras:projectinvite_add"),
+                params=params,
+                return_url=return_url,
+            ),
+            header_action(
+                "import_invites",
+                _("Import Invites"),
+                reverse("ras:projectinvite_bulk_import"),
+                params=params,
+                return_url=return_url,
+            ),
+        ]
 
     def get_children(self, request, parent):
         return parent.invites.pending().restrict(request.user, "view")

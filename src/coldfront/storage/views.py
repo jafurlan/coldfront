@@ -250,6 +250,16 @@ class StorageSnapshotPolicyBulkDeleteView(generic.BulkDeleteView):
 
 @register_model_view(Allocation, "storage-quota", path="storage-quota")
 class AllocationStorageQuotaView(generic.ObjectView):
+    """
+    An allocation's storage quota, shown as a tab of the allocation.
+
+    The page's object is the allocation -- that is what the title, breadcrumbs and tab strip are
+    about -- but its content is a different record. `record` is the generic name for that, so the
+    React detail page renders this tab without a component of its own.
+    """
+
+    inertia = True
+    component_model = StorageQuota
     queryset = Allocation.objects.all()
     template_name = "storage/allocation/storage_quota.html"
     tab = ViewTab(
@@ -261,14 +271,15 @@ class AllocationStorageQuotaView(generic.ObjectView):
 
     def get_permitted_actions(self, request, model=None, actions=None):
         # Actions target the StorageQuota, not the Allocation
-        from coldfront.storage.models import StorageQuota
-
         return super().get_permitted_actions(request, model=StorageQuota, actions=(EditObject,))
 
     def get_extra_context(self, request, instance):
-        storage_quota = instance.storage_storagequota_extensions.first()
+        record = instance.storage_storagequota_extensions.first()
         return_url = get_action_url(instance, action="storage-quota", kwargs={"pk": instance.pk})
         return {
-            "storage_quota": storage_quota,
+            "record": record,
+            # Names the card and its empty state. An allocation need not have a quota, and then
+            # the model is the only thing left that can say what is missing.
+            "model": StorageQuota,
             "return_url": return_url,
         }

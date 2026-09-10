@@ -1,0 +1,23 @@
+{
+  "name": "demo-react-plugin-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Frontend for the ColdFront demo React plugin. Built independently of the host.",
+  "scripts": {
+    "build": "rm -rf ../static/demo_react_plugin && vite build",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@inertiajs/react": "^3.7.0",
+    "@tailwindcss/vite": "4.3.3",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.7",
+    "@vitejs/plugin-react": "^5.2.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "tailwindcss": "4.3.3",
+    "typescript": "~5.9.2",
+    "vite": "^7.3.6"
+  }
+}

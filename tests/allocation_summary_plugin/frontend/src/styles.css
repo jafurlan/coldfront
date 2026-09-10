@@ -1,0 +1,29 @@
+/* SPDX-FileCopyrightText: (C) University at Buffalo
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
+ * This plugin's own stylesheet, compiled independently of ColdFront.
+ *
+ * Tailwind is a compiler, not a stylesheet: it emits only the utility classes it can see in
+ * source at build time, and ColdFront's build scans ColdFront's source, never a plugin's. The
+ * components in this directory are built from `@coldfront/ui` primitives -- which need nothing,
+ * their classes are already in the host stylesheet -- plus raw utilities for layout, which exist
+ * only because this build emits them.
+ */
+
+/* Preflight is deliberately absent: the host page applies it once already, and a second copy
+   would re-reset every element below whatever ColdFront had styled. */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+
+/* ColdFront's design tokens. Names only -- the values are declared once by the host, so
+   `text-warning` here resolves to whatever the host's theme currently says, in both light and
+   dark mode, without shipping a copy that could go stale. An out-of-tree plugin points this at
+   the coldfront package in site-packages instead. */
+@import '../../../../src/coldfront/static/src/inertia/theme.css';
+
+/* Scan only this plugin. */
+@source './';

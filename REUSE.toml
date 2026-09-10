@@ -43,8 +43,16 @@ path = [
     "uv.lock",
     "src/coldfront/static/package-lock.json",
     "src/coldfront/static/bundles/manifest.json",
+    "src/coldfront/static/bundles/manifest.vendor.json",
     "src/coldfront/static/package.json",
     "src/coldfront/static/tsconfig.json",
+    "src/coldfront/static/components.json",
+    "tests/demo_react_plugin/frontend/package.json",
+    "tests/demo_react_plugin/frontend/package-lock.json",
+    "tests/demo_react_plugin/frontend/tsconfig.json",
+    "tests/allocation_summary_plugin/frontend/package.json",
+    "tests/allocation_summary_plugin/frontend/package-lock.json",
+    "tests/allocation_summary_plugin/frontend/tsconfig.json",
     "src/coldfront/static/.prettierignore",
     "src/coldfront/static/.prettierrc",
     "src/coldfront/**.png",
@@ -52,6 +60,27 @@ path = [
 ]
 SPDX-FileCopyrightText = "NONE"
 SPDX-License-Identifier = "CC0-1.0"
+
+# Vendored shadcn/ui source. The shadcn CLI copies these into the project rather than installing
+# them as a dependency, and rewrites them in place on `shadcn add --overwrite`, so the attribution
+# lives here instead of in per-file headers that regeneration would drop.
+[[annotations]]
+path = [
+    "src/coldfront/static/src/inertia/ui/shadcn/**",
+    "src/coldfront/static/src/inertia/hooks/use-mobile.ts",
+]
+SPDX-FileCopyrightText = "Copyright (c) 2023 shadcn"
+SPDX-License-Identifier = "MIT"
+
+# IBM Plex, emitted into bundles/ by Vite from the @fontsource packages. Every subset the
+# variable family ships is written out; a page only downloads the ones its unicode-range matches.
+[[annotations]]
+path = [
+    "src/coldfront/static/bundles/ibm-plex-*.woff",
+    "src/coldfront/static/bundles/ibm-plex-*.woff2",
+]
+SPDX-FileCopyrightText = "Copyright 2019 IBM Corp."
+SPDX-License-Identifier = "OFL-1.1"
 
 [[annotations]]
 path = [

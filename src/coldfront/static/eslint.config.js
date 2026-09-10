@@ -7,11 +7,12 @@ import { globalIgnores } from "eslint/config";
 export default tseslint.config([
   globalIgnores(["assets"]),
   {
-    files: ["**/*.ts"],
+    files: ["**/*.ts", "**/*.tsx"],
     extends: [js.configs.recommended, tseslint.configs.recommended, prettier],
     languageOptions: {
       ecmaVersion: 2020,
       globals: globals.browser,
+      parserOptions: { ecmaFeatures: { jsx: true } },
     },
   },
 ]);

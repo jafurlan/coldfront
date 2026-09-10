@@ -73,6 +73,7 @@ nav = [
   {"Plugins" = [
      "plugins/index.md",
      "plugins/development.md",
+     "plugins/react-frontend.md",
      "plugins/billing.md",
   ]},
   {"Admin Guide" = [

@@ -58,6 +58,22 @@ class ObjectAction:
             return
 
     @classmethod
+    def get_url_for(cls, target, parent=None):
+        """
+        Return this action's URL, given what it acts on and (on a child tab) the parent object.
+
+        Most actions resolve from the target alone, so this just defers to ``get_url()``. An
+        action whose route is scoped to the parent -- unlinking a project's publications, say --
+        overrides this instead of ``get_url()``, because the parent is the only place its pk
+        can come from.
+
+        Args:
+            target: The instance or model class the action applies to.
+            parent: The parent object, on a child-objects view.
+        """
+        return cls.get_url(target)
+
+    @classmethod
     def get_url_params(cls, context):
         request = context["request"]
         params = request.GET.copy()

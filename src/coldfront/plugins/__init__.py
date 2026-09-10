@@ -14,7 +14,13 @@ from packaging import version
 from coldfront.exceptions import IncompatiblePluginError
 from coldfront.registry import registry
 
-from .registration import register_menu, register_menu_items, register_template_extensions
+from .components import PluginComponentExtension
+from .registration import (
+    register_component_extensions,
+    register_menu,
+    register_menu_items,
+    register_template_extensions,
+)
 from .templates import PluginTemplateExtension
 
 # Initialize plugin registry
@@ -24,6 +30,12 @@ registry["plugins"].update(
         "menus": [],
         "menu_items": {},
         "template_extensions": collections.defaultdict(list),
+        # React components contributed to page slots, keyed by model label (None = all models).
+        "component_extensions": collections.defaultdict(list),
+        # Prebuilt frontend bundles contributed by plugins, as {plugin_label: static_path}.
+        "inertia_bundles": {},
+        # Prebuilt stylesheets contributed by plugins, as {plugin_label: static_path}.
+        "inertia_stylesheets": {},
     }
 )
 
@@ -31,6 +43,7 @@ DEFAULT_RESOURCE_PATHS = {
     "menu": "navigation.menu",
     "menu_items": "navigation.menu_items",
     "template_extensions": "template_content.template_extensions",
+    "component_extensions": "component_content.component_extensions",
 }
 
 
@@ -69,6 +82,18 @@ class PluginConfig(AppConfig):
     menu = None
     menu_items = None
     template_extensions = None
+    component_extensions = None
+
+    # Path (relative to a static files directory) of a prebuilt ES module contributing React
+    # pages and components to the Inertia frontend, e.g. "myplugin/inertia/pages.js". The
+    # module must default-export a mapping of component name to a lazy import function.
+    inertia_bundle = None
+
+    # Path (relative to a static files directory) of a prebuilt stylesheet for the components in
+    # `inertia_bundle`, e.g. "myplugin/inertia/plugin.css". Only needed if the plugin writes its
+    # own Tailwind utility classes: components imported from `@coldfront/ui` are already covered
+    # by the host stylesheet. See docs/plugins/react-frontend.md.
+    inertia_styles = None
 
     def _load_resource(self, name):
         # Import from the configured path, if defined.
@@ -94,11 +119,21 @@ class PluginConfig(AppConfig):
         if template_extensions := self._load_resource("template_extensions"):
             register_template_extensions(template_extensions)
 
+        # Register React slot content (if defined)
+        if component_extensions := self._load_resource("component_extensions"):
+            register_component_extensions(component_extensions)
+
         # Register navigation menu and/or menu items (if defined)
         if menu := self._load_resource("menu"):
             register_menu(menu)
         if menu_items := self._load_resource("menu_items"):
             register_menu_items(self.verbose_name, menu_items)
+
+        # Register a prebuilt Inertia bundle and stylesheet (if defined)
+        if self.inertia_bundle:
+            registry["plugins"]["inertia_bundles"][self.label] = self.inertia_bundle
+        if self.inertia_styles:
+            registry["plugins"]["inertia_stylesheets"][self.label] = self.inertia_styles
 
     @classmethod
     def validate(cls, user_config, coldfront_version):
@@ -135,6 +170,7 @@ class PluginConfig(AppConfig):
 
 
 __all__ = (
+    "PluginComponentExtension",
     "PluginTemplateExtension",
     "PluginConfig",
 )

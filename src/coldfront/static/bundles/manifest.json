@@ -1,4 +1,36 @@
 {
+  "../node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-cyrillic-ext-wght-normal.woff2": {
+    "file": "ibm-plex-sans-cyrillic-ext-wght-normal.woff2",
+    "src": "../node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-cyrillic-ext-wght-normal.woff2"
+  },
+  "../node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-cyrillic-wght-normal.woff2": {
+    "file": "ibm-plex-sans-cyrillic-wght-normal.woff2",
+    "src": "../node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-cyrillic-wght-normal.woff2"
+  },
+  "../node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-greek-wght-normal.woff2": {
+    "file": "ibm-plex-sans-greek-wght-normal.woff2",
+    "src": "../node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-greek-wght-normal.woff2"
+  },
+  "../node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-ext-wght-normal.woff2": {
+    "file": "ibm-plex-sans-latin-ext-wght-normal.woff2",
+    "src": "../node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-ext-wght-normal.woff2"
+  },
+  "../node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2": {
+    "file": "ibm-plex-sans-latin-wght-normal.woff2",
+    "src": "../node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2"
+  },
+  "../node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-vietnamese-wght-normal.woff2": {
+    "file": "ibm-plex-sans-vietnamese-wght-normal.woff2",
+    "src": "../node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-vietnamese-wght-normal.woff2"
+  },
+  "../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff": {
+    "file": "ibm-plex-mono-latin-400-normal.woff",
+    "src": "../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff"
+  },
+  "../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2": {
+    "file": "ibm-plex-mono-latin-400-normal.woff2",
+    "src": "../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2"
+  },
   "../node_modules/@fortawesome/fontawesome-free/webfonts/fa-brands-400.woff2": {
     "file": "fa-brands-400.woff2",
     "src": "../node_modules/@fortawesome/fontawesome-free/webfonts/fa-brands-400.woff2"
@@ -10,6 +42,60 @@
   "../node_modules/@fortawesome/fontawesome-free/webfonts/fa-solid-900.woff2": {
     "file": "fa-solid-900.woff2",
     "src": "../node_modules/@fortawesome/fontawesome-free/webfonts/fa-solid-900.woff2"
+  },
+  "../node_modules/@fortawesome/fontawesome-free/webfonts/fa-v4compatibility.woff2": {
+    "file": "fa-v4compatibility.woff2",
+    "src": "../node_modules/@fortawesome/fontawesome-free/webfonts/fa-v4compatibility.woff2"
+  },
+  "_Card.js": {
+    "file": "Card.js",
+    "name": "Card",
+    "imports": [
+      "inertia/main.tsx"
+    ]
+  },
+  "_ObjectHeader.js": {
+    "file": "ObjectHeader.js",
+    "name": "ObjectHeader",
+    "imports": [
+      "inertia/main.tsx",
+      "_index2.js",
+      "_index.js"
+    ]
+  },
+  "_TableSearch.js": {
+    "file": "TableSearch.js",
+    "name": "TableSearch",
+    "imports": [
+      "_Card.js",
+      "_select.js",
+      "inertia/main.tsx",
+      "_index.js",
+      "_index2.js"
+    ]
+  },
+  "_index.js": {
+    "file": "index.js",
+    "name": "index",
+    "imports": [
+      "inertia/main.tsx"
+    ]
+  },
+  "_index2.js": {
+    "file": "index2.js",
+    "name": "index",
+    "imports": [
+      "inertia/main.tsx",
+      "_index.js"
+    ]
+  },
+  "_select.js": {
+    "file": "select.js",
+    "name": "select",
+    "imports": [
+      "inertia/main.tsx",
+      "_index.js"
+    ]
   },
   "coldfront.ts": {
     "file": "coldfront.js",
@@ -23,6 +109,100 @@
       "fa-solid-900.woff2",
       "fa-brands-400.woff2",
       "fa-regular-400.woff2"
+    ]
+  },
+  "inertia/main.tsx": {
+    "file": "inertia.js",
+    "name": "inertia",
+    "src": "inertia/main.tsx",
+    "isEntry": true,
+    "dynamicImports": [
+      "inertia/pages/Generic/Children.tsx",
+      "inertia/pages/Generic/Detail.tsx",
+      "inertia/pages/Generic/Edit.tsx",
+      "inertia/pages/Generic/List.tsx",
+      "inertia/pages/Hello.tsx"
+    ],
+    "css": [
+      "inertia.css"
+    ],
+    "assets": [
+      "fa-brands-400.woff2",
+      "fa-regular-400.woff2",
+      "fa-solid-900.woff2",
+      "fa-v4compatibility.woff2",
+      "ibm-plex-sans-cyrillic-ext-wght-normal.woff2",
+      "ibm-plex-sans-cyrillic-wght-normal.woff2",
+      "ibm-plex-sans-greek-wght-normal.woff2",
+      "ibm-plex-sans-vietnamese-wght-normal.woff2",
+      "ibm-plex-sans-latin-ext-wght-normal.woff2",
+      "ibm-plex-sans-latin-wght-normal.woff2",
+      "ibm-plex-mono-latin-400-normal.woff2",
+      "ibm-plex-mono-latin-400-normal.woff"
+    ]
+  },
+  "inertia/pages/Generic/Children.tsx": {
+    "file": "Children.js",
+    "name": "Children",
+    "src": "inertia/pages/Generic/Children.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_TableSearch.js",
+      "_ObjectHeader.js",
+      "inertia/main.tsx",
+      "_Card.js",
+      "_select.js",
+      "_index.js",
+      "_index2.js"
+    ]
+  },
+  "inertia/pages/Generic/Detail.tsx": {
+    "file": "Detail.js",
+    "name": "Detail",
+    "src": "inertia/pages/Generic/Detail.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_ObjectHeader.js",
+      "inertia/main.tsx",
+      "_Card.js",
+      "_index2.js",
+      "_index.js"
+    ]
+  },
+  "inertia/pages/Generic/Edit.tsx": {
+    "file": "Edit.js",
+    "name": "Edit",
+    "src": "inertia/pages/Generic/Edit.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "inertia/main.tsx",
+      "_select.js",
+      "_Card.js",
+      "_index.js"
+    ]
+  },
+  "inertia/pages/Generic/List.tsx": {
+    "file": "List.js",
+    "name": "List",
+    "src": "inertia/pages/Generic/List.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_TableSearch.js",
+      "inertia/main.tsx",
+      "_Card.js",
+      "_select.js",
+      "_index.js",
+      "_index2.js"
+    ]
+  },
+  "inertia/pages/Hello.tsx": {
+    "file": "Hello.js",
+    "name": "Hello",
+    "src": "inertia/pages/Hello.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_Card.js",
+      "inertia/main.tsx"
     ]
   }
 }

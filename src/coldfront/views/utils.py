@@ -7,6 +7,7 @@ from django.contrib import messages
 from django.db.models import ProtectedError, RestrictedError
 from django.urls import reverse
 from django.utils.html import escape
+from django.utils.http import urlencode
 from django.utils.safestring import mark_safe
 from django.utils.translation import gettext_lazy as _
 
@@ -134,3 +135,36 @@ def handle_protectederror(obj_list, request, e):
     err_message += ", ".join(dependent_objects)
 
     messages.error(request, mark_safe(err_message))
+
+
+def header_action(name, label, url, *, params=None, return_url=None) -> dict:
+    """
+    Build one header button as props, in the shape ``serialize_actions()`` emits.
+
+    Some buttons have no ``ObjectAction`` behind them: the Django UI declares them directly in an
+    ``extra_controls`` template block, which an Inertia page never renders. A view that wants
+    them on its React page returns them from ``get_extra_context()`` as ``extra_actions``.
+    Describing a button as data instead of markup is the trade this whole port makes -- it works
+    for both UIs, and it can be tested, which markup in a template block cannot.
+
+    It lives here rather than beside ``serialize_actions()`` in ``coldfront.inertia.props``
+    because views call it at import time, and that module reaches DRF while settings are still
+    being assembled.
+
+    Args:
+        name: A stable identifier, used as the React key.
+        label: The button's text.
+        url: The target URL, before query parameters.
+        params: Query parameters the target needs (``project`` for the add forms).
+        return_url: Where the target should send the user back to.
+    """
+    query = dict(params or {})
+    if return_url:
+        query["return_url"] = return_url
+    return {
+        "name": name,
+        "label": label,
+        "url": f"{url}?{urlencode(query)}" if query else url,
+        "multi": False,
+        "return_url": None,
+    }

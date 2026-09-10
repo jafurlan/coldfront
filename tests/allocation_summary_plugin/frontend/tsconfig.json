@@ -1,0 +1,37 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "verbatimModuleSyntax": true,
+
+    // The path mapping below pulls in host source that uses import.meta.glob, a Vite API.
+    "types": ["vite/client"],
+
+    // ColdFront supplies @coldfront/ui at runtime through the page's import map, so it is not an
+    // installed package and nothing on disk declares its types. Point the compiler at the host's
+    // own source -- the same module the import map resolves to -- so the editor can type it.
+    //
+    // A plugin developed outside the ColdFront repo maps this at its installed location instead,
+    // e.g. "<venv>/lib/python3.x/site-packages/coldfront/static/src/inertia/ui/index.ts".
+    "paths": {
+      "@coldfront/ui": ["../../../src/coldfront/static/src/inertia/ui/index.ts"],
+
+      // The host's own components import through "@/", so type-checking them needs the alias too.
+      "@/*": ["../../../src/coldfront/static/src/*"],
+
+      // Both this package and the host have @types/react installed. Without pinning, TypeScript
+      // loads both and every host component fails with "Two different types with this name exist".
+      "react": ["./node_modules/@types/react"],
+      "react/jsx-runtime": ["./node_modules/@types/react/jsx-runtime"],
+      "react-dom": ["./node_modules/@types/react-dom"]
+    }
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx"],
+  "exclude": ["node_modules"]
+}

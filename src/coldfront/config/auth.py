@@ -38,7 +38,9 @@ AUTH_PASSWORD_VALIDATORS = [
 SESSION_COOKIE_AGE = ENV.int("SESSION_INACTIVITY_TIMEOUT", default=60 * 60)
 SESSION_SAVE_EVERY_REQUEST = True
 SESSION_COOKIE_SAMESITE = "Strict"
-SESSION_COOKIE_SECURE = True
+# Secure by default. Overridable only so that a plain-HTTP local dev server can hold a session;
+# a Secure cookie is never sent back over http://, so login silently loops without this.
+SESSION_COOKIE_SECURE = ENV.bool("SESSION_COOKIE_SECURE", default=True)
 
 API_TOKEN_PEPPERS = ENV.dict("API_TOKEN_PEPPERS", default={})
 

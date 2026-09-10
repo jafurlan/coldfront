@@ -55,6 +55,7 @@ class ObjectView(ActionsMixin, BaseObjectView):
 
     tab = None
     actions = (CloneObject, EditObject, DeleteObject)
+    component_kind = "Detail"
 
     def get_required_permission(self):
         return get_permission_for_model(self.queryset.model, "view")
@@ -83,9 +84,8 @@ class ObjectView(ActionsMixin, BaseObjectView):
         instance = self.get_object(**kwargs)
         actions = self.get_permitted_actions(request.user, model=instance)
 
-        return render(
+        return self.render_page(
             request,
-            self.get_template_name(),
             {
                 "object": instance,
                 "actions": actions,
@@ -106,6 +106,7 @@ class ObjectEditView(GetReturnURLMixin, BaseObjectView):
     template_name = "generic/object_edit.html"
     form = None
     form_component_name = "form"
+    component_kind = "Edit"
 
     def dispatch(self, request, *args, **kwargs):
         # Determine required permission based on whether we are editing an existing object
@@ -199,9 +200,8 @@ class ObjectEditView(GetReturnURLMixin, BaseObjectView):
         if htmx_partial(request):
             return HttpResponse(render_component(request, self.form_component_name, context))
 
-        return render(
+        return self.render_page(
             request,
-            self.template_name,
             {
                 **context,
                 "return_url": self.get_return_url(request, obj),
@@ -320,7 +320,7 @@ class ObjectEditView(GetReturnURLMixin, BaseObjectView):
         if "_quickadd" in request.POST:
             return render(request, "generic/quick_add.html", context)
 
-        return render(request, self.template_name, context)
+        return self.render_page(request, context)
 
 
 class ObjectDeleteView(GetReturnURLMixin, BaseObjectView):
@@ -498,6 +498,7 @@ class ObjectChildrenView(ObjectView, ActionsMixin, TableMixin):
     filterset_form = None
     actions = (CloneObject, EditObject, DeleteObject)
     template_name = "generic/object_children.html"
+    component_kind = "Children"
 
     def get_children(self, request, parent):
         """
@@ -554,9 +555,8 @@ class ObjectChildrenView(ObjectView, ActionsMixin, TableMixin):
                 )
             )
 
-        return render(
+        return self.render_page(
             request,
-            self.get_template_name(),
             {
                 "object": instance,
                 "model": self.child_model,

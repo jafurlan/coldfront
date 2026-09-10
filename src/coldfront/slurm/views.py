@@ -401,6 +401,15 @@ class SlurmUserBulkDeleteView(generic.BulkDeleteView):
 
 @register_model_view(Allocation, "slurm-association", path="slurm-association")
 class AllocationSlurmAssociationView(generic.ObjectView):
+    """
+    An allocation's Slurm association, shown as a tab of the allocation.
+
+    The same shape as the storage-quota tab: the header belongs to the allocation, the record
+    beneath it does not. See `AllocationStorageQuotaView` for what `record` buys.
+    """
+
+    inertia = True
+    component_model = SlurmAssociation
     queryset = Allocation.objects.all()
     template_name = "slurm/allocation/slurm_association.html"
     tab = ViewTab(
@@ -412,14 +421,13 @@ class AllocationSlurmAssociationView(generic.ObjectView):
 
     def get_permitted_actions(self, request, model=None, actions=None):
         # Actions target the SlurmAssociation, not the Allocation
-        from coldfront.slurm.models import SlurmAssociation
-
         return super().get_permitted_actions(request, model=SlurmAssociation, actions=(EditObject,))
 
     def get_extra_context(self, request, instance):
-        slurm_association = instance.slurm_slurmassociation_extensions.first()
+        record = instance.slurm_slurmassociation_extensions.first()
         return_url = get_action_url(instance, action="slurm-association", kwargs={"pk": instance.pk})
         return {
-            "slurm_association": slurm_association,
+            "record": record,
+            "model": SlurmAssociation,
             "return_url": return_url,
         }

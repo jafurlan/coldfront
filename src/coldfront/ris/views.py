@@ -11,7 +11,7 @@ from django.utils.translation import gettext_lazy as _
 from django_cotton import render_component
 
 from coldfront.ras.models import Project
-from coldfront.ras.views.projects import ProjectBulkUnlinkView
+from coldfront.ras.views.projects import ProjectBulkUnlinkView, ProjectTabMixin, header_action
 from coldfront.registry import register_model_view
 from coldfront.ris import filtersets, forms, tables
 from coldfront.ris.models import Funding, Publication
@@ -170,7 +170,7 @@ class FundingBulkDeleteView(generic.BulkDeleteView):
 
 
 @register_model_view(Project, "publications", path="publications")
-class ProjectPublicationTabView(generic.ObjectChildrenView):
+class ProjectPublicationTabView(ProjectTabMixin, generic.ObjectChildrenView):
     actions = (BulkExport, UnlinkPublications)
     queryset = Project.objects.all()
     child_model = Publication
@@ -185,12 +185,24 @@ class ProjectPublicationTabView(generic.ObjectChildrenView):
         weight=300,
     )
 
+    def get_tab_actions(self, request, instance):
+        if not request.user.has_perm("ras.change_project"):
+            return []
+        return [
+            header_action(
+                "add_publication",
+                _("Add Publication"),
+                reverse("ras:project_add_publication", kwargs={"pk": instance.pk}),
+                return_url=reverse("ras:project_publications", kwargs={"pk": instance.pk}),
+            )
+        ]
+
     def get_children(self, request, parent):
         return Publication.objects.restrict(request.user, "view").filter(projects=parent)
 
 
 @register_model_view(Project, "funding", path="funding")
-class ProjectFundingTabView(generic.ObjectChildrenView):
+class ProjectFundingTabView(ProjectTabMixin, generic.ObjectChildrenView):
     actions = (BulkExport, UnlinkFunding)
     queryset = Project.objects.all()
     child_model = Funding
@@ -204,6 +216,18 @@ class ProjectFundingTabView(generic.ObjectChildrenView):
         permission="ris.view_funding",
         weight=700,
     )
+
+    def get_tab_actions(self, request, instance):
+        if not request.user.has_perm("ras.change_project"):
+            return []
+        return [
+            header_action(
+                "add_funding",
+                _("Add Funding"),
+                reverse("ras:project_add_funding", kwargs={"pk": instance.pk}),
+                return_url=reverse("ras:project_funding", kwargs={"pk": instance.pk}),
+            )
+        ]
 
     def get_children(self, request, parent):
         return Funding.objects.restrict(request.user, "view").filter(projects=parent)

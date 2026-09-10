@@ -52,6 +52,7 @@ class ObjectListView(BaseMultiObjectView, ActionsMixin, TableMixin):
     template_name = "generic/object_list.html"
     filterset = None
     filterset_form = None
+    component_kind = "List"
     # actions = (AddObject, BulkImport, BulkExport, BulkEdit, BulkRename, BulkDelete)
     actions = (AddObject, BulkImport, BulkExport, BulkEdit, BulkDelete)
 
@@ -169,7 +170,7 @@ class ObjectListView(BaseMultiObjectView, ActionsMixin, TableMixin):
             **self.get_extra_context(request),
         }
 
-        return render(request, self.template_name, context)
+        return self.render_page(request, context)
 
 
 class BulkImportView(GetReturnURLMixin, BaseMultiObjectView):

@@ -24,10 +24,22 @@ class UnlinkChildren(ObjectAction):
     """
 
     url_name = None
+    # A stable identifier for the button. Unused for URL resolution -- get_url_for() overrides
+    # that -- but the React pages key their buttons on it, and "" is not a key.
+    name = "bulk_unlink"
     label = _("Remove Selected")
     multi = True
     permissions_required = {"unlink"}
     template_name = "button.bulk_delete"
+
+    @classmethod
+    def get_url_for(cls, target, parent=None):
+        # target is the child model class, which carries no route to this view; the pk has to
+        # come from the parent project. Overriding here rather than in render() alone is what
+        # lets the action reach the React pages, which build buttons from data, not markup.
+        if parent is None or getattr(parent, "pk", None) is None:
+            return None
+        return reverse(cls.url_name, kwargs={"pk": parent.pk})
 
     @classmethod
     def render(cls, context, obj, **kwargs):
@@ -37,7 +49,7 @@ class UnlinkChildren(ObjectAction):
         ctx = {
             "perms": context["perms"],
             "request": request,
-            "url": reverse(cls.url_name, kwargs={"pk": project.pk}),
+            "url": cls.get_url_for(obj, project),
             "url_params": cls.get_url_params(context),
             "label": cls.label,
             **cls.get_context(context, obj),

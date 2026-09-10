@@ -1,0 +1,245 @@
+{
+  "_vendor.chunk.ObjectHeader.js": {
+    "file": "vendor.chunk.ObjectHeader.js",
+    "name": "ObjectHeader",
+    "imports": [
+      "_vendor.chunk.jsx-runtime.js",
+      "_vendor.chunk.react.js",
+      "inertia/vendor/inertia.js",
+      "_vendor.chunk.index.js"
+    ]
+  },
+  "_vendor.chunk.TableSearch.js": {
+    "file": "vendor.chunk.TableSearch.js",
+    "name": "TableSearch",
+    "imports": [
+      "_vendor.chunk.jsx-runtime.js",
+      "inertia/vendor/inertia.js",
+      "_vendor.chunk.index.js"
+    ]
+  },
+  "_vendor.chunk._commonjsHelpers.js": {
+    "file": "vendor.chunk._commonjsHelpers.js",
+    "name": "_commonjsHelpers"
+  },
+  "_vendor.chunk.index.js": {
+    "file": "vendor.chunk.index.js",
+    "name": "index",
+    "imports": [
+      "_vendor.chunk.jsx-runtime.js",
+      "_vendor.chunk.react.js",
+      "inertia/vendor/inertia.js",
+      "_vendor.chunk.react-dom.js",
+      "_vendor2.chunk.index.js"
+    ],
+    "dynamicImports": [
+      "inertia/pages/Generic/Children.tsx",
+      "inertia/pages/Generic/Detail.tsx",
+      "inertia/pages/Generic/Edit.tsx",
+      "inertia/pages/Generic/List.tsx",
+      "inertia/pages/Hello.tsx"
+    ]
+  },
+  "_vendor.chunk.jsx-runtime.js": {
+    "file": "vendor.chunk.jsx-runtime.js",
+    "name": "jsx-runtime"
+  },
+  "_vendor.chunk.react-dom-client.js": {
+    "file": "vendor.chunk.react-dom-client.js",
+    "name": "react-dom-client",
+    "imports": [
+      "_vendor2.chunk.index.js",
+      "_vendor3.chunk.index.js"
+    ]
+  },
+  "_vendor.chunk.react-dom.js": {
+    "file": "vendor.chunk.react-dom.js",
+    "name": "react-dom",
+    "imports": [
+      "_vendor.chunk._commonjsHelpers.js",
+      "_vendor3.chunk.index.js"
+    ]
+  },
+  "_vendor.chunk.react.js": {
+    "file": "vendor.chunk.react.js",
+    "name": "react",
+    "imports": [
+      "_vendor.chunk._commonjsHelpers.js",
+      "_vendor2.chunk.index.js"
+    ]
+  },
+  "_vendor2.chunk.index.js": {
+    "file": "vendor2.chunk.index.js",
+    "name": "index"
+  },
+  "_vendor3.chunk.index.js": {
+    "file": "vendor3.chunk.index.js",
+    "name": "index",
+    "imports": [
+      "_vendor2.chunk.index.js"
+    ]
+  },
+  "inertia/pages/Generic/Children.tsx": {
+    "file": "vendor.chunk.Children.js",
+    "name": "Children",
+    "src": "inertia/pages/Generic/Children.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor.chunk.jsx-runtime.js",
+      "_vendor.chunk.index.js",
+      "_vendor.chunk.ObjectHeader.js",
+      "_vendor.chunk.TableSearch.js",
+      "_vendor.chunk.react.js",
+      "_vendor.chunk._commonjsHelpers.js",
+      "_vendor2.chunk.index.js",
+      "inertia/vendor/inertia.js",
+      "_vendor.chunk.react-dom.js",
+      "_vendor3.chunk.index.js",
+      "_vendor.chunk.react-dom-client.js"
+    ]
+  },
+  "inertia/pages/Generic/Detail.tsx": {
+    "file": "vendor.chunk.Detail.js",
+    "name": "Detail",
+    "src": "inertia/pages/Generic/Detail.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor.chunk.jsx-runtime.js",
+      "inertia/vendor/inertia.js",
+      "_vendor.chunk.ObjectHeader.js",
+      "_vendor.chunk.index.js",
+      "_vendor.chunk.react.js",
+      "_vendor.chunk._commonjsHelpers.js",
+      "_vendor2.chunk.index.js",
+      "_vendor.chunk.react-dom.js",
+      "_vendor3.chunk.index.js",
+      "_vendor.chunk.react-dom-client.js"
+    ]
+  },
+  "inertia/pages/Generic/Edit.tsx": {
+    "file": "vendor.chunk.Edit.js",
+    "name": "Edit",
+    "src": "inertia/pages/Generic/Edit.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor.chunk.jsx-runtime.js",
+      "_vendor.chunk.index.js",
+      "_vendor.chunk.react.js",
+      "_vendor.chunk._commonjsHelpers.js",
+      "_vendor2.chunk.index.js",
+      "inertia/vendor/inertia.js",
+      "_vendor.chunk.react-dom.js",
+      "_vendor3.chunk.index.js",
+      "_vendor.chunk.react-dom-client.js"
+    ]
+  },
+  "inertia/pages/Generic/List.tsx": {
+    "file": "vendor.chunk.List.js",
+    "name": "List",
+    "src": "inertia/pages/Generic/List.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor.chunk.jsx-runtime.js",
+      "inertia/vendor/inertia.js",
+      "_vendor.chunk.index.js",
+      "_vendor.chunk.TableSearch.js",
+      "_vendor.chunk.react.js",
+      "_vendor.chunk._commonjsHelpers.js",
+      "_vendor2.chunk.index.js",
+      "_vendor.chunk.react-dom.js",
+      "_vendor3.chunk.index.js",
+      "_vendor.chunk.react-dom-client.js"
+    ]
+  },
+  "inertia/pages/Hello.tsx": {
+    "file": "vendor.chunk.Hello.js",
+    "name": "Hello",
+    "src": "inertia/pages/Hello.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor.chunk.jsx-runtime.js",
+      "inertia/vendor/inertia.js",
+      "_vendor.chunk.index.js",
+      "_vendor.chunk.react.js",
+      "_vendor.chunk._commonjsHelpers.js",
+      "_vendor2.chunk.index.js",
+      "_vendor.chunk.react-dom.js",
+      "_vendor3.chunk.index.js",
+      "_vendor.chunk.react-dom-client.js"
+    ]
+  },
+  "inertia/ui/index.ts": {
+    "file": "vendor.ui.js",
+    "name": "vendor.ui",
+    "src": "inertia/ui/index.ts",
+    "isEntry": true,
+    "imports": [
+      "_vendor.chunk.index.js",
+      "_vendor.chunk.jsx-runtime.js",
+      "_vendor.chunk.react.js",
+      "_vendor.chunk._commonjsHelpers.js",
+      "_vendor2.chunk.index.js",
+      "inertia/vendor/inertia.js",
+      "_vendor.chunk.react-dom.js",
+      "_vendor3.chunk.index.js",
+      "_vendor.chunk.react-dom-client.js"
+    ]
+  },
+  "inertia/vendor/inertia.js": {
+    "file": "vendor.inertia.js",
+    "name": "vendor.inertia",
+    "src": "inertia/vendor/inertia.js",
+    "isEntry": true,
+    "imports": [
+      "_vendor.chunk.react.js",
+      "_vendor.chunk.react-dom.js",
+      "_vendor.chunk.react-dom-client.js",
+      "_vendor.chunk._commonjsHelpers.js",
+      "_vendor2.chunk.index.js",
+      "_vendor3.chunk.index.js"
+    ]
+  },
+  "inertia/vendor/jsx-runtime.js": {
+    "file": "vendor.jsx-runtime.js",
+    "name": "vendor.jsx-runtime",
+    "src": "inertia/vendor/jsx-runtime.js",
+    "isEntry": true,
+    "imports": [
+      "_vendor.chunk.jsx-runtime.js"
+    ]
+  },
+  "inertia/vendor/react-dom-client.js": {
+    "file": "vendor.react-dom-client.js",
+    "name": "vendor.react-dom-client",
+    "src": "inertia/vendor/react-dom-client.js",
+    "isEntry": true,
+    "imports": [
+      "_vendor.chunk.react-dom-client.js",
+      "_vendor2.chunk.index.js",
+      "_vendor3.chunk.index.js"
+    ]
+  },
+  "inertia/vendor/react-dom.js": {
+    "file": "vendor.react-dom.js",
+    "name": "vendor.react-dom",
+    "src": "inertia/vendor/react-dom.js",
+    "isEntry": true,
+    "imports": [
+      "_vendor.chunk.react-dom.js",
+      "_vendor.chunk._commonjsHelpers.js",
+      "_vendor3.chunk.index.js",
+      "_vendor2.chunk.index.js"
+    ]
+  },
+  "inertia/vendor/react.js": {
+    "file": "vendor.react.js",
+    "name": "vendor.react",
+    "src": "inertia/vendor/react.js",
+    "isEntry": true,
+    "imports": [
+      "_vendor.chunk.react.js",
+      "_vendor.chunk._commonjsHelpers.js",
+      "_vendor2.chunk.index.js"
+    ]
+  }
+}
