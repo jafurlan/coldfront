@@ -6570,6 +6570,22 @@ export type BillingDiscountsObjectFormSchemaRetrieveResponses = {
 export type BillingDiscountsObjectFormSchemaRetrieveResponse =
   BillingDiscountsObjectFormSchemaRetrieveResponses[keyof BillingDiscountsObjectFormSchemaRetrieveResponses];
 
+export type BillingDiscountsFiltersRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/billing/discounts/filters/';
+};
+
+export type BillingDiscountsFiltersRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type BillingDiscountsFiltersRetrieveResponse =
+  BillingDiscountsFiltersRetrieveResponses[keyof BillingDiscountsFiltersRetrieveResponses];
+
 export type BillingDiscountsFormSchemaRetrieveData = {
   body?: never;
   path?: never;
@@ -6827,6 +6843,22 @@ export type BillingFreeAllowancesObjectFormSchemaRetrieveResponses = {
 export type BillingFreeAllowancesObjectFormSchemaRetrieveResponse =
   BillingFreeAllowancesObjectFormSchemaRetrieveResponses[keyof BillingFreeAllowancesObjectFormSchemaRetrieveResponses];
 
+export type BillingFreeAllowancesFiltersRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/billing/free-allowances/filters/';
+};
+
+export type BillingFreeAllowancesFiltersRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type BillingFreeAllowancesFiltersRetrieveResponse =
+  BillingFreeAllowancesFiltersRetrieveResponses[keyof BillingFreeAllowancesFiltersRetrieveResponses];
+
 export type BillingFreeAllowancesFormSchemaRetrieveData = {
   body?: never;
   path?: never;
@@ -7073,6 +7105,22 @@ export type BillingInvoiceLineItemsObjectFormSchemaRetrieveResponses = {
 
 export type BillingInvoiceLineItemsObjectFormSchemaRetrieveResponse =
   BillingInvoiceLineItemsObjectFormSchemaRetrieveResponses[keyof BillingInvoiceLineItemsObjectFormSchemaRetrieveResponses];
+
+export type BillingInvoiceLineItemsFiltersRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/billing/invoice-line-items/filters/';
+};
+
+export type BillingInvoiceLineItemsFiltersRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type BillingInvoiceLineItemsFiltersRetrieveResponse =
+  BillingInvoiceLineItemsFiltersRetrieveResponses[keyof BillingInvoiceLineItemsFiltersRetrieveResponses];
 
 export type BillingInvoiceLineItemsFormSchemaRetrieveData = {
   body?: never;
@@ -7330,6 +7378,22 @@ export type BillingInvoicesObjectFormSchemaRetrieveResponses = {
 export type BillingInvoicesObjectFormSchemaRetrieveResponse =
   BillingInvoicesObjectFormSchemaRetrieveResponses[keyof BillingInvoicesObjectFormSchemaRetrieveResponses];
 
+export type BillingInvoicesFiltersRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/billing/invoices/filters/';
+};
+
+export type BillingInvoicesFiltersRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type BillingInvoicesFiltersRetrieveResponse =
+  BillingInvoicesFiltersRetrieveResponses[keyof BillingInvoicesFiltersRetrieveResponses];
+
 export type BillingInvoicesFormSchemaRetrieveData = {
   body?: never;
   path?: never;
@@ -7578,6 +7642,22 @@ export type BillingRatesObjectFormSchemaRetrieveResponses = {
 
 export type BillingRatesObjectFormSchemaRetrieveResponse =
   BillingRatesObjectFormSchemaRetrieveResponses[keyof BillingRatesObjectFormSchemaRetrieveResponses];
+
+export type BillingRatesFiltersRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/billing/rates/filters/';
+};
+
+export type BillingRatesFiltersRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type BillingRatesFiltersRetrieveResponse =
+  BillingRatesFiltersRetrieveResponses[keyof BillingRatesFiltersRetrieveResponses];
 
 export type BillingRatesFormSchemaRetrieveData = {
   body?: never;
@@ -7843,6 +7923,22 @@ export type CoreCustomFieldChoiceSetsObjectFormSchemaRetrieveResponses = {
 
 export type CoreCustomFieldChoiceSetsObjectFormSchemaRetrieveResponse =
   CoreCustomFieldChoiceSetsObjectFormSchemaRetrieveResponses[keyof CoreCustomFieldChoiceSetsObjectFormSchemaRetrieveResponses];
+
+export type CoreCustomFieldChoiceSetsFiltersRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/core/custom-field-choice-sets/filters/';
+};
+
+export type CoreCustomFieldChoiceSetsFiltersRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type CoreCustomFieldChoiceSetsFiltersRetrieveResponse =
+  CoreCustomFieldChoiceSetsFiltersRetrieveResponses[keyof CoreCustomFieldChoiceSetsFiltersRetrieveResponses];
 
 export type CoreCustomFieldChoiceSetsFormSchemaRetrieveData = {
   body?: never;
@@ -8132,6 +8228,22 @@ export type CoreCustomFieldsObjectFormSchemaRetrieveResponses = {
 export type CoreCustomFieldsObjectFormSchemaRetrieveResponse =
   CoreCustomFieldsObjectFormSchemaRetrieveResponses[keyof CoreCustomFieldsObjectFormSchemaRetrieveResponses];
 
+export type CoreCustomFieldsFiltersRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/core/custom-fields/filters/';
+};
+
+export type CoreCustomFieldsFiltersRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type CoreCustomFieldsFiltersRetrieveResponse =
+  CoreCustomFieldsFiltersRetrieveResponses[keyof CoreCustomFieldsFiltersRetrieveResponses];
+
 export type CoreCustomFieldsFormSchemaRetrieveData = {
   body?: never;
   path?: never;
@@ -8390,6 +8502,22 @@ export type CoreSavedFiltersObjectFormSchemaRetrieveResponses = {
 
 export type CoreSavedFiltersObjectFormSchemaRetrieveResponse =
   CoreSavedFiltersObjectFormSchemaRetrieveResponses[keyof CoreSavedFiltersObjectFormSchemaRetrieveResponses];
+
+export type CoreSavedFiltersFiltersRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/core/saved-filters/filters/';
+};
+
+export type CoreSavedFiltersFiltersRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type CoreSavedFiltersFiltersRetrieveResponse =
+  CoreSavedFiltersFiltersRetrieveResponses[keyof CoreSavedFiltersFiltersRetrieveResponses];
 
 export type CoreSavedFiltersFormSchemaRetrieveData = {
   body?: never;
@@ -8650,6 +8778,22 @@ export type CoreTableConfigsObjectFormSchemaRetrieveResponses = {
 export type CoreTableConfigsObjectFormSchemaRetrieveResponse =
   CoreTableConfigsObjectFormSchemaRetrieveResponses[keyof CoreTableConfigsObjectFormSchemaRetrieveResponses];
 
+export type CoreTableConfigsFiltersRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/core/table-configs/filters/';
+};
+
+export type CoreTableConfigsFiltersRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type CoreTableConfigsFiltersRetrieveResponse =
+  CoreTableConfigsFiltersRetrieveResponses[keyof CoreTableConfigsFiltersRetrieveResponses];
+
 export type CoreTableConfigsFormSchemaRetrieveData = {
   body?: never;
   path?: never;
@@ -8768,6 +8912,22 @@ export type CoreTaggedObjectsObjectFormSchemaRetrieveResponses = {
 
 export type CoreTaggedObjectsObjectFormSchemaRetrieveResponse =
   CoreTaggedObjectsObjectFormSchemaRetrieveResponses[keyof CoreTaggedObjectsObjectFormSchemaRetrieveResponses];
+
+export type CoreTaggedObjectsFiltersRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/core/tagged-objects/filters/';
+};
+
+export type CoreTaggedObjectsFiltersRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type CoreTaggedObjectsFiltersRetrieveResponse =
+  CoreTaggedObjectsFiltersRetrieveResponses[keyof CoreTaggedObjectsFiltersRetrieveResponses];
 
 export type CoreTaggedObjectsFormSchemaRetrieveData = {
   body?: never;
@@ -9014,6 +9174,22 @@ export type CoreTagsObjectFormSchemaRetrieveResponses = {
 
 export type CoreTagsObjectFormSchemaRetrieveResponse =
   CoreTagsObjectFormSchemaRetrieveResponses[keyof CoreTagsObjectFormSchemaRetrieveResponses];
+
+export type CoreTagsFiltersRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/core/tags/filters/';
+};
+
+export type CoreTagsFiltersRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type CoreTagsFiltersRetrieveResponse =
+  CoreTagsFiltersRetrieveResponses[keyof CoreTagsFiltersRetrieveResponses];
 
 export type CoreTagsFormSchemaRetrieveData = {
   body?: never;
@@ -9483,6 +9659,22 @@ export type RasAllocationsRevokeCreateResponses = {
 export type RasAllocationsRevokeCreateResponse =
   RasAllocationsRevokeCreateResponses[keyof RasAllocationsRevokeCreateResponses];
 
+export type RasAllocationsFiltersRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/ras/allocations/filters/';
+};
+
+export type RasAllocationsFiltersRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type RasAllocationsFiltersRetrieveResponse =
+  RasAllocationsFiltersRetrieveResponses[keyof RasAllocationsFiltersRetrieveResponses];
+
 export type RasAllocationsFormSchemaRetrieveData = {
   body?: never;
   path?: never;
@@ -9742,6 +9934,22 @@ export type RasChangeRequestsObjectFormSchemaRetrieveResponses = {
 export type RasChangeRequestsObjectFormSchemaRetrieveResponse =
   RasChangeRequestsObjectFormSchemaRetrieveResponses[keyof RasChangeRequestsObjectFormSchemaRetrieveResponses];
 
+export type RasChangeRequestsFiltersRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/ras/change-requests/filters/';
+};
+
+export type RasChangeRequestsFiltersRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type RasChangeRequestsFiltersRetrieveResponse =
+  RasChangeRequestsFiltersRetrieveResponses[keyof RasChangeRequestsFiltersRetrieveResponses];
+
 export type RasChangeRequestsFormSchemaRetrieveData = {
   body?: never;
   path?: never;
@@ -9993,6 +10201,22 @@ export type RasProjectInvitesObjectFormSchemaRetrieveResponses = {
 export type RasProjectInvitesObjectFormSchemaRetrieveResponse =
   RasProjectInvitesObjectFormSchemaRetrieveResponses[keyof RasProjectInvitesObjectFormSchemaRetrieveResponses];
 
+export type RasProjectInvitesFiltersRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/ras/project-invites/filters/';
+};
+
+export type RasProjectInvitesFiltersRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type RasProjectInvitesFiltersRetrieveResponse =
+  RasProjectInvitesFiltersRetrieveResponses[keyof RasProjectInvitesFiltersRetrieveResponses];
+
 export type RasProjectInvitesFormSchemaRetrieveData = {
   body?: never;
   path?: never;
@@ -10241,6 +10465,22 @@ export type RasProjectUsersObjectFormSchemaRetrieveResponses = {
 
 export type RasProjectUsersObjectFormSchemaRetrieveResponse =
   RasProjectUsersObjectFormSchemaRetrieveResponses[keyof RasProjectUsersObjectFormSchemaRetrieveResponses];
+
+export type RasProjectUsersFiltersRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/ras/project-users/filters/';
+};
+
+export type RasProjectUsersFiltersRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type RasProjectUsersFiltersRetrieveResponse =
+  RasProjectUsersFiltersRetrieveResponses[keyof RasProjectUsersFiltersRetrieveResponses];
 
 export type RasProjectUsersFormSchemaRetrieveData = {
   body?: never;
@@ -10507,6 +10747,22 @@ export type RasProjectsObjectFormSchemaRetrieveResponses = {
 
 export type RasProjectsObjectFormSchemaRetrieveResponse =
   RasProjectsObjectFormSchemaRetrieveResponses[keyof RasProjectsObjectFormSchemaRetrieveResponses];
+
+export type RasProjectsFiltersRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/ras/projects/filters/';
+};
+
+export type RasProjectsFiltersRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type RasProjectsFiltersRetrieveResponse =
+  RasProjectsFiltersRetrieveResponses[keyof RasProjectsFiltersRetrieveResponses];
 
 export type RasProjectsFormSchemaRetrieveData = {
   body?: never;
@@ -10814,6 +11070,22 @@ export type RasResourceTypesObjectFormSchemaRetrieveResponses = {
 export type RasResourceTypesObjectFormSchemaRetrieveResponse =
   RasResourceTypesObjectFormSchemaRetrieveResponses[keyof RasResourceTypesObjectFormSchemaRetrieveResponses];
 
+export type RasResourceTypesFiltersRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/ras/resource-types/filters/';
+};
+
+export type RasResourceTypesFiltersRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type RasResourceTypesFiltersRetrieveResponse =
+  RasResourceTypesFiltersRetrieveResponses[keyof RasResourceTypesFiltersRetrieveResponses];
+
 export type RasResourceTypesFormSchemaRetrieveData = {
   body?: never;
   path?: never;
@@ -11094,6 +11366,22 @@ export type RasResourcesObjectFormSchemaRetrieveResponses = {
 export type RasResourcesObjectFormSchemaRetrieveResponse =
   RasResourcesObjectFormSchemaRetrieveResponses[keyof RasResourcesObjectFormSchemaRetrieveResponses];
 
+export type RasResourcesFiltersRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/ras/resources/filters/';
+};
+
+export type RasResourcesFiltersRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type RasResourcesFiltersRetrieveResponse =
+  RasResourcesFiltersRetrieveResponses[keyof RasResourcesFiltersRetrieveResponses];
+
 export type RasResourcesFormSchemaRetrieveData = {
   body?: never;
   path?: never;
@@ -11337,6 +11625,22 @@ export type RisFundingObjectFormSchemaRetrieveResponses = {
 
 export type RisFundingObjectFormSchemaRetrieveResponse =
   RisFundingObjectFormSchemaRetrieveResponses[keyof RisFundingObjectFormSchemaRetrieveResponses];
+
+export type RisFundingFiltersRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/ris/funding/filters/';
+};
+
+export type RisFundingFiltersRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type RisFundingFiltersRetrieveResponse =
+  RisFundingFiltersRetrieveResponses[keyof RisFundingFiltersRetrieveResponses];
 
 export type RisFundingFormSchemaRetrieveData = {
   body?: never;
@@ -11589,6 +11893,22 @@ export type RisPublicationsObjectFormSchemaRetrieveResponses = {
 
 export type RisPublicationsObjectFormSchemaRetrieveResponse =
   RisPublicationsObjectFormSchemaRetrieveResponses[keyof RisPublicationsObjectFormSchemaRetrieveResponses];
+
+export type RisPublicationsFiltersRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/ris/publications/filters/';
+};
+
+export type RisPublicationsFiltersRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type RisPublicationsFiltersRetrieveResponse =
+  RisPublicationsFiltersRetrieveResponses[keyof RisPublicationsFiltersRetrieveResponses];
 
 export type RisPublicationsFormSchemaRetrieveData = {
   body?: never;
@@ -11862,6 +12182,22 @@ export type SlurmAccountsObjectFormSchemaRetrieveResponses = {
 export type SlurmAccountsObjectFormSchemaRetrieveResponse =
   SlurmAccountsObjectFormSchemaRetrieveResponses[keyof SlurmAccountsObjectFormSchemaRetrieveResponses];
 
+export type SlurmAccountsFiltersRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/slurm/accounts/filters/';
+};
+
+export type SlurmAccountsFiltersRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type SlurmAccountsFiltersRetrieveResponse =
+  SlurmAccountsFiltersRetrieveResponses[keyof SlurmAccountsFiltersRetrieveResponses];
+
 export type SlurmAccountsFormSchemaRetrieveData = {
   body?: never;
   path?: never;
@@ -12123,6 +12459,22 @@ export type SlurmAssociationsObjectFormSchemaRetrieveResponses = {
 
 export type SlurmAssociationsObjectFormSchemaRetrieveResponse =
   SlurmAssociationsObjectFormSchemaRetrieveResponses[keyof SlurmAssociationsObjectFormSchemaRetrieveResponses];
+
+export type SlurmAssociationsFiltersRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/slurm/associations/filters/';
+};
+
+export type SlurmAssociationsFiltersRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type SlurmAssociationsFiltersRetrieveResponse =
+  SlurmAssociationsFiltersRetrieveResponses[keyof SlurmAssociationsFiltersRetrieveResponses];
 
 export type SlurmAssociationsFormSchemaRetrieveData = {
   body?: never;
@@ -12417,6 +12769,22 @@ export type SlurmClustersObjectFormSchemaRetrieveResponses = {
 export type SlurmClustersObjectFormSchemaRetrieveResponse =
   SlurmClustersObjectFormSchemaRetrieveResponses[keyof SlurmClustersObjectFormSchemaRetrieveResponses];
 
+export type SlurmClustersFiltersRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/slurm/clusters/filters/';
+};
+
+export type SlurmClustersFiltersRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type SlurmClustersFiltersRetrieveResponse =
+  SlurmClustersFiltersRetrieveResponses[keyof SlurmClustersFiltersRetrieveResponses];
+
 export type SlurmClustersFormSchemaRetrieveData = {
   body?: never;
   path?: never;
@@ -12705,6 +13073,22 @@ export type SlurmPartitionsObjectFormSchemaRetrieveResponses = {
 export type SlurmPartitionsObjectFormSchemaRetrieveResponse =
   SlurmPartitionsObjectFormSchemaRetrieveResponses[keyof SlurmPartitionsObjectFormSchemaRetrieveResponses];
 
+export type SlurmPartitionsFiltersRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/slurm/partitions/filters/';
+};
+
+export type SlurmPartitionsFiltersRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type SlurmPartitionsFiltersRetrieveResponse =
+  SlurmPartitionsFiltersRetrieveResponses[keyof SlurmPartitionsFiltersRetrieveResponses];
+
 export type SlurmPartitionsFormSchemaRetrieveData = {
   body?: never;
   path?: never;
@@ -12945,6 +13329,22 @@ export type SlurmQosObjectFormSchemaRetrieveResponses = {
 
 export type SlurmQosObjectFormSchemaRetrieveResponse =
   SlurmQosObjectFormSchemaRetrieveResponses[keyof SlurmQosObjectFormSchemaRetrieveResponses];
+
+export type SlurmQosFiltersRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/slurm/qos/filters/';
+};
+
+export type SlurmQosFiltersRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type SlurmQosFiltersRetrieveResponse =
+  SlurmQosFiltersRetrieveResponses[keyof SlurmQosFiltersRetrieveResponses];
 
 export type SlurmQosFormSchemaRetrieveData = {
   body?: never;
@@ -13216,6 +13616,22 @@ export type SlurmUsersObjectFormSchemaRetrieveResponses = {
 export type SlurmUsersObjectFormSchemaRetrieveResponse =
   SlurmUsersObjectFormSchemaRetrieveResponses[keyof SlurmUsersObjectFormSchemaRetrieveResponses];
 
+export type SlurmUsersFiltersRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/slurm/users/filters/';
+};
+
+export type SlurmUsersFiltersRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type SlurmUsersFiltersRetrieveResponse =
+  SlurmUsersFiltersRetrieveResponses[keyof SlurmUsersFiltersRetrieveResponses];
+
 export type SlurmUsersFormSchemaRetrieveData = {
   body?: never;
   path?: never;
@@ -13485,6 +13901,22 @@ export type StorageClustersObjectFormSchemaRetrieveResponses = {
 export type StorageClustersObjectFormSchemaRetrieveResponse =
   StorageClustersObjectFormSchemaRetrieveResponses[keyof StorageClustersObjectFormSchemaRetrieveResponses];
 
+export type StorageClustersFiltersRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/storage/clusters/filters/';
+};
+
+export type StorageClustersFiltersRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type StorageClustersFiltersRetrieveResponse =
+  StorageClustersFiltersRetrieveResponses[keyof StorageClustersFiltersRetrieveResponses];
+
 export type StorageClustersFormSchemaRetrieveData = {
   body?: never;
   path?: never;
@@ -13749,6 +14181,22 @@ export type StorageQuotasObjectFormSchemaRetrieveResponses = {
 
 export type StorageQuotasObjectFormSchemaRetrieveResponse =
   StorageQuotasObjectFormSchemaRetrieveResponses[keyof StorageQuotasObjectFormSchemaRetrieveResponses];
+
+export type StorageQuotasFiltersRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/storage/quotas/filters/';
+};
+
+export type StorageQuotasFiltersRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type StorageQuotasFiltersRetrieveResponse =
+  StorageQuotasFiltersRetrieveResponses[keyof StorageQuotasFiltersRetrieveResponses];
 
 export type StorageQuotasFormSchemaRetrieveData = {
   body?: never;
@@ -14020,6 +14468,22 @@ export type StorageResourcesObjectFormSchemaRetrieveResponses = {
 export type StorageResourcesObjectFormSchemaRetrieveResponse =
   StorageResourcesObjectFormSchemaRetrieveResponses[keyof StorageResourcesObjectFormSchemaRetrieveResponses];
 
+export type StorageResourcesFiltersRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/storage/resources/filters/';
+};
+
+export type StorageResourcesFiltersRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type StorageResourcesFiltersRetrieveResponse =
+  StorageResourcesFiltersRetrieveResponses[keyof StorageResourcesFiltersRetrieveResponses];
+
 export type StorageResourcesFormSchemaRetrieveData = {
   body?: never;
   path?: never;
@@ -14284,6 +14748,22 @@ export type StorageSnapshotPoliciesObjectFormSchemaRetrieveResponses = {
 export type StorageSnapshotPoliciesObjectFormSchemaRetrieveResponse =
   StorageSnapshotPoliciesObjectFormSchemaRetrieveResponses[keyof StorageSnapshotPoliciesObjectFormSchemaRetrieveResponses];
 
+export type StorageSnapshotPoliciesFiltersRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/storage/snapshot-policies/filters/';
+};
+
+export type StorageSnapshotPoliciesFiltersRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type StorageSnapshotPoliciesFiltersRetrieveResponse =
+  StorageSnapshotPoliciesFiltersRetrieveResponses[keyof StorageSnapshotPoliciesFiltersRetrieveResponses];
+
 export type StorageSnapshotPoliciesFormSchemaRetrieveData = {
   body?: never;
   path?: never;
@@ -14547,6 +15027,22 @@ export type TenancyTenantGroupsObjectFormSchemaRetrieveResponses = {
 export type TenancyTenantGroupsObjectFormSchemaRetrieveResponse =
   TenancyTenantGroupsObjectFormSchemaRetrieveResponses[keyof TenancyTenantGroupsObjectFormSchemaRetrieveResponses];
 
+export type TenancyTenantGroupsFiltersRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/tenancy/tenant-groups/filters/';
+};
+
+export type TenancyTenantGroupsFiltersRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type TenancyTenantGroupsFiltersRetrieveResponse =
+  TenancyTenantGroupsFiltersRetrieveResponses[keyof TenancyTenantGroupsFiltersRetrieveResponses];
+
 export type TenancyTenantGroupsFormSchemaRetrieveData = {
   body?: never;
   path?: never;
@@ -14801,6 +15297,22 @@ export type TenancyTenantsObjectFormSchemaRetrieveResponses = {
 
 export type TenancyTenantsObjectFormSchemaRetrieveResponse =
   TenancyTenantsObjectFormSchemaRetrieveResponses[keyof TenancyTenantsObjectFormSchemaRetrieveResponses];
+
+export type TenancyTenantsFiltersRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/tenancy/tenants/filters/';
+};
+
+export type TenancyTenantsFiltersRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type TenancyTenantsFiltersRetrieveResponse =
+  TenancyTenantsFiltersRetrieveResponses[keyof TenancyTenantsFiltersRetrieveResponses];
 
 export type TenancyTenantsFormSchemaRetrieveData = {
   body?: never;
@@ -15108,6 +15620,22 @@ export type UsersGroupsObjectFormSchemaRetrieveResponses = {
 export type UsersGroupsObjectFormSchemaRetrieveResponse =
   UsersGroupsObjectFormSchemaRetrieveResponses[keyof UsersGroupsObjectFormSchemaRetrieveResponses];
 
+export type UsersGroupsFiltersRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/users/groups/filters/';
+};
+
+export type UsersGroupsFiltersRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type UsersGroupsFiltersRetrieveResponse =
+  UsersGroupsFiltersRetrieveResponses[keyof UsersGroupsFiltersRetrieveResponses];
+
 export type UsersGroupsFormSchemaRetrieveData = {
   body?: never;
   path?: never;
@@ -15371,6 +15899,22 @@ export type UsersPermissionsObjectFormSchemaRetrieveResponses = {
 export type UsersPermissionsObjectFormSchemaRetrieveResponse =
   UsersPermissionsObjectFormSchemaRetrieveResponses[keyof UsersPermissionsObjectFormSchemaRetrieveResponses];
 
+export type UsersPermissionsFiltersRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/users/permissions/filters/';
+};
+
+export type UsersPermissionsFiltersRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type UsersPermissionsFiltersRetrieveResponse =
+  UsersPermissionsFiltersRetrieveResponses[keyof UsersPermissionsFiltersRetrieveResponses];
+
 export type UsersPermissionsFormSchemaRetrieveData = {
   body?: never;
   path?: never;
@@ -15611,6 +16155,22 @@ export type UsersRolesObjectFormSchemaRetrieveResponses = {
 
 export type UsersRolesObjectFormSchemaRetrieveResponse =
   UsersRolesObjectFormSchemaRetrieveResponses[keyof UsersRolesObjectFormSchemaRetrieveResponses];
+
+export type UsersRolesFiltersRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/users/roles/filters/';
+};
+
+export type UsersRolesFiltersRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type UsersRolesFiltersRetrieveResponse =
+  UsersRolesFiltersRetrieveResponses[keyof UsersRolesFiltersRetrieveResponses];
 
 export type UsersRolesFormSchemaRetrieveData = {
   body?: never;
@@ -15869,6 +16429,22 @@ export type UsersTokensObjectFormSchemaRetrieveResponses = {
 
 export type UsersTokensObjectFormSchemaRetrieveResponse =
   UsersTokensObjectFormSchemaRetrieveResponses[keyof UsersTokensObjectFormSchemaRetrieveResponses];
+
+export type UsersTokensFiltersRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/users/tokens/filters/';
+};
+
+export type UsersTokensFiltersRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type UsersTokensFiltersRetrieveResponse =
+  UsersTokensFiltersRetrieveResponses[keyof UsersTokensFiltersRetrieveResponses];
 
 export type UsersTokensFormSchemaRetrieveData = {
   body?: never;
@@ -16155,6 +16731,22 @@ export type UsersUsersObjectFormSchemaRetrieveResponses = {
 
 export type UsersUsersObjectFormSchemaRetrieveResponse =
   UsersUsersObjectFormSchemaRetrieveResponses[keyof UsersUsersObjectFormSchemaRetrieveResponses];
+
+export type UsersUsersFiltersRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/users/users/filters/';
+};
+
+export type UsersUsersFiltersRetrieveResponses = {
+  200: {
+    [key: string]: unknown;
+  };
+};
+
+export type UsersUsersFiltersRetrieveResponse =
+  UsersUsersFiltersRetrieveResponses[keyof UsersUsersFiltersRetrieveResponses];
 
 export type UsersUsersFormSchemaRetrieveData = {
   body?: never;

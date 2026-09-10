@@ -725,7 +725,9 @@ class CustomField(CloningMixin, ChangeLoggedModel):
 
         :param lookup_expr: Custom lookup expression (optional)
         """
-        kwargs = {"field_name": f"custom_field_data__{self.name}"}
+        # The label the field is known by, not the one django-filter would derive from the filter's
+        # name -- which is "Cf grant code". `__str__` is already this fallback.
+        kwargs = {"field_name": f"custom_field_data__{self.name}", "label": str(self)}
         # Native numeric filters will use `isnull` by default for empty lookups, but
         # JSON fields require `empty` (see bug #20012).
         if lookup_expr == "isnull":

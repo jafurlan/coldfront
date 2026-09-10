@@ -608,6 +608,36 @@
                 }
             }
         },
+        "/api/billing/discounts/filters/": {
+            "get": {
+                "operationId": "billing_discounts_filters_retrieve",
+                "description": "The filters this list endpoint accepts, including the ones the schema cannot describe.\n\nA filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom\nfield defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`\nparameters. drf-spectacular introspects the class, so the generated client's typed query\nparameters are complete for the static filters and silently missing both of those.",
+                "tags": [
+                    "billing"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/billing/discounts/form-schema/": {
             "get": {
                 "operationId": "billing_discounts_form_schema_retrieve",
@@ -1235,6 +1265,36 @@
                 }
             }
         },
+        "/api/billing/free-allowances/filters/": {
+            "get": {
+                "operationId": "billing_free_allowances_filters_retrieve",
+                "description": "The filters this list endpoint accepts, including the ones the schema cannot describe.\n\nA filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom\nfield defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`\nparameters. drf-spectacular introspects the class, so the generated client's typed query\nparameters are complete for the static filters and silently missing both of those.",
+                "tags": [
+                    "billing"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/billing/free-allowances/form-schema/": {
             "get": {
                 "operationId": "billing_free_allowances_form_schema_retrieve",
@@ -1792,6 +1852,36 @@
                         "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
                     }
                 ],
+                "tags": [
+                    "billing"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/billing/invoice-line-items/filters/": {
+            "get": {
+                "operationId": "billing_invoice_line_items_filters_retrieve",
+                "description": "The filters this list endpoint accepts, including the ones the schema cannot describe.\n\nA filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom\nfield defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`\nparameters. drf-spectacular introspects the class, so the generated client's typed query\nparameters are complete for the static filters and silently missing both of those.",
                 "tags": [
                     "billing"
                 ],
@@ -2461,6 +2551,36 @@
                 }
             }
         },
+        "/api/billing/invoices/filters/": {
+            "get": {
+                "operationId": "billing_invoices_filters_retrieve",
+                "description": "The filters this list endpoint accepts, including the ones the schema cannot describe.\n\nA filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom\nfield defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`\nparameters. drf-spectacular introspects the class, so the generated client's typed query\nparameters are complete for the static filters and silently missing both of those.",
+                "tags": [
+                    "billing"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/billing/invoices/form-schema/": {
             "get": {
                 "operationId": "billing_invoices_form_schema_retrieve",
@@ -3041,6 +3161,36 @@
                         "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
                     }
                 ],
+                "tags": [
+                    "billing"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/billing/rates/filters/": {
+            "get": {
+                "operationId": "billing_rates_filters_retrieve",
+                "description": "The filters this list endpoint accepts, including the ones the schema cannot describe.\n\nA filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom\nfield defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`\nparameters. drf-spectacular introspects the class, so the generated client's typed query\nparameters are complete for the static filters and silently missing both of those.",
                 "tags": [
                     "billing"
                 ],
@@ -3670,6 +3820,36 @@
                         "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
                     }
                 ],
+                "tags": [
+                    "core"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/core/custom-field-choice-sets/filters/": {
+            "get": {
+                "operationId": "core_custom_field_choice_sets_filters_retrieve",
+                "description": "The filters this list endpoint accepts, including the ones the schema cannot describe.\n\nA filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom\nfield defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`\nparameters. drf-spectacular introspects the class, so the generated client's typed query\nparameters are complete for the static filters and silently missing both of those.",
                 "tags": [
                     "core"
                 ],
@@ -4463,6 +4643,36 @@
                 }
             }
         },
+        "/api/core/custom-fields/filters/": {
+            "get": {
+                "operationId": "core_custom_fields_filters_retrieve",
+                "description": "The filters this list endpoint accepts, including the ones the schema cannot describe.\n\nA filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom\nfield defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`\nparameters. drf-spectacular introspects the class, so the generated client's typed query\nparameters are complete for the static filters and silently missing both of those.",
+                "tags": [
+                    "core"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/core/custom-fields/form-schema/": {
             "get": {
                 "operationId": "core_custom_fields_form_schema_retrieve",
@@ -5093,6 +5303,36 @@
                         "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
                     }
                 ],
+                "tags": [
+                    "core"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/core/saved-filters/filters/": {
+            "get": {
+                "operationId": "core_saved_filters_filters_retrieve",
+                "description": "The filters this list endpoint accepts, including the ones the schema cannot describe.\n\nA filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom\nfield defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`\nparameters. drf-spectacular introspects the class, so the generated client's typed query\nparameters are complete for the static filters and silently missing both of those.",
                 "tags": [
                     "core"
                 ],
@@ -5775,6 +6015,36 @@
                 }
             }
         },
+        "/api/core/table-configs/filters/": {
+            "get": {
+                "operationId": "core_table_configs_filters_retrieve",
+                "description": "The filters this list endpoint accepts, including the ones the schema cannot describe.\n\nA filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom\nfield defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`\nparameters. drf-spectacular introspects the class, so the generated client's typed query\nparameters are complete for the static filters and silently missing both of those.",
+                "tags": [
+                    "core"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/core/table-configs/form-schema/": {
             "get": {
                 "operationId": "core_table_configs_form_schema_retrieve",
@@ -6029,6 +6299,36 @@
                         "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
                     }
                 ],
+                "tags": [
+                    "core"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/core/tagged-objects/filters/": {
+            "get": {
+                "operationId": "core_tagged_objects_filters_retrieve",
+                "description": "The filters this list endpoint accepts, including the ones the schema cannot describe.\n\nA filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom\nfield defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`\nparameters. drf-spectacular introspects the class, so the generated client's typed query\nparameters are complete for the static filters and silently missing both of those.",
                 "tags": [
                     "core"
                 ],
@@ -6658,6 +6958,36 @@
                         "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
                     }
                 ],
+                "tags": [
+                    "core"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/core/tags/filters/": {
+            "get": {
+                "operationId": "core_tags_filters_retrieve",
+                "description": "The filters this list endpoint accepts, including the ones the schema cannot describe.\n\nA filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom\nfield defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`\nparameters. drf-spectacular introspects the class, so the generated client's typed query\nparameters are complete for the static filters and silently missing both of those.",
                 "tags": [
                     "core"
                 ],
@@ -7855,6 +8185,36 @@
                 }
             }
         },
+        "/api/ras/allocations/filters/": {
+            "get": {
+                "operationId": "ras_allocations_filters_retrieve",
+                "description": "The filters this list endpoint accepts, including the ones the schema cannot describe.\n\nA filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom\nfield defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`\nparameters. drf-spectacular introspects the class, so the generated client's typed query\nparameters are complete for the static filters and silently missing both of those.",
+                "tags": [
+                    "ras"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/ras/allocations/form-schema/": {
             "get": {
                 "operationId": "ras_allocations_form_schema_retrieve",
@@ -8482,6 +8842,36 @@
                 }
             }
         },
+        "/api/ras/change-requests/filters/": {
+            "get": {
+                "operationId": "ras_change_requests_filters_retrieve",
+                "description": "The filters this list endpoint accepts, including the ones the schema cannot describe.\n\nA filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom\nfield defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`\nparameters. drf-spectacular introspects the class, so the generated client's typed query\nparameters are complete for the static filters and silently missing both of those.",
+                "tags": [
+                    "ras"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/ras/change-requests/form-schema/": {
             "get": {
                 "operationId": "ras_change_requests_form_schema_retrieve",
@@ -9038,6 +9428,36 @@
                         "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
                     }
                 ],
+                "tags": [
+                    "ras"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/ras/project-invites/filters/": {
+            "get": {
+                "operationId": "ras_project_invites_filters_retrieve",
+                "description": "The filters this list endpoint accepts, including the ones the schema cannot describe.\n\nA filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom\nfield defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`\nparameters. drf-spectacular introspects the class, so the generated client's typed query\nparameters are complete for the static filters and silently missing both of those.",
                 "tags": [
                     "ras"
                 ],
@@ -9638,6 +10058,36 @@
                         "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
                     }
                 ],
+                "tags": [
+                    "ras"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/ras/project-users/filters/": {
+            "get": {
+                "operationId": "ras_project_users_filters_retrieve",
+                "description": "The filters this list endpoint accepts, including the ones the schema cannot describe.\n\nA filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom\nfield defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`\nparameters. drf-spectacular introspects the class, so the generated client's typed query\nparameters are complete for the static filters and silently missing both of those.",
                 "tags": [
                     "ras"
                 ],
@@ -10332,6 +10782,36 @@
                 }
             }
         },
+        "/api/ras/projects/filters/": {
+            "get": {
+                "operationId": "ras_projects_filters_retrieve",
+                "description": "The filters this list endpoint accepts, including the ones the schema cannot describe.\n\nA filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom\nfield defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`\nparameters. drf-spectacular introspects the class, so the generated client's typed query\nparameters are complete for the static filters and silently missing both of those.",
+                "tags": [
+                    "ras"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/ras/projects/form-schema/": {
             "get": {
                 "operationId": "ras_projects_form_schema_retrieve",
@@ -10955,6 +11435,36 @@
                         "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
                     }
                 ],
+                "tags": [
+                    "ras"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/ras/resource-types/filters/": {
+            "get": {
+                "operationId": "ras_resource_types_filters_retrieve",
+                "description": "The filters this list endpoint accepts, including the ones the schema cannot describe.\n\nA filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom\nfield defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`\nparameters. drf-spectacular introspects the class, so the generated client's typed query\nparameters are complete for the static filters and silently missing both of those.",
                 "tags": [
                     "ras"
                 ],
@@ -11714,6 +12224,36 @@
                 }
             }
         },
+        "/api/ras/resources/filters/": {
+            "get": {
+                "operationId": "ras_resources_filters_retrieve",
+                "description": "The filters this list endpoint accepts, including the ones the schema cannot describe.\n\nA filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom\nfield defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`\nparameters. drf-spectacular introspects the class, so the generated client's typed query\nparameters are complete for the static filters and silently missing both of those.",
+                "tags": [
+                    "ras"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/ras/resources/form-schema/": {
             "get": {
                 "operationId": "ras_resources_form_schema_retrieve",
@@ -12294,6 +12834,36 @@
                         "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
                     }
                 ],
+                "tags": [
+                    "ris"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/ris/funding/filters/": {
+            "get": {
+                "operationId": "ris_funding_filters_retrieve",
+                "description": "The filters this list endpoint accepts, including the ones the schema cannot describe.\n\nA filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom\nfield defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`\nparameters. drf-spectacular introspects the class, so the generated client's typed query\nparameters are complete for the static filters and silently missing both of those.",
                 "tags": [
                     "ris"
                 ],
@@ -12915,6 +13485,36 @@
                         "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
                     }
                 ],
+                "tags": [
+                    "ris"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/ris/publications/filters/": {
+            "get": {
+                "operationId": "ris_publications_filters_retrieve",
+                "description": "The filters this list endpoint accepts, including the ones the schema cannot describe.\n\nA filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom\nfield defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`\nparameters. drf-spectacular introspects the class, so the generated client's typed query\nparameters are complete for the static filters and silently missing both of those.",
                 "tags": [
                     "ris"
                 ],
@@ -13638,6 +14238,36 @@
                 }
             }
         },
+        "/api/slurm/accounts/filters/": {
+            "get": {
+                "operationId": "slurm_accounts_filters_retrieve",
+                "description": "The filters this list endpoint accepts, including the ones the schema cannot describe.\n\nA filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom\nfield defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`\nparameters. drf-spectacular introspects the class, so the generated client's typed query\nparameters are complete for the static filters and silently missing both of those.",
+                "tags": [
+                    "slurm"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/slurm/accounts/form-schema/": {
             "get": {
                 "operationId": "slurm_accounts_form_schema_retrieve",
@@ -14244,6 +14874,36 @@
                         "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
                     }
                 ],
+                "tags": [
+                    "slurm"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/slurm/associations/filters/": {
+            "get": {
+                "operationId": "slurm_associations_filters_retrieve",
+                "description": "The filters this list endpoint accepts, including the ones the schema cannot describe.\n\nA filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom\nfield defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`\nparameters. drf-spectacular introspects the class, so the generated client's typed query\nparameters are complete for the static filters and silently missing both of those.",
                 "tags": [
                     "slurm"
                 ],
@@ -14986,6 +15646,36 @@
                 }
             }
         },
+        "/api/slurm/clusters/filters/": {
+            "get": {
+                "operationId": "slurm_clusters_filters_retrieve",
+                "description": "The filters this list endpoint accepts, including the ones the schema cannot describe.\n\nA filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom\nfield defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`\nparameters. drf-spectacular introspects the class, so the generated client's typed query\nparameters are complete for the static filters and silently missing both of those.",
+                "tags": [
+                    "slurm"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/slurm/clusters/form-schema/": {
             "get": {
                 "operationId": "slurm_clusters_form_schema_retrieve",
@@ -15692,6 +16382,36 @@
                 }
             }
         },
+        "/api/slurm/partitions/filters/": {
+            "get": {
+                "operationId": "slurm_partitions_filters_retrieve",
+                "description": "The filters this list endpoint accepts, including the ones the schema cannot describe.\n\nA filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom\nfield defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`\nparameters. drf-spectacular introspects the class, so the generated client's typed query\nparameters are complete for the static filters and silently missing both of those.",
+                "tags": [
+                    "slurm"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/slurm/partitions/form-schema/": {
             "get": {
                 "operationId": "slurm_partitions_form_schema_retrieve",
@@ -16265,6 +16985,36 @@
                         "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
                     }
                 ],
+                "tags": [
+                    "slurm"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/slurm/qos/filters/": {
+            "get": {
+                "operationId": "slurm_qos_filters_retrieve",
+                "description": "The filters this list endpoint accepts, including the ones the schema cannot describe.\n\nA filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom\nfield defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`\nparameters. drf-spectacular introspects the class, so the generated client's typed query\nparameters are complete for the static filters and silently missing both of those.",
                 "tags": [
                     "slurm"
                 ],
@@ -16943,6 +17693,36 @@
                 }
             }
         },
+        "/api/slurm/users/filters/": {
+            "get": {
+                "operationId": "slurm_users_filters_retrieve",
+                "description": "The filters this list endpoint accepts, including the ones the schema cannot describe.\n\nA filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom\nfield defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`\nparameters. drf-spectacular introspects the class, so the generated client's typed query\nparameters are complete for the static filters and silently missing both of those.",
+                "tags": [
+                    "slurm"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/slurm/users/form-schema/": {
             "get": {
                 "operationId": "slurm_users_form_schema_retrieve",
@@ -17562,6 +18342,36 @@
                         "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
                     }
                 ],
+                "tags": [
+                    "storage"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/storage/clusters/filters/": {
+            "get": {
+                "operationId": "storage_clusters_filters_retrieve",
+                "description": "The filters this list endpoint accepts, including the ones the schema cannot describe.\n\nA filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom\nfield defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`\nparameters. drf-spectacular introspects the class, so the generated client's typed query\nparameters are complete for the static filters and silently missing both of those.",
                 "tags": [
                     "storage"
                 ],
@@ -18226,6 +19036,36 @@
                         "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
                     }
                 ],
+                "tags": [
+                    "storage"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/storage/quotas/filters/": {
+            "get": {
+                "operationId": "storage_quotas_filters_retrieve",
+                "description": "The filters this list endpoint accepts, including the ones the schema cannot describe.\n\nA filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom\nfield defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`\nparameters. drf-spectacular introspects the class, so the generated client's typed query\nparameters are complete for the static filters and silently missing both of those.",
                 "tags": [
                     "storage"
                 ],
@@ -18925,6 +19765,36 @@
                 }
             }
         },
+        "/api/storage/resources/filters/": {
+            "get": {
+                "operationId": "storage_resources_filters_retrieve",
+                "description": "The filters this list endpoint accepts, including the ones the schema cannot describe.\n\nA filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom\nfield defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`\nparameters. drf-spectacular introspects the class, so the generated client's typed query\nparameters are complete for the static filters and silently missing both of those.",
+                "tags": [
+                    "storage"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/storage/resources/form-schema/": {
             "get": {
                 "operationId": "storage_resources_form_schema_retrieve",
@@ -19541,6 +20411,36 @@
                         "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
                     }
                 ],
+                "tags": [
+                    "storage"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/storage/snapshot-policies/filters/": {
+            "get": {
+                "operationId": "storage_snapshot_policies_filters_retrieve",
+                "description": "The filters this list endpoint accepts, including the ones the schema cannot describe.\n\nA filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom\nfield defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`\nparameters. drf-spectacular introspects the class, so the generated client's typed query\nparameters are complete for the static filters and silently missing both of those.",
                 "tags": [
                     "storage"
                 ],
@@ -20226,6 +21126,36 @@
                 }
             }
         },
+        "/api/tenancy/tenant-groups/filters/": {
+            "get": {
+                "operationId": "tenancy_tenant_groups_filters_retrieve",
+                "description": "The filters this list endpoint accepts, including the ones the schema cannot describe.\n\nA filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom\nfield defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`\nparameters. drf-spectacular introspects the class, so the generated client's typed query\nparameters are complete for the static filters and silently missing both of those.",
+                "tags": [
+                    "tenancy"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/tenancy/tenant-groups/form-schema/": {
             "get": {
                 "operationId": "tenancy_tenant_groups_form_schema_retrieve",
@@ -20832,6 +21762,36 @@
                         "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
                     }
                 ],
+                "tags": [
+                    "tenancy"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/tenancy/tenants/filters/": {
+            "get": {
+                "operationId": "tenancy_tenants_filters_retrieve",
+                "description": "The filters this list endpoint accepts, including the ones the schema cannot describe.\n\nA filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom\nfield defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`\nparameters. drf-spectacular introspects the class, so the generated client's typed query\nparameters are complete for the static filters and silently missing both of those.",
                 "tags": [
                     "tenancy"
                 ],
@@ -21541,6 +22501,36 @@
                 }
             }
         },
+        "/api/users/groups/filters/": {
+            "get": {
+                "operationId": "users_groups_filters_retrieve",
+                "description": "The filters this list endpoint accepts, including the ones the schema cannot describe.\n\nA filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom\nfield defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`\nparameters. drf-spectacular introspects the class, so the generated client's typed query\nparameters are complete for the static filters and silently missing both of those.",
+                "tags": [
+                    "users"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/users/groups/form-schema/": {
             "get": {
                 "operationId": "users_groups_form_schema_retrieve",
@@ -22194,6 +23184,36 @@
                 }
             }
         },
+        "/api/users/permissions/filters/": {
+            "get": {
+                "operationId": "users_permissions_filters_retrieve",
+                "description": "The filters this list endpoint accepts, including the ones the schema cannot describe.\n\nA filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom\nfield defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`\nparameters. drf-spectacular introspects the class, so the generated client's typed query\nparameters are complete for the static filters and silently missing both of those.",
+                "tags": [
+                    "users"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/users/permissions/form-schema/": {
             "get": {
                 "operationId": "users_permissions_form_schema_retrieve",
@@ -22723,6 +23743,36 @@
                         "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
                     }
                 ],
+                "tags": [
+                    "users"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/users/roles/filters/": {
+            "get": {
+                "operationId": "users_roles_filters_retrieve",
+                "description": "The filters this list endpoint accepts, including the ones the schema cannot describe.\n\nA filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom\nfield defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`\nparameters. drf-spectacular introspects the class, so the generated client's typed query\nparameters are complete for the static filters and silently missing both of those.",
                 "tags": [
                     "users"
                 ],
@@ -23377,6 +24427,36 @@
                         "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
                     }
                 ],
+                "tags": [
+                    "users"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/users/tokens/filters/": {
+            "get": {
+                "operationId": "users_tokens_filters_retrieve",
+                "description": "The filters this list endpoint accepts, including the ones the schema cannot describe.\n\nA filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom\nfield defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`\nparameters. drf-spectacular introspects the class, so the generated client's typed query\nparameters are complete for the static filters and silently missing both of those.",
                 "tags": [
                     "users"
                 ],
@@ -24083,6 +25163,36 @@
                         "description": "Name of the registered model view whose form to describe. Defaults to `add` or `edit`."
                     }
                 ],
+                "tags": [
+                    "users"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/users/users/filters/": {
+            "get": {
+                "operationId": "users_users_filters_retrieve",
+                "description": "The filters this list endpoint accepts, including the ones the schema cannot describe.\n\nA filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom\nfield defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`\nparameters. drf-spectacular introspects the class, so the generated client's typed query\nparameters are complete for the static filters and silently missing both of those.",
                 "tags": [
                     "users"
                 ],

@@ -19,6 +19,7 @@ from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 from rest_framework.viewsets import GenericViewSet
 
+from coldfront.api.filters import get_filter_descriptors
 from coldfront.api.forms import UnknownFormError, get_form_schema
 from coldfront.api.meta import get_model_meta
 from coldfront.api.permissions import PERMITTED_ACTIONS_FIELD
@@ -211,6 +212,21 @@ class BaseViewSet(GenericViewSet):
             raise ValidationError({"view": str(error)}) from error
 
         return Response(schema)
+
+    @extend_schema(responses={200: OpenApiTypes.OBJECT})
+    @action(detail=False, methods=["get"], url_path="filters")
+    def filters(self, request):
+        """
+        The filters this list endpoint accepts, including the ones the schema cannot describe.
+
+        A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
+        field defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`
+        parameters. drf-spectacular introspects the class, so the generated client's typed query
+        parameters are complete for the static filters and silently missing both of those.
+        """
+        return Response(
+            get_filter_descriptors(self.queryset.model, getattr(self, "filterset_class", None), request=request)
+        )
 
     @extend_schema(parameters=[FORM_VIEW_PARAMETER], responses={200: OpenApiTypes.OBJECT})
     @action(detail=False, methods=["get"], url_path="form-schema")

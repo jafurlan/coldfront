@@ -15,6 +15,8 @@ import type {
   BillingDiscountsCreateResponses,
   BillingDiscountsDestroyData,
   BillingDiscountsDestroyResponses,
+  BillingDiscountsFiltersRetrieveData,
+  BillingDiscountsFiltersRetrieveResponses,
   BillingDiscountsFormSchemaRetrieveData,
   BillingDiscountsFormSchemaRetrieveResponses,
   BillingDiscountsListData,
@@ -39,6 +41,8 @@ import type {
   BillingFreeAllowancesCreateResponses,
   BillingFreeAllowancesDestroyData,
   BillingFreeAllowancesDestroyResponses,
+  BillingFreeAllowancesFiltersRetrieveData,
+  BillingFreeAllowancesFiltersRetrieveResponses,
   BillingFreeAllowancesFormSchemaRetrieveData,
   BillingFreeAllowancesFormSchemaRetrieveResponses,
   BillingFreeAllowancesListData,
@@ -63,6 +67,8 @@ import type {
   BillingInvoiceLineItemsCreateResponses,
   BillingInvoiceLineItemsDestroyData,
   BillingInvoiceLineItemsDestroyResponses,
+  BillingInvoiceLineItemsFiltersRetrieveData,
+  BillingInvoiceLineItemsFiltersRetrieveResponses,
   BillingInvoiceLineItemsFormSchemaRetrieveData,
   BillingInvoiceLineItemsFormSchemaRetrieveResponses,
   BillingInvoiceLineItemsListData,
@@ -87,6 +93,8 @@ import type {
   BillingInvoicesCreateResponses,
   BillingInvoicesDestroyData,
   BillingInvoicesDestroyResponses,
+  BillingInvoicesFiltersRetrieveData,
+  BillingInvoicesFiltersRetrieveResponses,
   BillingInvoicesFormSchemaRetrieveData,
   BillingInvoicesFormSchemaRetrieveResponses,
   BillingInvoicesListData,
@@ -111,6 +119,8 @@ import type {
   BillingRatesCreateResponses,
   BillingRatesDestroyData,
   BillingRatesDestroyResponses,
+  BillingRatesFiltersRetrieveData,
+  BillingRatesFiltersRetrieveResponses,
   BillingRatesFormSchemaRetrieveData,
   BillingRatesFormSchemaRetrieveResponses,
   BillingRatesListData,
@@ -137,6 +147,8 @@ import type {
   CoreCustomFieldChoiceSetsCreateResponses,
   CoreCustomFieldChoiceSetsDestroyData,
   CoreCustomFieldChoiceSetsDestroyResponses,
+  CoreCustomFieldChoiceSetsFiltersRetrieveData,
+  CoreCustomFieldChoiceSetsFiltersRetrieveResponses,
   CoreCustomFieldChoiceSetsFormSchemaRetrieveData,
   CoreCustomFieldChoiceSetsFormSchemaRetrieveResponses,
   CoreCustomFieldChoiceSetsListData,
@@ -161,6 +173,8 @@ import type {
   CoreCustomFieldsCreateResponses,
   CoreCustomFieldsDestroyData,
   CoreCustomFieldsDestroyResponses,
+  CoreCustomFieldsFiltersRetrieveData,
+  CoreCustomFieldsFiltersRetrieveResponses,
   CoreCustomFieldsFormSchemaRetrieveData,
   CoreCustomFieldsFormSchemaRetrieveResponses,
   CoreCustomFieldsListData,
@@ -185,6 +199,8 @@ import type {
   CoreSavedFiltersCreateResponses,
   CoreSavedFiltersDestroyData,
   CoreSavedFiltersDestroyResponses,
+  CoreSavedFiltersFiltersRetrieveData,
+  CoreSavedFiltersFiltersRetrieveResponses,
   CoreSavedFiltersFormSchemaRetrieveData,
   CoreSavedFiltersFormSchemaRetrieveResponses,
   CoreSavedFiltersListData,
@@ -209,6 +225,8 @@ import type {
   CoreTableConfigsCreateResponses,
   CoreTableConfigsDestroyData,
   CoreTableConfigsDestroyResponses,
+  CoreTableConfigsFiltersRetrieveData,
+  CoreTableConfigsFiltersRetrieveResponses,
   CoreTableConfigsFormSchemaRetrieveData,
   CoreTableConfigsFormSchemaRetrieveResponses,
   CoreTableConfigsListData,
@@ -223,6 +241,8 @@ import type {
   CoreTableConfigsRetrieveResponses,
   CoreTableConfigsUpdateData,
   CoreTableConfigsUpdateResponses,
+  CoreTaggedObjectsFiltersRetrieveData,
+  CoreTaggedObjectsFiltersRetrieveResponses,
   CoreTaggedObjectsFormSchemaRetrieveData,
   CoreTaggedObjectsFormSchemaRetrieveResponses,
   CoreTaggedObjectsListData,
@@ -243,6 +263,8 @@ import type {
   CoreTagsCreateResponses,
   CoreTagsDestroyData,
   CoreTagsDestroyResponses,
+  CoreTagsFiltersRetrieveData,
+  CoreTagsFiltersRetrieveResponses,
   CoreTagsFormSchemaRetrieveData,
   CoreTagsFormSchemaRetrieveResponses,
   CoreTagsListData,
@@ -281,6 +303,8 @@ import type {
   RasAllocationsDenyCreateResponses,
   RasAllocationsDestroyData,
   RasAllocationsDestroyResponses,
+  RasAllocationsFiltersRetrieveData,
+  RasAllocationsFiltersRetrieveResponses,
   RasAllocationsFormSchemaRetrieveData,
   RasAllocationsFormSchemaRetrieveResponses,
   RasAllocationsListData,
@@ -309,6 +333,8 @@ import type {
   RasChangeRequestsCreateResponses,
   RasChangeRequestsDestroyData,
   RasChangeRequestsDestroyResponses,
+  RasChangeRequestsFiltersRetrieveData,
+  RasChangeRequestsFiltersRetrieveResponses,
   RasChangeRequestsFormSchemaRetrieveData,
   RasChangeRequestsFormSchemaRetrieveResponses,
   RasChangeRequestsListData,
@@ -333,6 +359,8 @@ import type {
   RasProjectInvitesCreateResponses,
   RasProjectInvitesDestroyData,
   RasProjectInvitesDestroyResponses,
+  RasProjectInvitesFiltersRetrieveData,
+  RasProjectInvitesFiltersRetrieveResponses,
   RasProjectInvitesFormSchemaRetrieveData,
   RasProjectInvitesFormSchemaRetrieveResponses,
   RasProjectInvitesListData,
@@ -357,6 +385,8 @@ import type {
   RasProjectsCreateResponses,
   RasProjectsDestroyData,
   RasProjectsDestroyResponses,
+  RasProjectsFiltersRetrieveData,
+  RasProjectsFiltersRetrieveResponses,
   RasProjectsFormSchemaRetrieveData,
   RasProjectsFormSchemaRetrieveResponses,
   RasProjectsListData,
@@ -381,6 +411,8 @@ import type {
   RasProjectUsersCreateResponses,
   RasProjectUsersDestroyData,
   RasProjectUsersDestroyResponses,
+  RasProjectUsersFiltersRetrieveData,
+  RasProjectUsersFiltersRetrieveResponses,
   RasProjectUsersFormSchemaRetrieveData,
   RasProjectUsersFormSchemaRetrieveResponses,
   RasProjectUsersListData,
@@ -405,6 +437,8 @@ import type {
   RasResourcesCreateResponses,
   RasResourcesDestroyData,
   RasResourcesDestroyResponses,
+  RasResourcesFiltersRetrieveData,
+  RasResourcesFiltersRetrieveResponses,
   RasResourcesFormSchemaRetrieveData,
   RasResourcesFormSchemaRetrieveResponses,
   RasResourcesListData,
@@ -429,6 +463,8 @@ import type {
   RasResourceTypesCreateResponses,
   RasResourceTypesDestroyData,
   RasResourceTypesDestroyResponses,
+  RasResourceTypesFiltersRetrieveData,
+  RasResourceTypesFiltersRetrieveResponses,
   RasResourceTypesFormSchemaRetrieveData,
   RasResourceTypesFormSchemaRetrieveResponses,
   RasResourceTypesListData,
@@ -453,6 +489,8 @@ import type {
   RisFundingCreateResponses,
   RisFundingDestroyData,
   RisFundingDestroyResponses,
+  RisFundingFiltersRetrieveData,
+  RisFundingFiltersRetrieveResponses,
   RisFundingFormSchemaRetrieveData,
   RisFundingFormSchemaRetrieveResponses,
   RisFundingListData,
@@ -477,6 +515,8 @@ import type {
   RisPublicationsCreateResponses,
   RisPublicationsDestroyData,
   RisPublicationsDestroyResponses,
+  RisPublicationsFiltersRetrieveData,
+  RisPublicationsFiltersRetrieveResponses,
   RisPublicationsFormSchemaRetrieveData,
   RisPublicationsFormSchemaRetrieveResponses,
   RisPublicationsListData,
@@ -503,6 +543,8 @@ import type {
   SlurmAccountsCreateResponses,
   SlurmAccountsDestroyData,
   SlurmAccountsDestroyResponses,
+  SlurmAccountsFiltersRetrieveData,
+  SlurmAccountsFiltersRetrieveResponses,
   SlurmAccountsFormSchemaRetrieveData,
   SlurmAccountsFormSchemaRetrieveResponses,
   SlurmAccountsListData,
@@ -527,6 +569,8 @@ import type {
   SlurmAssociationsCreateResponses,
   SlurmAssociationsDestroyData,
   SlurmAssociationsDestroyResponses,
+  SlurmAssociationsFiltersRetrieveData,
+  SlurmAssociationsFiltersRetrieveResponses,
   SlurmAssociationsFormSchemaRetrieveData,
   SlurmAssociationsFormSchemaRetrieveResponses,
   SlurmAssociationsListData,
@@ -553,6 +597,8 @@ import type {
   SlurmClustersDestroyResponses,
   SlurmClustersDumpRetrieveData,
   SlurmClustersDumpRetrieveResponses,
+  SlurmClustersFiltersRetrieveData,
+  SlurmClustersFiltersRetrieveResponses,
   SlurmClustersFormSchemaRetrieveData,
   SlurmClustersFormSchemaRetrieveResponses,
   SlurmClustersListData,
@@ -577,6 +623,8 @@ import type {
   SlurmPartitionsCreateResponses,
   SlurmPartitionsDestroyData,
   SlurmPartitionsDestroyResponses,
+  SlurmPartitionsFiltersRetrieveData,
+  SlurmPartitionsFiltersRetrieveResponses,
   SlurmPartitionsFormSchemaRetrieveData,
   SlurmPartitionsFormSchemaRetrieveResponses,
   SlurmPartitionsListData,
@@ -601,6 +649,8 @@ import type {
   SlurmQosCreateResponses,
   SlurmQosDestroyData,
   SlurmQosDestroyResponses,
+  SlurmQosFiltersRetrieveData,
+  SlurmQosFiltersRetrieveResponses,
   SlurmQosFormSchemaRetrieveData,
   SlurmQosFormSchemaRetrieveResponses,
   SlurmQosListData,
@@ -625,6 +675,8 @@ import type {
   SlurmUsersCreateResponses,
   SlurmUsersDestroyData,
   SlurmUsersDestroyResponses,
+  SlurmUsersFiltersRetrieveData,
+  SlurmUsersFiltersRetrieveResponses,
   SlurmUsersFormSchemaRetrieveData,
   SlurmUsersFormSchemaRetrieveResponses,
   SlurmUsersListData,
@@ -651,6 +703,8 @@ import type {
   StorageClustersCreateResponses,
   StorageClustersDestroyData,
   StorageClustersDestroyResponses,
+  StorageClustersFiltersRetrieveData,
+  StorageClustersFiltersRetrieveResponses,
   StorageClustersFormSchemaRetrieveData,
   StorageClustersFormSchemaRetrieveResponses,
   StorageClustersListData,
@@ -675,6 +729,8 @@ import type {
   StorageQuotasCreateResponses,
   StorageQuotasDestroyData,
   StorageQuotasDestroyResponses,
+  StorageQuotasFiltersRetrieveData,
+  StorageQuotasFiltersRetrieveResponses,
   StorageQuotasFormSchemaRetrieveData,
   StorageQuotasFormSchemaRetrieveResponses,
   StorageQuotasListData,
@@ -699,6 +755,8 @@ import type {
   StorageResourcesCreateResponses,
   StorageResourcesDestroyData,
   StorageResourcesDestroyResponses,
+  StorageResourcesFiltersRetrieveData,
+  StorageResourcesFiltersRetrieveResponses,
   StorageResourcesFormSchemaRetrieveData,
   StorageResourcesFormSchemaRetrieveResponses,
   StorageResourcesListData,
@@ -723,6 +781,8 @@ import type {
   StorageSnapshotPoliciesCreateResponses,
   StorageSnapshotPoliciesDestroyData,
   StorageSnapshotPoliciesDestroyResponses,
+  StorageSnapshotPoliciesFiltersRetrieveData,
+  StorageSnapshotPoliciesFiltersRetrieveResponses,
   StorageSnapshotPoliciesFormSchemaRetrieveData,
   StorageSnapshotPoliciesFormSchemaRetrieveResponses,
   StorageSnapshotPoliciesListData,
@@ -747,6 +807,8 @@ import type {
   TenancyTenantGroupsCreateResponses,
   TenancyTenantGroupsDestroyData,
   TenancyTenantGroupsDestroyResponses,
+  TenancyTenantGroupsFiltersRetrieveData,
+  TenancyTenantGroupsFiltersRetrieveResponses,
   TenancyTenantGroupsFormSchemaRetrieveData,
   TenancyTenantGroupsFormSchemaRetrieveResponses,
   TenancyTenantGroupsListData,
@@ -771,6 +833,8 @@ import type {
   TenancyTenantsCreateResponses,
   TenancyTenantsDestroyData,
   TenancyTenantsDestroyResponses,
+  TenancyTenantsFiltersRetrieveData,
+  TenancyTenantsFiltersRetrieveResponses,
   TenancyTenantsFormSchemaRetrieveData,
   TenancyTenantsFormSchemaRetrieveResponses,
   TenancyTenantsListData,
@@ -801,6 +865,8 @@ import type {
   UsersGroupsCreateResponses,
   UsersGroupsDestroyData,
   UsersGroupsDestroyResponses,
+  UsersGroupsFiltersRetrieveData,
+  UsersGroupsFiltersRetrieveResponses,
   UsersGroupsFormSchemaRetrieveData,
   UsersGroupsFormSchemaRetrieveResponses,
   UsersGroupsListData,
@@ -825,6 +891,8 @@ import type {
   UsersPermissionsCreateResponses,
   UsersPermissionsDestroyData,
   UsersPermissionsDestroyResponses,
+  UsersPermissionsFiltersRetrieveData,
+  UsersPermissionsFiltersRetrieveResponses,
   UsersPermissionsFormSchemaRetrieveData,
   UsersPermissionsFormSchemaRetrieveResponses,
   UsersPermissionsListData,
@@ -849,6 +917,8 @@ import type {
   UsersRolesCreateResponses,
   UsersRolesDestroyData,
   UsersRolesDestroyResponses,
+  UsersRolesFiltersRetrieveData,
+  UsersRolesFiltersRetrieveResponses,
   UsersRolesFormSchemaRetrieveData,
   UsersRolesFormSchemaRetrieveResponses,
   UsersRolesListData,
@@ -873,6 +943,8 @@ import type {
   UsersTokensCreateResponses,
   UsersTokensDestroyData,
   UsersTokensDestroyResponses,
+  UsersTokensFiltersRetrieveData,
+  UsersTokensFiltersRetrieveResponses,
   UsersTokensFormSchemaRetrieveData,
   UsersTokensFormSchemaRetrieveResponses,
   UsersTokensListData,
@@ -900,6 +972,8 @@ import type {
   UsersUsersCreateResponses,
   UsersUsersDestroyData,
   UsersUsersDestroyResponses,
+  UsersUsersFiltersRetrieveData,
+  UsersUsersFiltersRetrieveResponses,
   UsersUsersFormSchemaRetrieveData,
   UsersUsersFormSchemaRetrieveResponses,
   UsersUsersListData,
@@ -1174,6 +1248,30 @@ export const billingDiscountsObjectFormSchemaRetrieve = <ThrowOnError extends bo
   });
 
 /**
+ * The filters this list endpoint accepts, including the ones the schema cannot describe.
+ *
+ * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
+ * field defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`
+ * parameters. drf-spectacular introspects the class, so the generated client's typed query
+ * parameters are complete for the static filters and silently missing both of those.
+ */
+export const billingDiscountsFiltersRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<BillingDiscountsFiltersRetrieveData, ThrowOnError>,
+): RequestResult<BillingDiscountsFiltersRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<BillingDiscountsFiltersRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/billing/discounts/filters/',
+    ...options,
+  });
+
+/**
  * The form for creating one of these, as the requesting user would be shown it.
  */
 export const billingDiscountsFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
@@ -1442,6 +1540,34 @@ export const billingFreeAllowancesObjectFormSchemaRetrieve = <ThrowOnError exten
       { name: 'Authorization', type: 'apiKey' },
     ],
     url: '/api/billing/free-allowances/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The filters this list endpoint accepts, including the ones the schema cannot describe.
+ *
+ * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
+ * field defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`
+ * parameters. drf-spectacular introspects the class, so the generated client's typed query
+ * parameters are complete for the static filters and silently missing both of those.
+ */
+export const billingFreeAllowancesFiltersRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<BillingFreeAllowancesFiltersRetrieveData, ThrowOnError>,
+): RequestResult<BillingFreeAllowancesFiltersRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<
+    BillingFreeAllowancesFiltersRetrieveResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/billing/free-allowances/filters/',
     ...options,
   });
 
@@ -1728,6 +1854,34 @@ export const billingInvoiceLineItemsObjectFormSchemaRetrieve = <
   });
 
 /**
+ * The filters this list endpoint accepts, including the ones the schema cannot describe.
+ *
+ * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
+ * field defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`
+ * parameters. drf-spectacular introspects the class, so the generated client's typed query
+ * parameters are complete for the static filters and silently missing both of those.
+ */
+export const billingInvoiceLineItemsFiltersRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<BillingInvoiceLineItemsFiltersRetrieveData, ThrowOnError>,
+): RequestResult<BillingInvoiceLineItemsFiltersRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<
+    BillingInvoiceLineItemsFiltersRetrieveResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/billing/invoice-line-items/filters/',
+    ...options,
+  });
+
+/**
  * The form for creating one of these, as the requesting user would be shown it.
  */
 export const billingInvoiceLineItemsFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
@@ -1996,6 +2150,30 @@ export const billingInvoicesObjectFormSchemaRetrieve = <ThrowOnError extends boo
   });
 
 /**
+ * The filters this list endpoint accepts, including the ones the schema cannot describe.
+ *
+ * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
+ * field defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`
+ * parameters. drf-spectacular introspects the class, so the generated client's typed query
+ * parameters are complete for the static filters and silently missing both of those.
+ */
+export const billingInvoicesFiltersRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<BillingInvoicesFiltersRetrieveData, ThrowOnError>,
+): RequestResult<BillingInvoicesFiltersRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<BillingInvoicesFiltersRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/billing/invoices/filters/',
+    ...options,
+  });
+
+/**
  * The form for creating one of these, as the requesting user would be shown it.
  */
 export const billingInvoicesFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
@@ -2252,6 +2430,30 @@ export const billingRatesObjectFormSchemaRetrieve = <ThrowOnError extends boolea
       { name: 'Authorization', type: 'apiKey' },
     ],
     url: '/api/billing/rates/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The filters this list endpoint accepts, including the ones the schema cannot describe.
+ *
+ * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
+ * field defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`
+ * parameters. drf-spectacular introspects the class, so the generated client's typed query
+ * parameters are complete for the static filters and silently missing both of those.
+ */
+export const billingRatesFiltersRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<BillingRatesFiltersRetrieveData, ThrowOnError>,
+): RequestResult<BillingRatesFiltersRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<BillingRatesFiltersRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/billing/rates/filters/',
     ...options,
   });
 
@@ -2563,6 +2765,34 @@ export const coreCustomFieldChoiceSetsObjectFormSchemaRetrieve = <
   });
 
 /**
+ * The filters this list endpoint accepts, including the ones the schema cannot describe.
+ *
+ * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
+ * field defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`
+ * parameters. drf-spectacular introspects the class, so the generated client's typed query
+ * parameters are complete for the static filters and silently missing both of those.
+ */
+export const coreCustomFieldChoiceSetsFiltersRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<CoreCustomFieldChoiceSetsFiltersRetrieveData, ThrowOnError>,
+): RequestResult<CoreCustomFieldChoiceSetsFiltersRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<
+    CoreCustomFieldChoiceSetsFiltersRetrieveResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/core/custom-field-choice-sets/filters/',
+    ...options,
+  });
+
+/**
  * The form for creating one of these, as the requesting user would be shown it.
  */
 export const coreCustomFieldChoiceSetsFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
@@ -2831,6 +3061,30 @@ export const coreCustomFieldsObjectFormSchemaRetrieve = <ThrowOnError extends bo
   });
 
 /**
+ * The filters this list endpoint accepts, including the ones the schema cannot describe.
+ *
+ * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
+ * field defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`
+ * parameters. drf-spectacular introspects the class, so the generated client's typed query
+ * parameters are complete for the static filters and silently missing both of those.
+ */
+export const coreCustomFieldsFiltersRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<CoreCustomFieldsFiltersRetrieveData, ThrowOnError>,
+): RequestResult<CoreCustomFieldsFiltersRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<CoreCustomFieldsFiltersRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/core/custom-fields/filters/',
+    ...options,
+  });
+
+/**
  * The form for creating one of these, as the requesting user would be shown it.
  */
 export const coreCustomFieldsFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
@@ -3091,6 +3345,30 @@ export const coreSavedFiltersObjectFormSchemaRetrieve = <ThrowOnError extends bo
       { name: 'Authorization', type: 'apiKey' },
     ],
     url: '/api/core/saved-filters/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The filters this list endpoint accepts, including the ones the schema cannot describe.
+ *
+ * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
+ * field defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`
+ * parameters. drf-spectacular introspects the class, so the generated client's typed query
+ * parameters are complete for the static filters and silently missing both of those.
+ */
+export const coreSavedFiltersFiltersRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<CoreSavedFiltersFiltersRetrieveData, ThrowOnError>,
+): RequestResult<CoreSavedFiltersFiltersRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<CoreSavedFiltersFiltersRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/core/saved-filters/filters/',
     ...options,
   });
 
@@ -3359,6 +3637,30 @@ export const coreTableConfigsObjectFormSchemaRetrieve = <ThrowOnError extends bo
   });
 
 /**
+ * The filters this list endpoint accepts, including the ones the schema cannot describe.
+ *
+ * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
+ * field defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`
+ * parameters. drf-spectacular introspects the class, so the generated client's typed query
+ * parameters are complete for the static filters and silently missing both of those.
+ */
+export const coreTableConfigsFiltersRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<CoreTableConfigsFiltersRetrieveData, ThrowOnError>,
+): RequestResult<CoreTableConfigsFiltersRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<CoreTableConfigsFiltersRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/core/table-configs/filters/',
+    ...options,
+  });
+
+/**
  * The form for creating one of these, as the requesting user would be shown it.
  */
 export const coreTableConfigsFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
@@ -3458,6 +3760,32 @@ export const coreTaggedObjectsObjectFormSchemaRetrieve = <ThrowOnError extends b
     url: '/api/core/tagged-objects/{id}/form-schema/',
     ...options,
   });
+
+/**
+ * The filters this list endpoint accepts, including the ones the schema cannot describe.
+ *
+ * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
+ * field defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`
+ * parameters. drf-spectacular introspects the class, so the generated client's typed query
+ * parameters are complete for the static filters and silently missing both of those.
+ */
+export const coreTaggedObjectsFiltersRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<CoreTaggedObjectsFiltersRetrieveData, ThrowOnError>,
+): RequestResult<CoreTaggedObjectsFiltersRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<CoreTaggedObjectsFiltersRetrieveResponses, unknown, ThrowOnError>(
+    {
+      security: [
+        {
+          in: 'cookie',
+          name: 'sessionid',
+          type: 'apiKey',
+        },
+        { name: 'Authorization', type: 'apiKey' },
+      ],
+      url: '/api/core/tagged-objects/filters/',
+      ...options,
+    },
+  );
 
 /**
  * The form for creating one of these, as the requesting user would be shown it.
@@ -3712,6 +4040,30 @@ export const coreTagsObjectFormSchemaRetrieve = <ThrowOnError extends boolean = 
       { name: 'Authorization', type: 'apiKey' },
     ],
     url: '/api/core/tags/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The filters this list endpoint accepts, including the ones the schema cannot describe.
+ *
+ * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
+ * field defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`
+ * parameters. drf-spectacular introspects the class, so the generated client's typed query
+ * parameters are complete for the static filters and silently missing both of those.
+ */
+export const coreTagsFiltersRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<CoreTagsFiltersRetrieveData, ThrowOnError>,
+): RequestResult<CoreTagsFiltersRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<CoreTagsFiltersRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/core/tags/filters/',
     ...options,
   });
 
@@ -4364,6 +4716,30 @@ export const rasAllocationsRevokeCreate = <ThrowOnError extends boolean = false>
   });
 
 /**
+ * The filters this list endpoint accepts, including the ones the schema cannot describe.
+ *
+ * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
+ * field defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`
+ * parameters. drf-spectacular introspects the class, so the generated client's typed query
+ * parameters are complete for the static filters and silently missing both of those.
+ */
+export const rasAllocationsFiltersRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<RasAllocationsFiltersRetrieveData, ThrowOnError>,
+): RequestResult<RasAllocationsFiltersRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<RasAllocationsFiltersRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ras/allocations/filters/',
+    ...options,
+  });
+
+/**
  * The form for creating one of these, as the requesting user would be shown it.
  */
 export const rasAllocationsFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
@@ -4624,6 +5000,32 @@ export const rasChangeRequestsObjectFormSchemaRetrieve = <ThrowOnError extends b
     url: '/api/ras/change-requests/{id}/form-schema/',
     ...options,
   });
+
+/**
+ * The filters this list endpoint accepts, including the ones the schema cannot describe.
+ *
+ * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
+ * field defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`
+ * parameters. drf-spectacular introspects the class, so the generated client's typed query
+ * parameters are complete for the static filters and silently missing both of those.
+ */
+export const rasChangeRequestsFiltersRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<RasChangeRequestsFiltersRetrieveData, ThrowOnError>,
+): RequestResult<RasChangeRequestsFiltersRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<RasChangeRequestsFiltersRetrieveResponses, unknown, ThrowOnError>(
+    {
+      security: [
+        {
+          in: 'cookie',
+          name: 'sessionid',
+          type: 'apiKey',
+        },
+        { name: 'Authorization', type: 'apiKey' },
+      ],
+      url: '/api/ras/change-requests/filters/',
+      ...options,
+    },
+  );
 
 /**
  * The form for creating one of these, as the requesting user would be shown it.
@@ -4890,6 +5292,32 @@ export const rasProjectInvitesObjectFormSchemaRetrieve = <ThrowOnError extends b
   });
 
 /**
+ * The filters this list endpoint accepts, including the ones the schema cannot describe.
+ *
+ * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
+ * field defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`
+ * parameters. drf-spectacular introspects the class, so the generated client's typed query
+ * parameters are complete for the static filters and silently missing both of those.
+ */
+export const rasProjectInvitesFiltersRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<RasProjectInvitesFiltersRetrieveData, ThrowOnError>,
+): RequestResult<RasProjectInvitesFiltersRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<RasProjectInvitesFiltersRetrieveResponses, unknown, ThrowOnError>(
+    {
+      security: [
+        {
+          in: 'cookie',
+          name: 'sessionid',
+          type: 'apiKey',
+        },
+        { name: 'Authorization', type: 'apiKey' },
+      ],
+      url: '/api/ras/project-invites/filters/',
+      ...options,
+    },
+  );
+
+/**
  * The form for creating one of these, as the requesting user would be shown it.
  */
 export const rasProjectInvitesFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
@@ -5154,6 +5582,30 @@ export const rasProjectUsersObjectFormSchemaRetrieve = <ThrowOnError extends boo
   });
 
 /**
+ * The filters this list endpoint accepts, including the ones the schema cannot describe.
+ *
+ * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
+ * field defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`
+ * parameters. drf-spectacular introspects the class, so the generated client's typed query
+ * parameters are complete for the static filters and silently missing both of those.
+ */
+export const rasProjectUsersFiltersRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<RasProjectUsersFiltersRetrieveData, ThrowOnError>,
+): RequestResult<RasProjectUsersFiltersRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<RasProjectUsersFiltersRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ras/project-users/filters/',
+    ...options,
+  });
+
+/**
  * The form for creating one of these, as the requesting user would be shown it.
  */
 export const rasProjectUsersFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
@@ -5410,6 +5862,30 @@ export const rasProjectsObjectFormSchemaRetrieve = <ThrowOnError extends boolean
       { name: 'Authorization', type: 'apiKey' },
     ],
     url: '/api/ras/projects/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The filters this list endpoint accepts, including the ones the schema cannot describe.
+ *
+ * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
+ * field defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`
+ * parameters. drf-spectacular introspects the class, so the generated client's typed query
+ * parameters are complete for the static filters and silently missing both of those.
+ */
+export const rasProjectsFiltersRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<RasProjectsFiltersRetrieveData, ThrowOnError>,
+): RequestResult<RasProjectsFiltersRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<RasProjectsFiltersRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ras/projects/filters/',
     ...options,
   });
 
@@ -5674,6 +6150,30 @@ export const rasResourceTypesObjectFormSchemaRetrieve = <ThrowOnError extends bo
   });
 
 /**
+ * The filters this list endpoint accepts, including the ones the schema cannot describe.
+ *
+ * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
+ * field defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`
+ * parameters. drf-spectacular introspects the class, so the generated client's typed query
+ * parameters are complete for the static filters and silently missing both of those.
+ */
+export const rasResourceTypesFiltersRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<RasResourceTypesFiltersRetrieveData, ThrowOnError>,
+): RequestResult<RasResourceTypesFiltersRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<RasResourceTypesFiltersRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ras/resource-types/filters/',
+    ...options,
+  });
+
+/**
  * The form for creating one of these, as the requesting user would be shown it.
  */
 export const rasResourceTypesFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
@@ -5934,6 +6434,30 @@ export const rasResourcesObjectFormSchemaRetrieve = <ThrowOnError extends boolea
   });
 
 /**
+ * The filters this list endpoint accepts, including the ones the schema cannot describe.
+ *
+ * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
+ * field defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`
+ * parameters. drf-spectacular introspects the class, so the generated client's typed query
+ * parameters are complete for the static filters and silently missing both of those.
+ */
+export const rasResourcesFiltersRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<RasResourcesFiltersRetrieveData, ThrowOnError>,
+): RequestResult<RasResourcesFiltersRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<RasResourcesFiltersRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ras/resources/filters/',
+    ...options,
+  });
+
+/**
  * The form for creating one of these, as the requesting user would be shown it.
  */
 export const rasResourcesFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
@@ -6186,6 +6710,30 @@ export const risFundingObjectFormSchemaRetrieve = <ThrowOnError extends boolean 
       { name: 'Authorization', type: 'apiKey' },
     ],
     url: '/api/ris/funding/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The filters this list endpoint accepts, including the ones the schema cannot describe.
+ *
+ * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
+ * field defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`
+ * parameters. drf-spectacular introspects the class, so the generated client's typed query
+ * parameters are complete for the static filters and silently missing both of those.
+ */
+export const risFundingFiltersRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<RisFundingFiltersRetrieveData, ThrowOnError>,
+): RequestResult<RisFundingFiltersRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<RisFundingFiltersRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ris/funding/filters/',
     ...options,
   });
 
@@ -6446,6 +6994,30 @@ export const risPublicationsObjectFormSchemaRetrieve = <ThrowOnError extends boo
       { name: 'Authorization', type: 'apiKey' },
     ],
     url: '/api/ris/publications/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The filters this list endpoint accepts, including the ones the schema cannot describe.
+ *
+ * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
+ * field defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`
+ * parameters. drf-spectacular introspects the class, so the generated client's typed query
+ * parameters are complete for the static filters and silently missing both of those.
+ */
+export const risPublicationsFiltersRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<RisPublicationsFiltersRetrieveData, ThrowOnError>,
+): RequestResult<RisPublicationsFiltersRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<RisPublicationsFiltersRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/ris/publications/filters/',
     ...options,
   });
 
@@ -6734,6 +7306,30 @@ export const slurmAccountsObjectFormSchemaRetrieve = <ThrowOnError extends boole
   });
 
 /**
+ * The filters this list endpoint accepts, including the ones the schema cannot describe.
+ *
+ * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
+ * field defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`
+ * parameters. drf-spectacular introspects the class, so the generated client's typed query
+ * parameters are complete for the static filters and silently missing both of those.
+ */
+export const slurmAccountsFiltersRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<SlurmAccountsFiltersRetrieveData, ThrowOnError>,
+): RequestResult<SlurmAccountsFiltersRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<SlurmAccountsFiltersRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/slurm/accounts/filters/',
+    ...options,
+  });
+
+/**
  * The form for creating one of these, as the requesting user would be shown it.
  */
 export const slurmAccountsFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
@@ -6992,6 +7588,32 @@ export const slurmAssociationsObjectFormSchemaRetrieve = <ThrowOnError extends b
     url: '/api/slurm/associations/{id}/form-schema/',
     ...options,
   });
+
+/**
+ * The filters this list endpoint accepts, including the ones the schema cannot describe.
+ *
+ * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
+ * field defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`
+ * parameters. drf-spectacular introspects the class, so the generated client's typed query
+ * parameters are complete for the static filters and silently missing both of those.
+ */
+export const slurmAssociationsFiltersRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<SlurmAssociationsFiltersRetrieveData, ThrowOnError>,
+): RequestResult<SlurmAssociationsFiltersRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<SlurmAssociationsFiltersRetrieveResponses, unknown, ThrowOnError>(
+    {
+      security: [
+        {
+          in: 'cookie',
+          name: 'sessionid',
+          type: 'apiKey',
+        },
+        { name: 'Authorization', type: 'apiKey' },
+      ],
+      url: '/api/slurm/associations/filters/',
+      ...options,
+    },
+  );
 
 /**
  * The form for creating one of these, as the requesting user would be shown it.
@@ -7275,6 +7897,30 @@ export const slurmClustersObjectFormSchemaRetrieve = <ThrowOnError extends boole
   });
 
 /**
+ * The filters this list endpoint accepts, including the ones the schema cannot describe.
+ *
+ * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
+ * field defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`
+ * parameters. drf-spectacular introspects the class, so the generated client's typed query
+ * parameters are complete for the static filters and silently missing both of those.
+ */
+export const slurmClustersFiltersRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<SlurmClustersFiltersRetrieveData, ThrowOnError>,
+): RequestResult<SlurmClustersFiltersRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<SlurmClustersFiltersRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/slurm/clusters/filters/',
+    ...options,
+  });
+
+/**
  * The form for creating one of these, as the requesting user would be shown it.
  */
 export const slurmClustersFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
@@ -7535,6 +8181,30 @@ export const slurmPartitionsObjectFormSchemaRetrieve = <ThrowOnError extends boo
   });
 
 /**
+ * The filters this list endpoint accepts, including the ones the schema cannot describe.
+ *
+ * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
+ * field defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`
+ * parameters. drf-spectacular introspects the class, so the generated client's typed query
+ * parameters are complete for the static filters and silently missing both of those.
+ */
+export const slurmPartitionsFiltersRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<SlurmPartitionsFiltersRetrieveData, ThrowOnError>,
+): RequestResult<SlurmPartitionsFiltersRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<SlurmPartitionsFiltersRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/slurm/partitions/filters/',
+    ...options,
+  });
+
+/**
  * The form for creating one of these, as the requesting user would be shown it.
  */
 export const slurmPartitionsFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
@@ -7791,6 +8461,30 @@ export const slurmQosObjectFormSchemaRetrieve = <ThrowOnError extends boolean = 
   });
 
 /**
+ * The filters this list endpoint accepts, including the ones the schema cannot describe.
+ *
+ * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
+ * field defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`
+ * parameters. drf-spectacular introspects the class, so the generated client's typed query
+ * parameters are complete for the static filters and silently missing both of those.
+ */
+export const slurmQosFiltersRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<SlurmQosFiltersRetrieveData, ThrowOnError>,
+): RequestResult<SlurmQosFiltersRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<SlurmQosFiltersRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/slurm/qos/filters/',
+    ...options,
+  });
+
+/**
  * The form for creating one of these, as the requesting user would be shown it.
  */
 export const slurmQosFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
@@ -8043,6 +8737,30 @@ export const slurmUsersObjectFormSchemaRetrieve = <ThrowOnError extends boolean 
       { name: 'Authorization', type: 'apiKey' },
     ],
     url: '/api/slurm/users/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The filters this list endpoint accepts, including the ones the schema cannot describe.
+ *
+ * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
+ * field defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`
+ * parameters. drf-spectacular introspects the class, so the generated client's typed query
+ * parameters are complete for the static filters and silently missing both of those.
+ */
+export const slurmUsersFiltersRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<SlurmUsersFiltersRetrieveData, ThrowOnError>,
+): RequestResult<SlurmUsersFiltersRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<SlurmUsersFiltersRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/slurm/users/filters/',
     ...options,
   });
 
@@ -8326,6 +9044,30 @@ export const storageClustersObjectFormSchemaRetrieve = <ThrowOnError extends boo
   });
 
 /**
+ * The filters this list endpoint accepts, including the ones the schema cannot describe.
+ *
+ * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
+ * field defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`
+ * parameters. drf-spectacular introspects the class, so the generated client's typed query
+ * parameters are complete for the static filters and silently missing both of those.
+ */
+export const storageClustersFiltersRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<StorageClustersFiltersRetrieveData, ThrowOnError>,
+): RequestResult<StorageClustersFiltersRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<StorageClustersFiltersRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/storage/clusters/filters/',
+    ...options,
+  });
+
+/**
  * The form for creating one of these, as the requesting user would be shown it.
  */
 export const storageClustersFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
@@ -8588,6 +9330,30 @@ export const storageQuotasObjectFormSchemaRetrieve = <ThrowOnError extends boole
   });
 
 /**
+ * The filters this list endpoint accepts, including the ones the schema cannot describe.
+ *
+ * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
+ * field defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`
+ * parameters. drf-spectacular introspects the class, so the generated client's typed query
+ * parameters are complete for the static filters and silently missing both of those.
+ */
+export const storageQuotasFiltersRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<StorageQuotasFiltersRetrieveData, ThrowOnError>,
+): RequestResult<StorageQuotasFiltersRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<StorageQuotasFiltersRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/storage/quotas/filters/',
+    ...options,
+  });
+
+/**
  * The form for creating one of these, as the requesting user would be shown it.
  */
 export const storageQuotasFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
@@ -8844,6 +9610,30 @@ export const storageResourcesObjectFormSchemaRetrieve = <ThrowOnError extends bo
       { name: 'Authorization', type: 'apiKey' },
     ],
     url: '/api/storage/resources/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The filters this list endpoint accepts, including the ones the schema cannot describe.
+ *
+ * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
+ * field defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`
+ * parameters. drf-spectacular introspects the class, so the generated client's typed query
+ * parameters are complete for the static filters and silently missing both of those.
+ */
+export const storageResourcesFiltersRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<StorageResourcesFiltersRetrieveData, ThrowOnError>,
+): RequestResult<StorageResourcesFiltersRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<StorageResourcesFiltersRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/storage/resources/filters/',
     ...options,
   });
 
@@ -9126,6 +9916,34 @@ export const storageSnapshotPoliciesObjectFormSchemaRetrieve = <
   });
 
 /**
+ * The filters this list endpoint accepts, including the ones the schema cannot describe.
+ *
+ * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
+ * field defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`
+ * parameters. drf-spectacular introspects the class, so the generated client's typed query
+ * parameters are complete for the static filters and silently missing both of those.
+ */
+export const storageSnapshotPoliciesFiltersRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<StorageSnapshotPoliciesFiltersRetrieveData, ThrowOnError>,
+): RequestResult<StorageSnapshotPoliciesFiltersRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<
+    StorageSnapshotPoliciesFiltersRetrieveResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/storage/snapshot-policies/filters/',
+    ...options,
+  });
+
+/**
  * The form for creating one of these, as the requesting user would be shown it.
  */
 export const storageSnapshotPoliciesFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
@@ -9402,6 +10220,34 @@ export const tenancyTenantGroupsObjectFormSchemaRetrieve = <ThrowOnError extends
   });
 
 /**
+ * The filters this list endpoint accepts, including the ones the schema cannot describe.
+ *
+ * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
+ * field defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`
+ * parameters. drf-spectacular introspects the class, so the generated client's typed query
+ * parameters are complete for the static filters and silently missing both of those.
+ */
+export const tenancyTenantGroupsFiltersRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<TenancyTenantGroupsFiltersRetrieveData, ThrowOnError>,
+): RequestResult<TenancyTenantGroupsFiltersRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<
+    TenancyTenantGroupsFiltersRetrieveResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/tenancy/tenant-groups/filters/',
+    ...options,
+  });
+
+/**
  * The form for creating one of these, as the requesting user would be shown it.
  */
 export const tenancyTenantGroupsFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
@@ -9662,6 +10508,30 @@ export const tenancyTenantsObjectFormSchemaRetrieve = <ThrowOnError extends bool
       { name: 'Authorization', type: 'apiKey' },
     ],
     url: '/api/tenancy/tenants/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The filters this list endpoint accepts, including the ones the schema cannot describe.
+ *
+ * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
+ * field defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`
+ * parameters. drf-spectacular introspects the class, so the generated client's typed query
+ * parameters are complete for the static filters and silently missing both of those.
+ */
+export const tenancyTenantsFiltersRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<TenancyTenantsFiltersRetrieveData, ThrowOnError>,
+): RequestResult<TenancyTenantsFiltersRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<TenancyTenantsFiltersRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/tenancy/tenants/filters/',
     ...options,
   });
 
@@ -10000,6 +10870,30 @@ export const usersGroupsObjectFormSchemaRetrieve = <ThrowOnError extends boolean
   });
 
 /**
+ * The filters this list endpoint accepts, including the ones the schema cannot describe.
+ *
+ * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
+ * field defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`
+ * parameters. drf-spectacular introspects the class, so the generated client's typed query
+ * parameters are complete for the static filters and silently missing both of those.
+ */
+export const usersGroupsFiltersRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<UsersGroupsFiltersRetrieveData, ThrowOnError>,
+): RequestResult<UsersGroupsFiltersRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<UsersGroupsFiltersRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/users/groups/filters/',
+    ...options,
+  });
+
+/**
  * The form for creating one of these, as the requesting user would be shown it.
  */
 export const usersGroupsFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
@@ -10256,6 +11150,30 @@ export const usersPermissionsObjectFormSchemaRetrieve = <ThrowOnError extends bo
       { name: 'Authorization', type: 'apiKey' },
     ],
     url: '/api/users/permissions/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The filters this list endpoint accepts, including the ones the schema cannot describe.
+ *
+ * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
+ * field defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`
+ * parameters. drf-spectacular introspects the class, so the generated client's typed query
+ * parameters are complete for the static filters and silently missing both of those.
+ */
+export const usersPermissionsFiltersRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<UsersPermissionsFiltersRetrieveData, ThrowOnError>,
+): RequestResult<UsersPermissionsFiltersRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<UsersPermissionsFiltersRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/users/permissions/filters/',
     ...options,
   });
 
@@ -10520,6 +11438,30 @@ export const usersRolesObjectFormSchemaRetrieve = <ThrowOnError extends boolean 
   });
 
 /**
+ * The filters this list endpoint accepts, including the ones the schema cannot describe.
+ *
+ * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
+ * field defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`
+ * parameters. drf-spectacular introspects the class, so the generated client's typed query
+ * parameters are complete for the static filters and silently missing both of those.
+ */
+export const usersRolesFiltersRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<UsersRolesFiltersRetrieveData, ThrowOnError>,
+): RequestResult<UsersRolesFiltersRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<UsersRolesFiltersRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/users/roles/filters/',
+    ...options,
+  });
+
+/**
  * The form for creating one of these, as the requesting user would be shown it.
  */
 export const usersRolesFormSchemaRetrieve = <ThrowOnError extends boolean = false>(
@@ -10772,6 +11714,30 @@ export const usersTokensObjectFormSchemaRetrieve = <ThrowOnError extends boolean
       { name: 'Authorization', type: 'apiKey' },
     ],
     url: '/api/users/tokens/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The filters this list endpoint accepts, including the ones the schema cannot describe.
+ *
+ * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
+ * field defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`
+ * parameters. drf-spectacular introspects the class, so the generated client's typed query
+ * parameters are complete for the static filters and silently missing both of those.
+ */
+export const usersTokensFiltersRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<UsersTokensFiltersRetrieveData, ThrowOnError>,
+): RequestResult<UsersTokensFiltersRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<UsersTokensFiltersRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/users/tokens/filters/',
     ...options,
   });
 
@@ -11059,6 +12025,30 @@ export const usersUsersObjectFormSchemaRetrieve = <ThrowOnError extends boolean 
       { name: 'Authorization', type: 'apiKey' },
     ],
     url: '/api/users/users/{id}/form-schema/',
+    ...options,
+  });
+
+/**
+ * The filters this list endpoint accepts, including the ones the schema cannot describe.
+ *
+ * A filterset is built per instance: `ColdFrontModelFilterSet` adds a filter for every custom
+ * field defined on the model, and `AttributeFilterSetMixin` accepts open-ended `attr_<lookup>`
+ * parameters. drf-spectacular introspects the class, so the generated client's typed query
+ * parameters are complete for the static filters and silently missing both of those.
+ */
+export const usersUsersFiltersRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<UsersUsersFiltersRetrieveData, ThrowOnError>,
+): RequestResult<UsersUsersFiltersRetrieveResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<UsersUsersFiltersRetrieveResponses, unknown, ThrowOnError>({
+    security: [
+      {
+        in: 'cookie',
+        name: 'sessionid',
+        type: 'apiKey',
+      },
+      { name: 'Authorization', type: 'apiKey' },
+    ],
+    url: '/api/users/users/filters/',
     ...options,
   });
 
