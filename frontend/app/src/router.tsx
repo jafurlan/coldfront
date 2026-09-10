@@ -12,6 +12,11 @@ import {
   detailRoute as allocationDetailRoute,
   detailTabRoute as allocationDetailTabRoute,
 } from './routes/allocation-detail.js';
+import {
+  addRoute as allocationAddRoute,
+  editRoute as allocationEditRoute,
+  requestRoute as allocationRequestRoute,
+} from './routes/allocation-form.js';
 import { Route as allocationsRoute } from './routes/allocations.js';
 import { Route as indexRoute } from './routes/index.js';
 import { Route as pluginDetailRoute } from './routes/plugin-detail.js';
@@ -47,6 +52,9 @@ export function createAppRouter() {
   const routeTree = rootRoute.addChildren([
     indexRoute,
     allocationsRoute,
+    allocationAddRoute,
+    allocationRequestRoute,
+    allocationEditRoute,
     allocationDetailRoute.addChildren([allocationDetailTabRoute]),
     projectsRoute,
     projectCreateRoute,

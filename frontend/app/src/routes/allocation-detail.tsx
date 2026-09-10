@@ -24,7 +24,7 @@ import type { ObjectTab } from '../api/types.js';
 import { GenericObjectLink } from '../components/generic-object-link.js';
 import { ProjectRef, TagList } from '../components/object-link.js';
 import { StatusBadge } from '../components/status-badge.js';
-import { Field, TabBar, useActiveTab } from '../features/object-detail.js';
+import { EditButton, Field, TabBar, useActiveTab } from '../features/object-detail.js';
 import { ObjectTabOutlet, mergeTabs } from '../features/object-tabs.js';
 import { Slot } from '../plugins/slots.js';
 import { Route as rootRoute } from './root.js';
@@ -138,9 +138,7 @@ function AllocationDetail() {
         {state !== undefined && <StatusBadge label={state.label} color={state.color} />}
         <Slot name="object.detail.actions" model={MODEL} object={object} />
         {permitted.change === true && (
-          <Button variant="outline" size="sm" asChild>
-            <a href={`${object.display_url}edit/`}>Edit</a>
-          </Button>
+          <EditButton model={MODEL} id={allocationId} legacyUrl={object.display_url} />
         )}
       </div>
 

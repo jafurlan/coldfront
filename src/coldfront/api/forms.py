@@ -29,9 +29,11 @@ which extensions apply depends on the chosen resource, and which objects are cho
 """
 
 from django import forms
+from django.core.exceptions import NON_FIELD_ERRORS, PermissionDenied
 from django.urls.exceptions import NoReverseMatch
 from django.utils.encoding import force_str
 from django.utils.module_loading import import_string
+from django.utils.translation import gettext_lazy as _
 
 from coldfront.forms.fields import (
     CommentField,
@@ -297,11 +299,20 @@ def submit_form(model, user, view_name, data, instance=None, request=None):
     here.
     """
     view_class, form_class = _form_class(model, view_name)
+    view = view_class()
 
     obj = model() if instance is None else instance
     # The hook the Django view uses to fill in what the form does not ask for -- `ProjectForm` has
     # no owner field, so a project created without this has none and fails model validation.
-    obj = view_class().alter_object(obj, request, (), {})
+    obj = view.alter_object(obj, request, (), {})
+
+    # Some registered views are workflow transitions rather than plain saves: `request`, `approve`
+    # and `activate` on an allocation are all `ObjectFlowView`s. Saving their form without running
+    # the transition produces a row that looks right -- `Allocation.status` already defaults to
+    # "requested" -- while `allocation_status_change` never fires and no plugin callback runs.
+    # Checked before the save and against the pre-save object, as `ObjectFlowView.post` does, so a
+    # transition the user may not perform is refused rather than rolled back.
+    transition = _transition(view, obj, user)
 
     if issubclass(form_class, ColdFrontModelForm):
         form = form_class(data=data, instance=obj, user=user)
@@ -320,7 +331,45 @@ def submit_form(model, user, view_name, data, instance=None, request=None):
             }
         )
 
-    return form.save()
+    saved = form.save()
+
+    if transition is not None:
+        # Rebuilt from the saved object: the flow reads and writes the row's status, and the
+        # pre-save instance is not the thing being transitioned. The Django view runs this after
+        # its transaction commits; here it is inside the caller's, because an allocation that was
+        # created and not requested is precisely the state worth not having.
+        getattr(view.flow(saved), view.action.transition)()
+
+    return saved
+
+
+def _transition(view, obj, user):
+    """
+    The workflow transition this view performs, or None when it just saves.
+
+    Returns the bound transition so the caller can see there is one; the permission and
+    can-proceed checks happen here, before anything is written.
+    """
+    flow_class = getattr(view, "flow", None)
+    action = getattr(view, "action", None)
+    if flow_class is None or action is None or not getattr(action, "transition", None):
+        return None
+
+    bound = getattr(flow_class(obj), action.transition, None)
+    if bound is None:
+        raise UnknownFormError(
+            f"{view.__class__.__name__} names the transition '{action.transition}', "
+            f"which {flow_class.__name__} does not define."
+        )
+
+    if not bound.can_proceed():
+        raise FormInvalid(
+            {NON_FIELD_ERRORS: [force_str(_("This transition is not available from the current state."))]}
+        )
+    if not bound.has_perm(user):
+        raise PermissionDenied(force_str(_("You may not perform this transition.")))
+
+    return bound
 
 
 def _form_class(model, view_name):

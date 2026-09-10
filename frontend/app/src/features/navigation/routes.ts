@@ -42,6 +42,7 @@ export const PORTED_VIEWS = {
  * a while. An "Add" button consults this to decide between a route and a full page load.
  */
 export const FORM_ROUTES = {
+  'ras.allocation': { add: '/ras/allocations/add', edit: '/ras/allocations/$id/edit' },
   'ras.project': { add: '/ras/projects/add', edit: '/ras/projects/$id/edit' },
 } as const;
 

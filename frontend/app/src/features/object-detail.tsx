@@ -3,9 +3,10 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { Link, useParams } from '@tanstack/react-router';
-import { Badge, cn } from '@coldfront/ui';
+import { Badge, Button, cn } from '@coldfront/ui';
 import type { ReactNode } from 'react';
 
+import { editPath } from './navigation/routes.js';
 import type { MergedTab } from './object-tabs.js';
 
 /** One labelled value in a detail card's definition list. */
@@ -26,6 +27,39 @@ export function Field({ label, children }: { label: string; children: ReactNode 
  */
 export function useActiveTab(): string | undefined {
   return useParams({ strict: false }).tab;
+}
+
+/**
+ * The button onto a model's edit form.
+ *
+ * In-app once that form's page has landed, a full page load into Django until then -- the same
+ * per-model switch the sidebar and the Add button use, so the three cannot disagree about whether
+ * a model's form is ported.
+ */
+export function EditButton({
+  model,
+  id,
+  legacyUrl,
+  label = 'Edit',
+}: {
+  model: string;
+  id: number;
+  legacyUrl: string;
+  label?: string;
+}) {
+  const path = editPath(model);
+
+  return (
+    <Button variant="outline" size="sm" asChild>
+      {path === null ? (
+        <a href={`${legacyUrl}edit/`}>{label}</a>
+      ) : (
+        <Link to={path} params={{ id: String(id) }}>
+          {label}
+        </Link>
+      )}
+    </Button>
+  );
 }
 
 export interface TabBarProps {
