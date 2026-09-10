@@ -39,6 +39,34 @@ specifiers itself in dev, where production relies on the import map -- so **anyt
 shared modules or plugin loading must be re-checked against `npm run build`** before it is
 believed.
 
+## The typed API client
+
+`app/src/api/generated/` is written by `@hey-api/openapi-ts` from `app/schema/openapi.json`, and
+both are committed so a checkout builds without a running server. Regenerate both after any API
+change:
+
+```console
+$ COLDFRONT_ENV=.env.schema uv run coldfront migrate --no-input
+$ COLDFRONT_ENV=.env.schema uv run coldfront spectacular --format openapi-json \
+    --file frontend/app/schema/openapi.json
+$ npm --prefix frontend run api
+```
+
+CI runs exactly this and fails if the result differs from what is committed.
+
+Two things about that command are load-bearing:
+
+- **The database must be migrated.** Serializers query `core_objecttype` while being built, so an
+  unmigrated database produces a schema with every model silently missing -- zero errors, and a
+  generated client with no types.
+- **`.env.schema` enables no plugins**, so the committed schema describes core ColdFront and does
+  not change with whichever plugins a developer has configured.
+
+`/meta/` and `/navigation/` assemble their responses in Python from the registries rather than from
+a serializer, so drf-spectacular types them as bare objects. `app/src/api/types.ts` gives them real
+types by hand; that is the alternative to writing serializers whose only purpose is to describe a
+response.
+
 ## The build output is not committed
 
 `src/coldfront/spa/static/spa/` is gitignored, unlike `src/coldfront/static/bundles/`. Rebuilding
@@ -60,11 +88,11 @@ There is exactly one React.
 
 Three lists must agree, and CI fails if they drift:
 
-| List | Where |
-|---|---|
-| The shims | `frontend/app/src/shared/` |
-| The rollup entry points | `sharedEntries` in `frontend/app/vite.config.ts` |
-| The bare specifiers | `SHARED_MODULES` in `src/coldfront/spa/manifest.py` |
+| List                    | Where                                               |
+| ----------------------- | --------------------------------------------------- |
+| The shims               | `frontend/app/src/shared/`                          |
+| The rollup entry points | `sharedEntries` in `frontend/app/vite.config.ts`    |
+| The bare specifiers     | `SHARED_MODULES` in `src/coldfront/spa/manifest.py` |
 
 Adding a specifier is a minor SDK version; removing one is a major.
 

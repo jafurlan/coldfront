@@ -8,6 +8,7 @@ path = [
     "Dockerfile",
     ".dockerignore",
     ".env.testing",
+    ".env.schema",
     "MANIFEST.in",
     "pyproject.toml",
     "zensical.toml",
@@ -53,6 +54,8 @@ path = [
     "frontend/.prettierignore",
     "frontend/.prettierrc",
     "tests/spa/fixtures/manifest.json",
+    "frontend/app/schema/openapi.json",
+    "frontend/app/src/api/generated/**",
     "src/coldfront/**.png",
     "src/coldfront/**.jpg",
 ]

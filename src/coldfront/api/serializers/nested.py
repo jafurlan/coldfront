@@ -21,6 +21,11 @@ class WritableNestedSerializer(BaseModelSerializer):
     subclassed to return a full representation of the related object on read.
     """
 
+    # These only ever appear embedded in another object, which is answered for by its own
+    # permitted_actions; describing them as carrying the key would make the schema promise one
+    # that is never rendered.
+    reports_permitted_actions = False
+
     def to_internal_value(self, data):
         queryset = self.Meta.model.objects.all()
         return get_related_object_by_attrs(queryset, data)

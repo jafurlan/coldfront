@@ -18,7 +18,7 @@ from django.views.generic import TemplateView
 from drf_spectacular.views import SpectacularAPIView, SpectacularRedocView, SpectacularSwaggerView
 
 from coldfront.account.views import ColdFrontLoginView, HtmxLogoutView
-from coldfront.api.views import APIRootView, AuthenticationCheckView, StatusView
+from coldfront.api.views import APIRootView, AuthenticationCheckView, NavigationView, StatusView
 from coldfront.config.env import ENV, PROJECT_ROOT
 from coldfront.plugins.urls import plugin_api_patterns, plugin_patterns
 from coldfront.views import HomeView, ObjectSelectorView
@@ -59,6 +59,7 @@ urlpatterns = [
     path("api/", APIRootView.as_view(), name="api-root"),
     path("api/status/", StatusView.as_view(), name="api-status"),
     path("api/authentication-check/", AuthenticationCheckView.as_view(), name="api-authentication-check"),
+    path("api/navigation/", NavigationView.as_view(), name="api-navigation"),
     path("api/users/", include("coldfront.users.api.urls")),
     path("api/tenancy/", include("coldfront.tenancy.api.urls")),
     path("api/core/", include("coldfront.core.api.urls")),

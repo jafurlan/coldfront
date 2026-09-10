@@ -2,3 +2,5 @@ node_modules
 dist
 dist-types
 package-lock.json
+app/src/api/generated
+app/schema

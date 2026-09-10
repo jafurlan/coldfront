@@ -79,6 +79,23 @@ jobs:
 
       # The SPA bundle is not committed (see frontend/README.md), so it is built here and the
       # checks in tests/spa/test_build.py -- which skip without it -- run against the result.
+      # The schema is generated from a migrated database on purpose: serializers query
+      # core_objecttype while being built, so an unmigrated one produces a schema with every
+      # model silently missing rather than an error.
+      - name: Check the vendored OpenAPI schema and generated API client are current
+        run: |
+          COLDFRONT_ENV=.env.schema uv run coldfront migrate --no-input
+          COLDFRONT_ENV=.env.schema uv run coldfront spectacular --format openapi-json \
+            --file frontend/app/schema/openapi.json
+          npm --prefix frontend run api
+          if [[ `git status --porcelain frontend/app/schema frontend/app/src/api/generated` ]]; then
+            echo "Error: the OpenAPI schema or the generated client is out of date."
+            echo "Run: COLDFRONT_ENV=.env.schema uv run coldfront spectacular --format openapi-json \\"
+            echo "       --file frontend/app/schema/openapi.json && npm --prefix frontend run api"
+            git diff --stat frontend/app/schema frontend/app/src/api/generated
+            exit 1
+          fi
+
       - name: Check the SPA with tsc, eslint and prettier
         run: npm --prefix frontend run check
 

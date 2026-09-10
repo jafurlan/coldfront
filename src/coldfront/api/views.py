@@ -14,6 +14,7 @@ from rest_framework.response import Response
 from rest_framework.reverse import reverse
 from rest_framework.views import APIView
 
+from coldfront.api.navigation import get_navigation
 from coldfront.plugins.utils import get_installed_plugins
 from coldfront.users.api.serializers import UserSerializer
 
@@ -76,3 +77,19 @@ class AuthenticationCheckView(APIView):
     def get(self, request):
         serializer = UserSerializer(request.user, context={"request": request})
         return Response(serializer.data)
+
+
+class NavigationView(APIView):
+    """
+    The navigation menu the requesting user may see.
+
+    Items are described by intent rather than by URL: a core item names a model and an action, so
+    the SPA can route to its own page, and carries the Django URL and a `ported` flag so it can
+    link out to the classic page until that model has been taken over.
+    """
+
+    permission_classes = [IsAuthenticated]
+
+    @extend_schema(responses={200: OpenApiTypes.OBJECT})
+    def get(self, request):
+        return Response(get_navigation(request.user))

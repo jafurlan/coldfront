@@ -32,3 +32,4 @@ src/coldfront/spa/static/spa/
 frontend/**/dist/
 frontend/**/dist-types/
 frontend/**/*.tsbuildinfo
+schema.db

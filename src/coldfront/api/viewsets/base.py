@@ -6,14 +6,21 @@
 import logging
 from functools import cached_property
 
+from django.conf import settings
 from django.core.exceptions import ObjectDoesNotExist, PermissionDenied
 from django.db import router, transaction
 from django.db.models import ProtectedError, RestrictedError
+from drf_spectacular.types import OpenApiTypes
+from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import mixins as drf_mixins
 from rest_framework import status
+from rest_framework.decorators import action
+from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 from rest_framework.viewsets import GenericViewSet
 
+from coldfront.api.meta import get_model_meta
+from coldfront.api.permissions import PERMITTED_ACTIONS_FIELD
 from coldfront.api.serializers.features import ChangeLogMessageSerializer
 from coldfront.api.utils import get_annotations_for_serializer, get_prefetches_for_serializer
 from coldfront.exceptions import AbortRequest
@@ -32,12 +39,31 @@ HTTP_ACTIONS = {
 }
 
 
+#: Beyond this page size, resolving optional per-object data is no longer a fixed cost worth
+#: paying inside a list response.
+MAX_INCLUDE_LIMIT = 100
+
+INCLUDE_PARAMETER = OpenApiParameter(
+    name="include",
+    type=OpenApiTypes.STR,
+    location=OpenApiParameter.QUERY,
+    description=(
+        "Comma-separated optional data to compute for each object. Supported: `permitted_actions`. "
+        "Always present on a single-object response; on a list it must be requested, and the "
+        "page limit must be at most 100."
+    ),
+)
+
+
 class BaseViewSet(GenericViewSet):
     """
     Base class for all API ViewSets. This is responsible for the enforcement of object-based permissions.
     """
 
     brief = False
+
+    #: Optional per-object data a caller may ask for with `?include=`.
+    available_includes = frozenset({PERMITTED_ACTIONS_FIELD})
 
     def initial(self, request, *args, **kwargs):
         super().initial(request, *args, **kwargs)
@@ -71,6 +97,8 @@ class BaseViewSet(GenericViewSet):
     def get_serializer(self, *args, **kwargs):
         # Pass the fields/omit kwargs (if specified by the request) to the serializer
         kwargs.update(**self.field_kwargs)
+        # Kept out of field_kwargs, which is also consumed by the prefetch and annotation helpers.
+        kwargs.setdefault("include_permissions", PERMITTED_ACTIONS_FIELD in self.includes)
         return super().get_serializer(*args, **kwargs)
 
     @cached_property
@@ -92,9 +120,76 @@ class BaseViewSet(GenericViewSet):
 
         return {}
 
+    @cached_property
+    def includes(self):
+        """
+        The optional per-object data requested for this response.
+
+        A single object always gets everything: the client is looking at one row and the cost is
+        one query per action. A list has to ask, and may not ask for an unbounded page --
+        OptionalLimitOffsetPagination accepts `limit=0` meaning "every object", and per-object work
+        across an unbounded result set is a foot-gun rather than a feature.
+        """
+        if self.detail:
+            return frozenset(self.available_includes)
+
+        requested = self.request.query_params.get("include", "")
+        includes = {name for name in requested.split(",") if name}
+        if unknown := includes - self.available_includes:
+            raise ValidationError({"include": f"Unknown include(s): {', '.join(sorted(unknown))}."})
+
+        if includes and not self._include_limit_is_safe():
+            raise ValidationError(
+                {
+                    "include": (
+                        f"`include` requires a page limit of at most {MAX_INCLUDE_LIMIT}; "
+                        f"pass `limit` to page the results."
+                    )
+                }
+            )
+
+        return frozenset(includes)
+
+    def _include_limit_is_safe(self):
+        raw_limit = self.request.query_params.get("limit")
+        if raw_limit is None:
+            return settings.PAGINATE_COUNT <= MAX_INCLUDE_LIMIT
+        try:
+            limit = int(raw_limit)
+        except ValueError:
+            return True  # An unparseable limit is the paginator's error to report, not ours.
+        # `limit=0` disables pagination entirely.
+        return 0 < limit <= MAX_INCLUDE_LIMIT
+
+    @extend_schema(responses={200: OpenApiTypes.OBJECT})
+    @action(detail=False, methods=["get"], url_path="meta")
+    def meta(self, request):
+        """
+        Describe this model: its names, what the requesting user may do with it, the tabs on its
+        detail page, the columns of its table, and the optional features it supports.
+
+        One endpoint serves every model in every app, including plugin models, because it reads
+        the same registries the Django UI drives itself from.
+        """
+        return Response(get_model_meta(self.queryset.model, request.user, self.get_serializer_class()))
+
+
+class DocumentedIncludeMixin:
+    """
+    Put `?include=` on the list operation in the OpenAPI schema.
+
+    drf-spectacular reads parameters off the handler, and `list` comes from a DRF mixin nobody
+    here owns, so it is re-declared to hang the decorator on.
+    """
+
+    @extend_schema(parameters=[INCLUDE_PARAMETER])
+    def list(self, request, *args, **kwargs):
+        return super().list(request, *args, **kwargs)
+
 
 class ColdFrontReadOnlyModelViewSet(
     mixins.CustomFieldsMixin,
+    DocumentedIncludeMixin,
     drf_mixins.RetrieveModelMixin,
     drf_mixins.ListModelMixin,
     BaseViewSet,
@@ -107,6 +202,7 @@ class ColdFrontModelViewSet(
     mixins.BulkDestroyModelMixin,
     mixins.ObjectValidationMixin,
     mixins.CustomFieldsMixin,
+    DocumentedIncludeMixin,
     drf_mixins.CreateModelMixin,
     drf_mixins.RetrieveModelMixin,
     drf_mixins.UpdateModelMixin,
