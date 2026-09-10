@@ -23,6 +23,7 @@ import { apiRequest } from '../lib/api.js';
 import { allocationQuery, modelMetaQuery, workflowsQuery } from '../api/queries.js';
 import type { Allocation } from '../api/generated/types.gen.js';
 import type { ObjectTab } from '../api/types.js';
+import { GenericObjectLink } from '../components/generic-object-link.js';
 import { StatusBadge } from '../components/status-badge.js';
 import { ObjectTabOutlet, mergeTabs, type MergedTab } from '../features/object-tabs.js';
 import { Route as rootRoute } from './root.js';
@@ -227,7 +228,9 @@ function AllocationDetail({ activeTab }: { activeTab?: string }) {
               <Field label="Slug">{object.slug}</Field>
               <Field label="Project">{object.project?.display}</Field>
               <Field label="Owner">{object.owner?.display}</Field>
-              <Field label="Resource">{object.resource_object}</Field>
+              <Field label="Resource">
+                <GenericObjectLink value={object.resource_object} />
+              </Field>
               <Field label="Start date">{object.start_date}</Field>
               <Field label="End date">{object.end_date}</Field>
               <Field label="Justification">{object.justification}</Field>

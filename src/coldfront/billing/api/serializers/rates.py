@@ -6,7 +6,7 @@ from django.contrib.contenttypes.models import ContentType
 from rest_framework import serializers
 
 from coldfront.api.serializers import PrimaryModelSerializer
-from coldfront.api.serializers.fields import ChoiceField, ContentTypeField, MoneyField
+from coldfront.api.serializers.fields import ChoiceField, ContentTypeField, GenericObjectField, MoneyField
 from coldfront.billing.choices import ChargeBasisChoices, UnitFormatChoiceSet
 from coldfront.billing.models import Rate
 
@@ -14,7 +14,7 @@ __all__ = ("RateSerializer",)
 
 
 class RateSerializer(PrimaryModelSerializer):
-    scope_object = serializers.SerializerMethodField(read_only=True)
+    scope_object = GenericObjectField()
     scope_object_type = ContentTypeField(queryset=ContentType.objects.all(), required=False)
     scope_object_id = serializers.IntegerField(required=False)
     unit = serializers.IntegerField(required=False)
@@ -48,14 +48,3 @@ class RateSerializer(PrimaryModelSerializer):
             "last_updated",
         ]
         brief_fields = ("id", "url", "display", "name", "unit", "unit_format", "amount", "charge_basis")
-
-    def get_scope_object(self, obj):
-        scope = obj.scope_object
-        if scope is None:
-            return None
-        ct = obj.scope_object_type
-        return {
-            "id": obj.scope_object_id,
-            "type": f"{ct.app_label}.{ct.model}" if ct else None,
-            "display": str(scope),
-        }

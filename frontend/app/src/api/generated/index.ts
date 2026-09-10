@@ -718,6 +718,7 @@ export type {
   Funding,
   FundingRequest,
   FundingWritable,
+  GenericObject,
   Group,
   GroupRequest,
   GroupWritable,

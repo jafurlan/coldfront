@@ -264,3 +264,85 @@ class MoneyField(serializers.Field):
             return Money(amount, currency)
         except Exception:
             self.fail("unsupported_currency", currency=currency)
+
+
+#: The shape :class:`GenericObjectField` renders, broken out as a named ``GenericObject``
+#: component so the schema describes it once and the generated client has a single type to
+#: narrow against.
+#:
+#: Written as a raw schema rather than a serializer on purpose: with ``COMPONENT_SPLIT_REQUEST``,
+#: drf-spectacular resolves an overriding serializer in both directions, and one whose fields are
+#: all read-only yields an empty request component -- which it then fails to merge.
+GENERIC_OBJECT_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "id": {"type": "integer", "description": "Primary key of the referenced object."},
+        "type": {
+            "type": "string",
+            "nullable": True,
+            "description": "The referenced object's content type, as '<app_label>.<model>'.",
+        },
+        "display": {"type": "string", "description": "Human-readable label for the referenced object."},
+        "url": {
+            "type": "string",
+            "nullable": True,
+            "description": "Canonical UI URL for the referenced object, or null if it has none.",
+        },
+    },
+    "required": ["id", "type", "display", "url"],
+}
+
+
+@extend_schema_field(GENERIC_OBJECT_SCHEMA, component_name="GenericObject")
+class GenericObjectField(serializers.Field):
+    """
+    Represent a ``GenericForeignKey`` as ``{id, type, display, url}``.
+
+    The referenced object can be any model, so there is no one serializer to nest; this renders
+    the identity a client needs to label and link it. ``url`` comes from ``get_absolute_url()``,
+    matching what ``linkify=True`` gives the equivalent django-tables2 column.
+
+    The content type and id are read from ``<name>_type`` and ``<name>_id``, the convention every
+    generic relation in ColdFront follows; pass ``ct_field``/``fk_field`` for one that does not.
+
+    Prefer this over a ``SerializerMethodField``: a method field sources from ``'*'``, which makes
+    it invisible to :func:`~coldfront.api.utils.get_prefetches_for_serializer` (so every row costs
+    a query) and untyped to drf-spectacular (so the generated client describes the object as a
+    plain string).
+    """
+
+    def __init__(self, ct_field=None, fk_field=None, **kwargs):
+        kwargs.setdefault("read_only", True)
+        kwargs.setdefault("allow_null", True)
+        self.ct_field = ct_field
+        self.fk_field = fk_field
+
+        super().__init__(**kwargs)
+
+    def bind(self, field_name, parent):
+        super().bind(field_name, parent)
+
+        if self.ct_field is None:
+            self.ct_field = f"{self.source}_type"
+        if self.fk_field is None:
+            self.fk_field = f"{self.source}_id"
+
+    def get_attribute(self, instance):
+        # The representation needs the content type and object id alongside the object itself, so
+        # take the whole instance rather than just the attribute this field is named for.
+        return instance
+
+    def to_representation(self, instance):
+        obj = getattr(instance, self.source, None)
+        if obj is None:
+            return None
+
+        ct = getattr(instance, self.ct_field, None)
+        get_absolute_url = getattr(obj, "get_absolute_url", None)
+
+        return {
+            "id": getattr(instance, self.fk_field, None),
+            "type": f"{ct.app_label}.{ct.model}" if ct else None,
+            "display": str(obj),
+            "url": get_absolute_url() if callable(get_absolute_url) else None,
+        }

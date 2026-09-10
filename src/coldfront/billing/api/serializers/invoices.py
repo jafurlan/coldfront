@@ -3,10 +3,11 @@
 # SPDX-License-Identifier: Apache-2.0
 
 from django.contrib.contenttypes.models import ContentType
+from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
 from coldfront.api.serializers import ChangeLogMessageSerializer, PrimaryModelSerializer, ValidatedModelSerializer
-from coldfront.api.serializers.fields import ChoiceField, ContentTypeField, MoneyField
+from coldfront.api.serializers.fields import ChoiceField, ContentTypeField, GenericObjectField, MoneyField
 from coldfront.billing.choices import (
     InvoiceLineTypeChoices,
     InvoiceStatusChoices,
@@ -72,6 +73,7 @@ class InvoiceSerializer(PrimaryModelSerializer):
         ]
         brief_fields = ("id", "url", "display", "slug", "owner", "status", "due_date")
 
+    @extend_schema_field(serializers.ListField(child=serializers.CharField()))
     def get_source_types(self, obj):
         return [f"{ct.app_label}.{ct.model}" for ct in obj.source_types.all().order_by("app_label", "model")]
 
@@ -79,7 +81,7 @@ class InvoiceSerializer(PrimaryModelSerializer):
 class InvoiceLineItemSerializer(ChangeLogMessageSerializer, ValidatedModelSerializer):
     invoice = NestedInvoiceSerializer(nested=True)
     line_type = ChoiceField(choices=InvoiceLineTypeChoices, required=False)
-    source_object = serializers.SerializerMethodField(read_only=True)
+    source_object = GenericObjectField()
     source_object_type = ContentTypeField(queryset=ContentType.objects.all(), required=False)
     source_object_id = serializers.IntegerField(required=False)
     unit = serializers.CharField(required=False, allow_blank=True)
@@ -115,14 +117,3 @@ class InvoiceLineItemSerializer(ChangeLogMessageSerializer, ValidatedModelSerial
             "last_updated",
         ]
         brief_fields = ("id", "url", "display", "invoice", "line_type", "quantity", "unit", "unit_format")
-
-    def get_source_object(self, obj):
-        source = obj.source_object
-        if source is None:
-            return None
-        ct = obj.source_object_type
-        return {
-            "id": obj.source_object_id,
-            "type": f"{ct.app_label}.{ct.model}" if ct else None,
-            "display": str(source),
-        }

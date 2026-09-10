@@ -34,7 +34,7 @@ export type Allocation = {
   status?: 'requested' | 'active' | 'denied' | 'expired' | 'approved' | 'revoked' | 'renew';
   owner: User;
   project: Project;
-  readonly resource_object: string;
+  resource_object: GenericObject | null;
   resource_object_type?: string;
   resource_object_id?: number;
   start_date?: string | null;
@@ -429,7 +429,7 @@ export type Discount = {
   readonly display: string;
   name?: string;
   owner?: User | null;
-  readonly scope_object: string;
+  scope_object: GenericObject | null;
   scope_object_type?: string;
   scope_object_id?: number;
   type?: string;
@@ -493,7 +493,7 @@ export type FreeAllowance = {
   readonly display: string;
   name?: string;
   owner: User;
-  readonly scope_object: string;
+  scope_object: GenericObject | null;
   scope_object_type?: string;
   scope_object_id?: number;
   unit_format: string;
@@ -638,6 +638,25 @@ export type FundingRequest = {
   };
 };
 
+export type GenericObject = {
+  /**
+   * Primary key of the referenced object.
+   */
+  id: number;
+  /**
+   * The referenced object's content type, as '<app_label>.<model>'.
+   */
+  type: string | null;
+  /**
+   * Human-readable label for the referenced object.
+   */
+  display: string;
+  /**
+   * Canonical UI URL for the referenced object, or null if it has none.
+   */
+  url: string | null;
+};
+
 /**
  * Extends the built-in ModelSerializer to enforce calling full_clean() on a copy of the associated instance during
  * validation. (DRF does not do this by default; see https://github.com/encode/django-rest-framework/issues/3144)
@@ -672,7 +691,7 @@ export type Invoice = {
    */
   slug?: string | string;
   owner: User;
-  readonly source_types: string;
+  readonly source_types: Array<string>;
   start_date?: string | null;
   end_date?: string | null;
   due_date?: string | null;
@@ -726,7 +745,7 @@ export type InvoiceLineItem = {
   readonly display: string;
   invoice: NestedInvoice;
   line_type?: string;
-  readonly source_object: string;
+  source_object: GenericObject | null;
   source_object_type?: string;
   source_object_id?: number;
   description?: string;
@@ -2621,7 +2640,7 @@ export type Rate = {
   readonly display_url: string;
   readonly display: string;
   name?: string;
-  readonly scope_object: string;
+  scope_object: GenericObject | null;
   scope_object_type?: string;
   scope_object_id?: number;
   unit?: number;

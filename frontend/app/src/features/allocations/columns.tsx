@@ -7,6 +7,7 @@ import { Badge } from '@coldfront/ui';
 import type { ReactNode } from 'react';
 
 import type { Allocation } from '../../api/generated/types.gen.js';
+import { GenericObjectLink } from '../../components/generic-object-link.js';
 
 /** Status colours mirror the ChoiceSet the Django table renders from. */
 const STATUS_VARIANTS: Record<
@@ -46,7 +47,7 @@ export const ALLOCATION_CELLS: Record<string, (row: Allocation) => ReactNode> = 
   ),
   project: (row) => row.project?.display ?? '',
   owner: (row) => row.owner?.display ?? '',
-  resource_object: (row) => row.resource_object ?? '',
+  resource_object: (row) => <GenericObjectLink value={row.resource_object} />,
   status: (row) => <Badge variant={statusVariant(row.status)}>{row.status ?? '—'}</Badge>,
   description: (row) => row.description ?? '',
   justification: (row) => row.justification ?? '',

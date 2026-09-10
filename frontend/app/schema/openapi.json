@@ -20738,8 +20738,13 @@
                         "$ref": "#/components/schemas/Project"
                     },
                     "resource_object": {
-                        "type": "string",
-                        "readOnly": true
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/GenericObject"
+                            }
+                        ],
+                        "readOnly": true,
+                        "nullable": true
                     },
                     "resource_object_type": {
                         "type": "string"
@@ -21678,8 +21683,13 @@
                         "nullable": true
                     },
                     "scope_object": {
-                        "type": "string",
-                        "readOnly": true
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/GenericObject"
+                            }
+                        ],
+                        "readOnly": true,
+                        "nullable": true
                     },
                     "scope_object_type": {
                         "type": "string"
@@ -21860,8 +21870,13 @@
                         "$ref": "#/components/schemas/User"
                     },
                     "scope_object": {
-                        "type": "string",
-                        "readOnly": true
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/GenericObject"
+                            }
+                        ],
+                        "readOnly": true,
+                        "nullable": true
                     },
                     "scope_object_type": {
                         "type": "string"
@@ -22261,6 +22276,35 @@
                     "title"
                 ]
             },
+            "GenericObject": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "description": "Primary key of the referenced object."
+                    },
+                    "type": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "The referenced object's content type, as '<app_label>.<model>'."
+                    },
+                    "display": {
+                        "type": "string",
+                        "description": "Human-readable label for the referenced object."
+                    },
+                    "url": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "Canonical UI URL for the referenced object, or null if it has none."
+                    }
+                },
+                "required": [
+                    "id",
+                    "type",
+                    "display",
+                    "url"
+                ]
+            },
             "Group": {
                 "type": "object",
                 "description": "Extends the built-in ModelSerializer to enforce calling full_clean() on a copy of the associated instance during\nvalidation. (DRF does not do this by default; see https://github.com/encode/django-rest-framework/issues/3144)",
@@ -22352,7 +22396,10 @@
                         "$ref": "#/components/schemas/User"
                     },
                     "source_types": {
-                        "type": "string",
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
                         "readOnly": true
                     },
                     "start_date": {
@@ -22529,8 +22576,13 @@
                         "type": "string"
                     },
                     "source_object": {
-                        "type": "string",
-                        "readOnly": true
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/GenericObject"
+                            }
+                        ],
+                        "readOnly": true,
+                        "nullable": true
                     },
                     "source_object_type": {
                         "type": "string"
@@ -27360,8 +27412,13 @@
                         "maxLength": 100
                     },
                     "scope_object": {
-                        "type": "string",
-                        "readOnly": true
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/GenericObject"
+                            }
+                        ],
+                        "readOnly": true,
+                        "nullable": true
                     },
                     "scope_object_type": {
                         "type": "string"
