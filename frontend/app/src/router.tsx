@@ -33,8 +33,7 @@ export function createAppRouter() {
   const routeTree = rootRoute.addChildren([
     indexRoute,
     allocationsRoute,
-    detailRoute,
-    detailTabRoute,
+    detailRoute.addChildren([detailTabRoute]),
     buildPluginAnchor(),
   ]);
 

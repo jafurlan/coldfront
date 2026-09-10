@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { Link, createRoute, useNavigate } from '@tanstack/react-router';
+import { Link, createRoute, useNavigate, useParams } from '@tanstack/react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   Alert,
@@ -151,8 +151,16 @@ function TabBar({
   );
 }
 
-function AllocationDetail({ activeTab }: { activeTab?: string }) {
+/**
+ * The allocation detail page: everything that does not change between tabs.
+ *
+ * A layout route rather than a component two sibling routes both render. Siblings meant that on a
+ * tab URL the parent route was not in the active match at all -- `detailRoute.useParams()` threw
+ * "Could not find an active match" -- and that switching tabs remounted the whole page.
+ */
+function AllocationDetail() {
   const { id } = detailRoute.useParams();
+  const activeTab = useChildMatch();
   const navigate = useNavigate();
   const allocationId = Number(id);
 
@@ -183,7 +191,11 @@ function AllocationDetail({ activeTab }: { activeTab?: string }) {
   const object = allocation.data;
   const flow = workflows.data?.workflows.find((item) => item.name === 'AllocationStatusFlow');
   const state = flow?.states.find((item) => item.value === object.status);
-  const tabs = mergeTabs(MODEL, (object.tabs ?? []) as unknown as ObjectTab[]);
+  const tabs = mergeTabs(
+    MODEL,
+    (object.tabs ?? []) as unknown as ObjectTab[],
+    (meta.data?.views ?? []).map((view) => view.name),
+  );
   const current = activeTab === undefined ? undefined : tabs.find((tab) => tab.id === activeTab);
   const permitted = object.permitted_actions ?? {};
 
@@ -222,6 +234,16 @@ function AllocationDetail({ activeTab }: { activeTab?: string }) {
 
       {current !== undefined ? (
         <ObjectTabOutlet tab={current} object={object} model={MODEL} />
+      ) : activeTab !== undefined ? (
+        // A tab in the URL that no longer resolves: a plugin was disabled, or the object stopped
+        // qualifying for it. Say so rather than showing the details page under the wrong tab.
+        <Alert>
+          <AlertTitle>No such tab</AlertTitle>
+          <AlertDescription>
+            This allocation has no “{activeTab}” tab. It may belong to a plugin that is no longer
+            enabled.
+          </AlertDescription>
+        </Alert>
       ) : (
         <div className="flex flex-col gap-6">
           <div className="grid gap-6 lg:grid-cols-2">
@@ -288,10 +310,15 @@ function DetailCard({ object }: { object: Allocation }) {
   );
 }
 
+/** The `$tab` segment of the active URL, or undefined when the details page itself is showing. */
+function useChildMatch(): string | undefined {
+  return useParams({ strict: false }).tab;
+}
+
 export const detailRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/ras/allocations/$id',
-  component: () => <AllocationDetail />,
+  component: AllocationDetail,
 });
 
 /**
@@ -300,12 +327,12 @@ export const detailRoute = createRoute({
  * The tab is resolved from the registry at render time rather than each becoming its own route,
  * so a plugin adding a tab never has to touch the route tree -- which is what would force
  * `router.update()` after creation and break deep links and match stability.
+ *
+ * A child of the detail route, not a sibling: a sibling would mean the detail route is not
+ * matched on a tab URL, so anything reading its params throws, and every tab switch remounts the
+ * page. The layout renders the tab itself, so this child has no component of its own.
  */
 export const detailTabRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: '/ras/allocations/$id/$tab',
-  component: function AllocationDetailTab() {
-    const { tab } = detailTabRoute.useParams();
-    return <AllocationDetail activeTab={tab} />;
-  },
+  getParentRoute: () => detailRoute,
+  path: '$tab',
 });

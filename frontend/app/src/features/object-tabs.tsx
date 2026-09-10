@@ -69,9 +69,21 @@ export interface MergedTab {
   source?: string;
 }
 
-export function mergeTabs(model: string, serverTabs: ObjectTab[]): MergedTab[] {
+/**
+ * @param serverTabs Tabs the server resolved for this one object -- permissions and per-object
+ *   `visible`/`hide_if_empty` already applied.
+ * @param serverKnownTabs Every tab the server *could* have returned for this model, from
+ *   `meta.views`. The difference between the two lists is what the server decided to hide, which
+ *   `serverTabs` alone cannot express.
+ */
+export function mergeTabs(
+  model: string,
+  serverTabs: ObjectTab[],
+  serverKnownTabs: readonly string[] = [],
+): MergedTab[] {
   const registered = getObjectTabs(model);
   const byId = new Map(registered.map((tab) => [tab.id, tab]));
+  const knownToServer = new Set(serverKnownTabs);
 
   const merged: MergedTab[] = serverTabs.map((tab) => {
     const local = byId.get(tab.name);
@@ -86,8 +98,19 @@ export function mergeTabs(model: string, serverTabs: ObjectTab[]): MergedTab[] {
     };
   });
 
-  // A React tab with no server counterpart is one the SPA adds outright.
   for (const tab of byId.values()) {
+    // Whatever is left registered here was not resolved for this object. Two different reasons,
+    // and only one of them means "show it":
+    //
+    //   - The server knows this tab and left it out. It evaluated ViewTab.visible against this
+    //     object and this user and said no -- a React tab replacing that view inherits the answer.
+    //     Storage Quota is the case that matters: it is only visible on an allocation that has
+    //     one, and that question costs a query the browser should not repeat per tab.
+    //   - The server has never heard of it. Then it is a tab the SPA adds outright, and there is
+    //     nothing to inherit.
+    if (knownToServer.has(tab.id)) {
+      continue;
+    }
     merged.push({
       id: tab.id,
       label: tab.label,
