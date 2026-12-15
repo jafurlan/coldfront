@@ -4,7 +4,9 @@
 
 import { Link, router, usePage, usePoll } from '@inertiajs/react';
 import { useEffect } from 'react';
-import type { AllocationRow, Entry, SharedProps, Slots, User } from '@/types';
+import type { AllocationRow, AuditEntry, Change, Entry, SharedProps, Slots, User } from '@/types';
+import ChangeDecision from '@/ui/change-decision';
+import Changes from '@/ui/changes';
 import ConfirmButton from '@/ui/confirm-button';
 import Entries from '@/ui/entries';
 import Notice from '@/ui/notice';
@@ -14,14 +16,6 @@ import PluginSlot from '@/ui/plugin-slot';
 import { Button } from '@/ui/shadcn/button';
 import StatusBadge from '@/ui/status-badge';
 import Term from '@/ui/term';
-
-interface AuditEntry {
-    id: number;
-    user: User | null;
-    action: string;
-    changes: Record<string, [unknown, unknown]>;
-    created_at: string;
-}
 
 interface Props {
     allocation: {
@@ -37,23 +31,27 @@ interface Props {
     summary: AllocationRow;
     details: Entry[];
     history: AuditEntry[] | null;
+    openChange: { id: number; status: string; reason: string; requester: User } | null;
+    changes: Change[];
     slots: Slots;
     errors: Record<string, string>;
 }
 
-export default function Show({ allocation, summary, details, history, slots, errors }: Props) {
+export default function Show({ allocation, summary, details, history, openChange, changes, slots, errors }: Props) {
     const { user } = usePage<SharedProps>().props;
     const { start, stop } = usePoll(2000, {}, { autoStart: false });
 
+    const waiting = allocation.status === 'approved' || openChange?.status === 'approved';
+
     useEffect(() => {
-        if (allocation.status === 'approved') {
+        if (waiting) {
             start();
         } else {
             stop();
         }
 
         return stop;
-    }, [allocation.status, start, stop]);
+    }, [waiting, start, stop]);
 
     return (
         <>
@@ -68,6 +66,11 @@ export default function Show({ allocation, summary, details, history, slots, err
                     </span>
                 }
             >
+                {allocation.status === 'active' && summary.available && !openChange && (
+                    <Button variant="outline" asChild>
+                        <Link href={`/allocations/${allocation.id}/change-requests/create`}>Request change</Link>
+                    </Button>
+                )}
                 {user?.is_admin && <Actions allocation={allocation} />}
             </PageHeader>
             {errors.status && <Notice tone="danger" title={errors.status} />}
@@ -90,6 +93,17 @@ export default function Show({ allocation, summary, details, history, slots, err
                 startsOn={allocation.starts_on}
                 endsOn={allocation.ends_on}
             />
+            {openChange && (
+                <Panel
+                    title={openChange.status === 'approved' ? 'Change being applied' : 'Change waiting for a decision'}
+                    action={user?.is_admin && <ChangeDecision id={openChange.id} status={openChange.status} />}
+                >
+                    <Changes changes={changes} />
+                    <p className="text-muted-foreground mt-2 max-w-prose break-words">
+                        {openChange.requester.name}: {openChange.reason}
+                    </p>
+                </Panel>
+            )}
             <div className="grid items-start gap-4 lg:grid-cols-[1fr_20rem]">
                 <div className="min-w-0">
                     <Panel title="Details">
@@ -128,6 +142,9 @@ function describe(entry: AuditEntry): string {
     const status = entry.changes.status;
     if (status) {
         return `${who} changed the status from ${String(status[0])} to ${String(status[1])}`;
+    }
+    if (entry.changes.ends_on) {
+        return `${who} changed the end date`;
     }
 
     return entry.action === 'created' ? `${who} requested this` : `${who} ${entry.action} this`;

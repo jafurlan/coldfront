@@ -11,6 +11,7 @@
         "paths": {
             "@coldfront/ui": ["../../../app/resources/js/shared/ui.ts"],
             "@/*": ["../../../app/resources/js/*"],
+            "@inertiajs/react": ["../../../app/node_modules/@inertiajs/react"],
             "react": ["../../../app/node_modules/@types/react"],
             "react/jsx-runtime": ["../../../app/node_modules/@types/react/jsx-runtime"]
         }

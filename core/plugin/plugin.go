@@ -47,11 +47,13 @@ type ResourceType struct {
 
 // Extension keeps plugin data for each allocation of a resource, in the plugin's own tables.
 type Extension interface {
-	Fields() []fields.Field
+	Fields(ctx context.Context) ([]fields.Field, error)
 	// Create runs in the transaction that creates the allocation.
 	Create(ctx context.Context, allocation *models.Allocation, values fields.Values) error
+	// Update saves the values of an approved change, in the transaction that approves it. Return an error made with Reject to refuse it. Guards don't run for changes.
+	Update(ctx context.Context, allocation *models.Allocation, values fields.Values) error
 	Values(ctx context.Context, allocation *models.Allocation) (fields.Values, error)
-	// Provision runs in a queued workflow step and may run again after a crash, so it must be safe to repeat.
+	// Provision makes the backing system match the saved values. It runs again after each approved change, and may run again after a crash, so it must be safe to repeat.
 	Provision(ctx context.Context, allocation *models.Allocation) error
 	// Deprovision has the same requirements as Provision.
 	Deprovision(ctx context.Context, allocation *models.Allocation) error

@@ -96,6 +96,15 @@ func (s site) submit(t *testing.T, client *laraveltest.Client, request map[strin
 	return allocation.ID
 }
 
+// activate requests and approves space, and returns the active allocation's ID.
+func (s site) activate(t *testing.T, client *laraveltest.Client, space string) int64 {
+	t.Helper()
+	id := s.submit(t, client, s.request(space))
+	client.ActingAs(&s.admin).PutJSON(statusPath(id), map[string]string{"status": "approved"}).AssertValid()
+
+	return id
+}
+
 func allocationPath(id int64) string { return fmt.Sprintf("/allocations/%d", id) }
 
 func statusPath(id int64) string { return allocationPath(id) + "/status" }

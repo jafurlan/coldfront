@@ -7,6 +7,7 @@ package bootstrap
 import (
 	"coldfront.dev/core/plugin"
 	"coldfront.dev/plugins/allocationsummary"
+	"coldfront.dev/plugins/slurm"
 	"coldfront.dev/plugins/storage"
 )
 
@@ -14,6 +15,7 @@ import (
 func Plugins() []plugin.Plugin {
 	return []plugin.Plugin{
 		storage.New(storage.DemoClient{}),
+		slurm.New(slurm.DemoClient{}),
 		allocationsummary.New(),
 	}
 }

@@ -46,7 +46,7 @@ func database(ctx context.Context) error {
 		}
 	}
 
-	return nil
+	return laravel.CallSeeder(ctx, "slurm")
 }
 
 func named(name, email string) func(*models.User) {

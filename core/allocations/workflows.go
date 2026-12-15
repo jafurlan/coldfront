@@ -31,7 +31,7 @@ func (Provision) WorkflowName() string { return "coldfront.allocations.provision
 
 func (p Provision) Handle(run *workflow.Run) error {
 	err := run.Do("provision", func(ctx context.Context) error {
-		return withExtension(ctx, p.AllocationID, plugin.Extension.Provision)
+		return withExtension(ctx, p.AllocationID, provision)
 	})
 	if err != nil {
 		return err
@@ -53,6 +53,15 @@ func (d Deprovision) Handle(run *workflow.Run) error {
 	return run.Do("deprovision", func(ctx context.Context) error {
 		return withExtension(ctx, d.AllocationID, plugin.Extension.Deprovision)
 	})
+}
+
+// provision skips an allocation that was revoked while its workflow waited for another try, so the retry doesn't bring it back.
+func provision(extension plugin.Extension, ctx context.Context, allocation *models.Allocation) error {
+	if allocation.Status != models.Approved && allocation.Status != models.Active {
+		return nil
+	}
+
+	return extension.Provision(ctx, allocation)
 }
 
 func withExtension(ctx context.Context, id int64, work func(plugin.Extension, context.Context, *models.Allocation) error) error {

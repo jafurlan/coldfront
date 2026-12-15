@@ -21,6 +21,7 @@ var All = []db.Migration{
 	{Name: "2026_12_14_100200_create_allocations_table", Run: createAllocationsTable},
 	{Name: "2026_12_14_100300_create_custom_fields_table", Run: createCustomFieldsTable},
 	{Name: "2026_12_14_100400_create_audit_entries_table", Run: createAuditEntriesTable},
+	{Name: "2026_12_15_100000_create_change_requests_table", Run: createChangeRequestsTable},
 }
 
 func createUsersTable(ctx context.Context) error {
@@ -106,5 +107,20 @@ func createAuditEntriesTable(ctx context.Context) error {
 		table.Timestamp("created_at")
 
 		table.Index("subject_type", "subject_id")
+	})
+}
+
+func createChangeRequestsTable(ctx context.Context) error {
+	return schema.Create(ctx, "change_requests", func(table *schema.Blueprint) {
+		table.ID()
+		table.ForeignID("allocation_id").Constrained().CascadeOnDelete()
+		table.ForeignID("requester_id").References("users").RestrictOnDelete()
+		table.String("status").Index()
+		table.Text("reason")
+		table.Date("ends_on").Nullable()
+		table.Date("previous_ends_on").Nullable()
+		table.JSONB("extension")
+		table.JSONB("previous_extension")
+		table.Timestamps()
 	})
 }

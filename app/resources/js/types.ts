@@ -75,3 +75,17 @@ export interface Paginated<T> {
     data: T[];
     links: PageLink[];
 }
+
+export interface Change {
+    label: string;
+    from: string;
+    to: string;
+}
+
+export interface AuditEntry {
+    id: number;
+    user: User | null;
+    action: string;
+    changes: Record<string, [unknown, unknown]>;
+    created_at: string;
+}

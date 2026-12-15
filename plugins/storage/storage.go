@@ -20,6 +20,7 @@ import (
 	"go.laravel.com/routing"
 	"go.laravel.com/web"
 
+	"coldfront.dev/core/audit"
 	"coldfront.dev/core/fields"
 	"coldfront.dev/core/models"
 	"coldfront.dev/core/plugin"
@@ -43,6 +44,7 @@ func (s storage) Register(app *laravel.Registrar) error {
 	}
 
 	app.Migrations(migrations...)
+	app.Listeners(audit.Listeners[Quota]()...)
 	app.Assets("storage", dist)
 	app.Web(func(route *routing.Router, _ *config.Config) {
 		route.Middleware(auth.Authenticate{}).Get("/storage-systems", index).Name("storage.index")
@@ -76,7 +78,7 @@ func options(ctx context.Context) ([]fields.Option, error) {
 	}
 	options := make([]fields.Option, 0, len(resources))
 	for _, resource := range resources {
-		options = append(options, fields.Option{Value: strconv.FormatInt(resource.ID, 10), Label: resource.Name})
+		options = append(options, fields.Option{Value: strconv.FormatInt(resource.ID, 10), Label: resource.Name, Details: fields.FormatBytes(resource.CapacityBytes) + " at " + resource.RootPath})
 	}
 
 	return options, nil
@@ -91,8 +93,17 @@ func withinCapacity(ctx context.Context, allocation *models.Allocation, to model
 	if err != nil {
 		return err
 	}
+
+	return hasRoom(ctx, quota.StorageResourceID, quota.HardLimitBytes)
+}
+
+// hasRoom rejects a request for more space than the storage system has left.
+func hasRoom(ctx context.Context, resourceID, bytes int64) error {
+	if bytes <= 0 {
+		return nil
+	}
 	// Locking the resource makes approvals on it wait for each other, so two can't both claim the last space.
-	resource, err := model.Query[Resource]().WhereEq("id", quota.StorageResourceID).LockForUpdate().First(ctx)
+	resource, err := model.Query[Resource]().WhereEq("id", resourceID).LockForUpdate().First(ctx)
 	if err != nil {
 		return err
 	}
@@ -100,9 +111,9 @@ func withinCapacity(ctx context.Context, allocation *models.Allocation, to model
 	if err != nil {
 		return err
 	}
-	if free := resource.CapacityBytes - promised; quota.HardLimitBytes > free {
-		return plugin.Reject(fmt.Sprintf("%s has %s free, and this allocation asks for %s.",
-			resource.Name, fields.FormatBytes(max(free, 0)), fields.FormatBytes(quota.HardLimitBytes)))
+	if free := resource.CapacityBytes - promised; bytes > free {
+		return plugin.Reject(fmt.Sprintf("%s has %s free, and this needs %s more.",
+			resource.Name, fields.FormatBytes(max(free, 0)), fields.FormatBytes(bytes)))
 	}
 
 	return nil

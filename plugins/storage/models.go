@@ -34,4 +34,6 @@ type Quota struct {
 	StorageResource *Resource `json:"storage_resource,omitzero" model:"belongs_to"`
 }
 
+func (q Quota) AuditSubject() (string, int64) { return "storage.quota", q.ID }
+
 func (Quota) TableName() string { return "storage_quotas" }

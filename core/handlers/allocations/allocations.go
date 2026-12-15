@@ -116,7 +116,9 @@ func Create(r *web.Request) *web.Response {
 		}
 		choice := resourceChoice{Type: name, Label: resource.Label, Options: offered, Fields: []fields.Field{}}
 		if resource.Extension != nil {
-			choice.Fields = resource.Extension.Fields()
+			if choice.Fields, err = resource.Extension.Fields(r); err != nil {
+				return web.Fail(err)
+			}
 		}
 		choices = append(choices, choice)
 	}
@@ -179,7 +181,11 @@ func Store(r *web.Request) *web.Response {
 			invalid.Add("resource_id", "That resource can't be requested.")
 		}
 		if resource.Extension != nil {
-			values, failed, err := fields.Validate(r, "extension", resource.Extension.Fields(), form.Extension)
+			definitions, err := resource.Extension.Fields(r)
+			if err != nil {
+				return nil, err
+			}
+			values, failed, err := fields.Validate(r, "extension", definitions, form.Extension)
 			if err != nil {
 				return nil, err
 			}
@@ -239,7 +245,22 @@ func Show(r *web.Request) *web.Response {
 		if err != nil {
 			return web.Fail(err)
 		}
-		details = append(fields.Display(extension.Fields(), values), details...)
+		definitions, err := extension.Fields(r)
+		if err != nil {
+			return web.Fail(err)
+		}
+		details = append(fields.Display(definitions, values), details...)
+	}
+
+	open, err := allocations.OpenChange(r, allocation.ID)
+	if err != nil {
+		return web.Fail(err)
+	}
+	changes := []allocations.Change{}
+	if open != nil {
+		if changes, err = allocations.Changes(r, open, &allocation); err != nil {
+			return web.Fail(err)
+		}
 	}
 
 	history, err := model.Query[models.AuditEntry]().
@@ -258,6 +279,8 @@ func Show(r *web.Request) *web.Response {
 		"summary":    rows[0],
 		"details":    details,
 		"history":    history,
+		"openChange": open,
+		"changes":    changes,
 		"slots":      registry.Render(r, &allocation),
 	})
 }

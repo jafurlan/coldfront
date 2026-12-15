@@ -10,6 +10,7 @@ import (
 	"go.laravel.com/db"
 )
 
+// AuditEntry holds each changed value as a pair, before and after.
 type AuditEntry struct {
 	ID          int64                      `json:"id"`
 	UserID      *int64                     `json:"user_id"`

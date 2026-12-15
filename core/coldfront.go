@@ -20,10 +20,14 @@ import (
 	"coldfront.dev/core/audit"
 	handlers "coldfront.dev/core/handlers/allocations"
 	"coldfront.dev/core/handlers/allocationstatuses"
+	"coldfront.dev/core/handlers/changelog"
+	"coldfront.dev/core/handlers/changerequests"
+	"coldfront.dev/core/handlers/changerequeststatuses"
 	"coldfront.dev/core/handlers/customfields"
 	"coldfront.dev/core/handlers/projectmembers"
 	"coldfront.dev/core/handlers/projects"
 	"coldfront.dev/core/handlers/provisionings"
+	"coldfront.dev/core/handlers/resources"
 	"coldfront.dev/core/handlers/sessions"
 	"coldfront.dev/core/migrations"
 	"coldfront.dev/core/models"
@@ -53,9 +57,10 @@ func (c core) Register(app *laravel.Registrar) error {
 
 	app.Services(c.registry)
 	app.Migrations(migrations.All...)
-	app.Workflows(allocations.Provision{}, allocations.Deprovision{})
+	app.Workflows(allocations.Provision{}, allocations.Deprovision{}, allocations.ApplyChange{})
 	app.Listeners(audit.Listeners[models.Project]()...)
 	app.Listeners(audit.Listeners[models.Allocation]()...)
+	app.Listeners(audit.Listeners[models.ChangeRequest]()...)
 	app.Listeners(audit.Listeners[models.CustomField]()...)
 	app.Web(routes)
 	app.ViewFuncs(func(ctx context.Context) template.FuncMap {
@@ -80,6 +85,9 @@ func routes(route *routing.Router, _ *config.Config) {
 		route.Get("/projects/{project}/edit", projects.Edit).Name("projects.edit")
 		route.Put("/projects/{project}", projects.Update).Name("projects.update")
 		route.Post("/projects/{project}/members", projectmembers.Store).Name("projects.members.store")
+		route.Delete("/projects/{project}/members/{user}", projectmembers.Destroy).Name("projects.members.destroy")
+
+		route.Get("/resources", resources.Index).Name("resources.index")
 
 		route.Get("/allocations", handlers.Index).Name("allocations.index")
 		route.Get("/allocations/create", handlers.Create).Name("allocations.create")
@@ -87,6 +95,13 @@ func routes(route *routing.Router, _ *config.Config) {
 		route.Get("/allocations/{allocation}", handlers.Show).Name("allocations.show")
 		route.Put("/allocations/{allocation}/status", allocationstatuses.Update).Name("allocations.status.update")
 		route.Post("/allocations/{allocation}/provisioning", provisionings.Store).Name("allocations.provisioning.store")
+		route.Get("/allocations/{allocation}/change-requests/create", changerequests.Create).Name("allocations.change-requests.create")
+		route.Post("/allocations/{allocation}/change-requests", changerequests.Store).Name("allocations.change-requests.store")
+
+		route.Get("/change-requests", changerequests.Index).Name("change-requests.index")
+		route.Put("/change-requests/{change}/status", changerequeststatuses.Update).Name("change-requests.status.update")
+
+		route.Get("/change-log", changelog.Index).Name("change-log.index")
 
 		route.Get("/custom-fields", customfields.Index).Name("custom-fields.index")
 		route.Post("/custom-fields", customfields.Store).Name("custom-fields.store")

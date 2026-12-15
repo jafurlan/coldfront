@@ -8,6 +8,7 @@ import { Badge } from '@/ui/shadcn/badge';
 const colors: Record<string, string> = {
     requested: 'border-info/25 bg-info/10 text-info',
     approved: 'border-primary/25 bg-primary/10 text-primary',
+    applied: 'border-success/25 bg-success/10 text-success',
     active: 'border-success/25 bg-success/10 text-success',
     denied: 'border-destructive/25 bg-destructive/10 text-destructive',
     revoked: 'border-border bg-muted text-muted-foreground',

@@ -28,11 +28,12 @@ interface Props {
 }
 
 export default function Create({ projects, resources, customFields }: Props) {
-    const project = new URLSearchParams(usePage().url.split('?')[1]).get('project');
+    const query = new URLSearchParams(usePage().url.split('?')[1]);
+    const onlyProject = projects.length === 1 ? projects[0].value : '';
     const form = useForm({
-        project_id: project ?? '',
-        resource_type: resources[0]?.type ?? '',
-        resource_id: '',
+        project_id: query.get('project') ?? onlyProject,
+        resource_type: query.get('type') ?? resources[0]?.type ?? '',
+        resource_id: query.get('resource') ?? '',
         justification: '',
         ends_on: '',
         custom_fields: {} as FieldValues,

@@ -27,3 +27,15 @@ func TestFormatBytes(t *testing.T) {
 		}
 	}
 }
+
+func TestInputKeepsExactSizes(t *testing.T) {
+	for bytes, want := range map[int64]string{10 << 40: "10 TB", 10<<40 + 1: "10995116277761 B", 1536 << 30: "1536 GB", 0: "0 B"} {
+		text := Input([]Field{{Name: "size", Type: Bytes}}, Values{"size": bytes})["size"]
+		if text != want {
+			t.Errorf("Input(%d) = %q, want %q", bytes, text, want)
+		}
+		if back, err := ParseBytes(want); err != nil || back != bytes {
+			t.Errorf("ParseBytes(%q) = %d, %v, want %d", want, back, err, bytes)
+		}
+	}
+}

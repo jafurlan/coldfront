@@ -21,7 +21,7 @@ type extension struct {
 	client Client
 }
 
-func (extension) Fields() []fields.Field {
+func (extension) Fields(context.Context) ([]fields.Field, error) {
 	return []fields.Field{{
 		Name:     "hard_limit_bytes",
 		Label:    "Space",
@@ -29,13 +29,13 @@ func (extension) Fields() []fields.Field {
 		Type:     fields.Bytes,
 		Required: true,
 		Min:      new(int64(1 << 30)),
-	}}
+	}}, nil
 }
 
 func (extension) Create(ctx context.Context, allocation *models.Allocation, values fields.Values) error {
-	limit, ok := values["hard_limit_bytes"].(int64)
-	if !ok {
-		return fmt.Errorf("storage: hard_limit_bytes is %T, want int64", values["hard_limit_bytes"])
+	limit, err := limitIn(values)
+	if err != nil {
+		return err
 	}
 
 	return model.Create(ctx, &Quota{
@@ -43,6 +43,31 @@ func (extension) Create(ctx context.Context, allocation *models.Allocation, valu
 		StorageResourceID: allocation.ResourceID,
 		HardLimitBytes:    limit,
 	})
+}
+
+func (extension) Update(ctx context.Context, allocation *models.Allocation, values fields.Values) error {
+	limit, err := limitIn(values)
+	if err != nil {
+		return err
+	}
+	quota, err := quotaOf(ctx, allocation)
+	if err != nil {
+		return err
+	}
+	if err := hasRoom(ctx, quota.StorageResourceID, limit-quota.HardLimitBytes); err != nil {
+		return err
+	}
+
+	return model.Update(ctx, &quota, db.Values{"hard_limit_bytes": limit})
+}
+
+func limitIn(values fields.Values) (int64, error) {
+	limit, ok := values["hard_limit_bytes"].(int64)
+	if !ok {
+		return 0, fmt.Errorf("storage: hard_limit_bytes is %T, want int64", values["hard_limit_bytes"])
+	}
+
+	return limit, nil
 }
 
 func (extension) Values(ctx context.Context, allocation *models.Allocation) (fields.Values, error) {
@@ -59,9 +84,6 @@ func (e extension) Provision(ctx context.Context, allocation *models.Allocation)
 	if err != nil {
 		return err
 	}
-	if quota.ProvisionedAt != nil {
-		return nil
-	}
 	if err := e.client.SetQuota(ctx, quota.path(), quota.HardLimitBytes); err != nil {
 		return fmt.Errorf("storage: setting the quota of %s: %w", quota.path(), err)
 	}
@@ -73,9 +95,6 @@ func (e extension) Deprovision(ctx context.Context, allocation *models.Allocatio
 	quota, err := quotaOf(ctx, allocation)
 	if err != nil {
 		return err
-	}
-	if quota.ProvisionedAt == nil {
-		return nil
 	}
 	if err := e.client.RemoveQuota(ctx, quota.path()); err != nil {
 		return fmt.Errorf("storage: removing the quota of %s: %w", quota.path(), err)

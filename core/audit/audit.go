@@ -24,18 +24,19 @@ type Subject interface {
 func Listeners[T Subject]() []laravel.Listener {
 	return []laravel.Listener{
 		laravel.ListenAtDispatch(func(ctx context.Context, e model.Created[T]) error {
-			return record(ctx, e.Model, "created", nil)
+			return Record(ctx, e.Model, "created", nil)
 		}),
 		laravel.ListenAtDispatch(func(ctx context.Context, e model.Updated[T]) error {
-			return record(ctx, e.Model, "updated", e.Changes)
+			return Record(ctx, e.Model, "updated", e.Changes)
 		}),
 		laravel.ListenAtDispatch(func(ctx context.Context, e model.Deleted[T]) error {
-			return record(ctx, e.Model, "deleted", nil)
+			return Record(ctx, e.Model, "deleted", nil)
 		}),
 	}
 }
 
-func record(ctx context.Context, subject Subject, action string, changes []model.Change) error {
+// Record adds an entry for a change that no model event reports, such as a new member of a project.
+func Record(ctx context.Context, subject Subject, action string, changes []model.Change) error {
 	kind, id := subject.AuditSubject()
 	entry := models.AuditEntry{SubjectType: kind, SubjectID: id, Action: action, CreatedAt: date.Now(ctx)}
 	if user := actor(ctx); user != nil {

@@ -2,9 +2,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { Link, useForm } from '@inertiajs/react';
+import { Link, router, useForm } from '@inertiajs/react';
 import type { AllocationRow, Entry, Slots, User } from '@/types';
 import AllocationTable from '@/ui/allocation-table';
+import ConfirmButton from '@/ui/confirm-button';
 import Entries from '@/ui/entries';
 import Field from '@/ui/field';
 import PageHeader from '@/ui/page-header';
@@ -68,7 +69,21 @@ function Members({ project, canUpdate }: Pick<Props, 'project' | 'canUpdate'>) {
             ) : (
                 <ul className="grid gap-1">
                     {members.map((member) => (
-                        <li key={member.id}>{member.name}</li>
+                        <li key={member.id} className="flex min-h-8 items-center justify-between gap-2">
+                            {member.name}
+                            {canUpdate && (
+                                <ConfirmButton
+                                    size="sm"
+                                    label="Remove"
+                                    confirm="Confirm removal"
+                                    onConfirm={() =>
+                                        router.delete(`/projects/${project.id}/members/${member.id}`, {
+                                            preserveScroll: true,
+                                        })
+                                    }
+                                />
+                            )}
+                        </li>
                     ))}
                 </ul>
             )}

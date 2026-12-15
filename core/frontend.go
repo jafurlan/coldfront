@@ -128,7 +128,11 @@ func navigation(ctx context.Context, user *models.User, registry *plugin.Registr
 	}{{"", []plugin.NavItem{
 		{Label: "Projects", Route: "projects.index"},
 		{Label: "Allocations", Route: "allocations.index"},
+		{Label: "Change requests", Route: "change-requests.index"},
+		{Label: "Resources", Route: "resources.index"},
+	}}, {"Administration", []plugin.NavItem{
 		{Label: "Custom fields", Route: "custom-fields.index", AdminOnly: true},
+		{Label: "Change log", Route: "change-log.index", AdminOnly: true},
 	}}}
 	for _, manifest := range registry.Manifests() {
 		groups = append(groups, struct {

@@ -34,6 +34,8 @@ const (
 type Option struct {
 	Value string `json:"value"`
 	Label string `json:"label"`
+	// Details is a short description that the resource list shows.
+	Details string `json:"details,omitzero"`
 }
 
 type Field struct {
@@ -180,6 +182,32 @@ func FormatBytes(bytes int64) string {
 	}
 
 	return strconv.FormatFloat(math.Round(value*100)/100, 'f', -1, 64) + " " + units[unit]
+}
+
+// Input returns values as the text that a form shows for editing.
+func Input(fields []Field, values Values) map[string]any {
+	input := map[string]any{}
+	for _, field := range fields {
+		value := values[field.Name]
+		if size, ok := value.(int64); ok && field.Type == Bytes {
+			value = exactBytes(size)
+		}
+		input[field.Name] = value
+	}
+
+	return input
+}
+
+// exactBytes uses the largest unit that divides bytes evenly, because FormatBytes rounds and saving a form would change the value.
+func exactBytes(bytes int64) string {
+	units := []string{"B", "KB", "MB", "GB", "TB", "PB"}
+	unit := 0
+	for bytes != 0 && bytes%1024 == 0 && unit < len(units)-1 {
+		bytes /= 1024
+		unit++
+	}
+
+	return strconv.FormatInt(bytes, 10) + " " + units[unit]
 }
 
 // Entry is a field's value formatted for reading.
