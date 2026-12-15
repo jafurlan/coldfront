@@ -8,8 +8,8 @@ var a = {
 	denied: "bg-destructive",
 	revoked: "bg-muted-foreground"
 };
-function o({ counts: o, total: s }) {
-	return s === 0 ? /* @__PURE__ */ r(e, {
+function o({ counts: o }) {
+	return o.length === 0 ? /* @__PURE__ */ r(e, {
 		title: "Allocation summary",
 		children: /* @__PURE__ */ r("p", {
 			className: "text-muted-foreground",

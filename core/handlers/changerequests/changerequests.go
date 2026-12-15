@@ -5,11 +5,8 @@
 package changerequests
 
 import (
-	"errors"
-
 	"go.laravel.com/auth"
 	"go.laravel.com/date"
-	"go.laravel.com/db"
 	"go.laravel.com/inertia"
 	"go.laravel.com/model"
 	"go.laravel.com/validation"
@@ -28,12 +25,8 @@ type filters struct {
 }
 
 type row struct {
-	ID         int64                `json:"id"`
-	Status     models.ChangeStatus  `json:"status"`
-	Reason     string               `json:"reason"`
-	Requester  string               `json:"requester"`
-	Allocation allocations.Row      `json:"allocation"`
-	Changes    []allocations.Change `json:"changes"`
+	models.ChangeRequest
+	Allocation allocations.Row `json:"allocation"`
 }
 
 func Index(r *web.Request) *web.Response {
@@ -57,28 +50,18 @@ func Index(r *web.Request) *web.Response {
 	for _, change := range page.Items() {
 		subjects = append(subjects, *change.Allocation)
 	}
-	listed, err := allocations.Rows(r, subjects)
-	if err != nil {
+	if err := allocations.LoadResources(r, subjects); err != nil {
 		return web.Fail(err)
 	}
-	rows := make([]row, 0, len(listed))
-	for i, change := range page.Items() {
-		changes, err := allocations.Changes(r, &change, change.Allocation)
-		if err != nil {
-			return web.Fail(err)
-		}
-		rows = append(rows, row{change.ID, change.Status, change.Reason, change.Requester.Name, listed[i], changes})
+	rows := map[int64]allocations.Row{}
+	for _, allocation := range subjects {
+		rows[allocation.ID] = allocations.NewRow(r, allocation)
 	}
-	next := 0
 
 	return inertia.Render("ChangeRequests/Index", inertia.Props{
-		"changeRequests": page.Map(func(models.ChangeRequest) row {
-			next++
-
-			return rows[next-1]
-		}),
-		"filters":  filter,
-		"statuses": models.ChangeStatuses,
+		"changeRequests": page.Map(func(change models.ChangeRequest) row { return row{change, rows[change.AllocationID]} }),
+		"filters":        filter,
+		"statuses":       models.ChangeStatuses,
 	})
 }
 
@@ -90,23 +73,25 @@ func Create(r *web.Request) *web.Response {
 	if allocation.Status != models.Active {
 		return web.RedirectRoute("allocations.show", "allocation", &allocation)
 	}
-	rows, err := allocations.Rows(r, []models.Allocation{allocation})
+	if err := model.Load(r, &allocation, "project"); err != nil {
+		return web.Fail(err)
+	}
+	loaded := []models.Allocation{allocation}
+	if err := allocations.LoadResources(r, loaded); err != nil {
+		return web.Fail(err)
+	}
+	extension := plugin.From(r).Extension(&allocation)
+	definitions, err := extension.Fields(r)
+	if err != nil {
+		return web.Fail(err)
+	}
+	values, err := extension.Values(r, &allocation)
 	if err != nil {
 		return web.Fail(err)
 	}
 
-	definitions, values := []fields.Field{}, fields.Values{}
-	if extension := plugin.From(r).Extension(&allocation); extension != nil {
-		if definitions, err = extension.Fields(r); err != nil {
-			return web.Fail(err)
-		}
-		if values, err = extension.Values(r, &allocation); err != nil {
-			return web.Fail(err)
-		}
-	}
-
 	return inertia.Render("ChangeRequests/Create", inertia.Props{
-		"allocation": rows[0],
+		"allocation": allocations.NewRow(r, loaded[0]),
 		"fields":     definitions,
 		"values":     fields.Input(definitions, values),
 	})
@@ -130,18 +115,13 @@ func Store(r *web.Request) *web.Response {
 	if err != nil {
 		return web.Fail(err)
 	}
-	values := fields.Values{}
-	form, err := forms.Validate(r, func(form newChange) (validation.Errors, error) {
-		extension := plugin.From(r).Extension(&allocation)
-		if extension == nil {
-			return nil, nil
-		}
-		definitions, err := extension.Fields(r)
+	var values fields.Values
+	form, err := forms.Validate(r, func(form newChange) (invalid validation.Errors, err error) {
+		definitions, err := plugin.From(r).Extension(&allocation).Fields(r)
 		if err != nil {
 			return nil, err
 		}
-		validated, invalid, err := fields.Validate(r, "extension", definitions, form.Extension)
-		values = validated
+		values, invalid, err = fields.Validate(r, "extension", definitions, form.Extension)
 
 		return invalid, err
 	})
@@ -149,17 +129,13 @@ func Store(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	err = allocations.RequestChange(r, &models.ChangeRequest{
+	change := models.ChangeRequest{
 		AllocationID: allocation.ID,
 		RequesterID:  models.CurrentUser(r).ID,
 		Reason:       form.Reason,
 		EndsOn:       form.EndsOn,
-		Extension:    db.NewJSON(map[string]any(values)),
-	})
-	if rejection, ok := errors.AsType[plugin.Rejection](err); ok {
-		return web.Invalid("change", rejection.Reason)
 	}
-	if err != nil {
+	if err := allocations.RequestChange(r, &change, values); err != nil {
 		return web.Fail(err)
 	}
 

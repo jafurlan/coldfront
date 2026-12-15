@@ -49,7 +49,7 @@ func TestAnApprovedChangeIsAppliedToTheBackend(t *testing.T) {
 	status := s.askForChange(t, client, id, change("20 TB", end))
 	client.ActingAs(&s.owner).Get(allocationPath(id)).
 		AssertProp("openChange.status", "requested").
-		AssertProp("changes.1", map[string]string{"label": "Space", "from": "10 TB", "to": "20 TB"})
+		AssertProp("openChange.changes.1", map[string]string{"label": "Space", "from": "10 TB", "to": "20 TB"})
 	client.AssertDatabaseHas("storage_quotas", db.Values{"allocation_id": id, "hard_limit_bytes": 10 * terabyte})
 
 	client.ActingAs(&s.owner).PutJSON(status, map[string]string{"status": "approved"}).AssertForbidden()
@@ -71,14 +71,14 @@ func TestAChangeOverCapacityChangesNothing(t *testing.T) {
 	id := s.activate(t, client, "60 TB")
 	status := s.askForChange(t, client, id, change("101 TB", date.Today(client.Context()).AddDays(5)))
 
-	client.ActingAs(&s.admin).PutJSON(status, map[string]string{"status": "approved"}).AssertInvalidMessage("status", "40 TB free")
+	client.ActingAs(&s.admin).PutJSON(status, map[string]string{"status": "approved"}).AssertInvalidMessage("rejection", "40 TB free")
 
 	client.AssertDatabaseHas("storage_quotas", db.Values{"allocation_id": id, "hard_limit_bytes": 60 * terabyte})
 	client.AssertDatabaseHas("allocations", db.Values{"id": id, "ends_on": nil})
 	client.AssertDatabaseHas("change_requests", db.Values{"allocation_id": id, "status": "requested"})
 
 	client.ActingAs(&s.admin).PutJSON(status, map[string]string{"status": "denied"}).AssertValid()
-	client.ActingAs(&s.admin).PutJSON(status, map[string]string{"status": "approved"}).AssertInvalidMessage("status", "already denied")
+	client.ActingAs(&s.admin).PutJSON(status, map[string]string{"status": "approved"}).AssertInvalidMessage("rejection", "already denied")
 }
 
 func TestAChangeIsRefusedWhenItCannotApply(t *testing.T) {
@@ -90,10 +90,10 @@ func TestAChangeIsRefusedWhenItCannotApply(t *testing.T) {
 		return client.ActingAs(&s.owner).PostJSON(allocationPath(allocation)+"/change-requests", form)
 	}
 
-	ask(waiting, change("2 TB", nil)).AssertInvalidMessage("change", "Only an active allocation")
-	ask(id, change("1 TB", nil)).AssertInvalidMessage("change", "at least one other value")
+	ask(waiting, change("2 TB", nil)).AssertInvalidMessage("rejection", "Only an active allocation")
+	ask(id, change("1 TB", nil)).AssertInvalidMessage("rejection", "at least one other value")
 	ask(id, change("lots", nil)).AssertInvalid("extension.hard_limit_bytes")
 	ask(id, change("2 TB", nil)).AssertValid()
-	ask(id, change("3 TB", nil)).AssertInvalidMessage("change", "already has an open change request")
+	ask(id, change("3 TB", nil)).AssertInvalidMessage("rejection", "already has an open change request")
 	client.ActingAs(&s.outsider).PostJSON(allocationPath(id)+"/change-requests", change("2 TB", nil)).AssertNotFound()
 }

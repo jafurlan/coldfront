@@ -26,7 +26,7 @@ func TestTheSummaryPluginAddsACardAndAnAlert(t *testing.T) {
 
 	client.ActingAs(&s.owner).Get(projectPath(s.project.ID)).AssertOK().
 		AssertProp("slots.aside.0.component", "plugins/allocation-summary/Summary").
-		AssertProp("slots.aside.0.props.total", 1).
+		AssertProp("slots.aside.0.props.counts.0.count", 1).
 		AssertProp("slots.alerts.0.component", "ui/Notice")
 
 	settings := map[string]any{"values": map[string]any{"expiring_days": "5", "alert_on_expiring": true}}

@@ -14,30 +14,21 @@ import (
 
 // Validate runs T's own rules and dynamic, and reports the failures of both together. The error is ready for web.Fail.
 func Validate[T any](r *web.Request, dynamic func(form T) (validation.Errors, error)) (T, error) {
-	form, err := r.Bind[T]()
-	if err != nil {
-		return form, err
-	}
-	extra, err := dynamic(form)
-	if err != nil {
-		return form, err
-	}
-
-	form, err = r.Validate[T]()
+	var form T
+	err := r.ValidateInto(&form)
 	invalid, ok := errors.AsType[*web.InputError](err)
 	if err != nil && !ok {
 		return form, err
 	}
-	if !ok {
-		invalid = &web.InputError{}
+	failed, err := dynamic(form)
+	if err != nil {
+		return form, err
 	}
-	for field, messages := range extra.All() {
-		for _, message := range messages {
-			invalid.Fields.Add(field, message)
-		}
+	if invalid != nil {
+		failed = append(invalid.Fields, failed...)
 	}
-	if len(invalid.Fields) > 0 {
-		return form, invalid
+	if len(failed) > 0 {
+		return form, &web.InputError{Fields: failed}
 	}
 
 	return form, nil

@@ -5,6 +5,7 @@
 // Everything exported here is API for plugins, so removing an export breaks them.
 export { cn } from '@/lib/utils';
 export { default as AppShell } from '@/ui/app-shell';
+export { default as CheckField } from '@/ui/check-field';
 export { default as ConfirmButton } from '@/ui/confirm-button';
 export { default as DynamicFields } from '@/ui/dynamic-fields';
 export { default as Field } from '@/ui/field';

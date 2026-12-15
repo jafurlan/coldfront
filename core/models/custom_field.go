@@ -23,4 +23,4 @@ type CustomField struct {
 	UpdatedAt time.Time         `json:"updated_at"`
 }
 
-func (f CustomField) AuditSubject() (string, int64) { return "custom_field", f.ID }
+func (CustomField) MorphName() string { return "custom_field" }

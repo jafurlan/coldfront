@@ -5,8 +5,6 @@
 package changerequeststatuses
 
 import (
-	"errors"
-
 	"go.laravel.com/auth"
 	"go.laravel.com/model"
 	"go.laravel.com/validation"
@@ -15,7 +13,6 @@ import (
 
 	"coldfront.dev/core/allocations"
 	"coldfront.dev/core/models"
-	"coldfront.dev/core/plugin"
 )
 
 type statusForm struct {
@@ -42,19 +39,7 @@ func Update(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	switch {
-	case form.Status == models.ChangeDenied:
-		err = allocations.DenyChange(r, change.ID)
-	case change.Status == models.ChangeApproved:
-		// Approving again retries a change whose workflow failed.
-		err = allocations.StartApplying(r, change.ID)
-	default:
-		err = allocations.ApproveChange(r, change.ID)
-	}
-	if rejection, ok := errors.AsType[plugin.Rejection](err); ok {
-		return web.Invalid("status", rejection.Reason)
-	}
-	if err != nil {
+	if err := allocations.DecideChange(r, change.ID, form.Status); err != nil {
 		return web.Fail(err)
 	}
 

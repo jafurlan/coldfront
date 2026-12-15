@@ -7,8 +7,11 @@ package plugin
 
 import (
 	"context"
+	"io/fs"
 
 	laravel "go.laravel.com"
+	"go.laravel.com/validation"
+	"go.laravel.com/web"
 
 	"coldfront.dev/core/fields"
 	"coldfront.dev/core/models"
@@ -30,19 +33,28 @@ type Manifest struct {
 	Nav       []NavItem
 	Slots     []Slot
 
-	// Script and Stylesheet are paths in the files that the plugin registers with Registrar.Assets under Name.
-	Script     string
-	Stylesheet string
+	// Frontend holds dist/plugin.js and dist/plugin.css. Leave it nil when the plugin has no components of its own.
+	Frontend fs.FS
 }
 
 // ResourceType makes one of the plugin's models allocatable.
 type ResourceType struct {
 	// Model is the zero value of the model, such as StorageResource{}.
-	Model   any
-	Label   string
-	Options func(ctx context.Context) ([]fields.Option, error)
+	Model models.Resource
+	Label string
+	// Offers lists the resources that users may request.
+	Offers func(ctx context.Context) ([]Offer, error)
 	// Extension may be nil when allocations of the resource carry no data of their own.
 	Extension Extension
+}
+
+func (t ResourceType) Name() string { return t.Model.MorphName() }
+
+// Offer is a resource that users may request.
+type Offer struct {
+	ID      int64  `json:"id"`
+	Name    string `json:"name"`
+	Details string `json:"details"`
 }
 
 // Extension keeps plugin data for each allocation of a resource, in the plugin's own tables.
@@ -53,7 +65,7 @@ type Extension interface {
 	// Update saves the values of an approved change, in the transaction that approves it. Return an error made with Reject to refuse it. Guards don't run for changes.
 	Update(ctx context.Context, allocation *models.Allocation, values fields.Values) error
 	Values(ctx context.Context, allocation *models.Allocation) (fields.Values, error)
-	// Provision makes the backing system match the saved values. It runs again after each approved change, and may run again after a crash, so it must be safe to repeat.
+	// Provision makes the backing system match the saved values. It runs again after each approved change and when the project's members change, and may run again after a crash, so it must be safe to repeat.
 	Provision(ctx context.Context, allocation *models.Allocation) error
 	// Deprovision has the same requirements as Provision.
 	Deprovision(ctx context.Context, allocation *models.Allocation) error
@@ -62,15 +74,31 @@ type Extension interface {
 // Guard rejects a status change by returning an error made with Reject. It runs in the transaction that holds the allocation's row lock.
 type Guard func(ctx context.Context, allocation *models.Allocation, to models.Status) error
 
-// Rejection is a Guard's reason, which the user sees.
-type Rejection struct{ Reason string }
+// Reject returns an error that web.Fail shows to the user as the reason that their change was refused.
+func Reject(reason string) error {
+	var fields validation.Errors
+	fields.Add("rejection", reason)
 
-func (r Rejection) Error() string { return r.Reason }
-
-func Reject(reason string) error { return Rejection{Reason: reason} }
+	return &web.InputError{Fields: fields}
+}
 
 type NavItem struct {
-	Label     string `json:"label"`
-	Route     string `json:"-"`
-	AdminOnly bool   `json:"-"`
+	Label     string
+	Route     string
+	AdminOnly bool
 }
+
+// none is the extension of allocations that carry no plugin data.
+type none struct{}
+
+func (none) Fields(context.Context) ([]fields.Field, error) { return nil, nil }
+
+func (none) Create(context.Context, *models.Allocation, fields.Values) error { return nil }
+
+func (none) Update(context.Context, *models.Allocation, fields.Values) error { return nil }
+
+func (none) Values(context.Context, *models.Allocation) (fields.Values, error) { return nil, nil }
+
+func (none) Provision(context.Context, *models.Allocation) error { return nil }
+
+func (none) Deprovision(context.Context, *models.Allocation) error { return nil }

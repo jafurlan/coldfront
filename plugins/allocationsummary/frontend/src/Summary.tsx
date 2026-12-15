@@ -6,7 +6,6 @@ import { Panel, StatusBadge, cn } from '@coldfront/ui';
 
 interface Props {
     counts: { status: string; count: number }[];
-    total: number;
 }
 
 const colors: Record<string, string> = {
@@ -17,8 +16,8 @@ const colors: Record<string, string> = {
     revoked: 'bg-muted-foreground',
 };
 
-export default function Summary({ counts, total }: Props) {
-    if (total === 0) {
+export default function Summary({ counts }: Props) {
+    if (counts.length === 0) {
         return (
             <Panel title="Allocation summary">
                 <p className="text-muted-foreground">There is nothing to count yet.</p>

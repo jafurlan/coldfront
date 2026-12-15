@@ -8,7 +8,6 @@ import (
 	"context"
 	"fmt"
 
-	"go.laravel.com/date"
 	"go.laravel.com/db"
 	"go.laravel.com/model"
 
@@ -44,11 +43,10 @@ func (extension) Fields(ctx context.Context) ([]fields.Field, error) {
 }
 
 func (extension) Create(ctx context.Context, allocation *models.Allocation, values fields.Values) error {
-	limits, err := limitsIn(values)
-	if err != nil {
-		return err
+	association := Association{AllocationID: allocation.ID, CPUHours: values["cpu_hours"].(int64)}
+	if qos, ok := values["qos"].(string); ok {
+		association.QOS = &qos
 	}
-	association := Association{AllocationID: allocation.ID, CPUHours: limits.hours, QOS: limits.qos}
 
 	switch allocation.ResourceType {
 	case Cluster{}.MorphName():
@@ -67,16 +65,12 @@ func (extension) Create(ctx context.Context, allocation *models.Allocation, valu
 }
 
 func (extension) Update(ctx context.Context, allocation *models.Allocation, values fields.Values) error {
-	limits, err := limitsIn(values)
-	if err != nil {
-		return err
-	}
 	association, err := associationOf(ctx, allocation.ID)
 	if err != nil {
 		return err
 	}
 
-	return model.Update(ctx, &association, db.Values{"cpu_hours": limits.hours, "qos": limits.qos})
+	return model.Update(ctx, &association, db.Values(values))
 }
 
 func (extension) Values(ctx context.Context, allocation *models.Allocation) (fields.Values, error) {
@@ -97,11 +91,20 @@ func (e extension) Provision(ctx context.Context, allocation *models.Allocation)
 	if err != nil {
 		return err
 	}
-	if err := e.push(ctx, allocation.ProjectID, association); err != nil {
+	project, err := model.Query[models.Project]().WhereEq("id", allocation.ProjectID).With("owner", "members").First(ctx)
+	if err != nil {
 		return err
 	}
+	account := association.describe()
+	account.Users = append(account.Users, project.Owner.Email)
+	for _, member := range project.Members {
+		account.Users = append(account.Users, member.Email)
+	}
+	if err := e.client.SetAccount(ctx, account); err != nil {
+		return fmt.Errorf("slurm: setting the account %s: %w", account.Name, err)
+	}
 
-	return model.Update(ctx, &association, db.Values{"provisioned_at": date.Now(ctx)})
+	return nil
 }
 
 func (e extension) Deprovision(ctx context.Context, allocation *models.Allocation) error {
@@ -111,25 +114,6 @@ func (e extension) Deprovision(ctx context.Context, allocation *models.Allocatio
 	}
 	if err := e.client.RemoveAccount(ctx, association.Cluster.Name, association.account()); err != nil {
 		return fmt.Errorf("slurm: removing the account %s: %w", association.account(), err)
-	}
-
-	return model.Update(ctx, &association, db.Values{"provisioned_at": nil})
-}
-
-func (e extension) push(ctx context.Context, projectID int64, association Association) error {
-	account := association.describe()
-	project, err := model.Query[models.Project]().WhereEq("id", projectID).With("owner", "members").First(ctx)
-	if err != nil {
-		return err
-	}
-	account.Users = append(account.Users, project.Owner.Email)
-	for _, member := range project.Members {
-		if member.ID != project.OwnerID {
-			account.Users = append(account.Users, member.Email)
-		}
-	}
-	if err := e.client.SetAccount(ctx, account); err != nil {
-		return fmt.Errorf("slurm: setting the account %s: %w", account.Name, err)
 	}
 
 	return nil
@@ -145,24 +129,6 @@ func (a Association) describe() Account {
 	}
 
 	return account
-}
-
-type limits struct {
-	hours int64
-	qos   *string
-}
-
-func limitsIn(values fields.Values) (limits, error) {
-	hours, ok := values["cpu_hours"].(int64)
-	if !ok {
-		return limits{}, fmt.Errorf("slurm: cpu_hours is %T, want int64", values["cpu_hours"])
-	}
-	found := limits{hours: hours}
-	if qos, ok := values["qos"].(string); ok {
-		found.qos = &qos
-	}
-
-	return found, nil
 }
 
 func associationOf(ctx context.Context, allocationID int64) (Association, error) {

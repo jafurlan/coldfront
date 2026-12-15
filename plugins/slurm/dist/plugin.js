@@ -56,11 +56,11 @@ function g({ clusters: t }) {
 			title: "Clusters",
 			context: "Slurm clusters and their partitions."
 		}),
-		(t ?? []).length === 0 && /* @__PURE__ */ f("p", {
+		t.length === 0 && /* @__PURE__ */ f("p", {
 			className: "text-muted-foreground",
 			children: "No cluster has been added to ColdFront."
 		}),
-		(t ?? []).map((t) => /* @__PURE__ */ f(r, {
+		t.map((t) => /* @__PURE__ */ f(r, {
 			title: t.name,
 			flush: !0,
 			action: /* @__PURE__ */ f(e, {
@@ -89,7 +89,7 @@ function g({ clusters: t }) {
 					className: "pr-4 text-right",
 					children: "State"
 				})
-			] }) }), /* @__PURE__ */ f(a, { children: (t.partitions ?? []).map((e) => /* @__PURE__ */ p(l, { children: [
+			] }) }), /* @__PURE__ */ f(a, { children: t.partitions.map((e) => /* @__PURE__ */ p(l, { children: [
 				/* @__PURE__ */ f(o, {
 					className: "px-4 font-mono",
 					children: e.name

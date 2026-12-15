@@ -15,6 +15,7 @@ import (
 var migrations = []db.Migration{
 	{Name: "2026_12_14_200000_create_storage_resources_table", Run: createResourcesTable},
 	{Name: "2026_12_14_200100_create_storage_quotas_table", Run: createQuotasTable},
+	{Name: "2026_12_15_210000_drop_provisioned_at_from_storage_quotas", Run: dropProvisionedAt},
 }
 
 func createResourcesTable(ctx context.Context) error {
@@ -35,5 +36,11 @@ func createQuotasTable(ctx context.Context) error {
 		table.BigInteger("hard_limit_bytes")
 		table.Timestamp("provisioned_at").Nullable()
 		table.Timestamps()
+	})
+}
+
+func dropProvisionedAt(ctx context.Context) error {
+	return schema.Alter(ctx, "storage_quotas", func(table *schema.Blueprint) {
+		table.DropColumn("provisioned_at")
 	})
 }

@@ -7,11 +7,9 @@ package coldfront
 import (
 	"context"
 	"crypto/sha256"
-	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"html/template"
-	"io"
 	"strings"
 
 	"go.laravel.com/inertia"
@@ -53,8 +51,8 @@ func head(ctx context.Context) (template.HTML, error) {
 	fmt.Fprintf(&html, "<script type=\"importmap\" nonce=\"%s\">%s</script>\n", template.HTMLEscapeString(vite.CSPNonce(ctx)), encoded)
 
 	for _, manifest := range plugin.From(ctx).Manifests() {
-		if manifest.Stylesheet != "" {
-			href := view.VendorAsset(ctx, manifest.Name, manifest.Stylesheet)
+		if manifest.Frontend != nil {
+			href := view.VendorAsset(ctx, manifest.Name, "plugin.css")
 			fmt.Fprintf(&html, "<link rel=\"stylesheet\" href=\"%s\">\n", template.HTMLEscapeString(href))
 		}
 	}
@@ -68,17 +66,13 @@ func Version(r *web.Request) string {
 	if err != nil {
 		r.Report(fmt.Errorf("coldfront: reading the asset version: %w", err))
 	}
-	version := sha256.New()
-	_, _ = io.WriteString(version, hash)
 	for _, manifest := range plugin.From(r).Manifests() {
-		for _, file := range []string{manifest.Script, manifest.Stylesheet} {
-			if file != "" {
-				_, _ = io.WriteString(version, view.VendorAsset(r, manifest.Name, file))
-			}
+		if manifest.Frontend != nil {
+			hash += view.VendorAsset(r, manifest.Name, "plugin.js") + view.VendorAsset(r, manifest.Name, "plugin.css")
 		}
 	}
 
-	return hex.EncodeToString(version.Sum(nil))
+	return fmt.Sprintf("%x", sha256.Sum256([]byte(hash)))
 }
 
 type navGroup struct {
@@ -99,52 +93,43 @@ type script struct {
 // Share returns the props that every ColdFront page needs. Call it from the Share function of the application's inertia.Middleware.
 func Share(r *web.Request) (inertia.Props, error) {
 	registry := plugin.From(r)
-	scripts := []script{}
+	var scripts []script
 	for _, manifest := range registry.Manifests() {
-		if manifest.Script != "" {
-			scripts = append(scripts, script{manifest.Name, view.VendorAsset(r, manifest.Name, manifest.Script)})
+		if manifest.Frontend != nil {
+			scripts = append(scripts, script{manifest.Name, view.VendorAsset(r, manifest.Name, "plugin.js")})
 		}
 	}
 
 	user := models.CurrentUser(r)
-	props := inertia.Props{"user": user, "plugins": scripts, "nav": []navGroup{}}
-	if user == nil {
-		return props, nil
-	}
-
 	nav, err := navigation(r, user, registry)
 	if err != nil {
 		return nil, err
 	}
-	props["nav"] = nav
 
-	return props, nil
+	return inertia.Props{"user": user, "plugins": scripts, "nav": nav}, nil
 }
 
 func navigation(ctx context.Context, user *models.User, registry *plugin.Registry) ([]navGroup, error) {
-	groups := []struct {
-		label string
-		items []plugin.NavItem
-	}{{"", []plugin.NavItem{
-		{Label: "Projects", Route: "projects.index"},
-		{Label: "Allocations", Route: "allocations.index"},
-		{Label: "Change requests", Route: "change-requests.index"},
-		{Label: "Resources", Route: "resources.index"},
-	}}, {"Administration", []plugin.NavItem{
-		{Label: "Custom fields", Route: "custom-fields.index", AdminOnly: true},
-		{Label: "Change log", Route: "change-log.index", AdminOnly: true},
-	}}}
-	for _, manifest := range registry.Manifests() {
-		groups = append(groups, struct {
-			label string
-			items []plugin.NavItem
-		}{manifest.Label, manifest.Nav})
+	if user == nil {
+		return nil, nil
+	}
+	groups := []plugin.Manifest{
+		{Nav: []plugin.NavItem{
+			{Label: "Projects", Route: "projects.index"},
+			{Label: "Allocations", Route: "allocations.index"},
+			{Label: "Change requests", Route: "change-requests.index"},
+			{Label: "Resources", Route: "resources.index"},
+		}},
+		{Label: "Administration", Nav: []plugin.NavItem{
+			{Label: "Custom fields", Route: "custom-fields.index", AdminOnly: true},
+			{Label: "Change log", Route: "change-log.index", AdminOnly: true},
+		}},
 	}
 
-	nav := []navGroup{}
-	for _, group := range groups {
-		visible := navGroup{Label: group.label}
-		for _, item := range group.items {
+	var nav []navGroup
+	for _, group := range append(groups, registry.Manifests()...) {
+		visible := navGroup{Label: group.Label}
+		for _, item := range group.Nav {
 			if item.AdminOnly && !user.IsAdmin {
 				continue
 			}

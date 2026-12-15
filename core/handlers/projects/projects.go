@@ -38,13 +38,12 @@ func (f *projectForm) Rules() validation.Rules {
 // validate returns the form with its custom fields converted to their stored types.
 func validate(r *web.Request) (projectForm, error) {
 	var custom fields.Values
-	form, err := forms.Validate(r, func(form projectForm) (validation.Errors, error) {
+	form, err := forms.Validate(r, func(form projectForm) (invalid validation.Errors, err error) {
 		definitions, err := fields.Custom(r, "project")
 		if err != nil {
 			return nil, err
 		}
-		values, invalid, err := fields.Validate(r, "custom_fields", definitions, form.CustomFields)
-		custom = values
+		custom, invalid, err = fields.Validate(r, "custom_fields", definitions, form.CustomFields)
 
 		return invalid, err
 	})
@@ -106,9 +105,12 @@ func Show(r *web.Request) *web.Response {
 	if err := model.Load(r, &project, "owner", "members", "allocations"); err != nil {
 		return web.Fail(err)
 	}
-	rows, err := allocations.Rows(r, project.Allocations)
-	if err != nil {
+	if err := allocations.LoadResources(r, project.Allocations); err != nil {
 		return web.Fail(err)
+	}
+	rows := make([]allocations.Row, len(project.Allocations))
+	for i, allocation := range project.Allocations {
+		rows[i] = allocations.NewRow(r, allocation)
 	}
 	custom, err := fields.Custom(r, "project")
 	if err != nil {

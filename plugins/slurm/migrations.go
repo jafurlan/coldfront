@@ -57,7 +57,6 @@ func createAssociationsTable(ctx context.Context) error {
 		table.ForeignID("partition_id").Nullable().References("slurm_partitions").RestrictOnDelete()
 		table.BigInteger("cpu_hours")
 		table.String("qos").Nullable()
-		table.Timestamp("provisioned_at").Nullable()
 		table.Timestamps()
 	})
 }

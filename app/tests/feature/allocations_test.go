@@ -52,7 +52,7 @@ func TestOnlyAdministratorsDecideRequests(t *testing.T) {
 
 	client.ActingAs(&s.owner).PutJSON(statusPath(id), map[string]string{"status": "approved"}).AssertForbidden()
 	client.ActingAs(&s.admin).PutJSON(statusPath(id), map[string]string{"status": "active"}).AssertInvalid("status")
-	client.ActingAs(&s.admin).PutJSON(statusPath(id), map[string]string{"status": "revoked"}).AssertInvalid("status")
+	client.ActingAs(&s.admin).PutJSON(statusPath(id), map[string]string{"status": "revoked"}).AssertInvalid("rejection")
 
 	client.AssertDatabaseHas("allocations", db.Values{"id": id, "status": "requested"})
 }
@@ -66,7 +66,7 @@ func TestApprovalOverCapacityIsRejected(t *testing.T) {
 	approve := map[string]string{"status": "approved"}
 	client.ActingAs(&s.admin).PutJSON(statusPath(first), approve)
 	client.ActingAs(&s.admin).PutJSON(statusPath(second), approve).
-		AssertInvalidMessage("status", "Research storage has 40 TB free")
+		AssertInvalidMessage("rejection", "Research storage has 40 TB free")
 
 	client.AssertDatabaseHas("allocations", db.Values{"id": first, "status": "active"})
 	client.AssertDatabaseHas("allocations", db.Values{"id": second, "status": "requested"})
@@ -92,5 +92,25 @@ func TestAFailedProvisioningStepIsRetriedOnce(t *testing.T) {
 
 	if len(backend.set) != 1 {
 		t.Fatalf("the quota was set %d times, want 1", len(backend.set))
+	}
+}
+
+func TestRepeatingAStatusRunsItsWorkflowAgain(t *testing.T) {
+	backend := &recorder{}
+	client := tests.NewWith(t, []plugin.Plugin{storage.New(backend), slurm.New(slurm.DemoClient{}), allocationsummary.New()})
+	s := populate(t, client)
+	id := s.submit(t, client, s.request("1 TB"))
+	if _, err := db.Table("allocations").WhereEq("id", id).Update(client.Context(), db.Values{"status": models.Approved}); err != nil {
+		t.Fatal(err)
+	}
+
+	client.ActingAs(&s.admin).PutJSON(statusPath(id), map[string]string{"status": "approved"}).AssertValid()
+	client.AssertDatabaseHas("allocations", db.Values{"id": id, "status": "active"})
+
+	for range 2 {
+		client.ActingAs(&s.admin).PutJSON(statusPath(id), map[string]string{"status": "revoked"}).AssertValid()
+	}
+	if len(backend.set) != 1 || backend.removed != 2 {
+		t.Fatalf("set %d and removed %d times, want 1 and 2", len(backend.set), backend.removed)
 	}
 }

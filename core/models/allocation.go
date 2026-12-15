@@ -54,8 +54,6 @@ type Allocation struct {
 
 func (Allocation) MorphName() string { return "allocation" }
 
-func (a Allocation) AuditSubject() (string, int64) { return a.MorphName(), a.ID }
-
 func AllocationsVisibleTo(user *User) func(*model.Builder[Allocation]) *model.Builder[Allocation] {
 	return func(q *model.Builder[Allocation]) *model.Builder[Allocation] {
 		if user.IsAdmin {

@@ -17,6 +17,8 @@ A proof of concept. Read [ARCHITECTURE.md](ARCHITECTURE.md) first, and [README.m
 - Use a framework feature when there is one. The docs for the pinned version are in the `go.laravel.com` module; `app/.agents/skills/` says how to find them.
 - Give every model in a plugin's `Resources` a `MorphName` that never changes. It is stored in the database.
 - Name migrations with a timestamp later than the tables they refer to. All modules' migrations run together in name order.
-- Change audited models (`Project`, `Allocation`, `CustomField`) through `model.Create`, `model.Update` and `model.Delete`, inside `db.Transaction`. A query's `Update` skips the audit log.
+- Change audited models (those passed to `audit.Listeners`) through `model.Create`, `model.Update` and `model.Delete`, inside `db.Transaction`. A query's `Update` skips the audit log.
+- Refuse a user's action with `plugin.Reject(reason)`. `web.Fail` shows the reason.
+- Build forms with Inertia's `Form` and `ui/field.tsx`, which fills in errors and ids.
 - Commit `plugins/*/dist` after you change a plugin's frontend. Go embeds it.
 - Start each new source file with the SPDX header that the others have.

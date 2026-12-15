@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { Link, router, useForm } from '@inertiajs/react';
+import { Form, Link, router } from '@inertiajs/react';
 import type { AllocationRow, Entry, Slots, User } from '@/types';
 import AllocationTable from '@/ui/allocation-table';
 import ConfirmButton from '@/ui/confirm-button';
@@ -15,7 +15,7 @@ import { Button } from '@/ui/shadcn/button';
 import { Input } from '@/ui/shadcn/input';
 
 interface Props {
-    project: { id: number; name: string; description: string | null; owner: User; members: User[] | null };
+    project: { id: number; name: string; description: string | null; owner: User; members: User[] };
     allocations: AllocationRow[];
     details: Entry[];
     slots: Slots;
@@ -59,16 +59,13 @@ export default function Show({ project, allocations, details, slots, canUpdate }
 }
 
 function Members({ project, canUpdate }: Pick<Props, 'project' | 'canUpdate'>) {
-    const form = useForm({ email: '' });
-    const members = project.members ?? [];
-
     return (
         <Panel title="Members">
-            {members.length === 0 ? (
+            {project.members.length === 0 ? (
                 <p className="text-muted-foreground">Only the owner is in this project.</p>
             ) : (
                 <ul className="grid gap-1">
-                    {members.map((member) => (
+                    {project.members.map((member) => (
                         <li key={member.id} className="flex min-h-8 items-center justify-between gap-2">
                             {member.name}
                             {canUpdate && (
@@ -88,28 +85,24 @@ function Members({ project, canUpdate }: Pick<Props, 'project' | 'canUpdate'>) {
                 </ul>
             )}
             {canUpdate && (
-                <form
+                <Form
+                    action={`/projects/${project.id}/members`}
+                    method="post"
+                    options={{ preserveScroll: true }}
+                    resetOnSuccess
                     className="mt-4 grid gap-2"
-                    onSubmit={(event) => {
-                        event.preventDefault();
-                        form.post(`/projects/${project.id}/members`, {
-                            preserveScroll: true,
-                            onSuccess: () => form.reset(),
-                        });
-                    }}
                 >
-                    <Field id="member-email" label="Add by email" error={form.errors.email} required>
-                        <Input
-                            id="member-email"
-                            type="email"
-                            value={form.data.email}
-                            onChange={(event) => form.setData('email', event.target.value)}
-                        />
-                    </Field>
-                    <Button type="submit" variant="outline" disabled={form.processing}>
-                        Add member
-                    </Button>
-                </form>
+                    {({ processing }) => (
+                        <>
+                            <Field name="email" label="Add by email" required>
+                                {(control) => <Input {...control} type="email" />}
+                            </Field>
+                            <Button type="submit" variant="outline" disabled={processing}>
+                                Add member
+                            </Button>
+                        </>
+                    )}
+                </Form>
             )}
         </Panel>
     );

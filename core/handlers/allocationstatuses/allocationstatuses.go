@@ -5,8 +5,6 @@
 package allocationstatuses
 
 import (
-	"errors"
-
 	"go.laravel.com/auth"
 	"go.laravel.com/model"
 	"go.laravel.com/validation"
@@ -15,7 +13,6 @@ import (
 
 	"coldfront.dev/core/allocations"
 	"coldfront.dev/core/models"
-	"coldfront.dev/core/plugin"
 )
 
 type statusForm struct {
@@ -42,11 +39,7 @@ func Update(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	err = allocations.Transition(r, allocation.ID, form.Status)
-	if rejection, ok := errors.AsType[plugin.Rejection](err); ok {
-		return web.Invalid("status", rejection.Reason)
-	}
-	if err != nil {
+	if err := allocations.Transition(r, allocation.ID, form.Status); err != nil {
 		return web.Fail(err)
 	}
 

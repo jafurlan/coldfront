@@ -29,6 +29,8 @@ go run . serve          # http://localhost:8000
 go run . queue:work     # in a second terminal: approved allocations wait for this
 ```
 
+After pulling new code, run `go run . migrate`.
+
 For development, `npm run dev` replaces the last two commands and reloads on changes.
 
 Every account has the password `password`:
@@ -45,15 +47,18 @@ Every account has the password `password`:
 2. As the project owner, request `10 TB` of research storage.
 3. As the administrator, approve it. The page updates once the storage is set up.
 4. Request more than 5 TB of scratch storage and try to approve it. The storage plugin refuses.
-5. Remove `storage.New(...)` and its import from `app/bootstrap/plugins.go`, then restart. The old allocations are still listed.
+5. As the project owner, open the active allocation and request a change. Approve it as the administrator.
+6. Request time on a Slurm partition from **Resources**, then add a member to the project. `queue:work` logs the new account.
+7. As the administrator, see who changed what in the **Change log**.
+8. Remove `storage.New(...)` and its import from `app/bootstrap/plugins.go`, then restart. The old allocations are still listed.
 
 ## Test it
 
 The tests need the database from `docker compose` and a built frontend.
 
 ```bash
-go vet ./app/... ./core/... ./plugins/storage/... ./plugins/allocationsummary/...
-go test ./app/... ./core/... ./plugins/storage/... ./plugins/allocationsummary/...
+go vet ./app/... ./core/... ./plugins/storage/... ./plugins/slurm/... ./plugins/allocationsummary/...
+go test ./app/... ./core/... ./plugins/storage/... ./plugins/slurm/... ./plugins/allocationsummary/...
 npm --prefix app run check
 ```
 

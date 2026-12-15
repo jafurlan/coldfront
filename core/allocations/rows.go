@@ -25,30 +25,24 @@ type Row struct {
 	EndsOn    *date.Date    `json:"ends_on"`
 }
 
-func Rows(ctx context.Context, allocations []models.Allocation) ([]Row, error) {
-	if err := LoadResources(ctx, allocations); err != nil {
-		return nil, err
+// NewRow expects the allocation's project and resource to be loaded. See LoadResources.
+func NewRow(ctx context.Context, allocation models.Allocation) Row {
+	row := Row{
+		ID:           allocation.ID,
+		Resource:     "Unavailable resource",
+		ResourceType: allocation.ResourceType,
+		Status:       allocation.Status,
+		EndsOn:       allocation.EndsOn,
 	}
-	registry := plugin.From(ctx)
-	rows := make([]Row, 0, len(allocations))
-	for _, allocation := range allocations {
-		row := Row{
-			ID:           allocation.ID,
-			ResourceType: allocation.ResourceType,
-			Status:       allocation.Status,
-			EndsOn:       allocation.EndsOn,
-		}
-		if allocation.Project != nil {
-			row.Project = allocation.Project.Name
-		}
-		if resource, ok := registry.Resource(allocation.ResourceType); ok {
-			row.ResourceType = resource.Label
-		}
-		if allocation.Resource != nil {
-			row.Resource, row.Available = allocation.Resource.ResourceName(), true
-		}
-		rows = append(rows, row)
+	if allocation.Project != nil {
+		row.Project = allocation.Project.Name
+	}
+	if resource, ok := plugin.From(ctx).Resource(allocation.ResourceType); ok {
+		row.ResourceType = resource.Label
+	}
+	if allocation.Resource != nil {
+		row.Resource, row.Available = allocation.Resource.ResourceName(), true
 	}
 
-	return rows, nil
+	return row
 }

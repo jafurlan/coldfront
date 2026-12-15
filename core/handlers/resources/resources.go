@@ -6,7 +6,6 @@ package resources
 
 import (
 	"fmt"
-	"strconv"
 
 	"go.laravel.com/inertia"
 	"go.laravel.com/model"
@@ -23,46 +22,42 @@ type group struct {
 }
 
 type resource struct {
-	ID      string `json:"id"`
-	Name    string `json:"name"`
-	Details string `json:"details"`
+	plugin.Offer
 	// Active counts the active allocations that the user can see.
 	Active int `json:"active"`
 }
 
 type count struct {
-	ResourceID int64 `json:"resource_id"`
-	Total      int   `json:"total"`
+	ResourceType string `json:"resource_type"`
+	ResourceID   int64  `json:"resource_id"`
+	Total        int    `json:"total"`
 }
 
 func Index(r *web.Request) *web.Response {
-	registry := plugin.From(r)
-	groups := []group{}
-	for _, name := range registry.ResourceTypes() {
-		kind, _ := registry.Resource(name)
-		options, err := kind.Options(r)
-		if err != nil {
-			return web.Fail(fmt.Errorf("listing %s resources: %w", name, err))
-		}
-		counts, err := model.Query[models.Allocation]().
-			Scope(models.AllocationsVisibleTo(models.CurrentUser(r))).
-			WhereEq("resource_type", name).
-			WhereEq("status", models.Active).
-			GroupBy("resource_id").
-			Select("resource_id").
-			SelectRaw("count(*) as total").
-			Get[count](r)
-		if err != nil {
-			return web.Fail(err)
-		}
-		active := map[string]int{}
-		for _, row := range counts {
-			active[strconv.FormatInt(row.ResourceID, 10)] = row.Total
-		}
+	counts, err := model.Query[models.Allocation]().
+		Scope(models.AllocationsVisibleTo(models.CurrentUser(r))).
+		WhereEq("status", models.Active).
+		GroupBy("resource_type", "resource_id").
+		Select("resource_type", "resource_id").
+		SelectRaw("count(*) as total").
+		Get[count](r)
+	if err != nil {
+		return web.Fail(err)
+	}
+	active := map[count]int{}
+	for _, row := range counts {
+		active[count{ResourceType: row.ResourceType, ResourceID: row.ResourceID}] = row.Total
+	}
 
-		listed := group{Type: name, Label: kind.Label, Resources: []resource{}}
-		for _, option := range options {
-			listed.Resources = append(listed.Resources, resource{option.Value, option.Label, option.Details, active[option.Value]})
+	var groups []group
+	for _, kind := range plugin.From(r).ResourceTypes() {
+		offers, err := kind.Offers(r)
+		if err != nil {
+			return web.Fail(fmt.Errorf("listing %s resources: %w", kind.Name(), err))
+		}
+		listed := group{Type: kind.Name(), Label: kind.Label}
+		for _, offer := range offers {
+			listed.Resources = append(listed.Resources, resource{offer, active[count{ResourceType: kind.Name(), ResourceID: offer.ID}]})
 		}
 		groups = append(groups, listed)
 	}

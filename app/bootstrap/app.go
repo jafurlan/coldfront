@@ -5,8 +5,6 @@
 package bootstrap
 
 import (
-	"maps"
-
 	laravel "go.laravel.com"
 	"go.laravel.com/auth"
 	"go.laravel.com/config"
@@ -69,7 +67,7 @@ func share(r *web.Request) (inertia.Props, error) {
 	if err != nil {
 		return nil, err
 	}
-	maps.Copy(props, inertia.Props{"name": config.From(r).App.Name})
+	props["name"] = config.From(r).App.Name
 
 	return props, nil
 }

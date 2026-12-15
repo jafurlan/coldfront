@@ -26,6 +26,7 @@ const terabyte = int64(1) << 40
 type recorder struct {
 	mu       sync.Mutex
 	failures int
+	removed  int
 	set      []int64
 }
 
@@ -41,7 +42,11 @@ func (c *recorder) SetQuota(_ context.Context, _ string, bytes int64) error {
 	return nil
 }
 
-func (c *recorder) RemoveQuota(context.Context, string) error { return nil }
+func (c *recorder) RemoveQuota(context.Context, string) error {
+	c.removed++
+
+	return nil
+}
 
 func (c *recorder) Usage(context.Context, string, int64) (int64, error) { return terabyte, nil }
 

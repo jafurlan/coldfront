@@ -56,15 +56,14 @@ func (QOS) TableName() string { return "slurm_qos" }
 
 // Association is the Slurm data of one allocation.
 type Association struct {
-	ID            int64      `json:"id"`
-	AllocationID  int64      `json:"allocation_id"`
-	ClusterID     int64      `json:"cluster_id"`
-	PartitionID   *int64     `json:"partition_id"`
-	CPUHours      int64      `json:"cpu_hours"`
-	QOS           *string    `json:"qos"`
-	ProvisionedAt *time.Time `json:"provisioned_at"`
-	CreatedAt     time.Time  `json:"-"`
-	UpdatedAt     time.Time  `json:"-"`
+	ID           int64     `json:"id"`
+	AllocationID int64     `json:"allocation_id"`
+	ClusterID    int64     `json:"cluster_id"`
+	PartitionID  *int64    `json:"partition_id"`
+	CPUHours     int64     `json:"cpu_hours"`
+	QOS          *string   `json:"qos"`
+	CreatedAt    time.Time `json:"-"`
+	UpdatedAt    time.Time `json:"-"`
 
 	Cluster   *Cluster   `json:"cluster,omitzero" model:"belongs_to"`
 	Partition *Partition `json:"partition,omitzero" model:"belongs_to"`
@@ -72,7 +71,7 @@ type Association struct {
 
 func (Association) TableName() string { return "slurm_associations" }
 
-func (a Association) AuditSubject() (string, int64) { return "slurm.association", a.ID }
+func (Association) MorphName() string { return "slurm.association" }
 
 // account is unique to the allocation, so two allocations of one project can't overwrite each other's limits.
 func (a Association) account() string { return fmt.Sprintf("coldfront-%d", a.AllocationID) }

@@ -6,7 +6,7 @@ package allocations
 
 import (
 	"fmt"
-	"strconv"
+	"slices"
 
 	"go.laravel.com/auth"
 	"go.laravel.com/date"
@@ -45,41 +45,28 @@ func Index(r *web.Request) *web.Response {
 	if filter.Status != "" {
 		query = query.WhereEq("status", filter.Status)
 	}
-	if filter.Value != "" {
-		for _, field := range custom {
-			if field.Name != filter.Field {
-				continue
-			}
-			field.Required = false
-			values, invalid, err := fields.Validate(r, "filter", []fields.Field{field}, map[string]any{field.Name: filter.Value})
-			if err != nil {
-				return web.Fail(err)
-			}
-			if len(invalid) > 0 {
-				return web.InvalidErrors(invalid)
-			}
-			query = query.WhereEq("custom_fields->"+field.Name, values[field.Name])
+	// Unknown names are ignored, because the name becomes part of a JSON path.
+	if i := slices.IndexFunc(custom, func(f fields.Field) bool { return f.Name == filter.Field }); i >= 0 && filter.Value != "" {
+		values, invalid, err := fields.Validate(r, "filter", custom[i:i+1], map[string]any{filter.Field: filter.Value})
+		if err != nil {
+			return web.Fail(err)
 		}
+		if len(invalid) > 0 {
+			return web.InvalidErrors(invalid)
+		}
+		query = query.WhereEq("custom_fields->"+filter.Field, values[filter.Field])
 	}
 
 	page, err := query.With("project").OrderByDesc("id").Paginate(r, r.Page(20))
 	if err != nil {
 		return web.Fail(err)
 	}
-	rows, err := allocations.Rows(r, page.Items())
-	if err != nil {
+	if err := allocations.LoadResources(r, page.Items()); err != nil {
 		return web.Fail(err)
 	}
 
-	next := 0
-	listed := page.Map(func(models.Allocation) allocations.Row {
-		next++
-
-		return rows[next-1]
-	})
-
 	return inertia.Render("Allocations/Index", inertia.Props{
-		"allocations":  listed,
+		"allocations":  page.Map(func(a models.Allocation) allocations.Row { return allocations.NewRow(r, a) }),
 		"filters":      filter,
 		"statuses":     models.Statuses,
 		"customFields": custom,
@@ -87,10 +74,10 @@ func Index(r *web.Request) *web.Response {
 }
 
 type resourceChoice struct {
-	Type    string          `json:"type"`
-	Label   string          `json:"label"`
-	Options []fields.Option `json:"options"`
-	Fields  []fields.Field  `json:"fields"`
+	Type   string         `json:"type"`
+	Label  string         `json:"label"`
+	Offers []plugin.Offer `json:"offers"`
+	Fields []fields.Field `json:"fields"`
 }
 
 func Create(r *web.Request) *web.Response {
@@ -101,26 +88,18 @@ func Create(r *web.Request) *web.Response {
 	if err != nil {
 		return web.Fail(err)
 	}
-	options := make([]fields.Option, 0, len(projects))
-	for _, project := range projects {
-		options = append(options, fields.Option{Value: strconv.FormatInt(project.ID, 10), Label: project.Name})
-	}
 
-	registry := plugin.From(r)
-	choices := []resourceChoice{}
-	for _, name := range registry.ResourceTypes() {
-		resource, _ := registry.Resource(name)
-		offered, err := resource.Options(r)
+	var choices []resourceChoice
+	for _, resource := range plugin.From(r).ResourceTypes() {
+		offers, err := resource.Offers(r)
 		if err != nil {
-			return web.Fail(fmt.Errorf("listing %s resources: %w", name, err))
+			return web.Fail(fmt.Errorf("listing %s resources: %w", resource.Name(), err))
 		}
-		choice := resourceChoice{Type: name, Label: resource.Label, Options: offered, Fields: []fields.Field{}}
-		if resource.Extension != nil {
-			if choice.Fields, err = resource.Extension.Fields(r); err != nil {
-				return web.Fail(err)
-			}
+		definitions, err := resource.Extension.Fields(r)
+		if err != nil {
+			return web.Fail(err)
 		}
-		choices = append(choices, choice)
+		choices = append(choices, resourceChoice{resource.Name(), resource.Label, offers, definitions})
 	}
 	custom, err := fields.Custom(r, "allocation")
 	if err != nil {
@@ -128,7 +107,7 @@ func Create(r *web.Request) *web.Response {
 	}
 
 	return inertia.Render("Allocations/Create", inertia.Props{
-		"projects":     options,
+		"projects":     projects,
 		"resources":    choices,
 		"customFields": custom,
 	})
@@ -173,25 +152,22 @@ func Store(r *web.Request) *web.Response {
 
 			return invalid, nil
 		}
-		offered, err := allocations.Offers(r, resource, form.ResourceID)
+		offers, err := resource.Offers(r)
 		if err != nil {
 			return nil, err
 		}
-		if !offered {
+		if !slices.ContainsFunc(offers, func(offer plugin.Offer) bool { return offer.ID == form.ResourceID }) {
 			invalid.Add("resource_id", "That resource can't be requested.")
 		}
-		if resource.Extension != nil {
-			definitions, err := resource.Extension.Fields(r)
-			if err != nil {
-				return nil, err
-			}
-			values, failed, err := fields.Validate(r, "extension", definitions, form.Extension)
-			if err != nil {
-				return nil, err
-			}
-			extension = values
-			invalid = append(invalid, failed...)
+		if definitions, err = resource.Extension.Fields(r); err != nil {
+			return nil, err
 		}
+		values, failed, err := fields.Validate(r, "extension", definitions, form.Extension)
+		if err != nil {
+			return nil, err
+		}
+		extension = values
+		invalid = append(invalid, failed...)
 
 		return invalid, nil
 	})
@@ -229,38 +205,27 @@ func Show(r *web.Request) *web.Response {
 	if err := model.Load(r, &allocation, "project", "requester"); err != nil {
 		return web.Fail(err)
 	}
-	rows, err := allocations.Rows(r, []models.Allocation{allocation})
-	if err != nil {
+	loaded := []models.Allocation{allocation}
+	if err := allocations.LoadResources(r, loaded); err != nil {
 		return web.Fail(err)
 	}
 	custom, err := fields.Custom(r, "allocation")
 	if err != nil {
 		return web.Fail(err)
 	}
-	details := fields.Display(custom, allocation.CustomFields.V)
-
 	registry := plugin.From(r)
-	if extension := registry.Extension(&allocation); extension != nil {
-		values, err := extension.Values(r, &allocation)
-		if err != nil {
-			return web.Fail(err)
-		}
-		definitions, err := extension.Fields(r)
-		if err != nil {
-			return web.Fail(err)
-		}
-		details = append(fields.Display(definitions, values), details...)
-	}
-
-	open, err := allocations.OpenChange(r, allocation.ID)
+	extension := registry.Extension(&allocation)
+	definitions, err := extension.Fields(r)
 	if err != nil {
 		return web.Fail(err)
 	}
-	changes := []allocations.Change{}
-	if open != nil {
-		if changes, err = allocations.Changes(r, open, &allocation); err != nil {
-			return web.Fail(err)
-		}
+	values, err := extension.Values(r, &allocation)
+	if err != nil {
+		return web.Fail(err)
+	}
+	open, err := allocations.OpenChange(r, allocation.ID)
+	if err != nil {
+		return web.Fail(err)
 	}
 
 	history, err := model.Query[models.AuditEntry]().
@@ -276,11 +241,10 @@ func Show(r *web.Request) *web.Response {
 
 	return inertia.Render("Allocations/Show", inertia.Props{
 		"allocation": allocation,
-		"summary":    rows[0],
-		"details":    details,
+		"summary":    allocations.NewRow(r, loaded[0]),
+		"details":    append(fields.Display(definitions, values), fields.Display(custom, allocation.CustomFields.V)...),
 		"history":    history,
 		"openChange": open,
-		"changes":    changes,
 		"slots":      registry.Render(r, &allocation),
 	})
 }

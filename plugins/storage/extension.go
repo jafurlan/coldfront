@@ -9,7 +9,6 @@ import (
 	"fmt"
 	"path"
 
-	"go.laravel.com/date"
 	"go.laravel.com/db"
 	"go.laravel.com/model"
 
@@ -33,23 +32,15 @@ func (extension) Fields(context.Context) ([]fields.Field, error) {
 }
 
 func (extension) Create(ctx context.Context, allocation *models.Allocation, values fields.Values) error {
-	limit, err := limitIn(values)
-	if err != nil {
-		return err
-	}
-
 	return model.Create(ctx, &Quota{
 		AllocationID:      allocation.ID,
 		StorageResourceID: allocation.ResourceID,
-		HardLimitBytes:    limit,
+		HardLimitBytes:    values["hard_limit_bytes"].(int64),
 	})
 }
 
 func (extension) Update(ctx context.Context, allocation *models.Allocation, values fields.Values) error {
-	limit, err := limitIn(values)
-	if err != nil {
-		return err
-	}
+	limit := values["hard_limit_bytes"].(int64)
 	quota, err := quotaOf(ctx, allocation)
 	if err != nil {
 		return err
@@ -59,15 +50,6 @@ func (extension) Update(ctx context.Context, allocation *models.Allocation, valu
 	}
 
 	return model.Update(ctx, &quota, db.Values{"hard_limit_bytes": limit})
-}
-
-func limitIn(values fields.Values) (int64, error) {
-	limit, ok := values["hard_limit_bytes"].(int64)
-	if !ok {
-		return 0, fmt.Errorf("storage: hard_limit_bytes is %T, want int64", values["hard_limit_bytes"])
-	}
-
-	return limit, nil
 }
 
 func (extension) Values(ctx context.Context, allocation *models.Allocation) (fields.Values, error) {
@@ -88,7 +70,7 @@ func (e extension) Provision(ctx context.Context, allocation *models.Allocation)
 		return fmt.Errorf("storage: setting the quota of %s: %w", quota.path(), err)
 	}
 
-	return model.Update(ctx, &quota, db.Values{"provisioned_at": date.Now(ctx)})
+	return nil
 }
 
 func (e extension) Deprovision(ctx context.Context, allocation *models.Allocation) error {
@@ -100,7 +82,7 @@ func (e extension) Deprovision(ctx context.Context, allocation *models.Allocatio
 		return fmt.Errorf("storage: removing the quota of %s: %w", quota.path(), err)
 	}
 
-	return model.Update(ctx, &quota, db.Values{"provisioned_at": nil})
+	return nil
 }
 
 func quotaOf(ctx context.Context, allocation *models.Allocation) (Quota, error) {

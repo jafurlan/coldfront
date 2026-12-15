@@ -3,8 +3,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { Link, router, usePage, usePoll } from '@inertiajs/react';
-import { useEffect } from 'react';
-import type { AllocationRow, AuditEntry, Change, Entry, SharedProps, Slots, User } from '@/types';
+import type { AllocationRow, AuditEntry, ChangeRequest, Entry, SharedProps, Slots, User } from '@/types';
 import ChangeDecision from '@/ui/change-decision';
 import Changes from '@/ui/changes';
 import ConfirmButton from '@/ui/confirm-button';
@@ -30,33 +29,20 @@ interface Props {
     };
     summary: AllocationRow;
     details: Entry[];
-    history: AuditEntry[] | null;
-    openChange: { id: number; status: string; reason: string; requester: User } | null;
-    changes: Change[];
+    history: AuditEntry[];
+    openChange: ChangeRequest | null;
     slots: Slots;
-    errors: Record<string, string>;
 }
 
-export default function Show({ allocation, summary, details, history, openChange, changes, slots, errors }: Props) {
+export default function Show({ allocation, summary, details, history, openChange, slots }: Props) {
     const { user } = usePage<SharedProps>().props;
-    const { start, stop } = usePoll(2000, {}, { autoStart: false });
-
     const waiting = allocation.status === 'approved' || openChange?.status === 'approved';
-
-    useEffect(() => {
-        if (waiting) {
-            start();
-        } else {
-            stop();
-        }
-
-        return stop;
-    }, [waiting, start, stop]);
 
     return (
         <>
+            {waiting && <Poll />}
             <PageHeader
-                title={summary.available ? summary.resource : 'Unavailable resource'}
+                title={summary.resource}
                 context={
                     <span className="flex flex-wrap items-center gap-2">
                         <StatusBadge status={allocation.status} />
@@ -73,7 +59,6 @@ export default function Show({ allocation, summary, details, history, openChange
                 )}
                 {user?.is_admin && <Actions allocation={allocation} />}
             </PageHeader>
-            {errors.status && <Notice tone="danger" title={errors.status} />}
             {!summary.available && (
                 <Notice
                     tone="warning"
@@ -86,7 +71,7 @@ export default function Show({ allocation, summary, details, history, openChange
                 status={allocation.status}
                 requestedAt={allocation.created_at}
                 reached={Object.fromEntries(
-                    (history ?? [])
+                    history
                         .filter((entry) => entry.changes.status)
                         .map((entry) => [String(entry.changes.status[1]), entry.created_at]),
                 )}
@@ -98,7 +83,7 @@ export default function Show({ allocation, summary, details, history, openChange
                     title={openChange.status === 'approved' ? 'Change being applied' : 'Change waiting for a decision'}
                     action={user?.is_admin && <ChangeDecision id={openChange.id} status={openChange.status} />}
                 >
-                    <Changes changes={changes} />
+                    <Changes changes={openChange.changes} />
                     <p className="text-muted-foreground mt-2 max-w-prose break-words">
                         {openChange.requester.name}: {openChange.reason}
                     </p>
@@ -118,7 +103,7 @@ export default function Show({ allocation, summary, details, history, openChange
                     <PluginSlot components={slots.main} />
                     <Panel title="History">
                         <ol className="grid gap-2">
-                            {(history ?? []).map((entry) => (
+                            {history.map((entry) => (
                                 <li key={entry.id} className="flex flex-wrap justify-between gap-x-4">
                                     <span>{describe(entry)}</span>
                                     <time dateTime={entry.created_at} className="text-muted-foreground">
@@ -135,6 +120,13 @@ export default function Show({ allocation, summary, details, history, openChange
             </div>
         </>
     );
+}
+
+/** Reloads the page's data while a workflow is changing it. */
+function Poll() {
+    usePoll(2000);
+
+    return null;
 }
 
 function describe(entry: AuditEntry): string {
@@ -164,7 +156,7 @@ function Actions({ allocation }: Pick<Props, 'allocation'>) {
             );
         case 'approved':
             return (
-                <Button variant="outline" onClick={() => router.post(`/allocations/${allocation.id}/provisioning`)}>
+                <Button variant="outline" onClick={() => change('approved')}>
                     Provision again
                 </Button>
             );

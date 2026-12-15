@@ -15,8 +15,12 @@ import (
 	"strings"
 	"time"
 
+	"go.laravel.com/date"
+	"go.laravel.com/number"
 	"go.laravel.com/validation"
 	"go.laravel.com/validation/rule"
+
+	"coldfront.dev/core/models"
 )
 
 type Type string
@@ -34,8 +38,6 @@ const (
 type Option struct {
 	Value string `json:"value"`
 	Label string `json:"label"`
-	// Details is a short description that the resource list shows.
-	Details string `json:"details,omitzero"`
 }
 
 type Field struct {
@@ -82,12 +84,12 @@ func (f Field) validate(ctx context.Context, raw any) (any, []string, error) {
 
 	switch f.Type {
 	case Integer:
-		number, err := strconv.ParseInt(text, 10, 64)
+		whole, err := strconv.ParseInt(text, 10, 64)
 		if err != nil {
 			return nil, []string{fmt.Sprintf("The %s field must be a whole number.", strings.ToLower(f.Label))}, nil
 		}
 
-		return check(ctx, f.Label, number, f.minimum()...)
+		return check(ctx, f.Label, whole, f.minimum()...)
 	case Bytes:
 		size, err := ParseBytes(text)
 		if err != nil {
@@ -157,31 +159,17 @@ func ParseBytes(text string) (int64, error) {
 	if match == nil {
 		return 0, fmt.Errorf("%q is not a size", text)
 	}
-	number, err := strconv.ParseFloat(match[1], 64)
+	amount, err := strconv.ParseFloat(match[1], 64)
 	if err != nil {
 		return 0, err
 	}
-	exponent := strings.Index("KMGTP", strings.ToUpper(match[2])) + 1
-	if match[2] == "" {
-		exponent = 0
-	}
-	bytes := number * math.Pow(1024, float64(exponent))
+	exponent := strings.Index("BKMGTP", strings.ToUpper(match[2]))
+	bytes := amount * math.Pow(1024, float64(exponent))
 	if bytes >= math.MaxInt64 {
 		return 0, fmt.Errorf("%q is too large", text)
 	}
 
 	return int64(bytes), nil
-}
-
-func FormatBytes(bytes int64) string {
-	units := []string{"B", "KB", "MB", "GB", "TB", "PB"}
-	value, unit := float64(bytes), 0
-	for value >= 1024 && unit < len(units)-1 {
-		value /= 1024
-		unit++
-	}
-
-	return strconv.FormatFloat(math.Round(value*100)/100, 'f', -1, 64) + " " + units[unit]
 }
 
 // Input returns values as the text that a form shows for editing.
@@ -198,7 +186,7 @@ func Input(fields []Field, values Values) map[string]any {
 	return input
 }
 
-// exactBytes uses the largest unit that divides bytes evenly, because FormatBytes rounds and saving a form would change the value.
+// exactBytes uses the largest unit that divides bytes evenly, because number.FileSize rounds, and saving a form would change the value.
 func exactBytes(bytes int64) string {
 	units := []string{"B", "KB", "MB", "GB", "TB", "PB"}
 	unit := 0
@@ -225,6 +213,25 @@ func Display(fields []Field, values Values) []Entry {
 	return entries
 }
 
+// Diff lists the fields whose values differ, formatted for reading.
+func Diff(fields []Field, before, after Values) []models.Difference {
+	var changes []models.Difference
+	for _, field := range fields {
+		from, to := before[field.Name], after[field.Name]
+		if from == to {
+			continue
+		}
+		if field.Type == Bytes {
+			// The rounded sizes could look equal.
+			from, to = Input(fields, before)[field.Name], Input(fields, after)[field.Name]
+			field.Type = Text
+		}
+		changes = append(changes, models.Difference{Label: field.Label, From: field.format(from), To: field.format(to)})
+	}
+
+	return changes
+}
+
 func (f Field) format(value any) string {
 	text := asText(value)
 	switch {
@@ -240,7 +247,11 @@ func (f Field) format(value any) string {
 			return text
 		}
 
-		return FormatBytes(bytes)
+		return number.FileSize(bytes)
+	case f.Type == Date:
+		if day, err := date.Parse(text); err == nil {
+			return day.Format("Jan 2, 2006")
+		}
 	case f.Type == Select:
 		for _, option := range f.Options {
 			if option.Value == text {

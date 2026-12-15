@@ -39,7 +39,7 @@ export default function AllocationTable({
                                 href={`/allocations/${allocation.id}`}
                                 className="text-primary font-medium hover:underline"
                             >
-                                {allocation.available ? allocation.resource : 'Unavailable resource'}
+                                {allocation.resource}
                             </Link>
                             <span className="text-muted-foreground ml-2">{allocation.resource_type}</span>
                         </TableCell>

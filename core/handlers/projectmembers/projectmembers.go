@@ -9,14 +9,14 @@ import (
 
 	"go.laravel.com/auth"
 	"go.laravel.com/db"
-	"go.laravel.com/event"
 	"go.laravel.com/model"
+	"go.laravel.com/queue"
 	"go.laravel.com/validation"
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
+	"coldfront.dev/core/allocations"
 	"coldfront.dev/core/audit"
-	"coldfront.dev/core/events"
 	"coldfront.dev/core/models"
 )
 
@@ -25,7 +25,8 @@ type newMember struct {
 }
 
 func (f *newMember) Rules() validation.Rules {
-	return validation.For(f, rule.Field(&f.Email, rule.Required, rule.Email))
+	return validation.For(f, rule.Field(&f.Email, rule.Required, rule.Email,
+		model.Exists[models.User]("email").Message("No user has that email address.")))
 }
 
 func Store(r *web.Request) *web.Response {
@@ -41,27 +42,23 @@ func Store(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	users, err := model.Query[models.User]().WhereEq("email", form.Email).Get(r)
+	user, err := model.Query[models.User]().WhereEq("email", form.Email).First(r)
 	if err != nil {
 		return web.Fail(err)
 	}
-	if len(users) == 0 {
-		return web.Invalid("email", "No user has that email address.")
-	}
-	if err := model.Load(r, &project, "members"); err != nil {
+	member, err := model.Related[models.User](&project, "members").WhereEq("id", user.ID).Exists(r)
+	if err != nil {
 		return web.Fail(err)
 	}
-	for _, member := range project.Members {
-		if member.ID == users[0].ID {
-			return web.Invalid("email", "That user is already a member.")
-		}
+	if member || user.ID == project.OwnerID {
+		return web.Invalid("email", "That user is already in this project.")
 	}
 	err = db.Transaction(r, func(ctx context.Context) error {
-		if err := model.Attach(ctx, &project, "members", users[0].ID); err != nil {
+		if err := model.Attach(ctx, &project, "members", user.ID); err != nil {
 			return err
 		}
 
-		return changed(ctx, project, nil, users[0].Email)
+		return changed(ctx, project, nil, user.Email)
 	})
 	if err != nil {
 		return web.Fail(err)
@@ -78,7 +75,7 @@ func Destroy(r *web.Request) *web.Response {
 	if err := auth.Authorize(r, models.UpdateProject(&project)); err != nil {
 		return web.Fail(err)
 	}
-	user, err := model.FromRoute[models.User](r, "user")
+	user, err := model.FromRoute[models.User](r, "member")
 	if err != nil {
 		return web.Fail(err)
 	}
@@ -103,5 +100,7 @@ func changed(ctx context.Context, project models.Project, before, after any) err
 		return err
 	}
 
-	return event.Dispatch(ctx, events.ProjectMembersChanged{ProjectID: project.ID})
+	_, err := queue.Dispatch(ctx, allocations.SyncProject{ProjectID: project.ID})
+
+	return err
 }

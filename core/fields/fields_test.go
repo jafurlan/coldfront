@@ -4,7 +4,12 @@
 
 package fields
 
-import "testing"
+import (
+	"slices"
+	"testing"
+
+	"coldfront.dev/core/models"
+)
 
 func TestParseBytes(t *testing.T) {
 	valid := map[string]int64{"10 TB": 10 << 40, "1.5gib": 3 << 29, "512": 512, "2 K": 2048, "1 PB": 1 << 50, "7b": 7}
@@ -20,11 +25,14 @@ func TestParseBytes(t *testing.T) {
 	}
 }
 
-func TestFormatBytes(t *testing.T) {
-	for bytes, want := range map[int64]string{0: "0 B", 1023: "1023 B", 10 << 40: "10 TB", 3 << 29: "1.5 GB"} {
-		if got := FormatBytes(bytes); got != want {
-			t.Errorf("FormatBytes(%d) = %q, want %q", bytes, got, want)
-		}
+func TestDiffShowsChangesThatRoundToTheSameSize(t *testing.T) {
+	definitions := []Field{{Name: "size", Label: "Space", Type: Bytes}, {Name: "ends_on", Label: "End date", Type: Date}}
+
+	changes := Diff(definitions, Values{"size": int64(10 << 40)}, Values{"size": int64(10<<40 + 1<<30), "ends_on": "2027-06-30"})
+
+	want := []models.Difference{{Label: "Space", From: "10 TB", To: "10241 GB"}, {Label: "End date", From: "", To: "Jun 30, 2027"}}
+	if !slices.Equal(changes, want) {
+		t.Errorf("Diff = %v, want %v", changes, want)
 	}
 }
 

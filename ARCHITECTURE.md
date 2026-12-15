@@ -23,6 +23,7 @@ Three costs come with it:
 | `core/` | Importable module: models, handlers, migrations, plugin contract, runtime fields |
 | `app/` | One site: options, plugin list, React host, feature tests |
 | `plugins/storage/` | Adds a resource type, per-allocation data, an approval rule, provisioning, a page and a card |
+| `plugins/slurm/` | Adds two resource types, form choices from its own tables, provisioning, a page and a card |
 | `plugins/allocationsummary/` | Adds a card and an alert to project pages, and a settings page with no JavaScript |
 
 `core` is separate from `app` because plugins have to import it, and an application module isn't meant to be imported.
@@ -41,7 +42,7 @@ An allocation points at any resource through a polymorphic relationship, `resour
 Resources: []plugin.ResourceType{{
 	Model:     Resource{},
 	Label:     "Storage",
-	Options:   options,               // what the request form offers
+	Offers:    offers,                // what users may request
 	Extension: extension{s.client},   // extra fields, storage and provisioning
 }},
 ```
@@ -61,15 +62,25 @@ type Plugin interface {
 }
 ```
 
-`Register` uses the framework for everything it already supports: routes, migrations, listeners, commands, jobs and embedded assets. `Manifest` holds only what is specific to ColdFront:
+`Register` uses the framework for everything it already supports: routes, migrations, listeners, commands and jobs. `Manifest` holds only what is specific to ColdFront:
 
 | Field | Adds |
 |---|---|
 | `Resources` | Allocatable models, with optional fields and provisioning |
-| `Guards` | Rules that can refuse a status change, such as "not enough space" |
+| `Guards` | Rules that can refuse a status change, such as "not enough space". They return `plugin.Reject(reason)`, and the user sees the reason |
 | `Nav` | Sidebar links |
 | `Slots` | Components on project and allocation pages |
-| `Script`, `Stylesheet` | The plugin's built frontend |
+| `Frontend` | The plugin's embedded `dist/plugin.js` and `dist/plugin.css` |
+
+An `Extension` carries a resource type's own data:
+
+| Method | When it runs |
+|---|---|
+| `Fields` | Whenever a form or page needs the plugin's fields. It gets a context, so choices can come from the plugin's tables |
+| `Create` | In the transaction that creates the allocation |
+| `Update` | In the transaction that approves a change. It can refuse with `plugin.Reject` |
+| `Provision` | After an approval, after each approved change, and when the project's members change |
+| `Deprovision` | After a revocation |
 
 To install one, add it to `app/bootstrap/plugins.go` and to `app/go.mod`, then rebuild.
 
@@ -100,7 +111,7 @@ Each plugin that writes Tailwind classes compiles its own stylesheet, because th
 | A slot function returns an error or panics | It is reported to the log, and the page leaves that slot out |
 | The script doesn't load | A short message replaces its components |
 | A component throws while rendering | A short message replaces that component |
-| Provisioning fails | The workflow tries again. If it gives up, the allocation stays approved and an administrator can retry |
+| Provisioning fails | The workflow tries again. If it gives up, the status stays as it is, and sending the same status again starts a new run |
 | A guard or `Extension.Create` fails | The transaction rolls back |
 
 Plugins run inside the site's process with full access to it. They are trusted code, not a sandbox.
@@ -111,7 +122,13 @@ Plugins run inside the site's process with full access to it. They are trusted c
 
 `core/allocations` changes the status in one transaction: lock the row, check the transition, run the plugins' guards, save, write the audit entry, and start the workflow. The workflow starts only if the transaction commits. The storage guard also locks the storage system's row, so two approvals can't both claim the last space.
 
-Provisioning steps can run twice after a crash, so a plugin's `Provision` must be safe to repeat.
+`Provision` makes the backing system match the saved values, so it has to be safe to repeat. One method then covers the first setup, changed limits, new members and retries after a crash. It runs while the allocation's row is locked, so a revocation waits for it and always cleans up last.
+
+## Change requests
+
+A member asks for other values or another end date on an active allocation. `requested → approved → applied`, or `requested → denied`. An allocation has one open request at a time.
+
+The request stores the old and new values as text, so it stays readable after its plugin changes or is removed. Approving it calls the extension's `Update`, saves the end date, and starts a workflow that provisions the allocation again.
 
 ## What the framework covered
 
@@ -124,6 +141,7 @@ Login, sessions, CSRF protection, login throttling, policies, models, relationsh
 | `core/plugin` | `laravel.Registrar` has no way to register morph types, and the framework has no concept of slots or guards |
 | `core/fields` | Validation works on struct fields known when the code is compiled |
 | `core/allocations` | There is no state machine |
+| `core/handlers/forms` | Reports the errors of struct fields and runtime fields together |
 | `core/frontend.go`, `app/resources/js/plugins.ts` | The framework serves a package's assets but doesn't share React with them |
 
 ## Framework gaps we ran into
@@ -133,11 +151,22 @@ Login, sessions, CSRF protection, login throttling, policies, models, relationsh
 - **`AssertInertia` looks for pages only in the host.** Tests of a plugin's page have to check its props instead.
 - **`RefreshDatabase` migrates once per test binary.** Tests with a different set of plugins need their own package, as in `app/tests/withoutstorage`.
 
+## Design choices that cost more than we'd like
+
+These work, but each needs more code or care than it looks like it should. They are worth another look before building on this.
+
+- **Audited writes need `db.Transaction` around them.** The audit listener runs inside the write's transaction only if there is one. Forgetting it can save a change without its audit entry, and nothing checks. Database triggers would close that gap.
+- **Runtime fields repeat part of the framework's validation.** `core/fields` is the largest custom piece. It pays off only because custom fields and plugin fields share it.
+- **The import map has two lists to keep in step**, in `core/frontend.go` and `app/vite.config.ts`, plus a hand-written list of React's exports. It is the price of plugins that don't rebuild the host. If every site builds its own frontend anyway, importing plugins in the host's build would remove all of it.
+- **Provisioning holds a row lock during a call to another system.** It prevents a revoked allocation from coming back, but a slow backend makes a revocation wait.
+- **A failed cleanup isn't visible.** When `Deprovision` gives up, the page shows only "Revoked". Sending the status again retries it, but there is no button.
+- **Resources load through a wrapper.** The framework treats an uninstalled plugin's resource type as an error, so every list has to call `LoadResources` instead of eager loading.
+
 ## What is missing
 
 | Not in this PoC | How it would fit |
 |---|---|
-| Slurm, billing, change requests, renewals | More plugins, or more core models in the same pattern |
+| Billing, renewals | More plugins, or more core models in the same pattern |
 | REST API and tokens | The framework has API routes and tokens, but we found no OpenAPI generation |
 | LDAP and SAML | We found no framework support. They need a Go library behind `auth` |
 | Permissions that administrators edit | Policies are code here. Editable rules need their own tables and query scopes |

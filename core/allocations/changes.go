@@ -7,7 +7,6 @@ package allocations
 import (
 	"context"
 	"fmt"
-	"maps"
 
 	"go.laravel.com/date"
 	"go.laravel.com/db"
@@ -19,8 +18,8 @@ import (
 	"coldfront.dev/core/plugin"
 )
 
-// RequestChange saves a change request, or returns a plugin.Rejection when the allocation can't change right now.
-func RequestChange(ctx context.Context, change *models.ChangeRequest) error {
+// RequestChange saves a change request for the new extension values, or returns an error made with plugin.Reject when the allocation can't change right now.
+func RequestChange(ctx context.Context, change *models.ChangeRequest, values fields.Values) error {
 	return db.Transaction(ctx, func(ctx context.Context) error {
 		// The lock makes two requests for one allocation wait for each other, so only one can be open.
 		allocation, err := model.Query[models.Allocation]().WhereEq("id", change.AllocationID).LockForUpdate().First(ctx)
@@ -38,22 +37,41 @@ func RequestChange(ctx context.Context, change *models.ChangeRequest) error {
 			return plugin.Reject("This allocation already has an open change request.")
 		}
 
-		previous := fields.Values{}
-		if extension := plugin.From(ctx).Extension(&allocation); extension != nil {
-			if previous, err = extension.Values(ctx, &allocation); err != nil {
-				return err
-			}
+		extension := plugin.From(ctx).Extension(&allocation)
+		definitions, err := extension.Fields(ctx)
+		if err != nil {
+			return err
 		}
-		if sameDate(change.EndsOn, allocation.EndsOn) && maps.Equal(previous, fields.Values(change.Extension.V)) {
+		current, err := extension.Values(ctx, &allocation)
+		if err != nil {
+			return err
+		}
+		changes := append(
+			fields.Diff(
+				[]fields.Field{{Name: "ends_on", Label: "End date", Type: fields.Date}},
+				fields.Values{"ends_on": text(allocation.EndsOn)},
+				fields.Values{"ends_on": text(change.EndsOn)},
+			),
+			fields.Diff(definitions, current, values)...,
+		)
+		if len(changes) == 0 {
 			return plugin.Reject("Change the end date or at least one other value.")
 		}
 
 		change.Status = models.ChangeRequested
-		change.PreviousEndsOn = allocation.EndsOn
-		change.PreviousExtension = db.NewJSON(map[string]any(previous))
+		change.Extension = db.NewJSON(map[string]any(values))
+		change.Changes = db.NewJSON(changes)
 
 		return model.Create(ctx, change)
 	})
+}
+
+func text(day *date.Date) string {
+	if day == nil {
+		return ""
+	}
+
+	return day.String()
 }
 
 // OpenChange returns the allocation's change request that is waiting for a decision or being applied, or nil.
@@ -71,167 +89,64 @@ func OpenChange(ctx context.Context, allocationID int64) (*models.ChangeRequest,
 	return &changes[0], nil
 }
 
-// ApproveChange updates the allocation and starts the workflow that passes the change on to the backing system.
-func ApproveChange(ctx context.Context, id int64) error {
+// DecideChange approves or denies a change request. Approving one again starts its workflow again if the last run failed.
+func DecideChange(ctx context.Context, id int64, to models.ChangeStatus) error {
 	return db.Transaction(ctx, func(ctx context.Context) error {
-		change, err := lockRequested(ctx, id)
+		change, err := model.Query[models.ChangeRequest]().WhereEq("id", id).LockForUpdate().First(ctx)
 		if err != nil {
 			return err
 		}
-		allocation, err := model.Query[models.Allocation]().WhereEq("id", change.AllocationID).LockForUpdate().First(ctx)
-		if err != nil {
-			return err
-		}
-		if allocation.Status != models.Active {
-			return plugin.Reject(fmt.Sprintf("The allocation is %s, so it can't change.", allocation.Status))
-		}
-		registry := plugin.From(ctx)
-		if _, ok := registry.Resource(allocation.ResourceType); !ok {
-			return plugin.Reject("The plugin for this resource isn't installed.")
-		}
-
-		if extension := registry.Extension(&allocation); extension != nil {
-			values, err := stored(ctx, extension, change.Extension.V)
-			if err != nil {
-				return err
+		if change.Status != to {
+			if change.Status != models.ChangeRequested {
+				return plugin.Reject(fmt.Sprintf("This change request is already %s.", change.Status))
 			}
-			if err := extension.Update(ctx, &allocation, values); err != nil {
+			if to == models.ChangeApproved {
+				if err := save(ctx, change); err != nil {
+					return err
+				}
+			}
+			if err := model.Update(ctx, &change, db.Values{"status": to}); err != nil {
 				return err
 			}
 		}
-		if !sameDate(change.EndsOn, allocation.EndsOn) {
-			if err := model.Update(ctx, &allocation, db.Values{"ends_on": change.EndsOn}); err != nil {
-				return err
-			}
-		}
-		if err := model.Update(ctx, &change, db.Values{"status": models.ChangeApproved}); err != nil {
-			return err
+
+		if to == models.ChangeApproved {
+			_, err = workflow.StartOnce(ctx, fmt.Sprintf("change_requests.%d.apply", id), ApplyChange{ChangeRequestID: id})
 		}
 
-		return StartApplying(ctx, id)
+		return err
 	})
 }
 
-func DenyChange(ctx context.Context, id int64) error {
-	return db.Transaction(ctx, func(ctx context.Context) error {
-		change, err := lockRequested(ctx, id)
-		if err != nil {
-			return err
-		}
-
-		return model.Update(ctx, &change, db.Values{"status": models.ChangeDenied})
-	})
-}
-
-func lockRequested(ctx context.Context, id int64) (models.ChangeRequest, error) {
-	change, err := model.Query[models.ChangeRequest]().WhereEq("id", id).LockForUpdate().First(ctx)
-	if err == nil && change.Status != models.ChangeRequested {
-		err = plugin.Reject(fmt.Sprintf("This change request is already %s.", change.Status))
-	}
-
-	return change, err
-}
-
-// stored validates values again, because numbers come back from a JSON column as float64 and the plugin's fields may have changed since.
-func stored(ctx context.Context, extension plugin.Extension, raw map[string]any) (fields.Values, error) {
-	definitions, err := extension.Fields(ctx)
-	if err != nil {
-		return nil, err
-	}
-	values, invalid, err := fields.Validate(ctx, "extension", definitions, raw)
-	if err != nil {
-		return nil, err
-	}
-	for _, messages := range invalid.All() {
-		return nil, plugin.Reject(messages[0])
-	}
-
-	return values, nil
-}
-
-func sameDate(a, b *date.Date) bool {
-	if a == nil || b == nil {
-		return a == b
-	}
-
-	return *a == *b
-}
-
-// StartApplying does nothing while a run for the change request is unfinished.
-func StartApplying(ctx context.Context, id int64) error {
-	_, err := workflow.StartOnce(ctx, fmt.Sprintf("change_requests.%d.apply", id), ApplyChange{ChangeRequestID: id})
-
-	return err
-}
-
-// ApplyChange passes an approved change on to the backing system. When it fails, the change stays approved so that an administrator can try again.
-type ApplyChange struct {
-	ChangeRequestID int64 `json:"change_request_id"`
-}
-
-func (ApplyChange) WorkflowName() string { return "coldfront.change_requests.apply" }
-
-func (a ApplyChange) Handle(run *workflow.Run) error {
-	err := run.Do("provision", func(ctx context.Context) error {
-		change, err := model.Find[models.ChangeRequest](ctx, a.ChangeRequestID)
-		if err != nil {
-			return err
-		}
-
-		return withExtension(ctx, change.AllocationID, provision)
-	})
+// save writes the requested values to the allocation and its extension.
+func save(ctx context.Context, change models.ChangeRequest) error {
+	allocation, err := model.Query[models.Allocation]().WhereEq("id", change.AllocationID).LockForUpdate().First(ctx)
 	if err != nil {
 		return err
 	}
-
-	return run.Do("finish", func(ctx context.Context) error {
-		return db.Transaction(ctx, func(ctx context.Context) error {
-			change, err := model.Find[models.ChangeRequest](ctx, a.ChangeRequestID)
-			if err != nil {
-				return err
-			}
-
-			return model.Update(ctx, &change, db.Values{"status": models.ChangeApplied})
-		})
-	})
-}
-
-// Change is one value of a change request, formatted for reading.
-type Change struct {
-	Label string `json:"label"`
-	From  string `json:"from"`
-	To    string `json:"to"`
-}
-
-// Changes lists what a change request changes. It leaves out plugin values when the plugin isn't installed.
-func Changes(ctx context.Context, change *models.ChangeRequest, allocation *models.Allocation) ([]Change, error) {
-	changes := []Change{}
-	if !sameDate(change.EndsOn, change.PreviousEndsOn) {
-		changes = append(changes, Change{"End date", dateText(change.PreviousEndsOn), dateText(change.EndsOn)})
+	if allocation.Status != models.Active {
+		return plugin.Reject(fmt.Sprintf("The allocation is %s, so it can't change.", allocation.Status))
+	}
+	resource, installed := plugin.From(ctx).Resource(allocation.ResourceType)
+	if !installed {
+		return plugin.Reject("The plugin for this resource isn't installed.")
 	}
 
-	extension := plugin.From(ctx).Extension(allocation)
-	if extension == nil {
-		return changes, nil
-	}
-	definitions, err := extension.Fields(ctx)
+	definitions, err := resource.Extension.Fields(ctx)
 	if err != nil {
-		return nil, err
+		return err
 	}
-	before := fields.Display(definitions, change.PreviousExtension.V)
-	for i, after := range fields.Display(definitions, change.Extension.V) {
-		if before[i].Value != after.Value {
-			changes = append(changes, Change{after.Label, before[i].Value, after.Value})
-		}
+	// Validating again restores the types, because JSON numbers come back as float64, and catches choices that no longer exist.
+	values, invalid, err := fields.Validate(ctx, "extension", definitions, change.Extension.V)
+	if err != nil {
+		return err
 	}
-
-	return changes, nil
-}
-
-func dateText(day *date.Date) string {
-	if day == nil {
-		return "No end date"
+	if len(invalid) > 0 {
+		return plugin.Reject(invalid[0].Messages[0])
+	}
+	if err := resource.Extension.Update(ctx, &allocation, values); err != nil {
+		return err
 	}
 
-	return day.Format("Jan 2, 2006")
+	return model.Update(ctx, &allocation, db.Values{"ends_on": change.EndsOn})
 }

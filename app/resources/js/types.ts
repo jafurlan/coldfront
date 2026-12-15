@@ -82,6 +82,14 @@ export interface Change {
     to: string;
 }
 
+export interface ChangeRequest {
+    id: number;
+    status: string;
+    reason: string;
+    requester: User;
+    changes: Change[];
+}
+
 export interface AuditEntry {
     id: number;
     user: User | null;

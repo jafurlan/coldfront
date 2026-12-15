@@ -12,7 +12,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 interface Group {
     type: string;
     label: string;
-    resources: { id: string; name: string; details: string; active: number }[];
+    resources: { id: number; name: string; details: string; active: number }[];
 }
 
 export default function Index({ groups }: { groups: Group[] }) {

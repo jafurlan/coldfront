@@ -31,8 +31,6 @@ type Project struct {
 
 func (Project) MorphName() string { return "project" }
 
-func (p Project) AuditSubject() (string, int64) { return p.MorphName(), p.ID }
-
 // ProjectsVisibleTo keeps the projects that user owns or belongs to, or every project for an administrator.
 func ProjectsVisibleTo(user *User) func(*model.Builder[Project]) *model.Builder[Project] {
 	return func(q *model.Builder[Project]) *model.Builder[Project] {

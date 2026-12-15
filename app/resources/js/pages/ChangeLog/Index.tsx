@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { Link, router } from '@inertiajs/react';
+import { sentence } from '@/lib/utils';
 import type { AuditEntry, Paginated } from '@/types';
 import NativeSelect from '@/ui/native-select';
 import PageHeader from '@/ui/page-header';
@@ -17,17 +18,11 @@ interface Entry extends AuditEntry {
 
 interface Props {
     entries: Paginated<Entry>;
-    subjects: string[] | null;
+    subjects: string[];
     filters: { subject: string; action: string };
 }
 
 const pages: Record<string, string> = { allocation: '/allocations', project: '/projects' };
-
-function sentence(name: string): string {
-    const words = name.replace(/[._]/g, ' ');
-
-    return words[0].toUpperCase() + words.slice(1);
-}
 
 function show(value: unknown): string {
     if (value === null || value === undefined || value === '') {
@@ -51,7 +46,7 @@ export default function Index({ entries, subjects, filters }: Props) {
                     aria-label="Kind of record"
                     className="w-48"
                     placeholder="Any record"
-                    options={(subjects ?? []).map((subject) => ({ value: subject, label: sentence(subject) }))}
+                    options={subjects.map((subject) => ({ value: subject, label: sentence(subject) }))}
                     value={filters.subject}
                     onChange={(event) => filter({ subject: event.target.value })}
                 />

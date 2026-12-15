@@ -118,9 +118,8 @@ func createChangeRequestsTable(ctx context.Context) error {
 		table.String("status").Index()
 		table.Text("reason")
 		table.Date("ends_on").Nullable()
-		table.Date("previous_ends_on").Nullable()
 		table.JSONB("extension")
-		table.JSONB("previous_extension")
+		table.JSONB("changes")
 		table.Timestamps()
 	})
 }

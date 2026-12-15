@@ -9,19 +9,17 @@ import (
 	"context"
 	"embed"
 	"fmt"
-	"io/fs"
-	"strconv"
 
 	laravel "go.laravel.com"
 	"go.laravel.com/auth"
 	"go.laravel.com/config"
 	"go.laravel.com/inertia"
 	"go.laravel.com/model"
+	"go.laravel.com/number"
 	"go.laravel.com/routing"
 	"go.laravel.com/web"
 
 	"coldfront.dev/core/audit"
-	"coldfront.dev/core/fields"
 	"coldfront.dev/core/models"
 	"coldfront.dev/core/plugin"
 )
@@ -38,14 +36,8 @@ func New(client Client) plugin.Plugin {
 }
 
 func (s storage) Register(app *laravel.Registrar) error {
-	dist, err := fs.Sub(files, "dist")
-	if err != nil {
-		return err
-	}
-
 	app.Migrations(migrations...)
 	app.Listeners(audit.Listeners[Quota]()...)
-	app.Assets("storage", dist)
 	app.Web(func(route *routing.Router, _ *config.Config) {
 		route.Middleware(auth.Authenticate{}).Get("/storage-systems", index).Name("storage.index")
 	})
@@ -55,14 +47,13 @@ func (s storage) Register(app *laravel.Registrar) error {
 
 func (s storage) Manifest() plugin.Manifest {
 	return plugin.Manifest{
-		Name:       "storage",
-		Label:      "Storage",
-		Script:     "plugin.js",
-		Stylesheet: "plugin.css",
+		Name:     "storage",
+		Label:    "Storage",
+		Frontend: files,
 		Resources: []plugin.ResourceType{{
 			Model:     Resource{},
 			Label:     "Storage",
-			Options:   options,
+			Offers:    offers,
 			Extension: extension{s.client},
 		}},
 		Guards: []plugin.Guard{withinCapacity},
@@ -71,17 +62,17 @@ func (s storage) Manifest() plugin.Manifest {
 	}
 }
 
-func options(ctx context.Context) ([]fields.Option, error) {
+func offers(ctx context.Context) ([]plugin.Offer, error) {
 	resources, err := model.Query[Resource]().OrderBy("name").Get(ctx)
 	if err != nil {
 		return nil, err
 	}
-	options := make([]fields.Option, 0, len(resources))
-	for _, resource := range resources {
-		options = append(options, fields.Option{Value: strconv.FormatInt(resource.ID, 10), Label: resource.Name, Details: fields.FormatBytes(resource.CapacityBytes) + " at " + resource.RootPath})
+	offers := make([]plugin.Offer, len(resources))
+	for i, resource := range resources {
+		offers[i] = plugin.Offer{ID: resource.ID, Name: resource.Name, Details: number.FileSize(resource.CapacityBytes) + " at " + resource.RootPath}
 	}
 
-	return options, nil
+	return offers, nil
 }
 
 // withinCapacity rejects an approval that would promise more space than the storage system has.
@@ -113,7 +104,7 @@ func hasRoom(ctx context.Context, resourceID, bytes int64) error {
 	}
 	if free := resource.CapacityBytes - promised; bytes > free {
 		return plugin.Reject(fmt.Sprintf("%s has %s free, and this needs %s more.",
-			resource.Name, fields.FormatBytes(max(free, 0)), fields.FormatBytes(bytes)))
+			resource.Name, number.FileSize(max(free, 0)), number.FileSize(bytes)))
 	}
 
 	return nil
@@ -136,9 +127,6 @@ func (s storage) usage(ctx context.Context, allocation *models.Allocation) (*plu
 	if err != nil {
 		return nil, err
 	}
-	if quota.ProvisionedAt == nil {
-		return nil, nil
-	}
 	used, err := s.client.Usage(ctx, quota.path(), quota.HardLimitBytes)
 	if err != nil {
 		return nil, err
@@ -146,8 +134,8 @@ func (s storage) usage(ctx context.Context, allocation *models.Allocation) (*plu
 
 	return &plugin.Component{Name: "plugins/storage/UsageCard", Props: map[string]any{
 		"path":    quota.path(),
-		"used":    fields.FormatBytes(used),
-		"limit":   fields.FormatBytes(quota.HardLimitBytes),
+		"used":    number.FileSize(used),
+		"limit":   number.FileSize(quota.HardLimitBytes),
 		"percent": float64(used) / float64(quota.HardLimitBytes) * 100,
 	}}, nil
 }
@@ -176,8 +164,8 @@ func index(r *web.Request) *web.Response {
 			ID:       resource.ID,
 			Name:     resource.Name,
 			RootPath: resource.RootPath,
-			Promised: fields.FormatBytes(promised),
-			Capacity: fields.FormatBytes(resource.CapacityBytes),
+			Promised: number.FileSize(promised),
+			Capacity: number.FileSize(resource.CapacityBytes),
 			Percent:  float64(promised) / float64(max(resource.CapacityBytes, 1)) * 100,
 		})
 	}

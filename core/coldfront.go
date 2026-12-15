@@ -9,6 +9,7 @@ import (
 	"context"
 	"fmt"
 	"html/template"
+	"io/fs"
 
 	laravel "go.laravel.com"
 	"go.laravel.com/auth"
@@ -26,7 +27,6 @@ import (
 	"coldfront.dev/core/handlers/customfields"
 	"coldfront.dev/core/handlers/projectmembers"
 	"coldfront.dev/core/handlers/projects"
-	"coldfront.dev/core/handlers/provisionings"
 	"coldfront.dev/core/handlers/resources"
 	"coldfront.dev/core/handlers/sessions"
 	"coldfront.dev/core/migrations"
@@ -43,7 +43,9 @@ func Install(options *laravel.Options, plugins ...plugin.Plugin) {
 		options.Packages = append(options.Packages, p)
 	}
 	// A package can't register morphs itself, because laravel.Registrar has no method for them.
-	options.Morphs = append(options.Morphs, registry.Morphs()...)
+	for _, resource := range registry.ResourceTypes() {
+		options.Morphs = append(options.Morphs, resource.Model)
+	}
 }
 
 type core struct {
@@ -55,7 +57,19 @@ func (c core) Register(app *laravel.Registrar) error {
 		return fmt.Errorf("coldfront: %w", err)
 	}
 
+	for _, manifest := range c.registry.Manifests() {
+		if manifest.Frontend == nil {
+			continue
+		}
+		dist, err := fs.Sub(manifest.Frontend, "dist")
+		if err != nil {
+			return fmt.Errorf("coldfront: plugin %s: %w", manifest.Name, err)
+		}
+		app.Assets(manifest.Name, dist)
+	}
+
 	app.Services(c.registry)
+	app.Jobs(allocations.SyncProject{})
 	app.Migrations(migrations.All...)
 	app.Workflows(allocations.Provision{}, allocations.Deprovision{}, allocations.ApplyChange{})
 	app.Listeners(audit.Listeners[models.Project]()...)
@@ -78,33 +92,26 @@ func routes(route *routing.Router, _ *config.Config) {
 	route.Middleware(auth.Authenticate{}).Group(func(route *routing.Router) {
 		route.Get("/", func(*web.Request) *web.Response { return web.RedirectRoute("projects.index") }).Name("home")
 
-		route.Get("/projects", projects.Index).Name("projects.index")
-		route.Get("/projects/create", projects.Create).Name("projects.create")
-		route.Post("/projects", projects.Store).Name("projects.store")
-		route.Get("/projects/{project}", projects.Show).Name("projects.show")
-		route.Get("/projects/{project}/edit", projects.Edit).Name("projects.edit")
-		route.Put("/projects/{project}", projects.Update).Name("projects.update")
-		route.Post("/projects/{project}/members", projectmembers.Store).Name("projects.members.store")
-		route.Delete("/projects/{project}/members/{user}", projectmembers.Destroy).Name("projects.members.destroy")
+		route.Resource("projects", routing.Resource{
+			Index: projects.Index, Create: projects.Create, Store: projects.Store,
+			Show: projects.Show, Edit: projects.Edit, Update: projects.Update,
+		})
+		route.Prefix("/projects/{project}").Name("projects.").Resource("members", routing.Resource{Store: projectmembers.Store, Destroy: projectmembers.Destroy})
 
-		route.Get("/resources", resources.Index).Name("resources.index")
-
-		route.Get("/allocations", handlers.Index).Name("allocations.index")
-		route.Get("/allocations/create", handlers.Create).Name("allocations.create")
-		route.Post("/allocations", handlers.Store).Name("allocations.store")
-		route.Get("/allocations/{allocation}", handlers.Show).Name("allocations.show")
+		route.Resource("allocations", routing.Resource{
+			Index: handlers.Index, Create: handlers.Create, Store: handlers.Store, Show: handlers.Show,
+		})
 		route.Put("/allocations/{allocation}/status", allocationstatuses.Update).Name("allocations.status.update")
-		route.Post("/allocations/{allocation}/provisioning", provisionings.Store).Name("allocations.provisioning.store")
-		route.Get("/allocations/{allocation}/change-requests/create", changerequests.Create).Name("allocations.change-requests.create")
-		route.Post("/allocations/{allocation}/change-requests", changerequests.Store).Name("allocations.change-requests.store")
+		route.Prefix("/allocations/{allocation}").Name("allocations.").Resource("change-requests", routing.Resource{Create: changerequests.Create, Store: changerequests.Store})
 
 		route.Get("/change-requests", changerequests.Index).Name("change-requests.index")
 		route.Put("/change-requests/{change}/status", changerequeststatuses.Update).Name("change-requests.status.update")
 
+		route.Get("/resources", resources.Index).Name("resources.index")
 		route.Get("/change-log", changelog.Index).Name("change-log.index")
-
-		route.Get("/custom-fields", customfields.Index).Name("custom-fields.index")
-		route.Post("/custom-fields", customfields.Store).Name("custom-fields.store")
-		route.Delete("/custom-fields/{field}", customfields.Destroy).Name("custom-fields.destroy")
+		route.Resource("custom-fields", routing.Resource{
+			Index: customfields.Index, Store: customfields.Store, Destroy: customfields.Destroy,
+			Parameter: "field",
+		})
 	})
 }

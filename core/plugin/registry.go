@@ -8,6 +8,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"slices"
 
 	laravel "go.laravel.com"
 
@@ -17,47 +18,45 @@ import (
 // Registry holds what the installed plugins add to ColdFront.
 type Registry struct {
 	manifests []Manifest
-	resources map[string]ResourceType
-	order     []string
-	err       error
+	resources []ResourceType
 }
 
 func NewRegistry(plugins ...Plugin) *Registry {
-	r := &Registry{resources: map[string]ResourceType{}}
-	names := map[string]bool{}
+	r := &Registry{}
 	for _, p := range plugins {
 		manifest := p.Manifest()
-		if names[manifest.Name] {
-			r.fail("two plugins are named %q", manifest.Name)
-		}
-		names[manifest.Name] = true
 		r.manifests = append(r.manifests, manifest)
-
 		for _, resource := range manifest.Resources {
-			named, ok := resource.Model.(interface{ MorphName() string })
-			if !ok {
-				r.fail("plugin %s: %T needs a MorphName method with a value receiver", manifest.Name, resource.Model)
-				continue
+			if resource.Extension == nil {
+				resource.Extension = none{}
 			}
-			name := named.MorphName()
-			if _, taken := r.resources[name]; taken {
-				r.fail("plugin %s: the resource type %q is already registered", manifest.Name, name)
-				continue
-			}
-			r.resources[name] = resource
-			r.order = append(r.order, name)
+			r.resources = append(r.resources, resource)
 		}
 	}
 
 	return r
 }
 
-func (r *Registry) fail(format string, args ...any) {
-	r.err = errors.Join(r.err, fmt.Errorf(format, args...))
-}
+// Err reports plugins that clash with each other.
+func (r *Registry) Err() error {
+	var err error
+	taken := map[string]bool{}
+	for _, manifest := range r.manifests {
+		if taken[manifest.Name] {
+			err = errors.Join(err, fmt.Errorf("two plugins are named %q", manifest.Name))
+		}
+		taken[manifest.Name] = true
+	}
+	clear(taken)
+	for _, resource := range r.resources {
+		if taken[resource.Name()] {
+			err = errors.Join(err, fmt.Errorf("two resource types are named %q", resource.Name()))
+		}
+		taken[resource.Name()] = true
+	}
 
-// Err reports mistakes in the installed plugins' manifests.
-func (r *Registry) Err() error { return r.err }
+	return err
+}
 
 func (r *Registry) Manifests() []Manifest { return r.manifests }
 
@@ -66,28 +65,26 @@ func From(ctx context.Context) *Registry {
 	return laravel.ServicesOf[*Registry](ctx)
 }
 
-func (r *Registry) Morphs() []any {
-	morphs := make([]any, 0, len(r.order))
-	for _, name := range r.order {
-		morphs = append(morphs, r.resources[name].Model)
-	}
-
-	return morphs
-}
-
-// ResourceTypes returns the names of the allocatable resource types, in the order plugins registered them.
-func (r *Registry) ResourceTypes() []string { return r.order }
+// ResourceTypes returns the allocatable resource types, in the order plugins registered them.
+func (r *Registry) ResourceTypes() []ResourceType { return r.resources }
 
 // Resource reports false for a type whose plugin isn't installed.
 func (r *Registry) Resource(name string) (ResourceType, bool) {
-	resource, ok := r.resources[name]
+	i := slices.IndexFunc(r.resources, func(resource ResourceType) bool { return resource.Name() == name })
+	if i < 0 {
+		return ResourceType{}, false
+	}
 
-	return resource, ok
+	return r.resources[i], true
 }
 
-// Extension returns nil when the allocation's resource type has no extension or isn't installed.
+// Extension returns one that does nothing when the allocation's resource type has none or isn't installed.
 func (r *Registry) Extension(allocation *models.Allocation) Extension {
-	return r.resources[allocation.ResourceType].Extension
+	if resource, ok := r.Resource(allocation.ResourceType); ok {
+		return resource.Extension
+	}
+
+	return none{}
 }
 
 // Check runs every plugin's guards against a status change.

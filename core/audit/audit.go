@@ -16,12 +16,8 @@ import (
 	"coldfront.dev/core/models"
 )
 
-type Subject interface {
-	AuditSubject() (kind string, id int64)
-}
-
-// Listeners record every create, update, and delete of T. Changes made with a query's Update or Delete, or with model.InsertMany, dispatch no model events and aren't recorded.
-func Listeners[T Subject]() []laravel.Listener {
+// Listeners record every create, update, and delete of T, under its morph name. Changes made with a query's Update or Delete, or with model.InsertMany, dispatch no model events and aren't recorded.
+func Listeners[T any]() []laravel.Listener {
 	return []laravel.Listener{
 		laravel.ListenAtDispatch(func(ctx context.Context, e model.Created[T]) error {
 			return Record(ctx, e.Model, "created", nil)
@@ -36,9 +32,13 @@ func Listeners[T Subject]() []laravel.Listener {
 }
 
 // Record adds an entry for a change that no model event reports, such as a new member of a project.
-func Record(ctx context.Context, subject Subject, action string, changes []model.Change) error {
-	kind, id := subject.AuditSubject()
-	entry := models.AuditEntry{SubjectType: kind, SubjectID: id, Action: action, CreatedAt: date.Now(ctx)}
+func Record[T any](ctx context.Context, subject T, action string, changes []model.Change) error {
+	entry := models.AuditEntry{
+		SubjectType: model.MorphName[T](),
+		SubjectID:   model.Keys([]T{subject})[0].(int64),
+		Action:      action,
+		CreatedAt:   date.Now(ctx),
+	}
 	if user := actor(ctx); user != nil {
 		entry.UserID = &user.ID
 	}

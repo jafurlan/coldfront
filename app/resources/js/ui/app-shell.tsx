@@ -7,6 +7,7 @@ import { LogOut, Snowflake } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 import type { SharedProps } from '@/types';
+import Notice from '@/ui/notice';
 
 export default function AppShell({ children }: { children: ReactNode }) {
     const { props, url } = usePage<SharedProps>();
@@ -65,7 +66,10 @@ export default function AppShell({ children }: { children: ReactNode }) {
                     </div>
                 )}
             </aside>
-            <main className="w-full max-w-6xl min-w-0 px-4 py-6 md:px-8">{children}</main>
+            <main className="w-full max-w-6xl min-w-0 px-4 py-6 md:px-8">
+                {props.errors?.rejection && <Notice tone="danger" title={props.errors.rejection} />}
+                {children}
+            </main>
         </div>
     );
 }

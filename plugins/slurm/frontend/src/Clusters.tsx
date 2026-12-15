@@ -18,17 +18,17 @@ import {
 interface Cluster {
     id: number;
     name: string;
-    partitions: { id: number; name: string; nodes: number; max_hours: number; up: boolean }[] | null;
+    partitions: { id: number; name: string; nodes: number; max_hours: number; up: boolean }[];
 }
 
-export default function Clusters({ clusters }: { clusters: Cluster[] | null }) {
+export default function Clusters({ clusters }: { clusters: Cluster[] }) {
     return (
         <>
             <PageHeader title="Clusters" context="Slurm clusters and their partitions." />
-            {(clusters ?? []).length === 0 && (
+            {clusters.length === 0 && (
                 <p className="text-muted-foreground">No cluster has been added to ColdFront.</p>
             )}
-            {(clusters ?? []).map((cluster) => (
+            {clusters.map((cluster) => (
                 <Panel
                     key={cluster.id}
                     title={cluster.name}
@@ -51,7 +51,7 @@ export default function Clusters({ clusters }: { clusters: Cluster[] | null }) {
                             </TableRow>
                         </TableHeader>
                         <TableBody>
-                            {(cluster.partitions ?? []).map((partition) => (
+                            {cluster.partitions.map((partition) => (
                                 <TableRow key={partition.id}>
                                     <TableCell className="px-4 font-mono">{partition.name}</TableCell>
                                     <TableCell className="text-right tabular-nums">{partition.nodes}</TableCell>

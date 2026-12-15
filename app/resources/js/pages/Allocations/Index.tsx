@@ -2,8 +2,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { Link, router } from '@inertiajs/react';
-import { useState } from 'react';
+import { Form, Link } from '@inertiajs/react';
+import { sentence } from '@/lib/utils';
 import type { AllocationRow, FieldDefinition, Paginated } from '@/types';
 import AllocationTable from '@/ui/allocation-table';
 import NativeSelect from '@/ui/native-select';
@@ -28,7 +28,6 @@ interface Props {
 }
 
 export default function Index({ allocations, filters, statuses, customFields, errors }: Props) {
-    const [draft, setDraft] = useState(filters);
     const error = Object.entries(errors).find(([name]) => name.startsWith('filter.'))?.[1];
 
     return (
@@ -38,41 +37,31 @@ export default function Index({ allocations, filters, statuses, customFields, er
                     <Link href="/allocations/create">Request allocation</Link>
                 </Button>
             </PageHeader>
-            <form
-                className="mb-4 flex flex-wrap items-center gap-2"
-                onSubmit={(event) => {
-                    event.preventDefault();
-                    router.get('/allocations', { ...draft }, { preserveState: true });
-                }}
-            >
+            <Form action="/allocations" method="get" className="mb-4 flex flex-wrap items-center gap-2">
                 <NativeSelect
+                    name="status"
                     aria-label="Status"
                     className="w-40"
                     placeholder="Any status"
-                    options={statuses.map((status) => ({
-                        value: status,
-                        label: status[0].toUpperCase() + status.slice(1),
-                    }))}
-                    value={draft.status}
-                    onChange={(event) => setDraft({ ...draft, status: event.target.value })}
+                    options={statuses.map((status) => ({ value: status, label: sentence(status) }))}
+                    defaultValue={filters.status}
                 />
                 {customFields.length > 0 && (
                     <>
                         <NativeSelect
+                            name="field"
                             aria-label="Custom field"
                             className="w-44"
                             placeholder="Any custom field"
                             options={customFields.map((field) => ({ value: field.name, label: field.label }))}
-                            value={draft.field}
-                            onChange={(event) => setDraft({ ...draft, field: event.target.value })}
+                            defaultValue={filters.field}
                         />
                         <Input
+                            name="value"
                             aria-label="Custom field value"
                             className="w-44"
                             placeholder="Value"
-                            disabled={draft.field === ''}
-                            value={draft.value}
-                            onChange={(event) => setDraft({ ...draft, value: event.target.value })}
+                            defaultValue={filters.value}
                         />
                     </>
                 )}
@@ -80,7 +69,7 @@ export default function Index({ allocations, filters, statuses, customFields, er
                     Filter
                 </Button>
                 {error && <p className="text-destructive text-xs">{error}</p>}
-            </form>
+            </Form>
             <Panel flush>
                 <AllocationTable allocations={allocations.data} showProject empty="No allocations match." />
             </Panel>

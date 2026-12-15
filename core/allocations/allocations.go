@@ -9,7 +9,6 @@ import (
 	"context"
 	"fmt"
 	"slices"
-	"strconv"
 
 	"go.laravel.com/date"
 	"go.laravel.com/db"
@@ -35,84 +34,70 @@ func Request(ctx context.Context, allocation *models.Allocation, extension field
 		if err := model.Create(ctx, allocation); err != nil {
 			return err
 		}
-		if ext := plugin.From(ctx).Extension(allocation); ext != nil {
-			return ext.Create(ctx, allocation, extension)
-		}
 
-		return nil
+		return plugin.From(ctx).Extension(allocation).Create(ctx, allocation, extension)
 	})
 }
 
-// Transition changes an allocation's status, or returns a plugin.Rejection when the change isn't allowed. It does nothing when the allocation already has the status.
+// Transition changes an allocation's status, or returns an error made with plugin.Reject when the change isn't allowed. Repeating the current status starts its workflow again if the last run failed.
 func Transition(ctx context.Context, id int64, to models.Status) error {
 	return db.Transaction(ctx, func(ctx context.Context) error {
 		allocation, err := model.Query[models.Allocation]().WhereEq("id", id).LockForUpdate().First(ctx)
 		if err != nil {
 			return err
 		}
-		if allocation.Status == to {
-			return nil
-		}
-		if !slices.Contains(transitions[allocation.Status], to) {
-			return plugin.Reject(fmt.Sprintf("An allocation that is %s can't become %s.", allocation.Status, to))
-		}
-		if err := plugin.From(ctx).Check(ctx, &allocation, to); err != nil {
-			return err
+		if allocation.Status != to {
+			if err := move(ctx, &allocation, to); err != nil {
+				return err
+			}
 		}
 
-		values := db.Values{"status": to}
-		if to == models.Active {
-			values["starts_on"] = date.Today(ctx)
-		}
-		if err := model.Update(ctx, &allocation, values); err != nil {
-			return err
-		}
-
+		// StartOnce does nothing while a run with the same name is unfinished.
 		switch to {
 		case models.Approved:
-			return StartProvisioning(ctx, id)
+			_, err = workflow.StartOnce(ctx, fmt.Sprintf("allocations.%d.provision", id), Provision{AllocationID: id})
 		case models.Revoked:
-			_, err := workflow.StartOnce(ctx, fmt.Sprintf("allocations.%d.deprovision", id), Deprovision{AllocationID: id})
-
-			return err
-		default:
-			return nil
+			_, err = workflow.StartOnce(ctx, fmt.Sprintf("allocations.%d.deprovision", id), Deprovision{AllocationID: id})
 		}
+
+		return err
 	})
+}
+
+func move(ctx context.Context, allocation *models.Allocation, to models.Status) error {
+	if !slices.Contains(transitions[allocation.Status], to) {
+		return plugin.Reject(fmt.Sprintf("An allocation that is %s can't become %s.", allocation.Status, to))
+	}
+	if err := plugin.From(ctx).Check(ctx, allocation, to); err != nil {
+		return err
+	}
+
+	values := db.Values{"status": to}
+	if to == models.Active {
+		values["starts_on"] = date.Today(ctx)
+	}
+
+	return model.Update(ctx, allocation, values)
 }
 
 // LoadResources sets the Resource of each allocation whose resource type is installed. The others keep a nil Resource, because loading an unregistered morph type is an error.
 func LoadResources(ctx context.Context, allocations []models.Allocation) error {
 	registry := plugin.From(ctx)
-	var known []models.Allocation
-	var positions []int
-	for i, allocation := range allocations {
-		if _, ok := registry.Resource(allocation.ResourceType); ok {
-			known = append(known, allocation)
-			positions = append(positions, i)
-		}
-	}
-	if len(known) == 0 {
-		return nil
-	}
+	known := slices.DeleteFunc(slices.Clone(allocations), func(allocation models.Allocation) bool {
+		_, installed := registry.Resource(allocation.ResourceType)
+
+		return !installed
+	})
 	if err := model.LoadMany(ctx, known, "resource"); err != nil {
 		return err
 	}
-	for i, position := range positions {
-		allocations[position].Resource = known[i].Resource
+	resources := map[int64]models.Resource{}
+	for _, allocation := range known {
+		resources[allocation.ID] = allocation.Resource
+	}
+	for i, allocation := range allocations {
+		allocations[i].Resource = resources[allocation.ID]
 	}
 
 	return nil
-}
-
-// Offers reports whether users may request the resource.
-func Offers(ctx context.Context, resource plugin.ResourceType, id int64) (bool, error) {
-	options, err := resource.Options(ctx)
-	if err != nil {
-		return false, err
-	}
-
-	return slices.ContainsFunc(options, func(option fields.Option) bool {
-		return option.Value == strconv.FormatInt(id, 10)
-	}), nil
 }

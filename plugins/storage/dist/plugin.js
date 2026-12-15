@@ -1,83 +1,73 @@
-import { Button as e, Meter as t, PageHeader as n, Panel as r, Table as i, TableBody as a, TableCell as o, TableHead as s, TableHeader as c, TableRow as l } from "@coldfront/ui";
-import { Fragment as u, jsx as d, jsxs as f } from "react/jsx-runtime";
-import { useState as p } from "react";
+import { Meter as e, PageHeader as t, Panel as n, Table as r, TableBody as i, TableCell as a, TableHead as o, TableHeader as s, TableRow as c } from "@coldfront/ui";
+import { Fragment as l, jsx as u, jsxs as d } from "react/jsx-runtime";
 // src/Systems.tsx
-function m({ systems: e }) {
-	return /* @__PURE__ */ f(u, { children: [/* @__PURE__ */ d(n, {
+function f({ systems: f }) {
+	return /* @__PURE__ */ d(l, { children: [/* @__PURE__ */ u(t, {
 		title: "Storage systems",
 		context: "Space promised to approved and active allocations."
-	}), /* @__PURE__ */ d(r, {
+	}), /* @__PURE__ */ u(n, {
 		flush: !0,
-		children: /* @__PURE__ */ f(i, { children: [/* @__PURE__ */ d(c, { children: /* @__PURE__ */ f(l, { children: [
-			/* @__PURE__ */ d(s, {
+		children: /* @__PURE__ */ d(r, { children: [/* @__PURE__ */ u(s, { children: /* @__PURE__ */ d(c, { children: [
+			/* @__PURE__ */ u(o, {
 				className: "px-4",
 				children: "Name"
 			}),
-			/* @__PURE__ */ d(s, { children: "Path" }),
-			/* @__PURE__ */ d(s, { children: "Promised" })
-		] }) }), /* @__PURE__ */ d(a, { children: e.map((e) => /* @__PURE__ */ f(l, { children: [
-			/* @__PURE__ */ d(o, {
+			/* @__PURE__ */ u(o, { children: "Path" }),
+			/* @__PURE__ */ u(o, { children: "Promised" })
+		] }) }), /* @__PURE__ */ u(i, { children: f.map((t) => /* @__PURE__ */ d(c, { children: [
+			/* @__PURE__ */ u(a, {
 				className: "px-4 font-medium",
-				children: e.name
+				children: t.name
 			}),
-			/* @__PURE__ */ d(o, {
+			/* @__PURE__ */ u(a, {
 				className: "font-mono",
-				children: e.root_path
+				children: t.root_path
 			}),
-			/* @__PURE__ */ f(o, {
+			/* @__PURE__ */ d(a, {
 				className: "pr-4",
-				children: [/* @__PURE__ */ f("p", {
+				children: [/* @__PURE__ */ d("p", {
 					className: "mb-1 tabular-nums",
 					children: [
-						e.promised,
+						t.promised,
 						" of ",
-						e.capacity
+						t.capacity
 					]
-				}), /* @__PURE__ */ d(t, {
-					label: `Space promised on ${e.name}`,
-					percent: e.percent
+				}), /* @__PURE__ */ u(e, {
+					label: `Space promised on ${t.name}`,
+					percent: t.percent
 				})]
 			})
-		] }, e.id)) })] })
+		] }, t.id)) })] })
 	})] });
 }
 // src/UsageCard.tsx
-function h({ path: n, used: i, limit: a, percent: o }) {
-	let [s, c] = p(!1);
-	return /* @__PURE__ */ f(r, {
+function p({ path: t, used: r, limit: i, percent: a }) {
+	return /* @__PURE__ */ d(n, {
 		title: "Storage usage",
 		children: [
-			/* @__PURE__ */ f("p", {
+			/* @__PURE__ */ d("p", {
 				className: "mb-2 tabular-nums",
 				children: [
-					i,
+					r,
 					" of ",
-					a,
+					i,
 					" used"
 				]
 			}),
-			/* @__PURE__ */ d(t, {
+			/* @__PURE__ */ u(e, {
 				label: "Storage used",
-				percent: o
+				percent: a
 			}),
-			/* @__PURE__ */ d("div", {
-				className: "mt-3",
-				children: s ? /* @__PURE__ */ d("p", {
-					className: "font-mono text-xs",
-					children: n
-				}) : /* @__PURE__ */ d(e, {
-					size: "sm",
-					variant: "outline",
-					onClick: () => c(!0),
-					children: "Show path"
-				})
+			/* @__PURE__ */ u("p", {
+				className: "text-muted-foreground mt-3 font-mono text-xs break-words",
+				children: t
 			})
 		]
 	});
 }
 // src/index.tsx
-var g = {
-	Systems: m,
-	UsageCard: h
+var m = {
+	Systems: f,
+	UsageCard: p
 };
-export { g as default };
+export { m as default };

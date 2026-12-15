@@ -6,7 +6,6 @@ package customfields
 
 import (
 	"context"
-	"strings"
 
 	"go.laravel.com/auth"
 	"go.laravel.com/db"
@@ -62,17 +61,16 @@ func Store(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	options := form.Options
-	if options == nil || form.Type != string(fields.Select) {
-		options = []string{}
+	if form.Type != string(fields.Select) {
+		form.Options = nil
 	}
 	field := models.CustomField{
 		Subject:  form.Subject,
 		Name:     form.Name,
-		Label:    strings.TrimSpace(form.Label),
+		Label:    form.Label,
 		Type:     form.Type,
 		Required: form.Required,
-		Options:  db.NewJSON(options),
+		Options:  db.NewJSON(form.Options),
 	}
 	if err := db.Transaction(r, func(ctx context.Context) error { return model.Create(ctx, &field) }); err != nil {
 		return web.Fail(err)
