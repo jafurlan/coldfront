@@ -104,7 +104,7 @@ func index(r *web.Request) *web.Response {
 	if user.IsAdmin {
 		statuses = append([]Status{Draft}, statuses...)
 		for ago := 1; ago <= 12; ago++ {
-			month := firstOf(today).AddMonths(-ago)
+			month := plugin.FirstOfMonth(today).AddMonths(-ago)
 			months = append(months, fields.Option{Value: month.String(), Label: month.Format(monthLayout)})
 		}
 	}

@@ -10,8 +10,10 @@ import (
 
 	"go.laravel.com/broadcast"
 	"go.laravel.com/broadcasttest"
+	"go.laravel.com/db"
 
 	"coldfront.dev/core/live"
+	"coldfront.dev/plugins/research"
 
 	"app/tests"
 )
@@ -28,6 +30,22 @@ func TestTheDashboardListsWaitingRequests(t *testing.T) {
 		AssertProp("waiting.1.id", changing).AssertProp("waiting.1.change", true).
 		AssertProp("slots.aside.0.component", "plugins/storage/SpaceCard")
 	client.ActingAs(&s.outsider).Get("/").AssertPropMissing("waiting.0")
+}
+
+func TestStatisticsCountOnlyWhatTheUserMaySee(t *testing.T) {
+	client := tests.New(t)
+	s := populate(t, client)
+	s.submit(t, client, s.request("1 TB"))
+	s.activate(t, client, "2 TB")
+	save(t, client, &research.Publication{Title: "Ice", Authors: db.NewJSON([]string{"Ana Diaz"}), Year: new(int64(2024)), Source: "manual"})
+
+	client.ActingAs(&s.owner).Get("/").AssertDeferred("charts").LoadDeferredProps().
+		AssertProp("charts.0.title", "Allocations requested").AssertProp("charts.0.bars.5.value", 2).AssertProp("charts.0.bars.5.partial", true).
+		AssertProp("charts.1.bars.0.label", "Requested").AssertProp("charts.1.bars.1.label", "Active").
+		AssertProp("charts.2.bars.0.label", "Storage").AssertProp("charts.2.bars.0.value", 1).
+		AssertPropMissing("charts.3")
+	client.ActingAs(&s.outsider).Get("/").LoadDeferredProps().AssertPropMissing("charts.0")
+	client.AssertNothingReported()
 }
 
 func TestSearchFindsOnlyWhatTheUserMaySee(t *testing.T) {

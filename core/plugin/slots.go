@@ -64,7 +64,7 @@ func (r *Registry) Render(ctx context.Context, subject any) map[Position][]Compo
 	slots := map[Position][]Component{}
 	for _, manifest := range r.manifests {
 		for _, slot := range manifest.Slots {
-			component, err := slot.safely(ctx, subject)
+			component, err := safely(func() (*Component, error) { return slot.render(ctx, subject) })
 			if err != nil {
 				laravel.Report(ctx, fmt.Errorf("plugin %s: rendering slot %s: %w", manifest.Name, slot.position, err))
 				continue
@@ -78,12 +78,13 @@ func (r *Registry) Render(ctx context.Context, subject any) map[Position][]Compo
 	return slots
 }
 
-func (s Slot) safely(ctx context.Context, subject any) (component *Component, err error) {
+// safely turns a panic into an error.
+func safely[T any](do func() (*T, error)) (result *T, err error) {
 	defer func() {
 		if recovered := recover(); recovered != nil {
-			component, err = nil, fmt.Errorf("panic: %v", recovered)
+			result, err = nil, fmt.Errorf("panic: %v", recovered)
 		}
 	}()
 
-	return s.render(ctx, subject)
+	return do()
 }

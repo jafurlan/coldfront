@@ -21,6 +21,7 @@ import (
 	"coldfront.dev/core/models"
 	"coldfront.dev/core/plugin"
 	"coldfront.dev/plugins/billing"
+	"coldfront.dev/plugins/research"
 )
 
 // story seeds events in the order they happened. After the first error it does nothing, and err holds that error.
@@ -180,15 +181,31 @@ func label[T any](s *story, subject *T, tags ...*models.Tag) {
 	}
 }
 
-// publish lists the newest T on a project.
-func publish[T any](s *story, project *models.Project) {
-	s.on(0, nil, func(ctx context.Context) error {
-		work, err := model.Query[T]().OrderByDesc("id").First(ctx)
-		if err != nil {
+func (s *story) paper(daysAgo int, owner *models.User, project *models.Project, year int64, journal, title string, authors ...string) {
+	s.on(daysAgo, owner, func(ctx context.Context) error {
+		publication := &research.Publication{
+			Title: title, Authors: db.NewJSON(authors), Journal: &journal, Year: &year, Source: "manual", CreatedAt: s.past(daysAgo),
+		}
+		if err := model.Create(ctx, publication); err != nil {
 			return err
 		}
 
-		return model.Attach(ctx, &work, "projects", project.ID)
+		return model.Attach(ctx, publication, "projects", project.ID)
+	})
+}
+
+// award runs for 1000 days from startsIn days from now.
+func (s *story) award(daysAgo int, owner *models.User, project *models.Project, startsIn int, cents int64, number, agency, title string) {
+	s.on(daysAgo, owner, func(ctx context.Context) error {
+		award := &research.Award{
+			Number: number, Agency: agency, Title: title, AmountCents: &cents, StartsOn: s.day(startsIn), EndsOn: s.day(startsIn + 1000),
+			Source: "manual", CreatedAt: s.past(daysAgo),
+		}
+		if err := model.Create(ctx, award); err != nil {
+			return err
+		}
+
+		return model.Attach(ctx, award, "projects", project.ID)
 	})
 }
 

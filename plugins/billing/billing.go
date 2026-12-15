@@ -80,6 +80,7 @@ func (billing) Manifest() plugin.Manifest {
 			{Label: "Allowances and discounts", Route: "billing.reductions.index", AdminOnly: true},
 		},
 		Slots:    []plugin.Slot{plugin.OnProject(plugin.Aside, card), plugin.OnDashboard(plugin.Alerts, overdue), plugin.OnDashboard(plugin.Alerts, drafts)},
+		Charts:   []plugin.ChartSource{billedByMonth},
 		Subjects: []models.Subject{Invoice{}},
 	}
 }

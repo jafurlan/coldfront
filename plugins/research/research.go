@@ -54,7 +54,8 @@ func (p research) Manifest() plugin.Manifest {
 			{Label: "Publications", Route: "research.publications.index"},
 			{Label: "Funding", Route: "research.awards.index"},
 		},
-		Slots: []plugin.Slot{plugin.OnProject(plugin.Main, p.publications.card), plugin.OnProject(plugin.Main, p.awards.card)},
+		Slots:  []plugin.Slot{plugin.OnProject(plugin.Main, p.publications.card), plugin.OnProject(plugin.Main, p.awards.card)},
+		Charts: []plugin.ChartSource{publicationsByYear, fundingByYear},
 	}
 }
 

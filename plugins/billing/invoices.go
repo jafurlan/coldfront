@@ -30,7 +30,7 @@ var ErrMonthNotOver = errors.New("the month isn't over yet")
 
 // DraftAll creates draft invoices for the month that day is in and returns how many it created. Projects without charges, or with an invoice for the month that isn't void, are skipped.
 func DraftAll(ctx context.Context, day date.Date) (int, error) {
-	month := firstOf(day)
+	month := plugin.FirstOfMonth(day)
 	if !month.AddMonths(1).AddDays(-1).Before(date.Today(ctx)) {
 		return 0, ErrMonthNotOver
 	}
@@ -180,7 +180,7 @@ func (d *draftInvoices) Flags(flags *flag.FlagSet) {
 }
 
 func (d *draftInvoices) Run(ctx context.Context, c *console.Console) error {
-	day := firstOf(date.Today(ctx)).AddDays(-1)
+	day := plugin.FirstOfMonth(date.Today(ctx)).AddDays(-1)
 	if d.month != "" {
 		parsed, err := date.Parse(d.month + "-01")
 		if err != nil {

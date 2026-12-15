@@ -107,5 +107,6 @@ func Show(r *web.Request) *web.Response {
 		"ending":     ending,
 		"runningOut": runningOut,
 		"slots":      plugin.From(r).Render(r, user),
+		"charts":     inertia.Defer(charts(user)),
 	}))
 }

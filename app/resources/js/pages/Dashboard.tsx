@@ -2,9 +2,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { Link, usePage } from '@inertiajs/react';
+import { Deferred, Link, usePage } from '@inertiajs/react';
+import { lazy, Suspense } from 'react';
 import { daysUntil, describeDays, formatDate, formatDay } from '@/lib/dates';
-import type { AllocationRow, SharedProps, Slots } from '@/types';
+import type { AllocationRow, Chart, SharedProps, Slots } from '@/types';
 import AllocationTable from '@/ui/allocation-table';
 import Columns from '@/ui/columns';
 import Nothing from '@/ui/nothing';
@@ -13,6 +14,9 @@ import Panel from '@/ui/panel';
 import PluginSlot from '@/ui/plugin-slot';
 import { Button } from '@/ui/shadcn/button';
 import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from '@/ui/shadcn/item';
+import { Skeleton } from '@/ui/shadcn/skeleton';
+
+const Statistics = lazy(() => import('@/ui/statistics'));
 
 interface Request extends AllocationRow {
     change: boolean;
@@ -30,9 +34,11 @@ interface Props {
     ending: Running[];
     runningOut: Running[];
     slots: Slots;
+    /** Loads after the rest of the page. */
+    charts?: Chart[];
 }
 
-export default function Dashboard({ waiting, ending, runningOut, slots }: Props) {
+export default function Dashboard({ waiting, ending, runningOut, slots, charts }: Props) {
     const isAdmin = usePage<SharedProps>().props.user?.is_admin;
 
     return (
@@ -108,6 +114,11 @@ export default function Dashboard({ waiting, ending, runningOut, slots }: Props)
                 </Panel>
                 <PluginSlot components={slots.main} />
             </Columns>
+            <Deferred data="charts" fallback={<Skeleton className="h-96" />}>
+                <Suspense fallback={<Skeleton className="h-96" />}>
+                    {charts && charts.length > 0 && <Statistics charts={charts} />}
+                </Suspense>
+            </Deferred>
         </>
     );
 }

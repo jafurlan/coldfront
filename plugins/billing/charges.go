@@ -8,7 +8,6 @@ import (
 	"context"
 	"fmt"
 	"math"
-	"time"
 
 	laravel "go.laravel.com"
 	"go.laravel.com/date"
@@ -157,7 +156,7 @@ func chargesFor(ctx context.Context, day date.Date, projectIDs ...int64) (map[in
 	if err := allocations.LoadResources(ctx, billed); err != nil {
 		return nil, err
 	}
-	first := firstOf(day)
+	first := plugin.FirstOfMonth(day)
 	used, err := usage.Over(ctx, billed, first, first.AddMonths(1))
 	if err != nil {
 		return nil, err
@@ -211,8 +210,4 @@ func total(lines []Line) int64 {
 	}
 
 	return cents
-}
-
-func firstOf(day date.Date) date.Date {
-	return date.Of(date.FirstOfMonth(day.In(time.UTC)))
 }

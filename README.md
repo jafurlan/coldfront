@@ -38,7 +38,7 @@ To work on the code, see [Development](#development).
 
 ## The demo data
 
-The seeder (`app/database/seeders/demo.go`) tells the story of two research groups over the last 200 days. Every account has the password `password`:
+The seeder (`app/database/seeders/demo.go`) tells the story of a few research groups over the last 200 days. Every account has the password `password`:
 
 | Email | Role |
 |---|---|
@@ -46,12 +46,13 @@ The seeder (`app/database/seeders/demo.go`) tells the story of two research grou
 | `pi@example.com` | Pat, who owns "Protein folding at scale" |
 | `student@example.com` | Sam, a member of Pat's project |
 | `climate@example.com` | Morgan, who owns "Arctic ice models" |
-| `dean@example.com` | Dana, who manages the tenant "Arts and Sciences" and sees both projects in it |
+| `dean@example.com` | Dana, who manages the tenant "Arts and Sciences" and sees the projects in it |
+| `engineer@example.com` | Quinn, who has two new projects and no allocations |
 | `outsider@example.com` | Robin, who was removed from Pat's project and sees none |
 
 | To see | Look at |
 |---|---|
-| Custom fields of every type | The details of either project |
+| Custom fields of every type | The details of "Protein folding at scale" |
 | An allocation that ends soon, and the alert about it | Pat's `gpu` allocation and project page |
 | An expired allocation | Morgan's `teaching` allocation |
 | An allocation that closes tonight | Sam's `teaching` allocation |
@@ -66,6 +67,7 @@ The seeder (`app/database/seeders/demo.go`) tells the story of two research grou
 | Comments on a request | Pat's waiting request for `Scratch` |
 | Tags | **Projects**, which can filter by them, and **Tags**, as Ada |
 | Papers and grants | **Publications** and **Funding** |
+| Statistics on allocations, projects, CPU hours, charges, papers and grants | The bottom of the dashboard |
 | An invitation that waits for an answer | The members of Pat's project |
 | Denied and revoked allocations | Pat's two `Scratch` allocations that aren't waiting |
 | What is left when a plugin is removed | Morgan's "Unavailable resource" |

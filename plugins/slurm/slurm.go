@@ -56,8 +56,9 @@ func (s slurm) Manifest() plugin.Manifest {
 			{Model: Cluster{}, Label: "Slurm cluster", Offers: clusters, Extension: extension, Meter: meter},
 			{Model: Partition{}, Label: "Slurm partition", Offers: partitions, Extension: extension, Meter: meter},
 		},
-		Nav:   []plugin.NavItem{{Label: "Clusters", Route: "slurm.index"}},
-		Slots: []plugin.Slot{plugin.OnAllocation(plugin.Aside, s.card)},
+		Nav:    []plugin.NavItem{{Label: "Clusters", Route: "slurm.index"}},
+		Slots:  []plugin.Slot{plugin.OnAllocation(plugin.Aside, s.card)},
+		Charts: []plugin.ChartSource{hoursByMonth},
 	}
 }
 

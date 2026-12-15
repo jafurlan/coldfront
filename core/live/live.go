@@ -49,6 +49,10 @@ func Anything() broadcast.Channel { return broadcast.Private("coldfront.changes"
 // Props makes every prop load again when an allocation on channel changes.
 func Props(channel broadcast.Channel, props inertia.Props) inertia.Props {
 	for name, value := range props {
+		if prop, ok := value.(*inertia.Prop); ok {
+			props[name] = prop.LiveOn(channel, AllocationChanged{})
+			continue
+		}
 		props[name] = inertia.Lazy(func(context.Context) (any, error) { return value, nil }).LiveOn(channel, AllocationChanged{})
 	}
 

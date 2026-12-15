@@ -18,12 +18,11 @@ import (
 	"coldfront.dev/core/fields"
 	"coldfront.dev/core/models"
 	"coldfront.dev/plugins/billing"
-	"coldfront.dev/plugins/research"
 	"coldfront.dev/plugins/slurm"
 	"coldfront.dev/plugins/storage"
 )
 
-// demo tells the story of two research groups over the last 200 days. Every account has the password "password".
+// demo tells the story of a few research groups over the last 200 days. Every account has the password "password".
 func demo(ctx context.Context) error {
 	for _, name := range []string{"storage", "slurm"} {
 		if err := laravel.CallSeeder(ctx, name); err != nil {
@@ -38,6 +37,7 @@ func demo(ctx context.Context) error {
 	morgan := s.user("Morgan Glaciologist", "climate@example.com")
 	dana := s.user("Dana Dean", "dean@example.com")
 	robin := s.user("Robin Outsider", "outsider@example.com")
+	quinn := s.user("Quinn Engineer", "engineer@example.com")
 
 	s.on(200, ada, func(ctx context.Context) error { return model.CreateMany(ctx, customFields) })
 
@@ -59,7 +59,7 @@ func demo(ctx context.Context) error {
 	college := s.tenant(199, ada, nil, "Arts and Sciences")
 	biology := s.tenant(199, ada, college, "Biology")
 	earth := s.tenant(199, ada, college, "Earth Sciences")
-	s.tenant(199, ada, nil, "Engineering")
+	engineering := s.tenant(199, ada, nil, "Engineering")
 	s.on(199, ada, func(ctx context.Context) error {
 		if err := model.Attach(ctx, college, "managers", dana.ID); err != nil {
 			return err
@@ -85,6 +85,13 @@ func demo(ctx context.Context) error {
 		return model.Create(ctx, &billing.Discount{Reason: "Startup funds", ProjectID: &folding.ID, Percent: new(int64(25))})
 	})
 	s.join(178, folding, pat, sam)
+
+	permafrost := s.project(125, morgan, "Permafrost survey", "Maps frozen ground from aerial photos.", map[string]any{"field_of_science": "Earth science", "group_size": 3})
+	s.assign(124, ada, permafrost, earth)
+	detectors := s.project(75, quinn, "Detector calibration", "Corrects the readings of particle detectors.", map[string]any{"field_of_science": "Physics", "group_size": 8})
+	s.assign(74, ada, detectors, engineering)
+	catalysts := s.project(35, quinn, "Catalyst screening", "Looks for cheaper catalysts.", map[string]any{"field_of_science": "Chemistry", "group_size": 4})
+	s.assign(34, ada, catalysts, engineering)
 
 	structures := s.request(175, pat, folding, space(10), models.Allocation{
 		ResourceType: "storage.resource", ResourceID: idOf[storage.Resource](s, "Research storage"),
@@ -198,20 +205,22 @@ func demo(ctx context.Context) error {
 		})
 	})
 
-	s.on(70, pat, func(ctx context.Context) error {
-		return model.Create(ctx, &research.Publication{
-			Title: "Folding large complexes with few templates", Authors: db.NewJSON([]string{"Pat Investigator", "Sam Student"}),
-			Journal: new("Demo Journal of Biology"), Year: new(int64(2026)), Source: "manual",
-		})
-	})
-	publish[research.Publication](s, folding)
-	s.on(170, morgan, func(ctx context.Context) error {
-		return model.Create(ctx, &research.Award{
-			Number: "DEMO-1234", Agency: "Example Science Foundation", Title: "Sea ice through the next century",
-			AmountCents: new(int64(450_000_00)), StartsOn: s.day(-200), EndsOn: s.day(800), Source: "manual",
-		})
-	})
-	publish[research.Award](s, ice)
+	// The years are relative, so the dashboard's charts never go stale.
+	year := int64(s.began.Year())
+	s.paper(180, pat, folding, year-3, "Demo Journal of Biology", "A benchmark for fold prediction", "Pat Investigator")
+	s.paper(180, pat, folding, year-2, "Demo Conference on Learning", "Training fold models on small clusters", "Pat Investigator", "Sam Student")
+	s.paper(160, morgan, ice, year-4, "Demo Letters on Climate", "Sea ice drift from satellite images", "Morgan Glaciologist")
+	s.paper(160, morgan, ice, year-2, "Demo Letters on Climate", "How thin ice breaks in summer", "Morgan Glaciologist")
+	s.paper(120, morgan, ice, year-1, "Demo Journal of Oceans", "Ensembles of century-long ice runs", "Morgan Glaciologist")
+	s.paper(110, pat, folding, year-1, "Demo Journal of Biology", "Protein shapes at low temperature", "Sam Student", "Pat Investigator")
+	s.paper(100, morgan, ice, year-1, "Demo Letters on Climate", "Melt ponds and the light they take in", "Morgan Glaciologist")
+	s.paper(80, morgan, ice, year, "Demo Journal of Oceans", "Fresh water from the Arctic", "Morgan Glaciologist")
+	s.paper(70, pat, folding, year, "Demo Journal of Biology", "Folding large complexes with few templates", "Pat Investigator", "Sam Student")
+
+	s.award(185, pat, folding, -1100, 180_000_00, "DEMO-0456", "Example Health Fund", "Shapes of membrane proteins")
+	s.award(185, pat, folding, -400, 320_000_00, "DEMO-0789", "Example Science Foundation", "Fold prediction for everyone")
+	s.award(170, morgan, ice, -760, 95_000_00, "DEMO-0901", "Example Polar Trust", "Drift buoys in the Beaufort Sea")
+	s.award(170, morgan, ice, -200, 450_000_00, "DEMO-1234", "Example Science Foundation", "Sea ice through the next century")
 
 	return s.err
 }

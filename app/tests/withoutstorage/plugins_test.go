@@ -32,7 +32,7 @@ type broken struct{}
 func (broken) Register(*laravel.Registrar) error { return nil }
 
 func (broken) Manifest() plugin.Manifest {
-	return plugin.Manifest{Name: "broken", Slots: []plugin.Slot{
+	return plugin.Manifest{Name: "broken", Charts: []plugin.ChartSource{func(context.Context, *models.User) (*plugin.Chart, error) { panic("broken") }}, Slots: []plugin.Slot{
 		plugin.OnProject(plugin.Aside, func(context.Context, *models.Project) (*plugin.Component, error) { return nil, errBroken }),
 		plugin.OnProject(plugin.Aside, func(context.Context, *models.Project) (*plugin.Component, error) { panic("broken") }),
 	}}
@@ -47,6 +47,7 @@ func TestABrokenPluginSlotLeavesThePageWorking(t *testing.T) {
 		AssertProp("slots.aside.0.component", "plugins/allocation-summary/Summary").
 		AssertPropMissing("slots.aside.1")
 	client.AssertReported(errBroken)
+	client.ActingAs(&owner).Get("/").LoadDeferredProps().AssertPropMissing("charts.0")
 }
 
 func TestAllocationsOutliveTheirPlugin(t *testing.T) {

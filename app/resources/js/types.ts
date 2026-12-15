@@ -136,3 +136,18 @@ export interface AuditEntry {
     changes: Record<string, [unknown, unknown]>;
     created_at: string;
 }
+
+export interface Bar {
+    label: string;
+    tick: string;
+    value: number;
+    partial: boolean;
+}
+
+export interface Chart {
+    title: string;
+    caption: string;
+    horizontal: boolean;
+    currency: string;
+    bars: Bar[];
+}

@@ -36,6 +36,13 @@ func TestTheDemoDataShowsEveryFeature(t *testing.T) {
 	for _, page := range []string{"/tenants", "/tags", "/billing/reductions", "/research/publications", "/research/awards"} {
 		client.ActingAs(&admin).Get(page).AssertOK()
 	}
+	dashboard := client.ActingAs(&admin).Get("/").LoadDeferredProps()
+	for i, title := range []string{
+		"Allocations requested", "Allocations by status", "Active allocations by resource", "Projects by field of science",
+		"CPU hours used", "Charges billed", "Publications", "Funding awarded",
+	} {
+		dashboard.AssertProp(fmt.Sprintf("charts.%d.title", i), title)
+	}
 	client.AssertDatabaseCount("project_invitations", 1).AssertDatabaseCount("comments", 3)
 	all, err := model.Query[models.Allocation]().Get(client.Context())
 	if err != nil {

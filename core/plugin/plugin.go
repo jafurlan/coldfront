@@ -31,6 +31,8 @@ type Manifest struct {
 	Guards    []Guard
 	Nav       []NavItem
 	Slots     []Slot
+	// Charts go with the statistics on the dashboard.
+	Charts []ChartSource
 	// Subjects lists the zero values of the plugin's models that people can comment on and tag.
 	Subjects []models.Subject
 
