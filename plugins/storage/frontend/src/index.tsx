@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import './styles.css';
+import SpaceCard from './SpaceCard';
 import Systems from './Systems';
 import UsageCard from './UsageCard';
 
-export default { Systems, UsageCard };
+export default { SpaceCard, Systems, UsageCard };

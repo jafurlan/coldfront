@@ -22,6 +22,8 @@ var All = []db.Migration{
 	{Name: "2026_12_14_100300_create_custom_fields_table", Run: createCustomFieldsTable},
 	{Name: "2026_12_14_100400_create_audit_entries_table", Run: createAuditEntriesTable},
 	{Name: "2026_12_15_100000_create_change_requests_table", Run: createChangeRequestsTable},
+	{Name: "2026_12_16_100000_create_end_reminders_table", Run: createEndRemindersTable},
+	{Name: "2026_12_16_100100_create_usage_records_table", Run: createUsageRecordsTable},
 }
 
 func createUsersTable(ctx context.Context) error {
@@ -121,5 +123,30 @@ func createChangeRequestsTable(ctx context.Context) error {
 		table.JSONB("extension")
 		table.JSONB("changes")
 		table.Timestamps()
+	})
+}
+
+func createEndRemindersTable(ctx context.Context) error {
+	return schema.Create(ctx, "end_reminders", func(table *schema.Blueprint) {
+		table.ID()
+		table.ForeignID("allocation_id").Constrained().CascadeOnDelete()
+		table.Date("ends_on")
+		table.Integer("days")
+		table.Timestamps()
+
+		table.Unique("allocation_id", "ends_on", "days")
+	})
+}
+
+func createUsageRecordsTable(ctx context.Context) error {
+	return schema.Create(ctx, "usage_records", func(table *schema.Blueprint) {
+		table.ID()
+		table.ForeignID("allocation_id").Constrained().CascadeOnDelete()
+		table.Date("recorded_on")
+		table.BigInteger("used")
+		table.BigInteger("allowance")
+		table.Timestamps()
+
+		table.Unique("allocation_id", "recorded_on")
 	})
 }

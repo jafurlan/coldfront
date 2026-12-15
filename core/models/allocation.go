@@ -22,9 +22,13 @@ const (
 	Denied    Status = "denied"
 	Active    Status = "active"
 	Revoked   Status = "revoked"
+	Expired   Status = "expired"
 )
 
-var Statuses = []Status{Requested, Approved, Denied, Active, Revoked}
+var Statuses = []Status{Requested, Approved, Denied, Active, Revoked, Expired}
+
+// Closed reports whether the allocation was taken away again after it was active.
+func (s Status) Closed() bool { return s == Revoked || s == Expired }
 
 // Resource is anything an allocation grants access to. Plugins implement it on their own models.
 type Resource interface {
@@ -35,12 +39,12 @@ type Resource interface {
 
 type Allocation struct {
 	ID            int64                   `json:"id"`
-	ProjectID     int64                   `json:"project_id"`
+	ProjectID     int64                   `json:"project_id" search:"filterable"`
 	RequesterID   int64                   `json:"requester_id"`
 	ResourceType  string                  `json:"resource_type"`
 	ResourceID    int64                   `json:"resource_id"`
 	Status        Status                  `json:"status"`
-	Justification string                  `json:"justification"`
+	Justification string                  `json:"justification" search:"text"`
 	StartsOn      *date.Date              `json:"starts_on"`
 	EndsOn        *date.Date              `json:"ends_on"`
 	CustomFields  db.JSON[map[string]any] `json:"custom_fields"`

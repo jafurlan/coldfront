@@ -46,6 +46,8 @@ type ResourceType struct {
 	Offers func(ctx context.Context) ([]Offer, error)
 	// Extension may be nil when allocations of the resource carry no data of their own.
 	Extension Extension
+	// Meter may be nil when use can't be measured.
+	Meter *Meter
 }
 
 func (t ResourceType) Name() string { return t.Model.MorphName() }

@@ -7,6 +7,7 @@ package seeders
 import (
 	"context"
 	"fmt"
+	"math"
 	"time"
 
 	"go.laravel.com/auth"
@@ -18,6 +19,7 @@ import (
 	"coldfront.dev/core/audit"
 	"coldfront.dev/core/fields"
 	"coldfront.dev/core/models"
+	"coldfront.dev/core/plugin"
 )
 
 // story seeds events in the order they happened. After the first error it does nothing, and err holds that error.
@@ -105,4 +107,41 @@ func (s *story) change(daysAgo int, user *models.User, allocation *models.Alloca
 	s.on(daysAgo, user, func(ctx context.Context) error { return allocations.RequestChange(ctx, change, values) })
 
 	return change
+}
+
+// use records a reading for each day from one day to another. They grow to what the meter reads today, faster at the end when growth is over 1.
+func (s *story) use(allocation *models.Allocation, from, to int, growth float64) {
+	if s.err != nil {
+		return
+	}
+	resource, _ := plugin.From(s.ctx).Resource(allocation.ResourceType)
+	today, err := resource.Meter.Read(s.ctx, allocation)
+	if err != nil {
+		s.err = err
+
+		return
+	}
+	records := make([]models.UsageRecord, 0, from-to+1)
+	for daysAgo := from; daysAgo >= to; daysAgo-- {
+		share := math.Pow(float64(from-daysAgo)/float64(from-to), growth)
+		if !resource.Meter.Cumulative {
+			share *= 1 + 0.06*math.Sin(float64(daysAgo-to)/6)
+		}
+		records = append(records, models.UsageRecord{
+			AllocationID: allocation.ID, RecordedOn: *s.day(-daysAgo),
+			Used: int64(float64(today.Used) * share), Allowance: today.Allowance,
+		})
+	}
+	s.err = model.InsertMany(s.ctx, records)
+}
+
+// allowed changes the allowance of the readings from before a change request.
+func (s *story) allowed(allocation *models.Allocation, until int, allowance int64) {
+	if s.err != nil {
+		return
+	}
+	_, s.err = model.Query[models.UsageRecord]().
+		WhereEq("allocation_id", allocation.ID).
+		Where("recorded_on", "<", s.day(-until)).
+		Update(s.ctx, db.Values{"allowance": allowance})
 }

@@ -65,6 +65,19 @@ export interface AllocationRow {
     ends_on: string | null;
 }
 
+export interface UsageRecord {
+    recorded_on: string;
+    used: number;
+    allowance: number;
+}
+
+export interface Usage {
+    label: string;
+    unit: 'bytes' | 'cpu_hours';
+    records: UsageRecord[];
+    runs_out_on: string | null;
+}
+
 export interface PageLink {
     url: string | null;
     label: string;

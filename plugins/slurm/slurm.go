@@ -47,14 +47,15 @@ func (s slurm) Register(app *laravel.Registrar) error {
 
 func (s slurm) Manifest() plugin.Manifest {
 	extension := extension{s.client}
+	meter := &plugin.Meter{Label: "CPU hours used", Unit: plugin.CPUHours, Cumulative: true, Read: s.read}
 
 	return plugin.Manifest{
 		Name:     "slurm",
 		Label:    "Slurm",
 		Frontend: files,
 		Resources: []plugin.ResourceType{
-			{Model: Cluster{}, Label: "Slurm cluster", Offers: clusters, Extension: extension},
-			{Model: Partition{}, Label: "Slurm partition", Offers: partitions, Extension: extension},
+			{Model: Cluster{}, Label: "Slurm cluster", Offers: clusters, Extension: extension, Meter: meter},
+			{Model: Partition{}, Label: "Slurm partition", Offers: partitions, Extension: extension, Meter: meter},
 		},
 		Nav:   []plugin.NavItem{{Label: "Clusters", Route: "slurm.index"}},
 		Slots: []plugin.Slot{plugin.OnAllocation(plugin.Aside, s.card)},
@@ -98,6 +99,16 @@ func partitions(ctx context.Context) ([]plugin.Offer, error) {
 	}
 
 	return offers, nil
+}
+
+func (s slurm) read(ctx context.Context, allocation *models.Allocation) (plugin.Reading, error) {
+	association, err := associationOf(ctx, allocation.ID)
+	if err != nil {
+		return plugin.Reading{}, err
+	}
+	used, err := s.client.UsedCPUMinutes(ctx, association.describe())
+
+	return plugin.Reading{Used: used / 60, Allowance: association.CPUHours}, err
 }
 
 func (s slurm) card(ctx context.Context, allocation *models.Allocation) (*plugin.Component, error) {

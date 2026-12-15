@@ -10,12 +10,13 @@ import (
 	"time"
 
 	"go.laravel.com/auth"
+	"go.laravel.com/mail"
 )
 
 type User struct {
 	ID              int64      `json:"id"`
-	Name            string     `json:"name"`
-	Email           string     `json:"email"`
+	Name            string     `json:"name" search:"text"`
+	Email           string     `json:"email" search:"text"`
 	IsAdmin         bool       `json:"is_admin"`
 	EmailVerifiedAt *time.Time `json:"-"`
 	Password        string     `json:"-"`
@@ -38,6 +39,10 @@ func (u User) AuthRememberToken() string {
 	}
 
 	return *u.RememberToken
+}
+
+func (u User) MailAddress() mail.Address {
+	return mail.Addr(u.Email, u.Name)
 }
 
 func CurrentUser(ctx context.Context) *User {

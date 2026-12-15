@@ -1,0 +1,15 @@
+{{/*
+SPDX-FileCopyrightText: (C) University at Buffalo
+
+SPDX-License-Identifier: Apache-2.0
+*/}}
+{{template "mail::layout" .}}
+
+{{define "content"}}
+<h1>{{.Resource}} has ended</h1>
+<p>
+    The last day was {{.EndsOn}}, so the project {{.Project}} no longer has access to {{.Resource}}.
+    If you need it again, request a new allocation.
+</p>
+{{template "mail::button" (dict "Label" "View allocation" "URL" (route "allocations.show" "allocation" .AllocationID))}}
+{{end}}

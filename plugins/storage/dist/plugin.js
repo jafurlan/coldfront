@@ -1,7 +1,33 @@
 import { Meter as e, PageHeader as t, Panel as n, Table as r, TableBody as i, TableCell as a, TableHead as o, TableHeader as s, TableRow as c } from "@coldfront/ui";
 import { Fragment as l, jsx as u, jsxs as d } from "react/jsx-runtime";
+// src/SpaceCard.tsx
+function f({ systems: t }) {
+	return /* @__PURE__ */ u(n, {
+		title: "Space promised",
+		children: /* @__PURE__ */ u("ul", {
+			className: "grid gap-4",
+			children: t.map((t) => /* @__PURE__ */ d("li", { children: [/* @__PURE__ */ d("p", {
+				className: "mb-1.5 flex flex-wrap justify-between gap-x-3",
+				children: [/* @__PURE__ */ u("span", {
+					className: "font-medium",
+					children: t.name
+				}), /* @__PURE__ */ d("span", {
+					className: "text-muted-foreground tabular-nums",
+					children: [
+						t.promised,
+						" of ",
+						t.capacity
+					]
+				})]
+			}), /* @__PURE__ */ u(e, {
+				label: `Space promised on ${t.name}`,
+				percent: t.percent
+			})] }, t.id))
+		})
+	});
+}
 // src/Systems.tsx
-function f({ systems: f }) {
+function p({ systems: f }) {
 	return /* @__PURE__ */ d(l, { children: [/* @__PURE__ */ u(t, {
 		title: "Storage systems",
 		context: "Space promised to approved and active allocations."
@@ -41,7 +67,7 @@ function f({ systems: f }) {
 	})] });
 }
 // src/UsageCard.tsx
-function p({ path: t, used: r, limit: i, percent: a }) {
+function m({ path: t, used: r, limit: i, percent: a }) {
 	return /* @__PURE__ */ d(n, {
 		title: "Storage usage",
 		children: [
@@ -66,8 +92,9 @@ function p({ path: t, used: r, limit: i, percent: a }) {
 	});
 }
 // src/index.tsx
-var m = {
-	Systems: f,
-	UsageCard: p
+var h = {
+	SpaceCard: f,
+	Systems: p,
+	UsageCard: m
 };
-export { m as default };
+export { h as default };

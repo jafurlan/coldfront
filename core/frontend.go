@@ -115,6 +115,7 @@ func navigation(ctx context.Context, user *models.User, registry *plugin.Registr
 	}
 	groups := []plugin.Manifest{
 		{Nav: []plugin.NavItem{
+			{Label: "Dashboard", Route: "home"},
 			{Label: "Projects", Route: "projects.index"},
 			{Label: "Allocations", Route: "allocations.index"},
 			{Label: "Change requests", Route: "change-requests.index"},

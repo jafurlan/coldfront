@@ -89,6 +89,7 @@ func demo(ctx context.Context) error {
 		Justification: "Workshop on ice models", CustomFields: costCenter("GEO-2"),
 	})
 	s.activate(94, ada, workshop)
+	s.decide(4, nil, workshop, models.Expired)
 
 	more := s.change(90, pat, structures, nil, space(20), "The new model writes twice as much")
 	s.on(88, ada, func(ctx context.Context) error { return allocations.DecideChange(ctx, more.ID, models.ChangeApproved) })
@@ -112,6 +113,22 @@ func demo(ctx context.Context) error {
 		Justification: "Public data portal", StartsOn: s.day(-30), CustomFields: costCenter("GEO-2"), CreatedAt: s.past(30),
 	}
 	s.on(30, morgan, func(ctx context.Context) error { return model.Create(ctx, &tenancy) })
+
+	// Its last day was yesterday, so the next run of allocations:end closes it.
+	course := s.request(50, sam, folding, hours(400, "normal"), models.Allocation{
+		ResourceType: "slurm.partition", ResourceID: idOf[slurm.Partition](s, "teaching"), EndsOn: s.day(-1),
+		Justification: "Exercises for the structural biology course", CustomFields: costCenter("BIO-9"),
+	})
+	s.activate(49, ada, course)
+
+	s.use(structures, 174, 0, 1)
+	s.use(training, 169, 0, 3)
+	s.use(simulations, 159, 0, 1)
+	s.use(output, 149, 0, 0.5)
+	s.use(temporary, 99, 40, 1)
+	s.use(workshop, 94, 5, 1)
+	s.use(course, 49, 0, 1)
+	s.allowed(structures, 88, 10<<40)
 
 	s.change(3, morgan, simulations, s.day(525), hours(300_000, nil), "Reviewers asked for a second scenario")
 	s.request(2, pat, folding, space(10), models.Allocation{

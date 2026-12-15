@@ -1,0 +1,15 @@
+{{/*
+SPDX-FileCopyrightText: (C) University at Buffalo
+
+SPDX-License-Identifier: Apache-2.0
+*/}}
+{{template "mail::layout" .}}
+
+{{define "content"}}
+<h1>{{.Resource}} ends on {{.EndsOn}}</h1>
+<p>
+    The project {{.Project}} loses access to {{.Resource}} after that day.
+    If you still need it, ask for a renewal now. Access continues while the request waits for a decision.
+</p>
+{{template "mail::button" (dict "Label" "Renew" "URL" (printf "%s?renew=1" (route "allocations.change-requests.create" "allocation" .AllocationID)))}}
+{{end}}

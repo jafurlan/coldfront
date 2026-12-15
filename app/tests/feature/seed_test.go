@@ -23,7 +23,7 @@ func TestTheDemoDataShowsEveryFeature(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	for _, status := range []models.Status{models.Requested, models.Active, models.Denied, models.Revoked} {
+	for _, status := range []models.Status{models.Requested, models.Active, models.Denied, models.Revoked, models.Expired} {
 		client.ActingAs(&admin).Get(fmt.Sprintf("/allocations?status=%s", status)).AssertOK().AssertProp("allocations.data.0.status", string(status))
 	}
 	for _, status := range []models.ChangeStatus{models.ChangeRequested, models.ChangeApplied, models.ChangeDenied} {

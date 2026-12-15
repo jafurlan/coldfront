@@ -14,6 +14,7 @@ const colors: Record<string, string> = {
     active: 'bg-success',
     denied: 'bg-destructive',
     revoked: 'bg-muted-foreground',
+    expired: 'bg-muted-foreground/50',
 };
 
 export default function Summary({ counts }: Props) {

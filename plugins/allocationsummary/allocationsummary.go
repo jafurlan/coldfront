@@ -67,7 +67,7 @@ func card(ctx context.Context, project *models.Project) (*plugin.Component, erro
 	}
 	query := model.Query[models.Allocation]().WhereEq("project_id", project.ID)
 	if !current.ShowClosed {
-		query = query.WhereNotIn("status", []models.Status{models.Denied, models.Revoked})
+		query = query.WhereNotIn("status", []models.Status{models.Denied, models.Revoked, models.Expired})
 	}
 	counts, err := query.GroupBy("status").Select("status").SelectRaw("count(*) as count").OrderBy("status").Get[statusCount](ctx)
 	if err != nil {

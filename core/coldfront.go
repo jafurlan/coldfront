@@ -15,23 +15,27 @@ import (
 	"go.laravel.com/auth"
 	"go.laravel.com/config"
 	"go.laravel.com/routing"
-	"go.laravel.com/web"
 
 	"coldfront.dev/core/allocations"
 	"coldfront.dev/core/audit"
+	"coldfront.dev/core/commands"
 	handlers "coldfront.dev/core/handlers/allocations"
 	"coldfront.dev/core/handlers/allocationstatuses"
 	"coldfront.dev/core/handlers/changelog"
 	"coldfront.dev/core/handlers/changerequests"
 	"coldfront.dev/core/handlers/changerequeststatuses"
 	"coldfront.dev/core/handlers/customfields"
+	"coldfront.dev/core/handlers/dashboard"
 	"coldfront.dev/core/handlers/projectmembers"
 	"coldfront.dev/core/handlers/projects"
 	"coldfront.dev/core/handlers/resources"
+	"coldfront.dev/core/handlers/searches"
 	"coldfront.dev/core/handlers/sessions"
+	"coldfront.dev/core/live"
 	"coldfront.dev/core/migrations"
 	"coldfront.dev/core/models"
 	"coldfront.dev/core/plugin"
+	"coldfront.dev/core/views"
 )
 
 // Install adds ColdFront and plugins to an application's options.
@@ -42,7 +46,8 @@ func Install(options *laravel.Options, plugins ...plugin.Plugin) {
 	for _, p := range plugins {
 		options.Packages = append(options.Packages, p)
 	}
-	// A package can't register morphs itself, because laravel.Registrar has no method for them.
+	// A package can't register searchable models or morphs itself, because laravel.Registrar has no method for them.
+	options.Searchable = append(options.Searchable, models.Project{}, models.Allocation{}, models.User{})
 	for _, resource := range registry.ResourceTypes() {
 		options.Morphs = append(options.Morphs, resource.Model)
 	}
@@ -76,6 +81,11 @@ func (c core) Register(app *laravel.Registrar) error {
 	app.Listeners(audit.Listeners[models.Allocation]()...)
 	app.Listeners(audit.Listeners[models.ChangeRequest]()...)
 	app.Listeners(audit.Listeners[models.CustomField]()...)
+	app.Listeners(live.Listeners()...)
+	app.Channels(live.Channels)
+	app.Commands(commands.All...)
+	app.Schedule(commands.Schedule)
+	app.Views("coldfront", views.Files)
 	app.Web(routes)
 	app.ViewFuncs(func(ctx context.Context) template.FuncMap {
 		return template.FuncMap{"coldfrontHead": func() (template.HTML, error) { return head(ctx) }}
@@ -90,7 +100,8 @@ func routes(route *routing.Router, _ *config.Config) {
 	route.Post("/logout", sessions.Destroy).Name("logout")
 
 	route.Middleware(auth.Authenticate{}).Group(func(route *routing.Router) {
-		route.Get("/", func(*web.Request) *web.Response { return web.RedirectRoute("projects.index") }).Name("home")
+		route.Get("/", dashboard.Show).Name("home")
+		route.Get("/search", searches.Show).Name("search")
 
 		route.Resource("projects", routing.Resource{
 			Index: projects.Index, Create: projects.Create, Store: projects.Store,

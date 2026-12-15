@@ -33,8 +33,9 @@ function stages({ status, requestedAt, reached, startsOn, endsOn }: Props): Stag
         ];
     }
 
+    const closed = status === 'revoked' || status === 'expired';
     const approved = status !== 'requested';
-    const active = status === 'active' || status === 'revoked';
+    const active = status === 'active' || closed;
     const left = endsOn ? daysUntil(endsOn) : null;
     const elapsed = startsOn ? -daysUntil(startsOn) : 0;
     const spent = left === null ? 0 : left <= 0 ? 1 : elapsed / (elapsed + left);
@@ -50,18 +51,23 @@ function stages({ status, requestedAt, reached, startsOn, endsOn }: Props): Stag
             name: 'Active',
             when: startsOn ? formatDate(startsOn) : approved ? 'Being set up' : '',
             reached: active,
-            progress: status === 'revoked' ? 1 : active ? spent : 0,
+            progress: closed ? 1 : active ? spent : 0,
             endingSoon: status === 'active' && left !== null && left <= ENDING_SOON,
         },
     ];
-    if (status === 'revoked') {
+    if (closed) {
         return [
             ...path,
-            { name: 'Revoked', when: reached.revoked ? formatDay(reached.revoked) : '', reached: true, progress: 0 },
+            {
+                name: status === 'revoked' ? 'Revoked' : 'Expired',
+                when: reached[status] ? formatDay(reached[status]) : '',
+                reached: true,
+                progress: 0,
+            },
         ];
     }
 
-    const ended = active && left !== null && left <= 0;
+    const ended = active && left !== null && left < 0;
 
     return [
         ...path,

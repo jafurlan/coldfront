@@ -66,7 +66,7 @@ var settingsFields = []fields.Field{
 		Min:      new(int64(1)),
 	},
 	{Name: "alert_on_expiring", Label: "Show an alert on projects with allocations ending soon", Type: fields.Boolean},
-	{Name: "show_closed", Label: "Count denied and revoked allocations", Type: fields.Boolean},
+	{Name: "show_closed", Label: "Count denied, revoked and expired allocations", Type: fields.Boolean},
 }
 
 func editSettings(r *web.Request) *web.Response {

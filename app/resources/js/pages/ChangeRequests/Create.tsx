@@ -14,15 +14,18 @@ import { Textarea } from '@/ui/shadcn/textarea';
 
 interface Props {
     allocation: AllocationRow;
+    /** True when the user came here to move the end date. */
+    renew: boolean;
+    endsOn: string | null;
     fields: FieldDefinition[];
     values: FieldValues;
 }
 
-export default function Create({ allocation, fields, values }: Props) {
+export default function Create({ allocation, renew, endsOn, fields, values }: Props) {
     return (
         <>
             <PageHeader
-                title={`Request a change to ${allocation.resource}`}
+                title={renew ? `Renew ${allocation.resource}` : `Request a change to ${allocation.resource}`}
                 context={
                     <>
                         For{' '}
@@ -43,9 +46,7 @@ export default function Create({ allocation, fields, values }: Props) {
                         <>
                             <DynamicFields prefix="extension" fields={fields} values={values} />
                             <Field name="ends_on" label="End date" help="Leave empty for no end date.">
-                                {(control) => (
-                                    <Input {...control} type="date" defaultValue={allocation.ends_on ?? ''} />
-                                )}
+                                {(control) => <Input {...control} type="date" defaultValue={endsOn ?? ''} />}
                             </Field>
                             <Field name="reason" label="Reason" required>
                                 {(control) => <Textarea {...control} />}

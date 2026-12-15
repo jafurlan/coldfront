@@ -12,6 +12,7 @@ const colors: Record<string, string> = {
     active: 'border-success/25 bg-success/10 text-success',
     denied: 'border-destructive/25 bg-destructive/10 text-destructive',
     revoked: 'border-border bg-muted text-muted-foreground',
+    expired: 'border-border bg-muted text-muted-foreground',
 };
 
 export default function StatusBadge({ status }: { status: string }) {

@@ -56,10 +56,11 @@ func (s storage) Manifest() plugin.Manifest {
 			Label:     "Storage",
 			Offers:    offers,
 			Extension: extension{s.client},
+			Meter:     &plugin.Meter{Label: "Space used", Unit: plugin.Bytes, Read: s.read},
 		}},
 		Guards: []plugin.Guard{withinCapacity},
 		Nav:    []plugin.NavItem{{Label: "Storage systems", Route: "storage.index"}},
-		Slots:  []plugin.Slot{plugin.OnAllocation(plugin.Aside, s.usage)},
+		Slots:  []plugin.Slot{plugin.OnAllocation(plugin.Aside, s.usage), plugin.OnDashboard(plugin.Aside, space)},
 	}
 }
 
@@ -120,6 +121,16 @@ func promisedOn(ctx context.Context, resourceID int64) (int64, error) {
 		Sum[int64](ctx, "storage_quotas.hard_limit_bytes")
 }
 
+func (s storage) read(ctx context.Context, allocation *models.Allocation) (plugin.Reading, error) {
+	quota, err := quotaOf(ctx, allocation)
+	if err != nil {
+		return plugin.Reading{}, err
+	}
+	used, err := s.client.Usage(ctx, quota.path(), quota.HardLimitBytes)
+
+	return plugin.Reading{Used: used, Allowance: quota.HardLimitBytes}, err
+}
+
 func (s storage) usage(ctx context.Context, allocation *models.Allocation) (*plugin.Component, error) {
 	if allocation.ResourceType != (Resource{}).MorphName() || allocation.Status != models.Active {
 		return nil, nil
@@ -151,15 +162,33 @@ type systemRow struct {
 }
 
 func index(r *web.Request) *web.Response {
-	resources, err := model.Query[Resource]().OrderBy("name").Get(r)
+	rows, err := systems(r)
 	if err != nil {
 		return web.Fail(err)
 	}
+
+	return inertia.Render("plugins/storage/Systems", inertia.Props{"systems": rows})
+}
+
+func space(ctx context.Context, _ *models.User) (*plugin.Component, error) {
+	rows, err := systems(ctx)
+	if err != nil || len(rows) == 0 {
+		return nil, err
+	}
+
+	return &plugin.Component{Name: "plugins/storage/SpaceCard", Props: map[string]any{"systems": rows}}, nil
+}
+
+func systems(ctx context.Context) ([]systemRow, error) {
+	resources, err := model.Query[Resource]().OrderBy("name").Get(ctx)
+	if err != nil {
+		return nil, err
+	}
 	rows := make([]systemRow, 0, len(resources))
 	for _, resource := range resources {
-		promised, err := promisedOn(r, resource.ID)
+		promised, err := promisedOn(ctx, resource.ID)
 		if err != nil {
-			return web.Fail(err)
+			return nil, err
 		}
 		rows = append(rows, systemRow{
 			ID:       resource.ID,
@@ -171,7 +200,7 @@ func index(r *web.Request) *web.Response {
 		})
 	}
 
-	return inertia.Render("plugins/storage/Systems", inertia.Props{"systems": rows})
+	return rows, nil
 }
 
 func seed(ctx context.Context) error {

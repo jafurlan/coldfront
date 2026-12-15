@@ -14,7 +14,7 @@ import {
     TableRow,
 } from '@coldfront/ui';
 
-interface System {
+export interface System {
     id: number;
     name: string;
     root_path: string;

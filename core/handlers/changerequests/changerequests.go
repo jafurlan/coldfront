@@ -16,6 +16,7 @@ import (
 	"coldfront.dev/core/allocations"
 	"coldfront.dev/core/fields"
 	"coldfront.dev/core/handlers/forms"
+	"coldfront.dev/core/live"
 	"coldfront.dev/core/models"
 	"coldfront.dev/core/plugin"
 )
@@ -58,11 +59,15 @@ func Index(r *web.Request) *web.Response {
 		rows[allocation.ID] = allocations.NewRow(r, allocation)
 	}
 
-	return inertia.Render("ChangeRequests/Index", inertia.Props{
+	return inertia.Render("ChangeRequests/Index", live.Props(live.Anything(), inertia.Props{
 		"changeRequests": page.Map(func(change models.ChangeRequest) row { return row{change, rows[change.AllocationID]} }),
 		"filters":        filter,
 		"statuses":       models.ChangeStatuses,
-	})
+	}))
+}
+
+type createQuery struct {
+	Renew bool `json:"renew"`
 }
 
 func Create(r *web.Request) *web.Response {
@@ -90,7 +95,18 @@ func Create(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
+	query, err := r.Query[createQuery]()
+	if err != nil {
+		return web.Fail(err)
+	}
+	endsOn := allocation.EndsOn
+	if query.Renew && endsOn != nil {
+		endsOn = new(endsOn.AddYears(1))
+	}
+
 	return inertia.Render("ChangeRequests/Create", inertia.Props{
+		"renew":      query.Renew,
+		"endsOn":     endsOn,
 		"allocation": allocations.NewRow(r, loaded[0]),
 		"fields":     definitions,
 		"values":     fields.Input(definitions, values),

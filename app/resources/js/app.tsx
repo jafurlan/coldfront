@@ -4,7 +4,10 @@
 
 import '../css/app.css';
 import { createInertiaApp, type ResolvedComponent } from '@inertiajs/react';
+import { echo } from '@inertiajs/react/echo';
+import { configureEcho } from '@laravel/echo-react';
 import type { ReactNode } from 'react';
+import { live } from '@/lib/live';
 import PluginUnavailable from '@/pages/PluginUnavailable';
 import { findComponent, loadPlugins } from '@/plugins';
 import type { SharedProps } from '@/types';
@@ -25,7 +28,12 @@ async function findPage(name: string): Promise<ResolvedComponent> {
     return (await page()).default;
 }
 
+if (live) {
+    configureEcho({ broadcaster: 'reverb', namespace: false });
+}
+
 void createInertiaApp({
+    live: live ? echo() : undefined,
     serverHead: true,
     progress: { color: 'var(--primary)' },
     resolve: async (name, page) => {

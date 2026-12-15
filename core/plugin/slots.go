@@ -27,10 +27,15 @@ type Component struct {
 	Props map[string]any `json:"props"`
 }
 
-// Slot adds components to a core page. Create one with OnProject or OnAllocation.
+// Slot adds components to a core page. Create one with OnDashboard, OnProject, or OnAllocation.
 type Slot struct {
 	position Position
 	render   func(ctx context.Context, subject any) (*Component, error)
+}
+
+// OnDashboard renders into the user's dashboard. A nil component adds nothing.
+func OnDashboard(position Position, render func(context.Context, *models.User) (*Component, error)) Slot {
+	return on(position, render)
 }
 
 // OnProject renders into project pages. A nil component adds nothing.

@@ -6,7 +6,8 @@ var a = {
 	approved: "bg-primary",
 	active: "bg-success",
 	denied: "bg-destructive",
-	revoked: "bg-muted-foreground"
+	revoked: "bg-muted-foreground",
+	expired: "bg-muted-foreground/50"
 };
 function o({ counts: o }) {
 	return o.length === 0 ? /* @__PURE__ */ r(e, {

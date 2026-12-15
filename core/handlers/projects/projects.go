@@ -18,6 +18,7 @@ import (
 	"coldfront.dev/core/allocations"
 	"coldfront.dev/core/fields"
 	"coldfront.dev/core/handlers/forms"
+	"coldfront.dev/core/live"
 	"coldfront.dev/core/models"
 	"coldfront.dev/core/plugin"
 )
@@ -121,13 +122,13 @@ func Show(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	return inertia.Render("Projects/Show", inertia.Props{
+	return inertia.Render("Projects/Show", live.Props(live.Project(project.ID), inertia.Props{
 		"project":     project,
 		"allocations": rows,
 		"details":     fields.Display(custom, project.CustomFields.V),
 		"slots":       plugin.From(r).Render(r, &project),
 		"canUpdate":   canUpdate,
-	})
+	}))
 }
 
 func Edit(r *web.Request) *web.Response {

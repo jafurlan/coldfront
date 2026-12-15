@@ -3,7 +3,10 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { Link, router, usePage, usePoll } from '@inertiajs/react';
-import type { AllocationRow, AuditEntry, ChangeRequest, Entry, SharedProps, Slots, User } from '@/types';
+import { lazy, Suspense } from 'react';
+import { ENDING_SOON, daysUntil, describeDays, formatDate } from '@/lib/dates';
+import { live } from '@/lib/live';
+import type { AllocationRow, AuditEntry, ChangeRequest, Entry, SharedProps, Slots, Usage, User } from '@/types';
 import ChangeDecision from '@/ui/change-decision';
 import Changes from '@/ui/changes';
 import ConfirmButton from '@/ui/confirm-button';
@@ -15,6 +18,9 @@ import PluginSlot from '@/ui/plugin-slot';
 import { Button } from '@/ui/shadcn/button';
 import StatusBadge from '@/ui/status-badge';
 import Term from '@/ui/term';
+
+// The chart library is large, so only pages that have a chart load it.
+const UsageChart = lazy(() => import('@/ui/usage-chart'));
 
 interface Props {
     allocation: {
@@ -31,16 +37,19 @@ interface Props {
     details: Entry[];
     history: AuditEntry[];
     openChange: ChangeRequest | null;
+    usage: Usage | null;
     slots: Slots;
 }
 
-export default function Show({ allocation, summary, details, history, openChange, slots }: Props) {
+export default function Show({ allocation, summary, details, history, openChange, usage, slots }: Props) {
     const { user } = usePage<SharedProps>().props;
     const waiting = allocation.status === 'approved' || openChange?.status === 'approved';
+    const canChange = allocation.status === 'active' && summary.available && !openChange;
+    const canRenew = canChange && allocation.ends_on !== null && daysUntil(allocation.ends_on) <= ENDING_SOON;
 
     return (
         <>
-            {waiting && <Poll />}
+            {waiting && !live && <Poll />}
             <PageHeader
                 title={summary.resource}
                 context={
@@ -52,7 +61,12 @@ export default function Show({ allocation, summary, details, history, openChange
                     </span>
                 }
             >
-                {allocation.status === 'active' && summary.available && !openChange && (
+                {canRenew && (
+                    <Button asChild>
+                        <Link href={`/allocations/${allocation.id}/change-requests/create?renew=1`}>Renew</Link>
+                    </Button>
+                )}
+                {canChange && (
                     <Button variant="outline" asChild>
                         <Link href={`/allocations/${allocation.id}/change-requests/create`}>Request change</Link>
                     </Button>
@@ -64,6 +78,17 @@ export default function Show({ allocation, summary, details, history, openChange
                     tone="warning"
                     title="This resource is unavailable"
                     message={`It has the type "${summary.resource_type}", which no installed plugin provides, or it was deleted.`}
+                />
+            )}
+            {usage?.runs_out_on && (
+                <Notice
+                    tone="warning"
+                    title={
+                        daysUntil(usage.runs_out_on) <= 0
+                            ? 'The whole allowance is used'
+                            : `At this rate, the allowance runs out ${describeDays(daysUntil(usage.runs_out_on))}`
+                    }
+                    message={`Expected on ${formatDate(usage.runs_out_on)}, from the use of the last 30 days. Request a change to get more.`}
                 />
             )}
             <PluginSlot components={slots.alerts} />
@@ -100,6 +125,13 @@ export default function Show({ allocation, summary, details, history, openChange
                             ]}
                         />
                     </Panel>
+                    {usage && (
+                        <Panel title="Use over time">
+                            <Suspense fallback={<div className="h-64" />}>
+                                <UsageChart usage={usage} />
+                            </Suspense>
+                        </Panel>
+                    )}
                     <PluginSlot components={slots.main} />
                     <Panel title="History">
                         <ol className="grid gap-2">

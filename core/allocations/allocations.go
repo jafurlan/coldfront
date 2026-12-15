@@ -23,7 +23,7 @@ import (
 var transitions = map[models.Status][]models.Status{
 	models.Requested: {models.Approved, models.Denied},
 	models.Approved:  {models.Active},
-	models.Active:    {models.Revoked},
+	models.Active:    {models.Revoked, models.Expired},
 }
 
 // Request creates an allocation together with its plugin data.
@@ -56,7 +56,7 @@ func Transition(ctx context.Context, id int64, to models.Status) error {
 		switch to {
 		case models.Approved:
 			_, err = workflow.StartOnce(ctx, fmt.Sprintf("allocations.%d.provision", id), Provision{AllocationID: id})
-		case models.Revoked:
+		case models.Revoked, models.Expired:
 			_, err = workflow.StartOnce(ctx, fmt.Sprintf("allocations.%d.deprovision", id), Deprovision{AllocationID: id})
 		}
 

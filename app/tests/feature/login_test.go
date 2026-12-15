@@ -18,6 +18,6 @@ func TestLoggingIn(t *testing.T) {
 
 	client.PostJSON("/login", map[string]string{"email": user.Email, "password": "wrong"}).AssertInvalid("email").AssertGuest()
 	client.PostJSON("/login", map[string]string{"email": user.Email, "password": "password"}).AssertAuthenticatedAs(&user)
-	client.Get("/").AssertRedirect("/projects")
+	client.Get("/").AssertOK().AssertInertia("Dashboard")
 	client.Post("/logout", nil).AssertRedirect("/login").AssertGuest()
 }

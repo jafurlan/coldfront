@@ -2,12 +2,13 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { Link, usePage } from '@inertiajs/react';
-import { LogOut, Snowflake } from 'lucide-react';
+import { Form, Link, usePage } from '@inertiajs/react';
+import { LogOut, Search, Snowflake } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 import type { SharedProps } from '@/types';
 import Notice from '@/ui/notice';
+import { Input } from '@/ui/shadcn/input';
 
 export default function AppShell({ children }: { children: ReactNode }) {
     const { props, url } = usePage<SharedProps>();
@@ -20,6 +21,25 @@ export default function AppShell({ children }: { children: ReactNode }) {
                     <Snowflake className="text-brand size-5" aria-hidden />
                     {props.name}
                 </Link>
+                {props.user && (
+                    <Form action="/search" method="get" role="search" className="relative">
+                        <Search
+                            aria-hidden
+                            className="text-muted-foreground pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2"
+                        />
+                        <Input
+                            key={url}
+                            type="search"
+                            name="q"
+                            aria-label="Search"
+                            placeholder="Search"
+                            defaultValue={
+                                path === '/search' ? (new URLSearchParams(url.split('?')[1]).get('q') ?? '') : ''
+                            }
+                            className="bg-background pl-8"
+                        />
+                    </Form>
+                )}
                 <nav className="flex flex-1 flex-wrap gap-x-6 gap-y-4 md:flex-col md:flex-nowrap">
                     {props.nav.map((group) => (
                         <div key={group.label}>

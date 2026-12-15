@@ -20,8 +20,10 @@ import (
 	"coldfront.dev/core/allocations"
 	"coldfront.dev/core/fields"
 	"coldfront.dev/core/handlers/forms"
+	"coldfront.dev/core/live"
 	"coldfront.dev/core/models"
 	"coldfront.dev/core/plugin"
+	"coldfront.dev/core/usage"
 )
 
 type filters struct {
@@ -65,12 +67,12 @@ func Index(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	return inertia.Render("Allocations/Index", inertia.Props{
+	return inertia.Render("Allocations/Index", live.Props(live.Anything(), inertia.Props{
 		"allocations":  page.Map(func(a models.Allocation) allocations.Row { return allocations.NewRow(r, a) }),
 		"filters":      filter,
 		"statuses":     models.Statuses,
 		"customFields": custom,
-	})
+	}))
 }
 
 type resourceChoice struct {
@@ -228,6 +230,11 @@ func Show(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
+	chart, err := usage.ChartOf(r, allocation)
+	if err != nil {
+		return web.Fail(err)
+	}
+
 	history, err := model.Query[models.AuditEntry]().
 		WhereEq("subject_type", allocation.MorphName()).
 		WhereEq("subject_id", allocation.ID).
@@ -239,12 +246,13 @@ func Show(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	return inertia.Render("Allocations/Show", inertia.Props{
+	return inertia.Render("Allocations/Show", live.Props(live.Allocation(allocation.ID), inertia.Props{
 		"allocation": allocation,
 		"summary":    allocations.NewRow(r, loaded[0]),
 		"details":    append(fields.Display(definitions, values), fields.Display(custom, allocation.CustomFields.V)...),
 		"history":    history,
 		"openChange": open,
+		"usage":      chart,
 		"slots":      registry.Render(r, &allocation),
-	})
+	}))
 }

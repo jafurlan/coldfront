@@ -35,7 +35,7 @@ func (p Provision) Handle(run *workflow.Run) error {
 	})
 }
 
-// Deprovision removes a revoked allocation from its backing system.
+// Deprovision removes a revoked or expired allocation from its backing system.
 type Deprovision struct {
 	AllocationID int64 `json:"allocation_id"`
 }
@@ -109,9 +109,9 @@ func (s SyncProject) Handle(ctx context.Context) error {
 
 func provision(ctx context.Context, id int64) error {
 	return db.Transaction(ctx, func(ctx context.Context) error {
-		// A revocation waits for this lock, so its cleanup can't run before the backend call below ends.
+		// A revocation or expiry waits for this lock, so its cleanup can't run before the backend call below ends.
 		allocation, extension, err := find(ctx, id)
-		if err != nil || allocation.Status == models.Revoked {
+		if err != nil || allocation.Status.Closed() {
 			return err
 		}
 
