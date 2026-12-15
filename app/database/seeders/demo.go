@@ -1,0 +1,176 @@
+// SPDX-FileCopyrightText: (C) University at Buffalo
+//
+// SPDX-License-Identifier: Apache-2.0
+
+package seeders
+
+import (
+	"context"
+
+	laravel "go.laravel.com"
+	"go.laravel.com/date"
+	"go.laravel.com/db"
+	"go.laravel.com/model"
+
+	"coldfront.dev/core/allocations"
+	"coldfront.dev/core/factories"
+	"coldfront.dev/core/fields"
+	"coldfront.dev/core/models"
+	"coldfront.dev/plugins/slurm"
+	"coldfront.dev/plugins/storage"
+)
+
+// demo tells the story of two research groups over the last 200 days. Every account has the password "password".
+func demo(ctx context.Context) error {
+	for _, name := range []string{"storage", "slurm"} {
+		if err := laravel.CallSeeder(ctx, name); err != nil {
+			return err
+		}
+	}
+	s := &story{ctx: ctx, began: date.Now(ctx)}
+
+	ada := s.user("Ada Admin", "admin@example.com", factories.Admin)
+	pat := s.user("Pat Investigator", "pi@example.com")
+	sam := s.user("Sam Student", "student@example.com")
+	morgan := s.user("Morgan Glaciologist", "climate@example.com")
+	robin := s.user("Robin Outsider", "outsider@example.com")
+
+	s.on(200, ada, func(ctx context.Context) error { return model.CreateMany(ctx, customFields) })
+
+	folding := s.project(190, pat, "Protein folding at scale", "Predicts how proteins fold, with models trained on GPUs.", map[string]any{
+		"field_of_science": "Biology", "grant_number": "BIO-0042", "grant_ends": s.day(400).String(), "group_size": 6, "human_subjects": true,
+	})
+	ice := s.project(180, morgan, "Arctic ice models", "Simulates sea ice through the next century.", map[string]any{
+		"field_of_science": "Earth science", "grant_number": "GEO-1234", "grant_ends": s.day(800).String(), "group_size": 14, "human_subjects": false,
+	})
+	s.join(178, folding, pat, sam)
+
+	structures := s.request(175, pat, folding, space(10), models.Allocation{
+		ResourceType: "storage.resource", ResourceID: idOf[storage.Resource](s, "Research storage"),
+		Justification: "Predicted structures and training data", CustomFields: costCenter("BIO-7"),
+	})
+	s.activate(174, ada, structures)
+
+	training := s.request(170, pat, folding, hours(50_000, "high"), models.Allocation{
+		ResourceType: "slurm.partition", ResourceID: idOf[slurm.Partition](s, "gpu"), EndsOn: s.day(20),
+		Justification: "Training the folding model", CustomFields: costCenter("BIO-7"),
+	})
+	s.activate(169, ada, training)
+
+	simulations := s.request(160, morgan, ice, hours(200_000, nil), models.Allocation{
+		ResourceType: "slurm.cluster", ResourceID: idOf[slurm.Cluster](s, "glacier"), EndsOn: s.day(160),
+		Justification: "Century-long ensemble runs", CustomFields: costCenter("GEO-2"),
+	})
+	s.activate(159, ada, simulations)
+
+	output := s.request(150, morgan, ice, space(60), models.Allocation{
+		ResourceType: "storage.resource", ResourceID: idOf[storage.Resource](s, "Research storage"), EndsOn: s.day(500),
+		Justification: "Output of the ensemble runs", CustomFields: costCenter("GEO-2"),
+	})
+	s.activate(149, ada, output)
+
+	s.join(140, folding, pat, robin)
+	s.leave(130, folding, pat, robin)
+
+	copies := s.request(120, sam, folding, space(4), models.Allocation{
+		ResourceType: "storage.resource", ResourceID: idOf[storage.Resource](s, "Scratch"),
+		Justification: "A second copy of the training data", CustomFields: costCenter("BIO-7"),
+	})
+	s.decide(119, ada, copies, models.Denied)
+
+	temporary := s.request(100, pat, folding, space(2), models.Allocation{
+		ResourceType: "storage.resource", ResourceID: idOf[storage.Resource](s, "Scratch"),
+		Justification: "Temporary files for training", CustomFields: costCenter("BIO-7"),
+	})
+	s.activate(99, ada, temporary)
+
+	workshop := s.request(95, morgan, ice, hours(500, "normal"), models.Allocation{
+		ResourceType: "slurm.partition", ResourceID: idOf[slurm.Partition](s, "teaching"), EndsOn: s.day(-5),
+		Justification: "Workshop on ice models", CustomFields: costCenter("GEO-2"),
+	})
+	s.activate(94, ada, workshop)
+
+	more := s.change(90, pat, structures, nil, space(20), "The new model writes twice as much")
+	s.on(88, ada, func(ctx context.Context) error { return allocations.DecideChange(ctx, more.ID, models.ChangeApproved) })
+	s.on(88, nil, func(ctx context.Context) error {
+		approved, err := model.Find[models.ChangeRequest](ctx, more.ID)
+		if err != nil {
+			return err
+		}
+
+		return model.Update(ctx, &approved, db.Values{"status": models.ChangeApplied})
+	})
+
+	larger := s.change(60, pat, training, s.day(200), hours(150_000, "high"), "We would like to train two more models")
+	s.on(58, ada, func(ctx context.Context) error { return allocations.DecideChange(ctx, larger.ID, models.ChangeDenied) })
+
+	s.decide(40, ada, temporary, models.Revoked)
+
+	// No installed plugin provides this type, so its page shows what is left when a plugin is removed.
+	tenancy := models.Allocation{
+		ProjectID: ice.ID, RequesterID: morgan.ID, ResourceType: "cloud.tenancy", ResourceID: 1, Status: models.Active,
+		Justification: "Public data portal", StartsOn: s.day(-30), CustomFields: costCenter("GEO-2"), CreatedAt: s.past(30),
+	}
+	s.on(30, morgan, func(ctx context.Context) error { return model.Create(ctx, &tenancy) })
+
+	s.change(3, morgan, simulations, s.day(525), hours(300_000, nil), "Reviewers asked for a second scenario")
+	s.request(2, pat, folding, space(10), models.Allocation{
+		ResourceType: "storage.resource", ResourceID: idOf[storage.Resource](s, "Scratch"), EndsOn: s.day(60),
+		Justification: "Intermediate results. This is more than Scratch holds, so the storage plugin refuses an approval.", CustomFields: costCenter("BIO-7"),
+	})
+	s.request(1, sam, folding, hours(5_000, "normal"), models.Allocation{
+		ResourceType: "slurm.partition", ResourceID: idOf[slurm.Partition](s, "general"), EndsOn: s.day(180),
+		Justification: "Analysis for my thesis", CustomFields: costCenter("BIO-9"),
+	})
+
+	return s.err
+}
+
+var customFields = []models.CustomField{
+	{
+		Subject: "project", Name: "field_of_science", Label: "Field of science", Type: string(fields.Select), Required: true,
+		Options: db.NewJSON([]string{"Biology", "Chemistry", "Earth science", "Physics"}),
+	},
+	{Subject: "project", Name: "grant_number", Label: "Grant number", Type: string(fields.Text)},
+	{Subject: "project", Name: "grant_ends", Label: "Grant ends", Type: string(fields.Date)},
+	{Subject: "project", Name: "group_size", Label: "Group size", Type: string(fields.Integer)},
+	{Subject: "project", Name: "human_subjects", Label: "Involves human subjects", Type: string(fields.Boolean)},
+	{Subject: "allocation", Name: "cost_center", Label: "Cost center", Type: string(fields.Text)},
+}
+
+func costCenter(code string) db.JSON[map[string]any] {
+	return db.NewJSON(map[string]any{"cost_center": code})
+}
+
+func space(terabytes int64) fields.Values {
+	return fields.Values{"hard_limit_bytes": terabytes << 40}
+}
+
+func hours(amount int64, qos any) fields.Values {
+	return fields.Values{"cpu_hours": amount, "qos": qos}
+}
+
+func (s *story) user(name, email string, states ...func(*models.User)) *models.User {
+	if s.err != nil {
+		return &models.User{}
+	}
+	states = append(states, func(user *models.User) { user.Name, user.Email = name, email })
+	user, err := factories.User.Create(s.ctx, states...)
+	s.err = err
+
+	return &user
+}
+
+func idOf[T any](s *story, name string) int64 {
+	if s.err != nil {
+		return 0
+	}
+	record, err := model.Query[T]().WhereEq("name", name).First(s.ctx)
+	if err != nil {
+		s.err = err
+
+		return 0
+	}
+
+	return model.Keys([]T{record})[0].(int64)
+}

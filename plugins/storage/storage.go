@@ -37,6 +37,7 @@ func New(client Client) plugin.Plugin {
 
 func (s storage) Register(app *laravel.Registrar) error {
 	app.Migrations(migrations...)
+	app.Seeders(laravel.Seeder{Name: "storage", Run: seed, WithoutEvents: true})
 	app.Listeners(audit.Listeners[Quota]()...)
 	app.Web(func(route *routing.Router, _ *config.Config) {
 		route.Middleware(auth.Authenticate{}).Get("/storage-systems", index).Name("storage.index")
@@ -171,4 +172,11 @@ func index(r *web.Request) *web.Response {
 	}
 
 	return inertia.Render("plugins/storage/Systems", inertia.Props{"systems": rows})
+}
+
+func seed(ctx context.Context) error {
+	return model.CreateMany(ctx, []Resource{
+		{Name: "Research storage", RootPath: "/projects", CapacityBytes: 100 << 40},
+		{Name: "Scratch", RootPath: "/scratch", CapacityBytes: 5 << 40},
+	})
 }

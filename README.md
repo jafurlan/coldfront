@@ -31,26 +31,42 @@ go run . queue:work     # in a second terminal: approved allocations wait for th
 
 After pulling new code, run `go run . migrate`.
 
+To start over with fresh demo data, run `go run . migrate:fresh --seed`. It deletes everything in the database.
+
 For development, `npm run dev` replaces the last two commands and reloads on changes.
 
-Every account has the password `password`:
+## The demo data
+
+The seeder (`app/database/seeders/demo.go`) tells the story of two research groups over the last 200 days. Every account has the password `password`:
 
 | Email | Role |
 |---|---|
-| `admin@example.com` | Administrator |
-| `pi@example.com` | Owns the sample project |
-| `outsider@example.com` | Belongs to no project |
+| `admin@example.com` | Ada, the administrator |
+| `pi@example.com` | Pat, who owns "Protein folding at scale" |
+| `student@example.com` | Sam, a member of Pat's project |
+| `climate@example.com` | Morgan, who owns "Arctic ice models" |
+| `outsider@example.com` | Robin, who was removed from Pat's project and sees none |
+
+| To see | Look at |
+|---|---|
+| Custom fields of every type | The details of either project |
+| An allocation that ends soon, and the alert about it | Pat's `gpu` allocation and project page |
+| An allocation past its end date | Morgan's `teaching` allocation |
+| Denied and revoked allocations | Pat's two `Scratch` allocations that aren't waiting |
+| What is left when a plugin is removed | Morgan's "Unavailable resource" |
+| Applied, denied and waiting change requests | **Change requests** |
+| Who changed what | **Change log**, as Ada |
 
 ## Try it
 
-1. As the administrator, add a custom field under **Custom fields**.
-2. As the project owner, request `10 TB` of research storage.
-3. As the administrator, approve it. The page updates once the storage is set up.
-4. Request more than 5 TB of scratch storage and try to approve it. The storage plugin refuses.
-5. As the project owner, open the active allocation and request a change. Approve it as the administrator.
-6. Request time on a Slurm partition from **Resources**, then add a member to the project. `queue:work` logs the new account.
-7. As the administrator, see who changed what in the **Change log**.
-8. Remove `storage.New(...)` and its import from `app/bootstrap/plugins.go`, then restart. The old allocations are still listed.
+Keep `queue:work` running, because approvals finish in the background.
+
+1. As Ada, approve Sam's request for the `general` partition. The page updates once the account is set up.
+2. Approve Pat's request for 10 TB of `Scratch`. The storage plugin refuses, because only 5 TB exist.
+3. Approve Morgan's waiting change request. The CPU hours and the end date change together.
+4. As Pat, add `outsider@example.com` to the project. `queue:work` logs the updated Slurm account.
+5. As Ada, add a custom field, then open the request form.
+6. Remove `storage.New(...)` and its import from `app/bootstrap/plugins.go`, then restart. The storage allocations are still listed.
 
 ## Test it
 
