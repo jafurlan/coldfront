@@ -7,6 +7,7 @@ import type { AllocationRow } from '@/types';
 import EndDate from '@/ui/end-date';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/ui/shadcn/table';
 import StatusBadge from '@/ui/status-badge';
+import { TagList } from '@/ui/tags';
 
 export default function AllocationTable({
     allocations,
@@ -42,6 +43,7 @@ export default function AllocationTable({
                                 {allocation.resource}
                             </Link>
                             <span className="text-muted-foreground ml-2">{allocation.resource_type}</span>
+                            <TagList tags={allocation.tags} />
                         </TableCell>
                         {showProject && <TableCell>{allocation.project}</TableCell>}
                         <TableCell>

@@ -4,7 +4,7 @@
 
 import { Form, Link } from '@inertiajs/react';
 import { sentence } from '@/lib/utils';
-import type { AllocationRow, FieldDefinition, Paginated } from '@/types';
+import type { AllocationRow, FieldDefinition, Paginated, Tag } from '@/types';
 import AllocationTable from '@/ui/allocation-table';
 import NativeSelect from '@/ui/native-select';
 import PageHeader from '@/ui/page-header';
@@ -17,6 +17,7 @@ interface Filters {
     status: string;
     field: string;
     value: string;
+    tag: number;
 }
 
 interface Props {
@@ -24,10 +25,11 @@ interface Props {
     filters: Filters;
     statuses: string[];
     customFields: FieldDefinition[];
+    tags: Tag[];
     errors: Record<string, string>;
 }
 
-export default function Index({ allocations, filters, statuses, customFields, errors }: Props) {
+export default function Index({ allocations, filters, statuses, customFields, tags, errors }: Props) {
     const error = Object.entries(errors).find(([name]) => name.startsWith('filter.'))?.[1];
 
     return (
@@ -46,6 +48,16 @@ export default function Index({ allocations, filters, statuses, customFields, er
                     options={statuses.map((status) => ({ value: status, label: sentence(status) }))}
                     defaultValue={filters.status}
                 />
+                {tags.length > 0 && (
+                    <NativeSelect
+                        name="tag"
+                        aria-label="Tag"
+                        className="w-40"
+                        placeholder="Any tag"
+                        options={tags.map((tag) => ({ value: String(tag.id), label: tag.name }))}
+                        defaultValue={String(filters.tag || '')}
+                    />
+                )}
                 {customFields.length > 0 && (
                     <>
                         <NativeSelect

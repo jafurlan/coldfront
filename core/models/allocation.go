@@ -54,9 +54,27 @@ type Allocation struct {
 	Project   *Project `json:"project,omitzero" model:"belongs_to"`
 	Requester *User    `json:"requester,omitzero" model:"belongs_to"`
 	Resource  Resource `json:"-" model:"morph_to"`
+	Tags      []Tag    `json:"-" model:"morph_to_many,name=taggable"`
 }
 
 func (Allocation) MorphName() string { return "allocation" }
+
+func (a Allocation) AuthorizeView(ctx context.Context, user *User) error {
+	return ViewAllocation(&a)(ctx, user)
+}
+
+func (a Allocation) AuthorizeTag(ctx context.Context, user *User) error {
+	project, err := model.Find[Project](ctx, a.ProjectID)
+	if err != nil {
+		return err
+	}
+
+	return UpdateProject(&project)(ctx, user)
+}
+
+func (a Allocation) SyncTags(ctx context.Context, ids []int64) (model.Changes[int64], error) {
+	return model.Sync(ctx, &a, "tags", ids)
+}
 
 func AllocationsVisibleTo(user *User) func(*model.Builder[Allocation]) *model.Builder[Allocation] {
 	return func(q *model.Builder[Allocation]) *model.Builder[Allocation] {

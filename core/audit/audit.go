@@ -33,9 +33,14 @@ func Listeners[T any]() []laravel.Listener {
 
 // Record adds an entry for a change that no model event reports, such as a new member of a project.
 func Record[T any](ctx context.Context, subject T, action string, changes []model.Change) error {
+	return RecordOn(ctx, model.MorphName[T](), model.Keys([]T{subject})[0].(int64), action, changes)
+}
+
+// RecordOn is Record for a subject whose Go type isn't known.
+func RecordOn(ctx context.Context, subjectType string, subjectID int64, action string, changes []model.Change) error {
 	entry := models.AuditEntry{
-		SubjectType: model.MorphName[T](),
-		SubjectID:   model.Keys([]T{subject})[0].(int64),
+		SubjectType: subjectType,
+		SubjectID:   subjectID,
 		Action:      action,
 		CreatedAt:   date.Now(ctx),
 	}

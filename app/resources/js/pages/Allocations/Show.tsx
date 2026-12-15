@@ -6,9 +6,20 @@ import { Link, router, usePage, usePoll } from '@inertiajs/react';
 import { lazy, Suspense } from 'react';
 import { ENDING_SOON, daysUntil, describeDays, formatDate } from '@/lib/dates';
 import { live } from '@/lib/live';
-import type { AllocationRow, AuditEntry, ChangeRequest, Entry, SharedProps, Slots, Usage, User } from '@/types';
+import type {
+    AllocationRow,
+    AuditEntry,
+    ChangeRequest,
+    Discussion,
+    Entry,
+    SharedProps,
+    Slots,
+    Usage,
+    User,
+} from '@/types';
 import ChangeDecision from '@/ui/change-decision';
 import Changes from '@/ui/changes';
+import Comments from '@/ui/comments';
 import ConfirmButton from '@/ui/confirm-button';
 import Entries from '@/ui/entries';
 import Notice from '@/ui/notice';
@@ -17,6 +28,7 @@ import Panel from '@/ui/panel';
 import PluginSlot from '@/ui/plugin-slot';
 import { Button } from '@/ui/shadcn/button';
 import StatusBadge from '@/ui/status-badge';
+import Tags from '@/ui/tags';
 import Term from '@/ui/term';
 
 // The chart library is large, so only pages that have a chart load it.
@@ -38,10 +50,11 @@ interface Props {
     history: AuditEntry[];
     openChange: ChangeRequest | null;
     usage: Usage | null;
+    discussion: Discussion;
     slots: Slots;
 }
 
-export default function Show({ allocation, summary, details, history, openChange, usage, slots }: Props) {
+export default function Show({ allocation, summary, details, history, openChange, usage, discussion, slots }: Props) {
     const { user } = usePage<SharedProps>().props;
     const waiting = allocation.status === 'approved' || openChange?.status === 'approved';
     const canChange = allocation.status === 'active' && summary.available && !openChange;
@@ -53,12 +66,15 @@ export default function Show({ allocation, summary, details, history, openChange
             <PageHeader
                 title={summary.resource}
                 context={
-                    <span className="flex flex-wrap items-center gap-2">
-                        <StatusBadge status={allocation.status} />
-                        <Link href={`/projects/${allocation.project.id}`} className="text-primary hover:underline">
-                            {allocation.project.name}
-                        </Link>
-                    </span>
+                    <div className="grid gap-1.5">
+                        <span className="flex flex-wrap items-center gap-2">
+                            <StatusBadge status={allocation.status} />
+                            <Link href={`/projects/${allocation.project.id}`} className="text-primary hover:underline">
+                                {allocation.project.name}
+                            </Link>
+                        </span>
+                        <Tags discussion={discussion} />
+                    </div>
                 }
             >
                 {canRenew && (
@@ -133,6 +149,7 @@ export default function Show({ allocation, summary, details, history, openChange
                         </Panel>
                     )}
                     <PluginSlot components={slots.main} />
+                    <Comments discussion={discussion} />
                     <Panel title="History">
                         <ol className="grid gap-2">
                             {history.map((entry) => (
@@ -166,6 +183,9 @@ function describe(entry: AuditEntry): string {
     const status = entry.changes.status;
     if (status) {
         return `${who} changed the status from ${String(status[0])} to ${String(status[1])}`;
+    }
+    if (entry.changes.tags) {
+        return `${who} changed the tags`;
     }
     if (entry.changes.ends_on) {
         return `${who} changed the end date`;

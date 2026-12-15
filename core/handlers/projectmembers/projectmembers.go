@@ -5,18 +5,19 @@
 package projectmembers
 
 import (
-	"context"
+	"errors"
+	"fmt"
+	"strings"
 
 	"go.laravel.com/auth"
 	"go.laravel.com/db"
 	"go.laravel.com/model"
-	"go.laravel.com/queue"
+	"go.laravel.com/rate"
 	"go.laravel.com/validation"
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
-	"coldfront.dev/core/allocations"
-	"coldfront.dev/core/audit"
+	"coldfront.dev/core/members"
 	"coldfront.dev/core/models"
 )
 
@@ -25,10 +26,10 @@ type newMember struct {
 }
 
 func (f *newMember) Rules() validation.Rules {
-	return validation.For(f, rule.Field(&f.Email, rule.Required, rule.Email,
-		model.Exists[models.User]("email").Message("No user has that email address.")))
+	return validation.For(f, rule.Field(&f.Email, rule.Required, rule.Email, rule.Max(255)))
 }
 
+// Store adds a user, or invites someone who has no account.
 func Store(r *web.Request) *web.Response {
 	project, err := model.FromRoute[models.Project](r, "project")
 	if err != nil {
@@ -42,25 +43,42 @@ func Store(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	user, err := model.Query[models.User]().WhereEq("email", form.Email).First(r)
+	email := strings.ToLower(form.Email)
+	user, err := model.Query[models.User]().WhereRaw("lower(email) = ?", email).First(r)
+	if db.IsNotFound(err) {
+		return invite(r, &project, email)
+	}
 	if err != nil {
 		return web.Fail(err)
 	}
-	member, err := model.Related[models.User](&project, "members").WhereEq("id", user.ID).Exists(r)
+	included, err := members.Includes(r, &project, &user)
 	if err != nil {
 		return web.Fail(err)
 	}
-	if member || user.ID == project.OwnerID {
+	if included {
 		return web.Invalid("email", "That user is already in this project.")
 	}
-	err = db.Transaction(r, func(ctx context.Context) error {
-		if err := model.Attach(ctx, &project, "members", user.ID); err != nil {
-			return err
+	if err := members.Add(r, &project, &user); err != nil {
+		return web.Fail(err)
+	}
+
+	return web.Back()
+}
+
+func invite(r *web.Request, project *models.Project, email string) *web.Response {
+	inviter := models.CurrentUser(r)
+	limit, key := rate.PerHour(20), fmt.Sprintf("invitations:%d", inviter.ID)
+	if _, err := rate.Check(r, key, limit); err != nil {
+		if tooMany, ok := errors.AsType[*rate.TooManyAttemptsError](err); ok {
+			return web.Fail(tooMany.On("email", "You sent many invitations. Please try again later."))
 		}
 
-		return changed(ctx, project, nil, user.Email)
-	})
-	if err != nil {
+		return web.Fail(err)
+	}
+	if err := rate.Hit(r, key, limit); err != nil {
+		return web.Fail(err)
+	}
+	if err := members.Invite(r, project, inviter, email); err != nil {
 		return web.Fail(err)
 	}
 
@@ -79,28 +97,9 @@ func Destroy(r *web.Request) *web.Response {
 	if err != nil {
 		return web.Fail(err)
 	}
-
-	err = db.Transaction(r, func(ctx context.Context) error {
-		removed, err := model.Detach(ctx, &project, "members", user.ID)
-		if err != nil || removed == 0 {
-			return err
-		}
-
-		return changed(ctx, project, user.Email, nil)
-	})
-	if err != nil {
+	if err := members.Remove(r, &project, &user); err != nil {
 		return web.Fail(err)
 	}
 
 	return web.Back()
-}
-
-func changed(ctx context.Context, project models.Project, before, after any) error {
-	if err := audit.Record(ctx, project, "updated", []model.Change{{Column: "member", Old: before, New: after}}); err != nil {
-		return err
-	}
-
-	_, err := queue.Dispatch(ctx, allocations.SyncProject{ProjectID: project.ID})
-
-	return err
 }

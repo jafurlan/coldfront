@@ -32,6 +32,8 @@ type Manifest struct {
 	Guards    []Guard
 	Nav       []NavItem
 	Slots     []Slot
+	// Subjects lists the zero values of the plugin's models that people can comment on and tag.
+	Subjects []models.Subject
 
 	// Frontend holds dist/plugin.js and dist/plugin.css. Leave it nil when the plugin has no components of its own.
 	Frontend fs.FS

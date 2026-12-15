@@ -55,6 +55,30 @@ export interface SharedProps {
     [key: string]: unknown;
 }
 
+export interface Tag {
+    id: number;
+    name: string;
+    color: string;
+}
+
+export interface Discussion {
+    type: string;
+    id: number;
+    comments: { id: number; author: string; body: string; created_at: string; can_delete: boolean }[];
+    tags: Tag[];
+    choices: Tag[] | null;
+}
+
+export interface Tenant {
+    id: number;
+    parent_id: number | null;
+    name: string;
+    path: string;
+    depth: number;
+    projects_count: number;
+    managers?: User[];
+}
+
 export interface AllocationRow {
     id: number;
     project: string;
@@ -63,6 +87,7 @@ export interface AllocationRow {
     available: boolean;
     status: string;
     ends_on: string | null;
+    tags?: Tag[];
 }
 
 export interface UsageRecord {

@@ -18,11 +18,13 @@ import (
 	"go.laravel.com/web"
 
 	"coldfront.dev/core/allocations"
+	"coldfront.dev/core/discussions"
 	"coldfront.dev/core/fields"
 	"coldfront.dev/core/handlers/forms"
 	"coldfront.dev/core/live"
 	"coldfront.dev/core/models"
 	"coldfront.dev/core/plugin"
+	"coldfront.dev/core/tenants"
 	"coldfront.dev/core/usage"
 )
 
@@ -31,6 +33,7 @@ type filters struct {
 	// Field and Value filter on one custom field.
 	Field string `json:"field"`
 	Value string `json:"value"`
+	Tag   int64  `json:"tag"`
 }
 
 func Index(r *web.Request) *web.Response {
@@ -59,7 +62,15 @@ func Index(r *web.Request) *web.Response {
 		query = query.WhereEq("custom_fields->"+filter.Field, values[filter.Field])
 	}
 
-	page, err := query.With("project").OrderByDesc("id").Paginate(r, r.Page(20))
+	if filter.Tag != 0 {
+		query = query.WhereRelationEq("tags", "id", filter.Tag)
+	}
+	tags, err := model.Query[models.Tag]().OrderBy("name").Get(r)
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	page, err := query.With("project", "tags").OrderByDesc("id").Paginate(r, r.Page(20))
 	if err != nil {
 		return web.Fail(err)
 	}
@@ -72,13 +83,20 @@ func Index(r *web.Request) *web.Response {
 		"filters":      filter,
 		"statuses":     models.Statuses,
 		"customFields": custom,
+		"tags":         tags,
 	}))
+}
+
+type offer struct {
+	plugin.Offer
+	// Projects lists the projects that may request a reserved resource, and is nil for the others.
+	Projects []int64 `json:"projects"`
 }
 
 type resourceChoice struct {
 	Type   string         `json:"type"`
 	Label  string         `json:"label"`
-	Offers []plugin.Offer `json:"offers"`
+	Offers []offer        `json:"offers"`
 	Fields []fields.Field `json:"fields"`
 }
 
@@ -91,11 +109,38 @@ func Create(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
+	reserved, err := tenants.Reserved(r)
+	if err != nil {
+		return web.Fail(err)
+	}
+	tree, err := tenants.Load(r)
+	if err != nil {
+		return web.Fail(err)
+	}
+	eligible := func(resource tenants.Resource) []int64 {
+		tenant, ok := reserved[resource]
+		if !ok {
+			return nil
+		}
+		ids := []int64{}
+		for _, project := range projects {
+			if tree.Within(project.TenantID, tenant) {
+				ids = append(ids, project.ID)
+			}
+		}
+
+		return ids
+	}
+
 	var choices []resourceChoice
 	for _, resource := range plugin.From(r).ResourceTypes() {
-		offers, err := resource.Offers(r)
+		available, err := resource.Offers(r)
 		if err != nil {
 			return web.Fail(fmt.Errorf("listing %s resources: %w", resource.Name(), err))
+		}
+		offers := make([]offer, len(available))
+		for i, choice := range available {
+			offers[i] = offer{choice, eligible(tenants.Resource{Type: resource.Name(), ID: choice.ID})}
 		}
 		definitions, err := resource.Extension.Fields(r)
 		if err != nil {
@@ -235,6 +280,10 @@ func Show(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
+	discussion, err := discussions.Of(r, &allocation)
+	if err != nil {
+		return web.Fail(err)
+	}
 	history, err := model.Query[models.AuditEntry]().
 		WhereEq("subject_type", allocation.MorphName()).
 		WhereEq("subject_id", allocation.ID).
@@ -253,6 +302,7 @@ func Show(r *web.Request) *web.Response {
 		"history":    history,
 		"openChange": open,
 		"usage":      chart,
+		"discussion": discussion,
 		"slots":      registry.Render(r, &allocation),
 	}))
 }

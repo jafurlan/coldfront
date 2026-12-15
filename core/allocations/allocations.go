@@ -18,6 +18,7 @@ import (
 	"coldfront.dev/core/fields"
 	"coldfront.dev/core/models"
 	"coldfront.dev/core/plugin"
+	"coldfront.dev/core/tenants"
 )
 
 var transitions = map[models.Status][]models.Status{
@@ -31,6 +32,10 @@ func Request(ctx context.Context, allocation *models.Allocation, extension field
 	allocation.Status = models.Requested
 
 	return db.Transaction(ctx, func(ctx context.Context) error {
+		resource := tenants.Resource{Type: allocation.ResourceType, ID: allocation.ResourceID}
+		if err := tenants.CheckRequest(ctx, allocation.ProjectID, resource); err != nil {
+			return err
+		}
 		if err := model.Create(ctx, allocation); err != nil {
 			return err
 		}

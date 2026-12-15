@@ -16,6 +16,7 @@ import (
 type Project struct {
 	ID           int64                   `json:"id"`
 	OwnerID      int64                   `json:"owner_id"`
+	TenantID     *int64                  `json:"tenant_id"`
 	Name         string                  `json:"name" search:"text"`
 	Description  *string                 `json:"description" search:"text"`
 	CustomFields db.JSON[map[string]any] `json:"custom_fields"`
@@ -25,13 +26,26 @@ type Project struct {
 	Owner       *User        `json:"owner,omitzero" model:"belongs_to"`
 	Members     []User       `json:"members,omitzero" model:"belongs_to_many,table=project_users"`
 	Allocations []Allocation `json:"allocations,omitzero" model:"has_many"`
+	Tags        []Tag        `json:"tags,omitzero" model:"morph_to_many,name=taggable"`
 
 	AllocationsCount *int `json:"allocations_count,omitzero" model:"count"`
 }
 
 func (Project) MorphName() string { return "project" }
 
-// ProjectsVisibleTo keeps the projects that user owns or belongs to, or every project for an administrator.
+func (p Project) AuthorizeView(ctx context.Context, user *User) error {
+	return ViewProject(&p)(ctx, user)
+}
+
+func (p Project) AuthorizeTag(ctx context.Context, user *User) error {
+	return UpdateProject(&p)(ctx, user)
+}
+
+func (p Project) SyncTags(ctx context.Context, ids []int64) (model.Changes[int64], error) {
+	return model.Sync(ctx, &p, "tags", ids)
+}
+
+// ProjectsVisibleTo keeps the projects that user owns, belongs to, or sees as the manager of a tenant, or every project for an administrator.
 func ProjectsVisibleTo(user *User) func(*model.Builder[Project]) *model.Builder[Project] {
 	return func(q *model.Builder[Project]) *model.Builder[Project] {
 		if user.IsAdmin {
@@ -39,7 +53,7 @@ func ProjectsVisibleTo(user *User) func(*model.Builder[Project]) *model.Builder[
 		}
 
 		return q.WhereGroup(func(q *model.Builder[Project]) *model.Builder[Project] {
-			return q.WhereEq("owner_id", user.ID).OrWhereRelationEq("members", "id", user.ID)
+			return q.WhereEq("owner_id", user.ID).OrWhereRelationEq("members", "id", user.ID).OrWhereRaw(managed, user.ID)
 		})
 	}
 }

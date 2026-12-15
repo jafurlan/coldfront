@@ -20,9 +20,14 @@ interface Named {
     name: string;
 }
 
+interface Offer extends Named {
+    /** The projects that may request a reserved resource, or null when all may. */
+    projects: number[] | null;
+}
+
 interface Props {
     projects: Named[];
-    resources: { type: string; label: string; offers: Named[]; fields: FieldDefinition[] }[];
+    resources: { type: string; label: string; offers: Offer[]; fields: FieldDefinition[] }[];
     customFields: FieldDefinition[];
 }
 
@@ -31,13 +36,18 @@ const choices = (records: Named[]) => records.map(({ id, name }) => ({ value: St
 export default function Create({ projects, resources, customFields }: Props) {
     const query = new URLSearchParams(usePage().url.split('?')[1]);
     const [type, setType] = useState(query.get('type') ?? resources[0]?.type);
+    const [project, setProject] = useState(
+        query.get('project') ?? (projects.length === 1 ? String(projects[0].id) : ''),
+    );
     const resource = resources.find((choice) => choice.type === type) ?? resources[0];
 
     if (!resource) {
         return <Notice title="There is nothing to request" message="No installed plugin offers resources." />;
     }
 
-    const onlyProject = projects.length === 1 ? String(projects[0].id) : '';
+    const offers = resource.offers.filter(
+        (offer) => offer.projects === null || !project || offer.projects.includes(Number(project)),
+    );
 
     return (
         <>
@@ -52,7 +62,8 @@ export default function Create({ projects, resources, customFields }: Props) {
                                         {...control}
                                         placeholder="Choose a project"
                                         options={choices(projects)}
-                                        defaultValue={query.get('project') ?? onlyProject}
+                                        value={project}
+                                        onChange={(event) => setProject(event.target.value)}
                                     />
                                 )}
                             </Field>
@@ -75,7 +86,7 @@ export default function Create({ projects, resources, customFields }: Props) {
                                         <NativeSelect
                                             {...control}
                                             placeholder="Choose one"
-                                            options={choices(resource.offers)}
+                                            options={choices(offers)}
                                             defaultValue={
                                                 query.get('type') === resource.type ? (query.get('resource') ?? '') : ''
                                             }

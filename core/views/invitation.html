@@ -1,0 +1,15 @@
+{{/*
+SPDX-FileCopyrightText: (C) University at Buffalo
+
+SPDX-License-Identifier: Apache-2.0
+*/}}
+{{template "mail::layout" .}}
+
+{{define "content"}}
+<h1>Join {{.Project}}</h1>
+<p>
+    {{.Inviter}} invited you to the project {{.Project}}. Accept to see its allocations and to ask for resources.
+    The invitation works until {{.ExpiresOn}}.
+</p>
+{{template "mail::button" (dict "Label" "Open invitation" "URL" .URL)}}
+{{end}}

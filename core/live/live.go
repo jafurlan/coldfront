@@ -22,11 +22,16 @@ import (
 
 // AllocationChanged carries no data. Pages that receive it load their props again, so each user still sees only what they may see.
 type AllocationChanged struct {
+	// AllocationID is zero when only the project changed.
 	AllocationID int64 `json:"-"`
 	ProjectID    int64 `json:"-"`
 }
 
 func (e AllocationChanged) BroadcastOn() []broadcast.Channel {
+	if e.AllocationID == 0 {
+		return []broadcast.Channel{Project(e.ProjectID), Anything()}
+	}
+
 	return []broadcast.Channel{Allocation(e.AllocationID), Project(e.ProjectID), Anything()}
 }
 
@@ -80,7 +85,25 @@ func Listeners() []laravel.Listener {
 		laravel.Listen(func(ctx context.Context, e model.Updated[models.ChangeRequest]) error {
 			return requestChanged(ctx, e.Model)
 		}),
+		laravel.Listen(func(ctx context.Context, e model.Created[models.Comment]) error { return commented(ctx, e.Model) }),
+		laravel.Listen(func(ctx context.Context, e model.Deleted[models.Comment]) error { return commented(ctx, e.Model) }),
 	}
+}
+
+func commented(ctx context.Context, comment models.Comment) error {
+	switch comment.CommentableType {
+	case models.Project{}.MorphName():
+		return event.Dispatch(ctx, AllocationChanged{ProjectID: comment.CommentableID})
+	case models.Allocation{}.MorphName():
+		allocation, err := model.Find[models.Allocation](ctx, comment.CommentableID)
+		if err != nil {
+			return err
+		}
+
+		return changed(ctx, allocation)
+	}
+
+	return nil
 }
 
 func changed(ctx context.Context, allocation models.Allocation) error {

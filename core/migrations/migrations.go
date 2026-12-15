@@ -24,6 +24,10 @@ var All = []db.Migration{
 	{Name: "2026_12_15_100000_create_change_requests_table", Run: createChangeRequestsTable},
 	{Name: "2026_12_16_100000_create_end_reminders_table", Run: createEndRemindersTable},
 	{Name: "2026_12_16_100100_create_usage_records_table", Run: createUsageRecordsTable},
+	{Name: "2026_12_18_100000_create_tenants_tables", Run: createTenantsTables},
+	{Name: "2026_12_18_100100_create_project_invitations_table", Run: createProjectInvitationsTable},
+	{Name: "2026_12_18_100200_create_comments_table", Run: createCommentsTable},
+	{Name: "2026_12_18_100300_create_tags_tables", Run: createTagsTables},
 }
 
 func createUsersTable(ctx context.Context) error {
@@ -148,5 +152,86 @@ func createUsageRecordsTable(ctx context.Context) error {
 		table.Timestamps()
 
 		table.Unique("allocation_id", "recorded_on")
+	})
+}
+
+func createTenantsTables(ctx context.Context) error {
+	err := schema.Create(ctx, "tenants", func(table *schema.Blueprint) {
+		table.ID()
+		table.ForeignID("parent_id").Nullable().References("tenants").RestrictOnDelete()
+		table.String("name")
+		table.Timestamps()
+	})
+	if err != nil {
+		return err
+	}
+	err = schema.Create(ctx, "tenant_managers", func(table *schema.Blueprint) {
+		table.ForeignID("tenant_id").Constrained().CascadeOnDelete()
+		table.ForeignID("user_id").Constrained().CascadeOnDelete()
+
+		table.Unique("tenant_id", "user_id")
+	})
+	if err != nil {
+		return err
+	}
+	err = schema.Create(ctx, "resource_tenants", func(table *schema.Blueprint) {
+		table.ID()
+		table.String("resource_type")
+		table.BigInteger("resource_id")
+		table.ForeignID("tenant_id").Constrained().RestrictOnDelete()
+		table.Timestamps()
+
+		table.Unique("resource_type", "resource_id")
+	})
+	if err != nil {
+		return err
+	}
+
+	return schema.Alter(ctx, "projects", func(table *schema.Blueprint) {
+		table.ForeignID("tenant_id").Nullable().Constrained().RestrictOnDelete()
+		table.Index("tenant_id")
+	})
+}
+
+func createProjectInvitationsTable(ctx context.Context) error {
+	return schema.Create(ctx, "project_invitations", func(table *schema.Blueprint) {
+		table.ID()
+		table.ForeignID("project_id").Constrained().CascadeOnDelete()
+		table.ForeignID("inviter_id").References("users").CascadeOnDelete()
+		table.String("email")
+		table.Timestamp("expires_at")
+		table.Timestamp("accepted_at").Nullable()
+		table.Timestamps()
+
+		table.Unique("project_id", "email")
+	})
+}
+
+func createCommentsTable(ctx context.Context) error {
+	return schema.Create(ctx, "comments", func(table *schema.Blueprint) {
+		table.ID()
+		table.Morphs("commentable")
+		table.ForeignID("user_id").Constrained().RestrictOnDelete()
+		table.Text("body")
+		table.Timestamps()
+	})
+}
+
+func createTagsTables(ctx context.Context) error {
+	err := schema.Create(ctx, "tags", func(table *schema.Blueprint) {
+		table.ID()
+		table.String("name").Unique()
+		table.String("color")
+		table.Timestamps()
+	})
+	if err != nil {
+		return err
+	}
+
+	return schema.Create(ctx, "taggables", func(table *schema.Blueprint) {
+		table.ForeignID("tag_id").Constrained().CascadeOnDelete()
+		table.Morphs("taggable")
+
+		table.Unique("tag_id", "taggable_type", "taggable_id")
 	})
 }

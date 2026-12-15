@@ -45,3 +45,18 @@ func (n AllocationExpired) Messages(*models.User) (notification.Messages, error)
 		Data:    n,
 	}}, nil
 }
+
+type ProjectInvited struct {
+	Project   string
+	Inviter   string
+	URL       string
+	ExpiresOn string
+}
+
+func (n ProjectInvited) Messages(notification.Routes) (notification.Messages, error) {
+	return notification.Messages{Mail: mail.Message{
+		Subject: fmt.Sprintf("%s invited you to %s", n.Inviter, n.Project),
+		View:    "coldfront::invitation",
+		Data:    n,
+	}}, nil
+}

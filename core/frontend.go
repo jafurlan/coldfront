@@ -122,6 +122,8 @@ func navigation(ctx context.Context, user *models.User, registry *plugin.Registr
 			{Label: "Resources", Route: "resources.index"},
 		}},
 		{Label: "Administration", Nav: []plugin.NavItem{
+			{Label: "Tenants", Route: "tenants.index", AdminOnly: true},
+			{Label: "Tags", Route: "tags.index", AdminOnly: true},
 			{Label: "Custom fields", Route: "custom-fields.index", AdminOnly: true},
 			{Label: "Change log", Route: "change-log.index", AdminOnly: true},
 		}},

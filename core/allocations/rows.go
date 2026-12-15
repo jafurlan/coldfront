@@ -23,6 +23,7 @@ type Row struct {
 	Available bool          `json:"available"`
 	Status    models.Status `json:"status"`
 	EndsOn    *date.Date    `json:"ends_on"`
+	Tags      []models.Tag  `json:"tags,omitzero"`
 }
 
 // NewRow expects the allocation's project and resource to be loaded. See LoadResources.
@@ -33,6 +34,7 @@ func NewRow(ctx context.Context, allocation models.Allocation) Row {
 		ResourceType: allocation.ResourceType,
 		Status:       allocation.Status,
 		EndsOn:       allocation.EndsOn,
+		Tags:         allocation.Tags,
 	}
 	if allocation.Project != nil {
 		row.Project = allocation.Project.Name
