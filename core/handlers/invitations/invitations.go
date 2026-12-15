@@ -18,6 +18,7 @@ import (
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
 
+	"coldfront.dev/core/accounts"
 	"coldfront.dev/core/members"
 	"coldfront.dev/core/models"
 )
@@ -98,6 +99,7 @@ func Resume(r *web.Request) *web.Response {
 
 type registration struct {
 	Name                 string `json:"name"`
+	Username             string `json:"username" transform:"lowercase"`
 	Password             string `json:"password"`
 	PasswordConfirmation string `json:"password_confirmation"`
 }
@@ -105,6 +107,7 @@ type registration struct {
 func (f *registration) Rules() validation.Rules {
 	return validation.For(f,
 		rule.Field(&f.Name, rule.Required, rule.Max(255)),
+		accounts.UnixName(&f.Username, model.Unique[models.User]()),
 		rule.Field(&f.Password, rule.Required, rule.Min(8), hash.Password, rule.Confirmed),
 	)
 }
@@ -140,7 +143,7 @@ func join(r *web.Request, invitation *models.ProjectInvitation) error {
 		return err
 	}
 	// The link came by email, so using it proves that the address is theirs.
-	user := models.User{Name: form.Name, Email: invitation.Email, EmailVerifiedAt: new(date.Now(r)), Password: password}
+	user := models.User{Name: form.Name, Username: form.Username, Email: invitation.Email, EmailVerifiedAt: new(date.Now(r)), Password: password}
 	err = db.Transaction(r, func(ctx context.Context) error {
 		if err := model.Create(ctx, &user); err != nil {
 			return err

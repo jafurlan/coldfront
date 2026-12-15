@@ -20,6 +20,7 @@ import (
 	"go.laravel.com/web"
 
 	"coldfront.dev/core/audit"
+	"coldfront.dev/core/fields"
 	"coldfront.dev/core/models"
 	"coldfront.dev/core/plugin"
 )
@@ -38,9 +39,15 @@ func New(client Client) plugin.Plugin {
 func (s storage) Register(app *laravel.Registrar) error {
 	app.Migrations(migrations...)
 	app.Seeders(laravel.Seeder{Name: "storage", Run: seed, WithoutEvents: true})
+	app.Listeners(audit.Listeners[Resource]()...)
 	app.Listeners(audit.Listeners[Quota]()...)
 	app.Web(func(route *routing.Router, _ *config.Config) {
-		route.Middleware(auth.Authenticate{}).Get("/storage-systems", index).Name("storage.index")
+		route.Middleware(auth.Authenticate{}).Group(func(route *routing.Router) {
+			route.Get("/storage-systems", index).Name("storage.index")
+			route.Post("/storage-systems", store).Name("storage.store")
+			route.Put("/storage-systems/{system}", update).Name("storage.update")
+			route.Delete("/storage-systems/{system}", destroy).Name("storage.destroy")
+		})
 	})
 
 	return nil
@@ -152,12 +159,14 @@ func (s storage) usage(ctx context.Context, allocation *models.Allocation) (*plu
 }
 
 type systemRow struct {
-	ID       int64   `json:"id"`
-	Name     string  `json:"name"`
-	RootPath string  `json:"root_path"`
-	Promised string  `json:"promised"`
-	Capacity string  `json:"capacity"`
-	Percent  float64 `json:"percent"`
+	ID       int64  `json:"id"`
+	Name     string `json:"name"`
+	RootPath string `json:"root_path"`
+	Promised string `json:"promised"`
+	Capacity string `json:"capacity"`
+	// ExactCapacity isn't rounded, so saving the form leaves it as it is.
+	ExactCapacity string  `json:"exact_capacity"`
+	Percent       float64 `json:"percent"`
 }
 
 func index(r *web.Request) *web.Response {
@@ -166,7 +175,7 @@ func index(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	return inertia.Render("plugins/storage/Systems", inertia.Props{"systems": rows})
+	return inertia.Render("plugins/storage/Systems", inertia.Props{"systems": rows, "canManage": models.CurrentUser(r).IsAdmin})
 }
 
 func space(ctx context.Context, _ *models.User) (*plugin.Component, error) {
@@ -190,12 +199,13 @@ func systems(ctx context.Context) ([]systemRow, error) {
 			return nil, err
 		}
 		rows = append(rows, systemRow{
-			ID:       resource.ID,
-			Name:     resource.Name,
-			RootPath: resource.RootPath,
-			Promised: number.FileSize(promised),
-			Capacity: number.FileSize(resource.CapacityBytes),
-			Percent:  float64(promised) / float64(max(resource.CapacityBytes, 1)) * 100,
+			ID:            resource.ID,
+			Name:          resource.Name,
+			RootPath:      resource.RootPath,
+			Promised:      number.FileSize(promised),
+			Capacity:      number.FileSize(resource.CapacityBytes),
+			ExactCapacity: fields.ExactBytes(resource.CapacityBytes),
+			Percent:       float64(promised) / float64(max(resource.CapacityBytes, 1)) * 100,
 		})
 	}
 

@@ -168,6 +168,13 @@ func (s *story) comment(daysAgo int, user *models.User, subject models.Subject, 
 	s.on(daysAgo, user, func(ctx context.Context) error { return model.Create(ctx, comment) })
 }
 
+// review adds the comment that came with a decision on an allocation.
+func (s *story) review(daysAgo int, admin *models.User, allocation *models.Allocation, decision models.Decision, body string) {
+	comment := &models.Comment{UserID: admin.ID, Body: body, Decision: &decision, CreatedAt: s.past(daysAgo)}
+	model.Associate(comment, "commentable", *allocation)
+	s.on(daysAgo, admin, func(ctx context.Context) error { return model.Create(ctx, comment) })
+}
+
 func (s *story) tag(daysAgo int, admin *models.User, name, color string) *models.Tag {
 	tag := &models.Tag{Name: name, Color: color}
 	s.on(daysAgo, admin, func(ctx context.Context) error { return model.Create(ctx, tag) })

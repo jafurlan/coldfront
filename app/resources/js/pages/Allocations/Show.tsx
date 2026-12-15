@@ -21,7 +21,7 @@ import ChangeDecision from '@/ui/change-decision';
 import Changes from '@/ui/changes';
 import Columns from '@/ui/columns';
 import { CommentList } from '@/ui/comments';
-import ConfirmButton from '@/ui/confirm-button';
+import DecisionButton from '@/ui/decision-button';
 import Entries from '@/ui/entries';
 import Notice from '@/ui/notice';
 import PageHeader from '@/ui/page-header';
@@ -210,35 +210,45 @@ function describe(entry: AuditEntry): string {
 }
 
 function Actions({ allocation }: Pick<Props, 'allocation'>) {
-    const change = (status: string) =>
-        router.put(`/allocations/${allocation.id}/status`, { status }, { preserveScroll: true });
+    const action = `/allocations/${allocation.id}/status`;
 
     switch (allocation.status) {
         case 'requested':
             return (
                 <>
-                    <ConfirmButton
+                    <DecisionButton
                         label="Deny"
                         question="Deny this request?"
-                        consequence="The requester can see that it was denied, and has to send a new request."
-                        onConfirm={() => change('denied')}
+                        consequence="The project doesn't get the resource. The requester can send a new request."
+                        action={action}
+                        status="denied"
                     />
-                    <Button onClick={() => change('approved')}>Approve</Button>
+                    <DecisionButton
+                        label="Approve"
+                        question="Approve this request?"
+                        consequence="The project gets access as soon as the resource is set up."
+                        action={action}
+                        status="approved"
+                    />
                 </>
             );
         case 'approved':
             return (
-                <Button variant="outline" onClick={() => change('approved')}>
+                <Button
+                    variant="outline"
+                    onClick={() => router.put(action, { status: 'approved' }, { preserveScroll: true })}
+                >
                     Provision again
                 </Button>
             );
         case 'active':
             return (
-                <ConfirmButton
+                <DecisionButton
                     label="Revoke"
                     question="Revoke this allocation?"
                     consequence="The project loses access to the resource. You can't undo this."
-                    onConfirm={() => change('revoked')}
+                    action={action}
+                    status="revoked"
                 />
             );
         default:

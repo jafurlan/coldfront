@@ -54,6 +54,8 @@ type QOS struct {
 
 func (QOS) TableName() string { return "slurm_qos" }
 
+func (QOS) MorphName() string { return "slurm.qos" }
+
 // Association is the Slurm data of one allocation.
 type Association struct {
 	ID           int64     `json:"id"`

@@ -29,6 +29,7 @@ type projectForm struct {
 	Name         string         `json:"name"`
 	Description  *string        `json:"description"`
 	TenantID     *int64         `json:"tenant_id"`
+	GroupID      *int64         `json:"group_id"`
 	CustomFields map[string]any `json:"custom_fields"`
 }
 
@@ -37,6 +38,7 @@ func (f *projectForm) Rules() validation.Rules {
 		rule.Field(&f.Name, rule.Required, rule.Max(100)),
 		rule.Field(&f.Description, rule.Max(2000)),
 		rule.Field(&f.TenantID, model.Exists[models.Tenant]("id")).Label("tenant"),
+		rule.Field(&f.GroupID, model.Exists[models.Group]("id")).Label("group"),
 	)
 }
 
@@ -104,20 +106,24 @@ func Index(r *web.Request) *web.Response {
 	})
 }
 
-// render shows the page that creates and edits projects. Only administrators choose the tenant, because it decides which resources the project may request.
+// render shows the page that creates and edits projects. Only administrators choose the tenant and the group, because they decide what the project may request and whose files it can reach.
 func render(r *web.Request, project *models.Project) *web.Response {
 	custom, err := fields.Custom(r, "project")
 	if err != nil {
 		return web.Fail(err)
 	}
 	var tree tenants.Tree
+	var groups []models.Group
 	if models.CurrentUser(r).IsAdmin {
+		if groups, err = model.Query[models.Group]().OrderBy("name").Get(r); err != nil {
+			return web.Fail(err)
+		}
 		if tree, err = tenants.Load(r); err != nil {
 			return web.Fail(err)
 		}
 	}
 
-	return inertia.Render("Projects/Form", inertia.Props{"project": project, "customFields": custom, "tenants": tree})
+	return inertia.Render("Projects/Form", inertia.Props{"project": project, "customFields": custom, "tenants": tree, "groups": groups})
 }
 
 func Create(r *web.Request) *web.Response { return render(r, nil) }
@@ -135,7 +141,7 @@ func Store(r *web.Request) *web.Response {
 		CustomFields: db.NewJSON(form.CustomFields),
 	}
 	if models.CurrentUser(r).IsAdmin {
-		project.TenantID = form.TenantID
+		project.TenantID, project.GroupID = form.TenantID, form.GroupID
 	}
 	if err := db.Transaction(r, func(ctx context.Context) error { return model.Create(ctx, &project) }); err != nil {
 		return web.Fail(err)
@@ -152,7 +158,7 @@ func Show(r *web.Request) *web.Response {
 	if err := auth.Authorize(r, models.ViewProject(&project)); err != nil {
 		return web.Fail(err)
 	}
-	if err := model.Load(r, &project, "owner", "members", "allocations"); err != nil {
+	if err := model.Load(r, &project, "owner", "members", "group", "allocations"); err != nil {
 		return web.Fail(err)
 	}
 	if err := allocations.LoadResources(r, project.Allocations); err != nil {
@@ -219,7 +225,7 @@ func Update(r *web.Request) *web.Response {
 
 	values := db.Values{"name": form.Name, "description": form.Description, "custom_fields": db.NewJSON(form.CustomFields)}
 	if models.CurrentUser(r).IsAdmin {
-		values["tenant_id"] = form.TenantID
+		values["tenant_id"], values["group_id"] = form.TenantID, form.GroupID
 	}
 	err = db.Transaction(r, func(ctx context.Context) error { return model.Update(ctx, &project, values) })
 	if err != nil {

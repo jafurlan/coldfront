@@ -24,6 +24,7 @@ Three costs come with it:
 | `app/` | One site: options, plugin list, React host, feature tests |
 | `plugins/storage/` | Adds a resource type, per-allocation data, an approval rule, provisioning, a page and a card |
 | `plugins/slurm/` | Adds two resource types, form choices from its own tables, provisioning, a page and a card |
+| `plugins/catalog/` | Adds resources that administrators define in the browser, each with its own questions |
 | `plugins/allocationsummary/` | Adds a card and an alert to project pages, and a settings page with no JavaScript |
 | `plugins/billing/` | Adds rates, discounts, monthly invoices and a card, for whatever the other plugins measure |
 | `plugins/research/` | Adds publications and funding to projects, found through Crossref and NSF. It has no resource type |
@@ -32,7 +33,7 @@ Three costs come with it:
 
 ## Extending the database
 
-There are two ways, for two kinds of people.
+There are three ways, depending on who does it and how much it has to do.
 
 **Administrators add custom fields.** A definition is a row in `custom_fields`. Values go in a JSONB `custom_fields` column on projects and allocations. Adding a field needs no migration, and the allocation list can filter on one.
 
@@ -50,7 +51,9 @@ Resources: []plugin.ResourceType{{
 }},
 ```
 
-Both kinds of field use the same `fields.Field` type. It validates with the framework's rules, and the request form shows every error at once, whoever added the field.
+**Administrators define whole resources.** The catalog plugin has one resource type, and each of its rows stores its own list of fields as JSONB. That suits things nobody automates, such as licenses and lab equipment. An approval makes such an allocation active without setting anything up.
+
+All of these fields use the same `fields.Field` type. It validates with the framework's rules, and the request form shows every error at once, whoever added the field.
 
 When a plugin is removed, its allocations stay. Core loads resources only for types that are installed and shows the rest as unavailable.
 
@@ -81,7 +84,7 @@ An `Extension` carries a resource type's own data:
 
 | Method | When it runs |
 |---|---|
-| `Fields` | Whenever a form or page needs the plugin's fields. It gets a context, so choices can come from the plugin's tables |
+| `Fields` | Whenever a form or page needs the plugin's fields. It gets a context and the resource's ID, so fields and choices can come from the plugin's tables and differ between resources |
 | `Create` | In the transaction that creates the allocation |
 | `Update` | In the transaction that approves a change. It can refuse with `plugin.Reject` |
 | `Provision` | After an approval, after each approved change, and when the project's members change |
@@ -150,6 +153,10 @@ Plugins run inside the site's process with full access to it. They are trusted c
 
 `Provision` makes the backing system match the saved values, so it has to be safe to repeat. One method then covers the first setup, changed limits, new members and retries after a crash. It runs while the allocation's row is locked, so a revocation waits for it and always cleans up last.
 
+An administrator can add a comment to a decision. It is saved with the allocation's other comments, marked with the decision, and goes in the email to the project's owner and the requester. Administrators get an email about each new request. Emails are sent only if the status really changed, and never to the person who decided.
+
+`core/plugin` has helpers for a plugin's own management pages. A resource can't be deleted once an allocation refers to it, and a storage path or a Slurm name can't change while open allocations use it.
+
 ## Change requests
 
 A member asks for other values or another end date on an active allocation. `requested → approved → applied`, or `requested → denied`. An allocation has one open request at a time.
@@ -161,6 +168,14 @@ The request stores the old and new values as text, so it stays readable after it
 Every night, `allocations:end` closes the active allocations whose last day has passed. It also emails the project's owner and the requester 30 days, 7 days and 1 day before the end. Each reminder is a row in `end_reminders`, so running the command twice sends nothing twice, and a missed night is caught up by the next one.
 
 A renewal is a change request with a later end date. An allocation with an open request doesn't expire until someone decides, so a slow administrator can't cut off a project.
+
+## Users and groups
+
+A username is a person's login name on clusters and storage systems, so it follows Unix rules and plugins get it instead of an email address. Changing one provisions the person's allocations again.
+
+Users are deactivated, not deleted, because allocations and the change log refer to them. A deactivated user can't log in, gets no email about allocations and is left out of provisioning. Invoices still go to a project's owner, even a deactivated one.
+
+A group contains the people whom administrators add, and everyone in the projects that belong to it. Nothing sends groups to another system yet.
 
 ## Tenants
 
@@ -209,6 +224,9 @@ Login, sessions, CSRF protection, login throttling, policies, models, relationsh
 - **Packages can't register searchable models.** `laravel.Registrar` has no method for them, so `coldfront.Install` sets the option, as it does for morph types.
 - **`RefreshDatabase` migrates once per test binary.** Tests with a different set of plugins need their own package, as in `app/tests/withoutstorage`.
 
+- **`rule.Regex` ignores `transform`.** It checks the value as it was sent, so a field with `transform:"lowercase"` still fails a lowercase pattern. The pattern in `core/accounts` ignores case for that reason.
+- **A nil slice reaches a page as `[]`.** A prop that can be missing has to be a pointer to the slice.
+
 ## Design choices that cost more than we'd like
 
 These work, but each needs more code or care than it looks like it should. They are worth another look before building on this.
@@ -229,6 +247,8 @@ These work, but each needs more code or care than it looks like it should. They 
 | Partial payments, credit notes and other currencies | More of the billing plugin. A payment covers the whole invoice, in US dollars |
 | Publications from an ORCID profile | Another `research.Source`. ORCID's API needs credentials |
 | REST API and tokens | The framework has API routes and tokens, but we found no OpenAPI generation |
+| A real Slurm connection | The plugin's client only logs. It needs one for `sacctmgr` or the Slurm REST API, and a job that imports clusters and partitions |
+| Groups in LDAP or on a storage system | A plugin that listens for changes to groups and projects |
 | LDAP and SAML | We found no framework support. They need a Go library behind `auth` |
 | Permissions that administrators edit | Policies are code here. Editable rules need their own tables and query scopes |
 | Types for `@coldfront/ui` | Plugins read them from `app/` by relative path. A plugin in another repository needs a published npm package |

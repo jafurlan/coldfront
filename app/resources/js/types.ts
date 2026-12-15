@@ -5,8 +5,10 @@
 export interface User {
     id: number;
     name: string;
+    username: string;
     email: string;
     is_admin: boolean;
+    deactivated_at: string | null;
 }
 
 export interface FieldOption {
@@ -64,7 +66,15 @@ export interface Tag {
 export interface Discussion {
     type: string;
     id: number;
-    comments: { id: number; author: string; body: string; created_at: string; can_delete: boolean }[];
+    comments: {
+        id: number;
+        author: string;
+        body: string;
+        /** What the author decided when they wrote this, or null for an ordinary comment. */
+        decision: 'approved' | 'denied' | 'revoked' | 'change_approved' | 'change_denied' | null;
+        created_at: string;
+        can_delete: boolean;
+    }[];
     tags: Tag[];
     choices: Tag[] | null;
 }
@@ -77,6 +87,12 @@ export interface Tenant {
     depth: number;
     projects_count: number;
     managers?: User[];
+}
+
+export interface Group {
+    id: number;
+    name: string;
+    description: string | null;
 }
 
 export interface AllocationRow {

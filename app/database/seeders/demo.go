@@ -18,6 +18,7 @@ import (
 	"coldfront.dev/core/fields"
 	"coldfront.dev/core/models"
 	"coldfront.dev/plugins/billing"
+	"coldfront.dev/plugins/catalog"
 	"coldfront.dev/plugins/slurm"
 	"coldfront.dev/plugins/storage"
 )
@@ -31,13 +32,14 @@ func demo(ctx context.Context) error {
 	}
 	s := &story{ctx: ctx, began: date.Now(ctx)}
 
-	ada := s.user("Ada Admin", "admin@example.com", factories.Admin)
-	pat := s.user("Pat Investigator", "pi@example.com")
-	sam := s.user("Sam Student", "student@example.com")
-	morgan := s.user("Morgan Glaciologist", "climate@example.com")
-	dana := s.user("Dana Dean", "dean@example.com")
-	robin := s.user("Robin Outsider", "outsider@example.com")
-	quinn := s.user("Quinn Engineer", "engineer@example.com")
+	ada := s.user("Ada Admin", "ada", "admin@example.com", factories.Admin)
+	pat := s.user("Pat Investigator", "pat", "pi@example.com")
+	sam := s.user("Sam Student", "sam", "student@example.com")
+	morgan := s.user("Morgan Glaciologist", "morgan", "climate@example.com")
+	dana := s.user("Dana Dean", "dana", "dean@example.com")
+	robin := s.user("Robin Outsider", "robin", "outsider@example.com")
+	s.user("Lee Alum", "lee", "alum@example.com", func(user *models.User) { user.DeactivatedAt = new(s.past(150)) })
+	quinn := s.user("Quinn Engineer", "quinn", "engineer@example.com")
 
 	s.on(200, ada, func(ctx context.Context) error { return model.CreateMany(ctx, customFields) })
 
@@ -53,6 +55,23 @@ func demo(ctx context.Context) error {
 	s.on(194, ada, func(ctx context.Context) error {
 		return model.Create(ctx, &billing.Allowance{
 			ResourceType: "storage.resource", ResourceID: idOf[storage.Resource](s, "Research storage"), Quantity: 1 << 40,
+		})
+	})
+
+	seats := []fields.Field{
+		{Name: "seats", Label: "Seats", Help: "One for each computer.", Type: fields.Integer, Required: true},
+		{Name: "platform", Label: "Platform", Type: fields.Select, Required: true, Options: []fields.Option{
+			{Value: "Linux", Label: "Linux"}, {Value: "macOS", Label: "macOS"}, {Value: "Windows", Label: "Windows"},
+		}},
+	}
+	s.on(199, ada, func(ctx context.Context) error {
+		return model.CreateMany(ctx, []catalog.Resource{
+			{Name: "Statistics license", Description: new("Yearly seats for the statistics package"), Available: true, Fields: db.NewJSON(seats)},
+			{Name: "Cryo microscope", Description: new("Sessions with an operator, on weekdays"), Available: true, Fields: db.NewJSON([]fields.Field{
+				{Name: "sessions", Label: "Sessions", Help: "Each one lasts four hours.", Type: fields.Integer, Required: true},
+				{Name: "first_choice", Label: "Preferred first day", Type: fields.Date},
+				{Name: "biohazard", Label: "The samples are hazardous", Type: fields.Boolean},
+			})},
 		})
 	})
 
@@ -85,6 +104,18 @@ func demo(ctx context.Context) error {
 		return model.Create(ctx, &billing.Discount{Reason: "Startup funds", ProjectID: &folding.ID, Percent: new(int64(25))})
 	})
 	s.join(178, folding, pat, sam)
+
+	icelab := models.Group{Name: "icelab", Description: new("Shared files of the ice modelers")}
+	s.on(177, ada, func(ctx context.Context) error {
+		if err := model.Create(ctx, &icelab); err != nil {
+			return err
+		}
+		if err := model.Attach(ctx, &icelab, "users", quinn.ID); err != nil {
+			return err
+		}
+
+		return model.Update(ctx, ice, db.Values{"group_id": icelab.ID})
+	})
 
 	permafrost := s.project(125, morgan, "Permafrost survey", "Maps frozen ground from aerial photos.", map[string]any{"field_of_science": "Earth science", "group_size": 3})
 	s.assign(124, ada, permafrost, earth)
@@ -125,6 +156,7 @@ func demo(ctx context.Context) error {
 		Justification: "A second copy of the training data", CustomFields: costCenter("BIO-7"),
 	})
 	s.decide(119, ada, copies, models.Denied)
+	s.review(119, ada, copies, models.DeniedAllocation, "Research storage already keeps two copies of everything.")
 
 	temporary := s.request(100, pat, folding, space(2), models.Allocation{
 		ResourceType: "storage.resource", ResourceID: idOf[storage.Resource](s, "Scratch"),
@@ -154,6 +186,7 @@ func demo(ctx context.Context) error {
 	s.on(58, ada, func(ctx context.Context) error { return allocations.DecideChange(ctx, larger.ID, models.ChangeDenied) })
 
 	s.decide(40, ada, temporary, models.Revoked)
+	s.review(40, ada, temporary, models.RevokedAllocation, "Nobody has opened these files for a month.")
 
 	// No installed plugin provides this type, so its page shows what is left when a plugin is removed.
 	tenancy := models.Allocation{
@@ -168,6 +201,12 @@ func demo(ctx context.Context) error {
 		Justification: "Exercises for the structural biology course", CustomFields: costCenter("BIO-9"),
 	})
 	s.activate(49, ada, course)
+
+	license := s.request(45, pat, folding, fields.Values{"seats": int64(3), "platform": "Linux"}, models.Allocation{
+		ResourceType: "catalog.resource", ResourceID: idOf[catalog.Resource](s, "Statistics license"), EndsOn: s.day(320),
+		Justification: "Error bars for the benchmark paper", CustomFields: costCenter("BIO-7"),
+	})
+	s.activate(44, ada, license)
 
 	s.use(structures, 174, 0, 1)
 	s.use(training, 169, 0, 3)
@@ -249,11 +288,11 @@ func hours(amount int64, qos any) fields.Values {
 	return fields.Values{"cpu_hours": amount, "qos": qos}
 }
 
-func (s *story) user(name, email string, states ...func(*models.User)) *models.User {
+func (s *story) user(name, username, email string, states ...func(*models.User)) *models.User {
 	if s.err != nil {
 		return &models.User{}
 	}
-	states = append(states, func(user *models.User) { user.Name, user.Email = name, email })
+	states = append(states, func(user *models.User) { user.Name, user.Username, user.Email = name, username, email })
 	user, err := factories.User.Create(s.ctx, states...)
 	s.err = err
 

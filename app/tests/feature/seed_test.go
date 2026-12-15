@@ -33,7 +33,7 @@ func TestTheDemoDataShowsEveryFeature(t *testing.T) {
 	for status, shown := range map[billing.Status]string{billing.Draft: "draft", billing.Sent: "overdue", billing.Paid: "paid"} {
 		client.ActingAs(&admin).Get(fmt.Sprintf("/billing/invoices?status=%s", status)).AssertOK().AssertProp("invoices.data.0.status", shown)
 	}
-	for _, page := range []string{"/tenants", "/tags", "/billing/reductions", "/research/publications", "/research/awards"} {
+	for _, page := range []string{"/users", "/groups", "/catalog", "/tenants", "/tags", "/billing/reductions", "/research/publications", "/research/awards"} {
 		client.ActingAs(&admin).Get(page).AssertOK()
 	}
 	dashboard := client.ActingAs(&admin).Get("/").LoadDeferredProps()
@@ -43,7 +43,7 @@ func TestTheDemoDataShowsEveryFeature(t *testing.T) {
 	} {
 		dashboard.AssertProp(fmt.Sprintf("charts.%d.title", i), title)
 	}
-	client.AssertDatabaseCount("project_invitations", 1).AssertDatabaseCount("comments", 3)
+	client.AssertDatabaseCount("project_invitations", 1).AssertDatabaseCount("comments", 5)
 	all, err := model.Query[models.Allocation]().Get(client.Context())
 	if err != nil {
 		t.Fatal(err)

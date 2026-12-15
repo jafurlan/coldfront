@@ -23,14 +23,27 @@ type Subject interface {
 	SyncTags(ctx context.Context, ids []int64) (model.Changes[int64], error)
 }
 
+// Decision is what an administrator decided when they wrote a comment.
+type Decision string
+
+const (
+	ApprovedAllocation Decision = "approved"
+	DeniedAllocation   Decision = "denied"
+	RevokedAllocation  Decision = "revoked"
+	ApprovedChange     Decision = "change_approved"
+	DeniedChange       Decision = "change_denied"
+)
+
 type Comment struct {
 	ID              int64
 	CommentableType string
 	CommentableID   int64
 	UserID          int64
 	Body            string
-	CreatedAt       time.Time
-	UpdatedAt       time.Time
+	// Decision is nil for ordinary comments.
+	Decision  *Decision
+	CreatedAt time.Time
+	UpdatedAt time.Time
 
 	User        *User   `model:"belongs_to"`
 	Commentable Subject `model:"morph_to"`

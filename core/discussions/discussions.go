@@ -26,11 +26,12 @@ type Discussion struct {
 }
 
 type comment struct {
-	ID        int64     `json:"id"`
-	Author    string    `json:"author"`
-	Body      string    `json:"body"`
-	CreatedAt time.Time `json:"created_at"`
-	CanDelete bool      `json:"can_delete"`
+	ID        int64            `json:"id"`
+	Author    string           `json:"author"`
+	Body      string           `json:"body"`
+	Decision  *models.Decision `json:"decision"`
+	CreatedAt time.Time        `json:"created_at"`
+	CanDelete bool             `json:"can_delete"`
 }
 
 // Of expects T to have a tags relationship, as models.Project does.
@@ -49,7 +50,7 @@ func Of[T any](ctx context.Context, subject *T) (Discussion, error) {
 	}
 	for _, record := range records {
 		discussion.Comments = append(discussion.Comments, comment{
-			record.ID, record.User.Name, record.Body, record.CreatedAt, MayDelete(user, &record),
+			record.ID, record.User.Name, record.Body, record.Decision, record.CreatedAt, MayDelete(user, &record),
 		})
 	}
 	if discussion.Tags, err = model.Related[models.Tag](subject, "tags").OrderBy("name").Get(ctx); err != nil {

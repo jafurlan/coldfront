@@ -5,8 +5,11 @@
 package changerequests
 
 import (
+	"context"
+
 	"go.laravel.com/auth"
 	"go.laravel.com/date"
+	"go.laravel.com/db"
 	"go.laravel.com/inertia"
 	"go.laravel.com/model"
 	"go.laravel.com/validation"
@@ -86,7 +89,7 @@ func Create(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 	extension := plugin.From(r).Extension(&allocation)
-	definitions, err := extension.Fields(r)
+	definitions, err := extension.Fields(r, allocation.ResourceID)
 	if err != nil {
 		return web.Fail(err)
 	}
@@ -133,7 +136,7 @@ func Store(r *web.Request) *web.Response {
 	}
 	var values fields.Values
 	form, err := forms.Validate(r, func(form newChange) (invalid validation.Errors, err error) {
-		definitions, err := plugin.From(r).Extension(&allocation).Fields(r)
+		definitions, err := plugin.From(r).Extension(&allocation).Fields(r, allocation.ResourceID)
 		if err != nil {
 			return nil, err
 		}
@@ -151,7 +154,14 @@ func Store(r *web.Request) *web.Response {
 		Reason:       form.Reason,
 		EndsOn:       form.EndsOn,
 	}
-	if err := allocations.RequestChange(r, &change, values); err != nil {
+	err = db.Transaction(r, func(ctx context.Context) error {
+		if err := allocations.RequestChange(ctx, &change, values); err != nil {
+			return err
+		}
+
+		return allocations.AnnounceChange(ctx, models.CurrentUser(r), &allocation, &change)
+	})
+	if err != nil {
 		return web.Fail(err)
 	}
 

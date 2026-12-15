@@ -17,6 +17,7 @@ const colors: Record<string, string> = {
     overdue: 'border-destructive/25 bg-destructive/10 text-destructive',
     void: 'border-border bg-muted text-muted-foreground',
     revoked: 'border-border bg-muted text-muted-foreground',
+    deactivated: 'border-border bg-muted text-muted-foreground',
     expired: 'border-border bg-muted text-muted-foreground',
 };
 

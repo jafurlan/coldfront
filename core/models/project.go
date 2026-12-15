@@ -6,6 +6,7 @@ package models
 
 import (
 	"context"
+	"slices"
 	"time"
 
 	"go.laravel.com/auth"
@@ -17,6 +18,7 @@ type Project struct {
 	ID           int64                   `json:"id"`
 	OwnerID      int64                   `json:"owner_id"`
 	TenantID     *int64                  `json:"tenant_id"`
+	GroupID      *int64                  `json:"group_id"`
 	Name         string                  `json:"name" search:"text"`
 	Description  *string                 `json:"description" search:"text"`
 	CustomFields db.JSON[map[string]any] `json:"custom_fields"`
@@ -24,11 +26,17 @@ type Project struct {
 	UpdatedAt    time.Time               `json:"updated_at"`
 
 	Owner       *User        `json:"owner,omitzero" model:"belongs_to"`
+	Group       *Group       `json:"group,omitzero" model:"belongs_to"`
 	Members     []User       `json:"members,omitzero" model:"belongs_to_many,table=project_users"`
 	Allocations []Allocation `json:"allocations,omitzero" model:"has_many"`
 	Tags        []Tag        `json:"tags,omitzero" model:"morph_to_many,name=taggable"`
 
 	AllocationsCount *int `json:"allocations_count,omitzero" model:"count"`
+}
+
+// ActiveUsers returns the owner and the members who may use what the project has. It expects both to be loaded.
+func (p Project) ActiveUsers() []User {
+	return slices.DeleteFunc(append([]User{*p.Owner}, p.Members...), func(user User) bool { return user.DeactivatedAt != nil })
 }
 
 func (Project) MorphName() string { return "project" }

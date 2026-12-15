@@ -38,7 +38,7 @@ func RequestChange(ctx context.Context, change *models.ChangeRequest, values fie
 		}
 
 		extension := plugin.From(ctx).Extension(&allocation)
-		definitions, err := extension.Fields(ctx)
+		definitions, err := extension.Fields(ctx, allocation.ResourceID)
 		if err != nil {
 			return err
 		}
@@ -91,12 +91,20 @@ func OpenChange(ctx context.Context, allocationID int64) (*models.ChangeRequest,
 
 // DecideChange approves or denies a change request. Approving one again starts its workflow again if the last run failed.
 func DecideChange(ctx context.Context, id int64, to models.ChangeStatus) error {
-	return db.Transaction(ctx, func(ctx context.Context) error {
-		change, err := model.Query[models.ChangeRequest]().WhereEq("id", id).LockForUpdate().First(ctx)
+	_, _, err := decideChange(ctx, id, to)
+
+	return err
+}
+
+// decideChange reports false when the change request already had the status.
+func decideChange(ctx context.Context, id int64, to models.ChangeStatus) (change models.ChangeRequest, changed bool, err error) {
+	err = db.Transaction(ctx, func(ctx context.Context) error {
+		change, err = model.Query[models.ChangeRequest]().WhereEq("id", id).LockForUpdate().First(ctx)
 		if err != nil {
 			return err
 		}
-		if change.Status != to {
+		changed = change.Status != to
+		if changed {
 			if change.Status != models.ChangeRequested {
 				return plugin.Reject(fmt.Sprintf("This change request is already %s.", change.Status))
 			}
@@ -116,6 +124,8 @@ func DecideChange(ctx context.Context, id int64, to models.ChangeStatus) error {
 
 		return err
 	})
+
+	return change, changed, err
 }
 
 // save writes the requested values to the allocation and its extension.
@@ -132,7 +142,7 @@ func save(ctx context.Context, change models.ChangeRequest) error {
 		return plugin.Reject("The plugin for this resource isn't installed.")
 	}
 
-	definitions, err := resource.Extension.Fields(ctx)
+	definitions, err := resource.Extension.Fields(ctx, allocation.ResourceID)
 	if err != nil {
 		return err
 	}

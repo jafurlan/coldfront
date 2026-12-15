@@ -8,6 +8,7 @@ import type { SharedProps } from '@/types';
 import Field from '@/ui/field';
 import GuestLayout from '@/ui/guest-layout';
 import Notice from '@/ui/notice';
+import PasswordFields from '@/ui/password-fields';
 import { Button } from '@/ui/shadcn/button';
 import { Input } from '@/ui/shadcn/input';
 
@@ -61,20 +62,25 @@ export default function Invitation({ invitation, project, inviter, state }: Prop
                                         {(control) => <Input {...control} autoComplete="name" />}
                                     </Field>
                                     <Field
-                                        name="password"
-                                        label="Choose a password"
-                                        help="At least 8 characters."
+                                        name="username"
+                                        label="Username"
+                                        help="Your login name here and on clusters. Letters, digits, dots, dashes and underscores."
                                         required
                                     >
                                         {(control) => (
-                                            <Input {...control} type="password" autoComplete="new-password" />
+                                            <Input
+                                                {...control}
+                                                autoComplete="username"
+                                                autoCapitalize="none"
+                                                spellCheck={false}
+                                                className="font-mono"
+                                                defaultValue={invitation.email
+                                                    .split('@')[0]
+                                                    .replace(/[^a-z0-9._-]/gi, '')}
+                                            />
                                         )}
                                     </Field>
-                                    <Field name="password_confirmation" label="Repeat the password" required>
-                                        {(control) => (
-                                            <Input {...control} type="password" autoComplete="new-password" />
-                                        )}
-                                    </Field>
+                                    <PasswordFields />
                                 </>
                             )}
                             <Button type="submit" disabled={processing}>

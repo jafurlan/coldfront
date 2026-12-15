@@ -28,6 +28,9 @@ var All = []db.Migration{
 	{Name: "2026_12_18_100100_create_project_invitations_table", Run: createProjectInvitationsTable},
 	{Name: "2026_12_18_100200_create_comments_table", Run: createCommentsTable},
 	{Name: "2026_12_18_100300_create_tags_tables", Run: createTagsTables},
+	{Name: "2026_12_19_100000_add_usernames_to_users", Run: addUsernames},
+	{Name: "2026_12_19_100100_create_groups_tables", Run: createGroupsTables},
+	{Name: "2026_12_19_100200_add_decision_to_comments", Run: addDecision},
 }
 
 func createUsersTable(ctx context.Context) error {
@@ -233,5 +236,62 @@ func createTagsTables(ctx context.Context) error {
 		table.Morphs("taggable")
 
 		table.Unique("tag_id", "taggable_type", "taggable_id")
+	})
+}
+
+// addUsernames gives existing users a name made from their email address. Two users can have the same one, so all but the first get their ID added.
+func addUsernames(ctx context.Context) error {
+	err := schema.Alter(ctx, "users", func(table *schema.Blueprint) {
+		table.String("username").Nullable()
+		table.Timestamp("deactivated_at").Nullable()
+	})
+	if err != nil {
+		return err
+	}
+	for _, query := range []string{
+		`update users set username = left(regexp_replace(lower(split_part(email, '@', 1)), '[^a-z0-9._-]+', '-', 'g'), 20)`,
+		`update users set username = 'u' || username where username !~ '^[a-z]'`,
+		`update users set username = username || '-' || id where exists (select 1 from users other where other.username = users.username and other.id < users.id)`,
+	} {
+		if _, err := db.Exec(ctx, query); err != nil {
+			return err
+		}
+	}
+
+	return schema.Alter(ctx, "users", func(table *schema.Blueprint) {
+		table.String("username").Change()
+		table.Unique("username")
+	})
+}
+
+func createGroupsTables(ctx context.Context) error {
+	err := schema.Create(ctx, "groups", func(table *schema.Blueprint) {
+		table.ID()
+		table.String("name").Unique()
+		table.String("description").Nullable()
+		table.Timestamps()
+	})
+	if err != nil {
+		return err
+	}
+	err = schema.Create(ctx, "group_users", func(table *schema.Blueprint) {
+		table.ForeignID("group_id").Constrained().CascadeOnDelete()
+		table.ForeignID("user_id").Constrained().CascadeOnDelete()
+
+		table.Unique("group_id", "user_id")
+	})
+	if err != nil {
+		return err
+	}
+
+	return schema.Alter(ctx, "projects", func(table *schema.Blueprint) {
+		table.ForeignID("group_id").Nullable().Constrained().RestrictOnDelete()
+		table.Index("group_id")
+	})
+}
+
+func addDecision(ctx context.Context) error {
+	return schema.Alter(ctx, "comments", func(table *schema.Blueprint) {
+		table.String("decision").Nullable()
 	})
 }

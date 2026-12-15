@@ -13,10 +13,8 @@ import (
 	laravel "go.laravel.com"
 	"go.laravel.com/auth"
 	"go.laravel.com/config"
-	"go.laravel.com/inertia"
 	"go.laravel.com/model"
 	"go.laravel.com/routing"
-	"go.laravel.com/web"
 
 	"coldfront.dev/core/audit"
 	"coldfront.dev/core/models"
@@ -37,9 +35,23 @@ func New(client Client) plugin.Plugin {
 func (s slurm) Register(app *laravel.Registrar) error {
 	app.Migrations(migrations...)
 	app.Seeders(laravel.Seeder{Name: "slurm", Run: seed, WithoutEvents: true})
+	app.Listeners(audit.Listeners[Cluster]()...)
+	app.Listeners(audit.Listeners[Partition]()...)
+	app.Listeners(audit.Listeners[QOS]()...)
 	app.Listeners(audit.Listeners[Association]()...)
 	app.Web(func(route *routing.Router, _ *config.Config) {
-		route.Middleware(auth.Authenticate{}).Get("/slurm", index).Name("slurm.index")
+		route.Middleware(auth.Authenticate{}).Prefix("/slurm").Name("slurm.").Group(func(route *routing.Router) {
+			route.Get("/", index).Name("index")
+			route.Post("/clusters", storeCluster).Name("clusters.store")
+			route.Put("/clusters/{cluster}", updateCluster).Name("clusters.update")
+			route.Delete("/clusters/{cluster}", destroyCluster).Name("clusters.destroy")
+			route.Post("/clusters/{cluster}/partitions", storePartition).Name("partitions.store")
+			route.Put("/partitions/{partition}", updatePartition).Name("partitions.update")
+			route.Delete("/partitions/{partition}", destroyPartition).Name("partitions.destroy")
+			route.Post("/qos", storeQOS).Name("qos.store")
+			route.Put("/qos/{qos}", updateQOS).Name("qos.update")
+			route.Delete("/qos/{qos}", destroyQOS).Name("qos.destroy")
+		})
 	})
 
 	return nil
@@ -134,15 +146,6 @@ func (s slurm) card(ctx context.Context, allocation *models.Allocation) (*plugin
 		"usedHours": used / 60,
 		"hours":     association.CPUHours,
 	}}, nil
-}
-
-func index(r *web.Request) *web.Response {
-	records, err := model.Query[Cluster]().OrderBy("name").With("partitions").Get(r)
-	if err != nil {
-		return web.Fail(err)
-	}
-
-	return inertia.Render("plugins/slurm/Clusters", inertia.Props{"clusters": records})
 }
 
 func seed(ctx context.Context) error {

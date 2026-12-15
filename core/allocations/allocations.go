@@ -46,12 +46,20 @@ func Request(ctx context.Context, allocation *models.Allocation, extension field
 
 // Transition changes an allocation's status, or returns an error made with plugin.Reject when the change isn't allowed. Repeating the current status starts its workflow again if the last run failed.
 func Transition(ctx context.Context, id int64, to models.Status) error {
-	return db.Transaction(ctx, func(ctx context.Context) error {
-		allocation, err := model.Query[models.Allocation]().WhereEq("id", id).LockForUpdate().First(ctx)
+	_, _, err := transition(ctx, id, to)
+
+	return err
+}
+
+// transition reports false when the allocation already had the status.
+func transition(ctx context.Context, id int64, to models.Status) (allocation models.Allocation, changed bool, err error) {
+	err = db.Transaction(ctx, func(ctx context.Context) error {
+		allocation, err = model.Query[models.Allocation]().WhereEq("id", id).LockForUpdate().First(ctx)
 		if err != nil {
 			return err
 		}
-		if allocation.Status != to {
+		changed = allocation.Status != to
+		if changed {
 			if err := move(ctx, &allocation, to); err != nil {
 				return err
 			}
@@ -67,6 +75,8 @@ func Transition(ctx context.Context, id int64, to models.Status) error {
 
 		return err
 	})
+
+	return allocation, changed, err
 }
 
 func move(ctx context.Context, allocation *models.Allocation, to models.Status) error {

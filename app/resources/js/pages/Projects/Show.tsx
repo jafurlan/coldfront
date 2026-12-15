@@ -4,7 +4,7 @@
 
 import { Link, router } from '@inertiajs/react';
 import { formatDay } from '@/lib/dates';
-import type { AllocationRow, Discussion, Entry, Slots, User } from '@/types';
+import type { AllocationRow, Discussion, Entry, Group, Slots, User } from '@/types';
 import AllocationTable from '@/ui/allocation-table';
 import Columns from '@/ui/columns';
 import Comments from '@/ui/comments';
@@ -20,7 +20,14 @@ import { Input } from '@/ui/shadcn/input';
 import Tags from '@/ui/tags';
 
 interface Props {
-    project: { id: number; name: string; description: string | null; owner: User; members: User[] };
+    project: {
+        id: number;
+        name: string;
+        description: string | null;
+        owner: User;
+        members: User[];
+        group: Group | null;
+    };
     allocations: AllocationRow[];
     details: Entry[];
     slots: Slots;
@@ -41,6 +48,8 @@ export default function Show({
     discussion,
     invitations,
 }: Props) {
+    const about = [...(project.group ? [{ label: 'Unix group', value: project.group.name }] : []), ...details];
+
     return (
         <>
             <PageHeader
@@ -80,12 +89,12 @@ export default function Show({
                     </>
                 }
             >
-                {(project.description || details.length > 0) && (
+                {(project.description || about.length > 0) && (
                     <Panel title="About">
                         {project.description && (
                             <p className="mb-5 max-w-prose whitespace-pre-line">{project.description}</p>
                         )}
-                        <Entries entries={details} />
+                        <Entries entries={about} />
                     </Panel>
                 )}
                 <PluginSlot components={slots.main} />

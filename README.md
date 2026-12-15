@@ -38,17 +38,18 @@ To work on the code, see [Development](#development).
 
 ## The demo data
 
-The seeder (`app/database/seeders/demo.go`) tells the story of a few research groups over the last 200 days. Every account has the password `password`:
+The seeder (`app/database/seeders/demo.go`) tells the story of a few research groups over the last 200 days. Log in with a username or an email address. Every account has the password `password`:
 
-| Email | Role |
-|---|---|
-| `admin@example.com` | Ada, the administrator |
-| `pi@example.com` | Pat, who owns "Protein folding at scale" |
-| `student@example.com` | Sam, a member of Pat's project |
-| `climate@example.com` | Morgan, who owns "Arctic ice models" |
-| `dean@example.com` | Dana, who manages the tenant "Arts and Sciences" and sees the projects in it |
-| `engineer@example.com` | Quinn, who has two new projects and no allocations |
-| `outsider@example.com` | Robin, who was removed from Pat's project and sees none |
+| Username | Email | Role |
+|---|---|---|
+| `ada` | `admin@example.com` | Ada, the administrator |
+| `pat` | `pi@example.com` | Pat, who owns "Protein folding at scale" |
+| `sam` | `student@example.com` | Sam, a member of Pat's project |
+| `morgan` | `climate@example.com` | Morgan, who owns "Arctic ice models" |
+| `dana` | `dean@example.com` | Dana, who manages the tenant "Arts and Sciences" and sees the projects in it |
+| `quinn` | `engineer@example.com` | Quinn, who has two new projects and no allocations |
+| `robin` | `outsider@example.com` | Robin, who was removed from Pat's project and sees none |
+| `lee` | `alum@example.com` | Lee, whose account is deactivated, so logging in fails |
 
 | To see | Look at |
 |---|---|
@@ -69,7 +70,9 @@ The seeder (`app/database/seeders/demo.go`) tells the story of a few research gr
 | Papers and grants | **Publications** and **Funding** |
 | Statistics on allocations, projects, CPU hours, charges, papers and grants | The bottom of the dashboard |
 | An invitation that waits for an answer | The members of Pat's project |
-| Denied and revoked allocations | Pat's two `Scratch` allocations that aren't waiting |
+| Denied and revoked allocations, with the reason | Pat's two `Scratch` allocations that aren't waiting |
+| Resources that administrators defined, with their own questions | **Catalog**, as Ada, and Pat's `Statistics license` allocation |
+| A group that gets its people from a project | `icelab` in **Groups**, as Ada |
 | What is left when a plugin is removed | Morgan's "Unavailable resource" |
 | Applied, denied and waiting change requests | **Change requests** |
 | Who changed what | **Change log**, as Ada |
@@ -79,7 +82,7 @@ The seeder (`app/database/seeders/demo.go`) tells the story of a few research gr
 Keep `queue:work` and `reverb:start` running, because approvals finish in the background and then update open pages.
 
 1. Open Sam's request for the `general` partition in two browsers, as Ada and as Sam. Approve it as Ada, and watch Sam's page change.
-2. Approve Pat's request for 10 TB of `Scratch`. The storage plugin refuses, because only 5 TB exist.
+2. Approve Pat's request for 10 TB of `Scratch`. The storage plugin refuses, because only 5 TB exist. Deny it with a comment instead, and `queue:work` logs the email to Pat.
 3. Approve Morgan's waiting change request. The CPU hours and the end date change together.
 4. As Pat, add `outsider@example.com` to the project. `queue:work` logs the updated Slurm account.
 5. As Ada, add a custom field, then open the request form.
@@ -89,7 +92,10 @@ Keep `queue:work` and `reverb:start` running, because approvals finish in the ba
 9. As Ada, open a draft in **Invoices**. Add a discount, recalculate the draft, send it and record the payment. Then print it.
 10. As Pat, add `someone@example.com` to the project. Open the link that `queue:work` logs in a private window, and create the account.
 11. As Pat, add a paper by its DOI, such as `10.1038/s41586-021-03819-2`. This asks api.crossref.org, and funding asks api.nsf.gov.
-12. Remove `storage.New(...)` and its import from `app/bootstrap/plugins.go`, then restart. The storage allocations are still listed.
+12. As Ada, add a resource to the **Catalog**, give it a field and open it for requests. Then request it as Pat.
+13. As Ada, add a partition in **Clusters**, or try to lower the capacity of `Research storage` below what is promised.
+14. As Ada, deactivate Sam in **Users**. Sam is logged out, and `queue:work` logs the Slurm account without them.
+15. Remove `storage.New(...)` and its import from `app/bootstrap/plugins.go`, then restart. The storage allocations are still listed.
 
 ## Development
 
@@ -135,8 +141,8 @@ Before you commit, run `npm run build`, which also checks the types. It needs th
 The tests need the database from `docker compose` and a built frontend (`npm run build` in `app/`). They use databases of their own, so your data is safe. From the top folder:
 
 ```bash
-go vet ./app/... ./core/... ./plugins/storage/... ./plugins/slurm/... ./plugins/allocationsummary/... ./plugins/billing/... ./plugins/research/...
-go test ./app/... ./core/... ./plugins/storage/... ./plugins/slurm/... ./plugins/allocationsummary/... ./plugins/billing/... ./plugins/research/...
+go vet ./app/... ./core/... ./plugins/storage/... ./plugins/slurm/... ./plugins/catalog/... ./plugins/allocationsummary/... ./plugins/billing/... ./plugins/research/...
+go test ./app/... ./core/... ./plugins/storage/... ./plugins/slurm/... ./plugins/catalog/... ./plugins/allocationsummary/... ./plugins/billing/... ./plugins/research/...
 npm --prefix app run check        # format, lint and types
 npm --prefix app run check:fix    # fixes what it can
 ```

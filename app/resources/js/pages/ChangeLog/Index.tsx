@@ -23,7 +23,12 @@ interface Props {
     filters: { subject: string; action: string };
 }
 
-const pages: Record<string, string> = { allocation: '/allocations', project: '/projects' };
+const pages: Record<string, (id: number) => string> = {
+    allocation: (id) => `/allocations/${id}`,
+    group: (id) => `/groups/${id}`,
+    project: (id) => `/projects/${id}`,
+    user: (id) => `/users/${id}/edit`,
+};
 
 function show(value: unknown): string {
     if (value === null || value === undefined || value === '') {
@@ -80,7 +85,7 @@ export default function Index({ entries, subjects, filters }: Props) {
                                 <TableCell>
                                     {pages[entry.subject_type] && entry.action !== 'deleted' ? (
                                         <Link
-                                            href={`${pages[entry.subject_type]}/${entry.subject_id}`}
+                                            href={pages[entry.subject_type](entry.subject_id)}
                                             className="text-primary hover:underline"
                                         >
                                             {sentence(entry.subject_type)} {entry.subject_id}

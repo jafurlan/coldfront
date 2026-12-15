@@ -1,0 +1,13 @@
+{{/*
+SPDX-FileCopyrightText: (C) University at Buffalo
+
+SPDX-License-Identifier: Apache-2.0
+*/}}
+{{template "mail::layout" .}}
+
+{{define "content"}}
+<h1>Welcome, {{.Name}}</h1>
+<p>You have an account at {{config.App.Name}}. Your username is {{.Username}}. Choose a password to log in.</p>
+{{template "mail::button" (dict "Label" "Choose a password" "URL" .URL)}}
+<p>The button works for an hour. After that, <a href="{{route "password.request"}}">ask for a new link</a>.</p>
+{{end}}

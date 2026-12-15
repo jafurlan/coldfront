@@ -16,6 +16,7 @@ export { default as Filters } from '@/ui/filters';
 export { default as FormDialog } from '@/ui/form-dialog';
 export { default as Meter } from '@/ui/meter';
 export { default as NativeSelect } from '@/ui/native-select';
+export { default as NewField, fieldType } from '@/ui/new-field';
 export { default as Nothing } from '@/ui/nothing';
 export { default as Notice } from '@/ui/notice';
 export { default as PageHeader } from '@/ui/page-header';

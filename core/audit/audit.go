@@ -50,7 +50,12 @@ func RecordOn(ctx context.Context, subjectType string, subjectID int64, action s
 
 	entry.Changes = db.NewJSON(map[string][2]any{})
 	for _, change := range changes {
-		if change.Column != "updated_at" {
+		switch change.Column {
+		case "updated_at":
+		case "password":
+			// The change log says that it changed, but never holds the hash.
+			entry.Changes.V[change.Column] = [2]any{"hidden", "hidden"}
+		default:
 			entry.Changes.V[change.Column] = [2]any{change.Old, change.New}
 		}
 	}

@@ -14,11 +14,16 @@ import (
 	"coldfront.dev/core/models"
 )
 
-type Ending struct {
+// Subject is the allocation that an email is about.
+type Subject struct {
 	AllocationID int64
 	Resource     string
 	Project      string
-	EndsOn       string
+}
+
+type Ending struct {
+	Subject
+	EndsOn string
 }
 
 type AllocationEndsSoon struct {

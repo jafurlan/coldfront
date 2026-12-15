@@ -5,6 +5,7 @@
 package allocations
 
 import (
+	"context"
 	"fmt"
 	"slices"
 
@@ -89,15 +90,15 @@ func Index(r *web.Request) *web.Response {
 
 type offer struct {
 	plugin.Offer
-	// Projects lists the projects that may request a reserved resource, and is nil for the others.
-	Projects []int64 `json:"projects"`
+	// Projects lists the projects that may request a reserved resource, and is nil for the others. It is a pointer because pages get a nil slice as an empty list.
+	Projects *[]int64       `json:"projects"`
+	Fields   []fields.Field `json:"fields"`
 }
 
 type resourceChoice struct {
-	Type   string         `json:"type"`
-	Label  string         `json:"label"`
-	Offers []offer        `json:"offers"`
-	Fields []fields.Field `json:"fields"`
+	Type   string  `json:"type"`
+	Label  string  `json:"label"`
+	Offers []offer `json:"offers"`
 }
 
 func Create(r *web.Request) *web.Response {
@@ -117,7 +118,7 @@ func Create(r *web.Request) *web.Response {
 	if err != nil {
 		return web.Fail(err)
 	}
-	eligible := func(resource tenants.Resource) []int64 {
+	eligible := func(resource tenants.Resource) *[]int64 {
 		tenant, ok := reserved[resource]
 		if !ok {
 			return nil
@@ -129,7 +130,7 @@ func Create(r *web.Request) *web.Response {
 			}
 		}
 
-		return ids
+		return &ids
 	}
 
 	var choices []resourceChoice
@@ -140,13 +141,13 @@ func Create(r *web.Request) *web.Response {
 		}
 		offers := make([]offer, len(available))
 		for i, choice := range available {
-			offers[i] = offer{choice, eligible(tenants.Resource{Type: resource.Name(), ID: choice.ID})}
+			definitions, err := resource.Extension.Fields(r, choice.ID)
+			if err != nil {
+				return web.Fail(err)
+			}
+			offers[i] = offer{choice, eligible(tenants.Resource{Type: resource.Name(), ID: choice.ID}), definitions}
 		}
-		definitions, err := resource.Extension.Fields(r)
-		if err != nil {
-			return web.Fail(err)
-		}
-		choices = append(choices, resourceChoice{resource.Name(), resource.Label, offers, definitions})
+		choices = append(choices, resourceChoice{resource.Name(), resource.Label, offers})
 	}
 	custom, err := fields.Custom(r, "allocation")
 	if err != nil {
@@ -206,7 +207,7 @@ func Store(r *web.Request) *web.Response {
 		if !slices.ContainsFunc(offers, func(offer plugin.Offer) bool { return offer.ID == form.ResourceID }) {
 			invalid.Add("resource_id", "That resource can't be requested.")
 		}
-		if definitions, err = resource.Extension.Fields(r); err != nil {
+		if definitions, err = resource.Extension.Fields(r, form.ResourceID); err != nil {
 			return nil, err
 		}
 		values, failed, err := fields.Validate(r, "extension", definitions, form.Extension)
@@ -234,7 +235,14 @@ func Store(r *web.Request) *web.Response {
 		EndsOn:        form.EndsOn,
 		CustomFields:  db.NewJSON(map[string]any(custom)),
 	}
-	if err := allocations.Request(r, &allocation, extension); err != nil {
+	err = db.Transaction(r, func(ctx context.Context) error {
+		if err := allocations.Request(ctx, &allocation, extension); err != nil {
+			return err
+		}
+
+		return allocations.AnnounceRequest(ctx, models.CurrentUser(r), &allocation)
+	})
+	if err != nil {
 		return web.Fail(err)
 	}
 
@@ -262,7 +270,7 @@ func Show(r *web.Request) *web.Response {
 	}
 	registry := plugin.From(r)
 	extension := registry.Extension(&allocation)
-	definitions, err := extension.Fields(r)
+	definitions, err := extension.Fields(r, allocation.ResourceID)
 	if err != nil {
 		return web.Fail(err)
 	}

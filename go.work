@@ -5,6 +5,7 @@ use (
 	./core
 	./plugins/allocationsummary
 	./plugins/billing
+	./plugins/catalog
 	./plugins/research
 	./plugins/slurm
 	./plugins/storage

@@ -188,13 +188,22 @@ func ParseBytes(text string) (int64, error) {
 	return int64(bytes), nil
 }
 
+// Size is the rule for a size that ParseBytes reads.
+var Size = rule.Func(func(_ context.Context, field validation.Field) error {
+	if size, err := ParseBytes(field.String()); err != nil || size == 0 {
+		return field.Fail("The :attribute must be a size, such as 10 TB.")
+	}
+
+	return nil
+})
+
 // Input returns values as the text that a form shows for editing.
 func Input(fields []Field, values Values) map[string]any {
 	input := map[string]any{}
 	for _, field := range fields {
 		value := values[field.Name]
 		if size, ok := value.(int64); ok && field.Type == Bytes {
-			value = exactBytes(size)
+			value = ExactBytes(size)
 		}
 		if cents, ok := value.(int64); ok && field.Type == Money {
 			value = fmt.Sprintf("%d.%02d", cents/100, cents%100)
@@ -205,8 +214,8 @@ func Input(fields []Field, values Values) map[string]any {
 	return input
 }
 
-// exactBytes uses the largest unit that divides bytes evenly, because number.FileSize rounds, and saving a form would change the value.
-func exactBytes(bytes int64) string {
+// ExactBytes uses the largest unit that divides bytes evenly, because number.FileSize rounds, and saving a form would change the value.
+func ExactBytes(bytes int64) string {
 	units := []string{"B", "KB", "MB", "GB", "TB", "PB"}
 	unit := 0
 	for bytes != 0 && bytes%1024 == 0 && unit < len(units)-1 {

@@ -63,7 +63,7 @@ func Store(r *web.Request) *web.Response {
 }
 
 func Edit(r *web.Request) *web.Response {
-	tenant, err := administered(r)
+	tenant, err := plugin.Administered[models.Tenant](r, "tenant")
 	if err != nil {
 		return web.Fail(err)
 	}
@@ -85,7 +85,7 @@ func Edit(r *web.Request) *web.Response {
 }
 
 func Update(r *web.Request) *web.Response {
-	tenant, err := administered(r)
+	tenant, err := plugin.Administered[models.Tenant](r, "tenant")
 	if err != nil {
 		return web.Fail(err)
 	}
@@ -111,7 +111,7 @@ func Update(r *web.Request) *web.Response {
 }
 
 func Destroy(r *web.Request) *web.Response {
-	tenant, err := administered(r)
+	tenant, err := plugin.Administered[models.Tenant](r, "tenant")
 	if err != nil {
 		return web.Fail(err)
 	}
@@ -137,14 +137,6 @@ func Destroy(r *web.Request) *web.Response {
 	return web.RedirectRoute("tenants.index")
 }
 
-func administered(r *web.Request) (models.Tenant, error) {
-	if err := auth.Authorize(r, models.Administer()); err != nil {
-		return models.Tenant{}, err
-	}
-
-	return model.FromRoute[models.Tenant](r, "tenant")
-}
-
 type newManager struct {
 	Email string `json:"email"`
 }
@@ -154,7 +146,7 @@ func (f *newManager) Rules() validation.Rules {
 }
 
 func StoreManager(r *web.Request) *web.Response {
-	tenant, err := administered(r)
+	tenant, err := plugin.Administered[models.Tenant](r, "tenant")
 	if err != nil {
 		return web.Fail(err)
 	}
@@ -191,7 +183,7 @@ func StoreManager(r *web.Request) *web.Response {
 }
 
 func DestroyManager(r *web.Request) *web.Response {
-	tenant, err := administered(r)
+	tenant, err := plugin.Administered[models.Tenant](r, "tenant")
 	if err != nil {
 		return web.Fail(err)
 	}

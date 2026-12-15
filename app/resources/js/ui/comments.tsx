@@ -18,6 +18,14 @@ export default function Comments({ discussion }: { discussion: Discussion }) {
     );
 }
 
+const decisions = {
+    approved: 'approved the request',
+    denied: 'denied the request',
+    revoked: 'revoked the allocation',
+    change_approved: 'approved a change',
+    change_denied: 'denied a change',
+};
+
 export function CommentList({ discussion }: { discussion: Discussion }) {
     return (
         <>
@@ -26,7 +34,10 @@ export function CommentList({ discussion }: { discussion: Discussion }) {
                     {discussion.comments.map((comment) => (
                         <li key={comment.id}>
                             <div className="flex min-h-6 flex-wrap items-center gap-x-2">
-                                <span className="font-medium">{comment.author}</span>
+                                <span>
+                                    <span className="font-medium">{comment.author}</span>
+                                    {comment.decision && ` ${decisions[comment.decision]}`}
+                                </span>
                                 <time dateTime={comment.created_at} className="text-muted-foreground">
                                     {new Date(comment.created_at).toLocaleString()}
                                 </time>

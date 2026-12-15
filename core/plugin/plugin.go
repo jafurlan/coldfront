@@ -64,7 +64,8 @@ type Offer struct {
 
 // Extension keeps plugin data for each allocation of a resource, in the plugin's own tables.
 type Extension interface {
-	Fields(ctx context.Context) ([]fields.Field, error)
+	// Fields returns what a request for this resource asks. The resource may no longer exist.
+	Fields(ctx context.Context, resourceID int64) ([]fields.Field, error)
 	// Create runs in the transaction that creates the allocation.
 	Create(ctx context.Context, allocation *models.Allocation, values fields.Values) error
 	// Update saves the values of an approved change, in the transaction that approves it. Return an error made with Reject to refuse it. Guards don't run for changes.
@@ -96,7 +97,7 @@ type NavItem struct {
 // none is the extension of allocations that carry no plugin data.
 type none struct{}
 
-func (none) Fields(context.Context) ([]fields.Field, error) { return nil, nil }
+func (none) Fields(context.Context, int64) ([]fields.Field, error) { return nil, nil }
 
 func (none) Create(context.Context, *models.Allocation, fields.Values) error { return nil }
 

@@ -8,6 +8,7 @@ import (
 	"context"
 	"fmt"
 
+	laravel "go.laravel.com"
 	"go.laravel.com/db"
 	"go.laravel.com/model"
 
@@ -19,14 +20,19 @@ type extension struct {
 	client Client
 }
 
-func (extension) Fields(ctx context.Context) ([]fields.Field, error) {
-	records, err := model.Query[QOS]().OrderBy("name").Get(ctx)
+// levels is loaded once for each request, because the request form asks for the fields of every cluster and partition.
+var levels = laravel.Once(func(ctx context.Context) ([]QOS, error) {
+	return model.Query[QOS]().OrderBy("name").Get(ctx)
+})
+
+func (extension) Fields(ctx context.Context, _ int64) ([]fields.Field, error) {
+	records, err := levels(ctx)
 	if err != nil {
 		return nil, err
 	}
-	levels := make([]fields.Option, 0, len(records))
+	options := make([]fields.Option, 0, len(records))
 	for _, record := range records {
-		levels = append(levels, fields.Option{Value: record.Name, Label: record.Description})
+		options = append(options, fields.Option{Value: record.Name, Label: record.Description})
 	}
 
 	return []fields.Field{
@@ -38,7 +44,7 @@ func (extension) Fields(ctx context.Context) ([]fields.Field, error) {
 			Required: true,
 			Min:      new(int64(1)),
 		},
-		{Name: "qos", Label: "Priority", Type: fields.Select, Options: levels},
+		{Name: "qos", Label: "Priority", Type: fields.Select, Options: options},
 	}, nil
 }
 
@@ -96,9 +102,8 @@ func (e extension) Provision(ctx context.Context, allocation *models.Allocation)
 		return err
 	}
 	account := association.describe()
-	account.Users = append(account.Users, project.Owner.Email)
-	for _, member := range project.Members {
-		account.Users = append(account.Users, member.Email)
+	for _, user := range project.ActiveUsers() {
+		account.Users = append(account.Users, user.Username)
 	}
 	if err := e.client.SetAccount(ctx, account); err != nil {
 		return fmt.Errorf("slurm: setting the account %s: %w", account.Name, err)

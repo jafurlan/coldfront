@@ -22,11 +22,12 @@ interface Named {
 interface Offer extends Named {
     /** The projects that may request a reserved resource, or null when all may. */
     projects: number[] | null;
+    fields: FieldDefinition[];
 }
 
 interface Props {
     projects: Named[];
-    resources: { type: string; label: string; offers: Offer[]; fields: FieldDefinition[] }[];
+    resources: { type: string; label: string; offers: Offer[] }[];
     customFields: FieldDefinition[];
 }
 
@@ -35,6 +36,7 @@ const choices = (records: Named[]) => records.map(({ id, name }) => ({ value: St
 export default function Create({ projects, resources, customFields }: Props) {
     const query = new URLSearchParams(usePage().url.split('?')[1]);
     const [type, setType] = useState(query.get('type') ?? resources[0]?.type);
+    const [chosen, setChosen] = useState(query.get('resource') ?? '');
     const [project, setProject] = useState(
         query.get('project') ?? (projects.length === 1 ? String(projects[0].id) : ''),
     );
@@ -47,6 +49,7 @@ export default function Create({ projects, resources, customFields }: Props) {
     const offers = resource.offers.filter(
         (offer) => offer.projects === null || !project || offer.projects.includes(Number(project)),
     );
+    const offer = offers.find((candidate) => String(candidate.id) === chosen);
 
     return (
         <>
@@ -78,7 +81,10 @@ export default function Create({ projects, resources, customFields }: Props) {
                                         label: choice.label,
                                     }))}
                                     value={resource.type}
-                                    onChange={(event) => setType(event.target.value)}
+                                    onChange={(event) => {
+                                        setType(event.target.value);
+                                        setChosen('');
+                                    }}
                                 />
                             )}
                         </Field>
@@ -89,13 +95,12 @@ export default function Create({ projects, resources, customFields }: Props) {
                                         {...control}
                                         placeholder="Choose one"
                                         options={choices(offers)}
-                                        defaultValue={
-                                            query.get('type') === resource.type ? (query.get('resource') ?? '') : ''
-                                        }
+                                        value={offer ? chosen : ''}
+                                        onChange={(event) => setChosen(event.target.value)}
                                     />
                                 )}
                             </Field>
-                            <DynamicFields prefix="extension" fields={resource.fields} />
+                            <DynamicFields prefix="extension" fields={offer?.fields ?? []} />
                         </Fragment>
                         <Field name="justification" label="Justification" required>
                             {(control) => <Textarea {...control} />}

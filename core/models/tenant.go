@@ -34,6 +34,8 @@ type ResourceTenant struct {
 	TenantID     int64
 	CreatedAt    time.Time
 	UpdatedAt    time.Time
+
+	Resource Resource `model:"morph_to"`
 }
 
 func (ResourceTenant) MorphName() string { return "resource_tenant" }

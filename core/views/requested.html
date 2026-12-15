@@ -1,0 +1,13 @@
+{{/*
+SPDX-FileCopyrightText: (C) University at Buffalo
+
+SPDX-License-Identifier: Apache-2.0
+*/}}
+{{template "mail::layout" .}}
+
+{{define "content"}}
+<h1>{{.Requester}} requested {{.Resource}}</h1>
+<p>The request is for the project {{.Project}} and waits for a decision. They gave this reason:</p>
+<p style="white-space: pre-line">{{.Justification}}</p>
+{{template "mail::button" (dict "Label" "Review request" "URL" (route "allocations.show" "allocation" .AllocationID))}}
+{{end}}

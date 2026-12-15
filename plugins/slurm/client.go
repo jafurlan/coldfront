@@ -19,7 +19,7 @@ type Account struct {
 	// QOS is empty when jobs use the cluster's default.
 	QOS        string
 	CPUMinutes int64
-	// Users holds email addresses. The client matches them to Slurm users, because ColdFront stores no login names.
+	// Users holds usernames.
 	Users []string
 }
 

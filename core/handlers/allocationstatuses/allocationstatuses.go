@@ -16,13 +16,15 @@ import (
 )
 
 type statusForm struct {
-	Status models.Status `json:"status"`
+	Status  models.Status `json:"status"`
+	Comment string        `json:"comment"`
 }
 
 func (f *statusForm) Rules() validation.Rules {
 	return validation.For(f,
 		// Active is missing because only the provisioning workflow sets it.
 		rule.Field(&f.Status, rule.Required, rule.In(models.Approved, models.Denied, models.Revoked)),
+		rule.Field(&f.Comment, rule.Max(5000)),
 	)
 }
 
@@ -39,7 +41,7 @@ func Update(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	if err := allocations.Transition(r, allocation.ID, form.Status); err != nil {
+	if err := allocations.Review(r, models.CurrentUser(r), allocation.ID, form.Status, form.Comment); err != nil {
 		return web.Fail(err)
 	}
 

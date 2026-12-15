@@ -1,94 +1,168 @@
-import { Meter as e, PageHeader as t, Panel as n, Table as r, TableBody as i, TableCell as a, TableHead as o, TableHeader as s, TableRow as c } from "@coldfront/ui";
-import { Fragment as l, jsx as u, jsxs as d } from "react/jsx-runtime";
+import { Button as e, ConfirmButton as t, Field as n, FormDialog as r, Input as i, Meter as a, Nothing as o, PageHeader as s, Panel as c, Table as l, TableBody as u, TableCell as d, TableHead as f, TableHeader as p, TableRow as m } from "@coldfront/ui";
+import { Fragment as h, jsx as g, jsxs as _ } from "react/jsx-runtime";
+import { router as v } from "@inertiajs/react";
 // src/SpaceCard.tsx
-function f({ systems: t }) {
-	return /* @__PURE__ */ u(n, {
+function y({ systems: e }) {
+	return /* @__PURE__ */ g(c, {
 		title: "Space promised",
-		children: /* @__PURE__ */ u("ul", {
+		children: /* @__PURE__ */ g("ul", {
 			className: "grid gap-4",
-			children: t.map((t) => /* @__PURE__ */ d("li", { children: [/* @__PURE__ */ d("p", {
+			children: e.map((e) => /* @__PURE__ */ _("li", { children: [/* @__PURE__ */ _("p", {
 				className: "mb-1.5 flex flex-wrap justify-between gap-x-3",
-				children: [/* @__PURE__ */ u("span", {
+				children: [/* @__PURE__ */ g("span", {
 					className: "font-medium",
-					children: t.name
-				}), /* @__PURE__ */ d("span", {
+					children: e.name
+				}), /* @__PURE__ */ _("span", {
 					className: "text-muted-foreground tabular-nums",
 					children: [
-						t.promised,
+						e.promised,
 						" of ",
-						t.capacity
+						e.capacity
 					]
 				})]
-			}), /* @__PURE__ */ u(e, {
-				label: `Space promised on ${t.name}`,
-				percent: t.percent
-			})] }, t.id))
+			}), /* @__PURE__ */ g(a, {
+				label: `Space promised on ${e.name}`,
+				percent: e.percent
+			})] }, e.id))
 		})
 	});
 }
 // src/Systems.tsx
-function p({ systems: n }) {
-	return /* @__PURE__ */ d(l, { children: [/* @__PURE__ */ u(t, {
+function b({ systems: t, canManage: n }) {
+	return /* @__PURE__ */ _(h, { children: [/* @__PURE__ */ g(s, {
 		title: "Storage systems",
-		context: "Space promised to approved and active allocations."
-	}), /* @__PURE__ */ d(r, { children: [/* @__PURE__ */ u(s, { children: /* @__PURE__ */ d(c, { children: [
-		/* @__PURE__ */ u(o, { children: "Name" }),
-		/* @__PURE__ */ u(o, { children: "Path" }),
-		/* @__PURE__ */ u(o, { children: "Promised" })
-	] }) }), /* @__PURE__ */ u(i, { children: n.map((t) => /* @__PURE__ */ d(c, { children: [
-		/* @__PURE__ */ u(a, {
+		context: "Space promised to approved and active allocations.",
+		children: n && /* @__PURE__ */ g(r, {
+			trigger: /* @__PURE__ */ g(e, { children: "New storage system" }),
+			title: "New storage system",
+			submit: "Add storage system",
+			action: "/storage-systems",
+			method: "post",
+			children: /* @__PURE__ */ g(S, {})
+		})
+	}), t.length === 0 ? /* @__PURE__ */ g(o, { children: "No storage system has been added to ColdFront." }) : /* @__PURE__ */ _(l, { children: [/* @__PURE__ */ g(p, { children: /* @__PURE__ */ _(m, { children: [
+		/* @__PURE__ */ g(f, { children: "Name" }),
+		/* @__PURE__ */ g(f, { children: "Path" }),
+		/* @__PURE__ */ g(f, { children: "Promised" }),
+		n && /* @__PURE__ */ g(f, { children: /* @__PURE__ */ g("span", {
+			className: "sr-only",
+			children: "Actions"
+		}) })
+	] }) }), /* @__PURE__ */ g(u, { children: t.map((e) => /* @__PURE__ */ _(m, { children: [
+		/* @__PURE__ */ g(d, {
 			className: "font-medium",
-			children: t.name
+			children: e.name
 		}),
-		/* @__PURE__ */ u(a, {
+		/* @__PURE__ */ g(d, {
 			className: "font-mono",
-			children: t.root_path
+			children: e.root_path
 		}),
-		/* @__PURE__ */ d(a, {
-			className: "w-2/5",
-			children: [/* @__PURE__ */ d("p", {
+		/* @__PURE__ */ _(d, {
+			className: "w-2/5 min-w-48",
+			children: [/* @__PURE__ */ _("p", {
 				className: "mb-1 tabular-nums",
 				children: [
-					t.promised,
+					e.promised,
 					" of ",
-					t.capacity
+					e.capacity
 				]
-			}), /* @__PURE__ */ u(e, {
-				label: `Space promised on ${t.name}`,
-				percent: t.percent
+			}), /* @__PURE__ */ g(a, {
+				label: `Space promised on ${e.name}`,
+				percent: e.percent
 			})]
+		}),
+		n && /* @__PURE__ */ g(d, {
+			className: "text-right",
+			children: /* @__PURE__ */ g(x, { system: e })
 		})
-	] }, t.id)) })] })] });
+	] }, e.id)) })] })] });
+}
+function x({ system: n }) {
+	return /* @__PURE__ */ _(h, { children: [/* @__PURE__ */ g(r, {
+		trigger: /* @__PURE__ */ g(e, {
+			size: "sm",
+			variant: "ghost",
+			"aria-label": `Edit ${n.name}`,
+			children: "Edit"
+		}),
+		title: `Edit ${n.name}`,
+		submit: "Save storage system",
+		action: `/storage-systems/${n.id}`,
+		method: "put",
+		children: /* @__PURE__ */ g(S, { system: n })
+	}), /* @__PURE__ */ g(t, {
+		size: "sm",
+		variant: "ghost",
+		label: "Delete",
+		question: `Delete ${n.name}?`,
+		consequence: "No one can request it any more. This only works when it has never had an allocation.",
+		onConfirm: () => v.delete(`/storage-systems/${n.id}`, { preserveScroll: !0 })
+	})] });
+}
+function S({ system: e }) {
+	return /* @__PURE__ */ _(h, { children: [
+		/* @__PURE__ */ g(n, {
+			name: "name",
+			label: "Name",
+			required: !0,
+			children: (t) => /* @__PURE__ */ g(i, {
+				...t,
+				defaultValue: e?.name
+			})
+		}),
+		/* @__PURE__ */ g(n, {
+			name: "root_path",
+			label: "Path",
+			help: "Each allocation gets a folder in here.",
+			required: !0,
+			children: (t) => /* @__PURE__ */ g(i, {
+				...t,
+				className: "font-mono",
+				placeholder: "/projects",
+				defaultValue: e?.root_path
+			})
+		}),
+		/* @__PURE__ */ g(n, {
+			name: "capacity",
+			label: "Capacity",
+			help: "A size, such as 500 GB or 10 TB.",
+			required: !0,
+			children: (t) => /* @__PURE__ */ g(i, {
+				...t,
+				defaultValue: e?.exact_capacity
+			})
+		})
+	] });
 }
 // src/UsageCard.tsx
-function m({ path: t, used: r, limit: i, percent: a }) {
-	return /* @__PURE__ */ d(n, {
+function C({ path: e, used: t, limit: n, percent: r }) {
+	return /* @__PURE__ */ _(c, {
 		title: "Storage usage",
 		children: [
-			/* @__PURE__ */ d("p", {
+			/* @__PURE__ */ _("p", {
 				className: "mb-2 tabular-nums",
 				children: [
-					r,
+					t,
 					" of ",
-					i,
+					n,
 					" used"
 				]
 			}),
-			/* @__PURE__ */ u(e, {
+			/* @__PURE__ */ g(a, {
 				label: "Storage used",
-				percent: a
+				percent: r
 			}),
-			/* @__PURE__ */ u("p", {
+			/* @__PURE__ */ g("p", {
 				className: "text-muted-foreground mt-3 font-mono text-xs break-words",
-				children: t
+				children: e
 			})
 		]
 	});
 }
 // src/index.tsx
-var h = {
-	SpaceCard: f,
-	Systems: p,
-	UsageCard: m
+var w = {
+	SpaceCard: y,
+	Systems: b,
+	UsageCard: C
 };
-export { h as default };
+export { w as default };

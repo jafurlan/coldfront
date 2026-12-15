@@ -1,0 +1,17 @@
+{{/*
+SPDX-FileCopyrightText: (C) University at Buffalo
+
+SPDX-License-Identifier: Apache-2.0
+*/}}
+{{template "mail::layout" .}}
+
+{{define "content"}}
+<h1>{{.Requester}} asked to change {{.Resource}}</h1>
+<p>The allocation belongs to the project {{.Project}}. They would like to change:</p>
+<ul>
+    {{range .Changes}}<li>{{.Label}}: {{or .From "not set"}} to {{or .To "not set"}}</li>{{end}}
+</ul>
+<p>They gave this reason:</p>
+<p style="white-space: pre-line">{{.Reason}}</p>
+{{template "mail::button" (dict "Label" "Review change" "URL" (route "allocations.show" "allocation" .AllocationID))}}
+{{end}}

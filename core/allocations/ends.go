@@ -41,7 +41,7 @@ func Expire(ctx context.Context) (int, error) {
 			return false, err
 		}
 
-		return true, notification.QueueAll(ctx, notifications.AllocationExpired{Ending: subject}, people)
+		return true, notification.QueueAll(ctx, notifications.AllocationExpired{Ending: ending(subject, allocation)}, people)
 	})
 }
 
@@ -70,7 +70,7 @@ func Remind(ctx context.Context) (int, error) {
 			return false, err
 		}
 
-		return true, notification.QueueAll(ctx, notifications.AllocationEndsSoon{Ending: subject, Days: left}, people)
+		return true, notification.QueueAll(ctx, notifications.AllocationEndsSoon{Ending: ending(subject, allocation), Days: left}, people)
 	})
 }
 
@@ -107,27 +107,6 @@ func eachActive(ctx context.Context, column, operator string, value any, do func
 	return done, failed
 }
 
-// audience returns the project's owner, the requester if they are still in the project, and what the email tells them.
-func audience(ctx context.Context, allocation *models.Allocation) ([]models.User, notifications.Ending, error) {
-	project, err := model.Query[models.Project]().WhereEq("id", allocation.ProjectID).With("owner", "members").First(ctx)
-	if err != nil {
-		return nil, notifications.Ending{}, err
-	}
-	loaded := []models.Allocation{*allocation}
-	if err := LoadResources(ctx, loaded); err != nil {
-		return nil, notifications.Ending{}, err
-	}
-	people := []models.User{*project.Owner}
-	for _, member := range project.Members {
-		if member.ID == allocation.RequesterID {
-			people = append(people, member)
-		}
-	}
-
-	return people, notifications.Ending{
-		AllocationID: allocation.ID,
-		Resource:     NewRow(ctx, loaded[0]).Resource,
-		Project:      project.Name,
-		EndsOn:       allocation.EndsOn.Format("January 2, 2006"),
-	}, nil
+func ending(subject notifications.Subject, allocation *models.Allocation) notifications.Ending {
+	return notifications.Ending{Subject: subject, EndsOn: allocation.EndsOn.Format("January 2, 2006")}
 }

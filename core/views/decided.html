@@ -1,0 +1,20 @@
+{{/*
+SPDX-FileCopyrightText: (C) University at Buffalo
+
+SPDX-License-Identifier: Apache-2.0
+*/}}
+{{template "mail::layout" .}}
+
+{{define "content"}}
+<h1>{{.Resource}} was {{.Status}}</h1>
+<p>
+    {{if eq .Status "approved"}}{{.Reviewer}} approved {{.Resource}} for the project {{.Project}}. You can use it as soon as it is set up.
+    {{else if eq .Status "denied"}}{{.Reviewer}} denied the request for {{.Resource}} in the project {{.Project}}.
+    {{else}}{{.Reviewer}} revoked the allocation, so the project {{.Project}} no longer has access to {{.Resource}}.{{end}}
+</p>
+{{if .Comment}}
+<p>{{.Reviewer}} wrote:</p>
+<p style="white-space: pre-line">{{.Comment}}</p>
+{{end}}
+{{template "mail::button" (dict "Label" "View allocation" "URL" (route "allocations.show" "allocation" .AllocationID))}}
+{{end}}

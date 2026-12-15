@@ -45,7 +45,7 @@ func TestARolledBackWriteLeavesNoAuditEntry(t *testing.T) {
 		if err := model.Create(ctx, &project); err != nil {
 			return err
 		}
-		if count, err := model.Query[models.AuditEntry]().Count(ctx); err != nil || count != 1 {
+		if count, err := model.Query[models.AuditEntry]().WhereEq("subject_type", "project").Count(ctx); err != nil || count != 1 {
 			t.Errorf("audit entries inside the transaction: %d, %v, want 1", count, err)
 		}
 
@@ -55,5 +55,5 @@ func TestARolledBackWriteLeavesNoAuditEntry(t *testing.T) {
 	if !errors.Is(err, stop) {
 		t.Fatal(err)
 	}
-	client.AssertDatabaseEmpty("projects").AssertDatabaseEmpty("audit_entries")
+	client.AssertDatabaseEmpty("projects").AssertDatabaseMissing("audit_entries", db.Values{"subject_type": "project"})
 }

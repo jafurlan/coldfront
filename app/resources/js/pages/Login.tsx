@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { Form, usePage } from '@inertiajs/react';
+import { Form, Link, usePage } from '@inertiajs/react';
 import type { ReactNode } from 'react';
 import type { SharedProps } from '@/types';
 import CheckField from '@/ui/check-field';
@@ -24,8 +24,16 @@ export default function Login() {
             <Form action="/login" method="post" resetOnError={['password']}>
                 {({ processing }) => (
                     <FieldGroup className="gap-5">
-                        <Field name="email" label="Email" required>
-                            {(control) => <Input {...control} type="email" autoComplete="username" autoFocus />}
+                        <Field name="login" label="Username or email" required>
+                            {(control) => (
+                                <Input
+                                    {...control}
+                                    autoComplete="username"
+                                    autoCapitalize="none"
+                                    spellCheck={false}
+                                    autoFocus
+                                />
+                            )}
                         </Field>
                         <Field name="password" label="Password" required>
                             {(control) => <Input {...control} type="password" autoComplete="current-password" />}
@@ -34,6 +42,9 @@ export default function Login() {
                         <Button type="submit" disabled={processing}>
                             Log in
                         </Button>
+                        <Link href="/forgot-password" className="text-primary justify-self-start hover:underline">
+                            Forgot your password?
+                        </Link>
                     </FieldGroup>
                 )}
             </Form>

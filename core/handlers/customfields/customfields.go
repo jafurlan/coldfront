@@ -32,24 +32,15 @@ func Index(r *web.Request) *web.Response {
 }
 
 type newField struct {
-	Subject  string   `json:"subject"`
-	Name     string   `json:"name"`
-	Label    string   `json:"label"`
-	Type     string   `json:"type"`
-	Required bool     `json:"required"`
-	Options  []string `json:"options"`
+	Subject string `json:"subject"`
+	fields.Definition
 }
 
 func (f *newField) Rules() validation.Rules {
-	return validation.For(f,
-		rule.Field(&f.Subject, rule.Required, rule.In("project", "allocation")),
-		// The name becomes part of a JSON path in queries, so it must not hold -> or brackets.
-		rule.Field(&f.Name, rule.Required, rule.Max(50), rule.Regex(`^[a-z][a-z0-9_]*$`),
-			model.Unique[models.CustomField]().Where("subject", f.Subject)),
-		rule.Field(&f.Label, rule.Required, rule.Max(50)),
-		rule.Field(&f.Type, rule.Required, rule.In(fields.Text, fields.Integer, fields.Boolean, fields.Date, fields.Select)),
-		rule.Field(&f.Options, rule.When(f.Type == string(fields.Select), rule.Required), rule.Each(rule.Required, rule.Max(100), rule.Distinct)),
-	)
+	return validation.For(f, append(
+		[]validation.FieldRules{rule.Field(&f.Subject, rule.Required, rule.In("project", "allocation"))},
+		f.Constraints(model.Unique[models.CustomField]().Where("subject", f.Subject))...,
+	)...)
 }
 
 func Store(r *web.Request) *web.Response {
@@ -61,14 +52,14 @@ func Store(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	if form.Type != string(fields.Select) {
+	if form.Type != fields.Select {
 		form.Options = nil
 	}
 	field := models.CustomField{
 		Subject:  form.Subject,
 		Name:     form.Name,
 		Label:    form.Label,
-		Type:     form.Type,
+		Type:     string(form.Type),
 		Required: form.Required,
 		Options:  db.NewJSON(form.Options),
 	}

@@ -47,12 +47,12 @@ func TestANewPersonJoinsThroughAnInvitation(t *testing.T) {
 
 	client.Get(fmt.Sprintf("/invitations/%d", invitation.ID)).AssertForbidden()
 	client.Get(link).AssertOK().AssertProp("state", "register")
-	client.PostJSON(link, map[string]string{"name": "New Person", "password": "short"}).AssertInvalid("password")
+	client.PostJSON(link, map[string]string{"name": "New Person", "username": s.owner.Username, "password": "short"}).AssertInvalid("username", "password")
 	client.Post(link, url.Values{
-		"name": {"New Person"}, "password": {"correct horse"}, "password_confirmation": {"correct horse"},
+		"name": {"New Person"}, "username": {"NewPerson"}, "password": {"correct horse"}, "password_confirmation": {"correct horse"},
 	}).AssertRedirect(projectPath(s.project.ID))
 
-	person, err := model.Query[models.User]().WhereEq("email", "new@example.com").First(client.Context())
+	person, err := model.Query[models.User]().WhereEq("username", "newperson").First(client.Context())
 	if err != nil {
 		t.Fatal(err)
 	}

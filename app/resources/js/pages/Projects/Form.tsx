@@ -3,9 +3,10 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { Form } from '@inertiajs/react';
-import type { FieldDefinition, FieldValues, Tenant } from '@/types';
+import type { FieldDefinition, FieldValues, Group, Tenant } from '@/types';
 import DynamicFields from '@/ui/dynamic-fields';
 import Field from '@/ui/field';
+import NativeSelect from '@/ui/native-select';
 import PageHeader from '@/ui/page-header';
 import { Button } from '@/ui/shadcn/button';
 import { Input } from '@/ui/shadcn/input';
@@ -18,14 +19,16 @@ interface Props {
         name: string;
         description: string | null;
         tenant_id: number | null;
+        group_id: number | null;
         custom_fields: FieldValues;
     } | null;
-    /** Null for users who may not choose one. */
-    tenants: Tenant[] | null;
+    /** Empty for users who may not choose one, as are the groups. */
+    tenants: Tenant[];
+    groups: Group[];
     customFields: FieldDefinition[];
 }
 
-export default function ProjectForm({ project, customFields, tenants }: Props) {
+export default function ProjectForm({ project, customFields, tenants, groups }: Props) {
     return (
         <>
             <PageHeader
@@ -48,7 +51,7 @@ export default function ProjectForm({ project, customFields, tenants }: Props) {
                         <Field name="description" label="Description">
                             {(control) => <Textarea {...control} defaultValue={project?.description ?? ''} />}
                         </Field>
-                        {tenants && tenants.length > 0 && (
+                        {tenants.length > 0 && (
                             <Field name="tenant_id" label="Tenant">
                                 {(control) => (
                                     <TenantSelect
@@ -56,6 +59,21 @@ export default function ProjectForm({ project, customFields, tenants }: Props) {
                                         tenants={tenants}
                                         placeholder="None"
                                         defaultValue={String(project?.tenant_id ?? '')}
+                                    />
+                                )}
+                            </Field>
+                        )}
+                        {groups.length > 0 && (
+                            <Field name="group_id" label="Unix group" help="Everyone in the project belongs to it.">
+                                {(control) => (
+                                    <NativeSelect
+                                        {...control}
+                                        options={groups.map((group) => ({
+                                            value: String(group.id),
+                                            label: group.name,
+                                        }))}
+                                        placeholder="None"
+                                        defaultValue={String(project?.group_id ?? '')}
                                     />
                                 )}
                             </Field>

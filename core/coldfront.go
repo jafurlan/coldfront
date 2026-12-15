@@ -28,7 +28,9 @@ import (
 	"coldfront.dev/core/handlers/comments"
 	"coldfront.dev/core/handlers/customfields"
 	"coldfront.dev/core/handlers/dashboard"
+	"coldfront.dev/core/handlers/groups"
 	"coldfront.dev/core/handlers/invitations"
+	"coldfront.dev/core/handlers/passwords"
 	"coldfront.dev/core/handlers/projectmembers"
 	"coldfront.dev/core/handlers/projects"
 	"coldfront.dev/core/handlers/resources"
@@ -36,6 +38,7 @@ import (
 	"coldfront.dev/core/handlers/sessions"
 	"coldfront.dev/core/handlers/tags"
 	"coldfront.dev/core/handlers/tenants"
+	"coldfront.dev/core/handlers/users"
 	"coldfront.dev/core/live"
 	"coldfront.dev/core/migrations"
 	"coldfront.dev/core/models"
@@ -46,6 +49,8 @@ import (
 // Install adds ColdFront and plugins to an application's options.
 func Install(options *laravel.Options, plugins ...plugin.Plugin) {
 	registry := plugin.NewRegistry(plugins...)
+
+	options.Users = append(options.Users, laravel.Users[models.User](models.Users{}))
 
 	options.Packages = append(options.Packages, core{registry})
 	for _, p := range plugins {
@@ -88,6 +93,8 @@ func (c core) Register(app *laravel.Registrar) error {
 	app.Jobs(allocations.SyncProject{})
 	app.Migrations(migrations.All...)
 	app.Workflows(allocations.Provision{}, allocations.Deprovision{}, allocations.ApplyChange{})
+	app.Listeners(audit.Listeners[models.User]()...)
+	app.Listeners(audit.Listeners[models.Group]()...)
 	app.Listeners(audit.Listeners[models.Project]()...)
 	app.Listeners(audit.Listeners[models.Allocation]()...)
 	app.Listeners(audit.Listeners[models.ChangeRequest]()...)
@@ -114,6 +121,10 @@ func routes(route *routing.Router, _ *config.Config) {
 	route.Get("/login", sessions.Create).Name("login")
 	route.Post("/login", sessions.Store)
 	route.Post("/logout", sessions.Destroy).Name("logout")
+	route.Get("/forgot-password", passwords.Create).Name("password.request")
+	route.Post("/forgot-password", passwords.Store)
+	route.Get("/reset-password/{token}", passwords.Edit).Name("password.reset")
+	route.Post("/reset-password", passwords.Update)
 
 	route.Middleware(middleware.ValidateSignature{}).Group(func(route *routing.Router) {
 		route.Get("/invitations/{invitation}", invitations.Show).Name("invitations.show")
@@ -143,6 +154,13 @@ func routes(route *routing.Router, _ *config.Config) {
 
 		route.Get("/resources", resources.Index).Name("resources.index")
 		route.Put("/resources/{type}/{resource}/tenant", resources.Reserve).Name("resources.tenant.update")
+
+		route.Resource("users", routing.Resource{Index: users.Index, Store: users.Store, Edit: users.Edit, Update: users.Update})
+		route.Post("/users/{user}/deactivation", users.Deactivate).Name("users.deactivation.store")
+		route.Delete("/users/{user}/deactivation", users.Reactivate).Name("users.deactivation.destroy")
+		route.Post("/users/{user}/password-link", users.StorePasswordLink).Name("users.password-link.store")
+		route.Resource("groups", routing.Resource{Index: groups.Index, Store: groups.Store, Show: groups.Show, Destroy: groups.Destroy})
+		route.Prefix("/groups/{group}").Name("groups.").Resource("users", routing.Resource{Store: groups.StoreUser, Destroy: groups.DestroyUser})
 
 		route.Resource("tenants", routing.Resource{
 			Index: tenants.Index, Store: tenants.Store, Edit: tenants.Edit, Update: tenants.Update, Destroy: tenants.Destroy,

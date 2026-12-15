@@ -20,7 +20,7 @@ type extension struct {
 	client Client
 }
 
-func (extension) Fields(context.Context) ([]fields.Field, error) {
+func (extension) Fields(context.Context, int64) ([]fields.Field, error) {
 	return []fields.Field{{
 		Name:     "hard_limit_bytes",
 		Label:    "Space",

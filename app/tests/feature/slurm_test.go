@@ -67,11 +67,11 @@ func TestASlurmAccountFollowsItsAllocation(t *testing.T) {
 
 	members := projectPath(s.project.ID) + "/members"
 	client.ActingAs(&s.owner).PostJSON(members, map[string]string{"email": s.outsider.Email}).AssertValid()
-	if users := backend.accounts[name].Users; !slices.Equal(users, []string{s.owner.Email, s.outsider.Email}) {
+	if users := backend.accounts[name].Users; !slices.Equal(users, []string{s.owner.Username, s.outsider.Username}) {
 		t.Fatalf("users after adding a member: %v", users)
 	}
 	client.ActingAs(&s.owner).Delete(fmt.Sprintf("%s/%d", members, s.outsider.ID))
-	if users := backend.accounts[name].Users; !slices.Equal(users, []string{s.owner.Email}) {
+	if users := backend.accounts[name].Users; !slices.Equal(users, []string{s.owner.Username}) {
 		t.Fatalf("users after removing a member: %v", users)
 	}
 	client.AssertDatabaseCount("project_users", 0)
