@@ -21,7 +21,13 @@ export default function ChangeDecision({ id, status }: { id: number; status: str
 
     return status === 'requested' ? (
         <span className="inline-flex flex-wrap gap-2">
-            <ConfirmButton size="sm" label="Deny" confirm="Confirm denial" onConfirm={() => decide('denied')} />
+            <ConfirmButton
+                size="sm"
+                label="Deny"
+                question="Deny this change?"
+                consequence="The allocation stays as it is. The requester can ask again."
+                onConfirm={() => decide('denied')}
+            />
             <Button size="sm" onClick={() => decide('approved')}>
                 Approve change
             </Button>

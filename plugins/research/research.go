@@ -49,7 +49,6 @@ func (p research) Register(app *laravel.Registrar) error {
 func (p research) Manifest() plugin.Manifest {
 	return plugin.Manifest{
 		Name:     "research",
-		Label:    "Research",
 		Frontend: files,
 		Nav: []plugin.NavItem{
 			{Label: "Publications", Route: "research.publications.index"},

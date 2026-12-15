@@ -2,13 +2,14 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { Link, router } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import { sentence } from '@/lib/utils';
 import type { AuditEntry, Paginated } from '@/types';
+import Filters from '@/ui/filters';
 import NativeSelect from '@/ui/native-select';
+import Nothing from '@/ui/nothing';
 import PageHeader from '@/ui/page-header';
 import Pagination from '@/ui/pagination';
-import Panel from '@/ui/panel';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/ui/shadcn/table';
 
 interface Entry extends AuditEntry {
@@ -33,86 +34,77 @@ function show(value: unknown): string {
 }
 
 export default function Index({ entries, subjects, filters }: Props) {
-    const filter = (change: Partial<Props['filters']>) =>
-        router.get(
-            '/change-log',
-            Object.fromEntries(Object.entries({ ...filters, ...change }).filter(([, value]) => value !== '')),
-        );
-
     return (
         <>
-            <PageHeader title="Change log" context="Who changed what, newest first.">
+            <PageHeader title="Change log" context="Who changed what, newest first." />
+            <Filters action="/change-log">
                 <NativeSelect
+                    name="subject"
                     aria-label="Kind of record"
-                    className="w-48"
                     placeholder="Any record"
                     options={subjects.map((subject) => ({ value: subject, label: sentence(subject) }))}
-                    value={filters.subject}
-                    onChange={(event) => filter({ subject: event.target.value })}
+                    defaultValue={filters.subject}
                 />
                 <NativeSelect
+                    name="action"
                     aria-label="Action"
-                    className="w-36"
                     placeholder="Any action"
                     options={['created', 'updated', 'deleted'].map((action) => ({
                         value: action,
                         label: sentence(action),
                     }))}
-                    value={filters.action}
-                    onChange={(event) => filter({ action: event.target.value })}
+                    defaultValue={filters.action}
                 />
-            </PageHeader>
-            <Panel flush>
-                {entries.data.length === 0 ? (
-                    <p className="text-muted-foreground px-4 py-6 text-center">Nothing has changed yet.</p>
-                ) : (
-                    <Table>
-                        <TableHeader>
-                            <TableRow>
-                                <TableHead className="px-4">When</TableHead>
-                                <TableHead>Who</TableHead>
-                                <TableHead>Record</TableHead>
-                                <TableHead>Change</TableHead>
+            </Filters>
+            {entries.data.length === 0 ? (
+                <Nothing>No changes match.</Nothing>
+            ) : (
+                <Table>
+                    <TableHeader>
+                        <TableRow>
+                            <TableHead>When</TableHead>
+                            <TableHead>Who</TableHead>
+                            <TableHead>Record</TableHead>
+                            <TableHead>Change</TableHead>
+                        </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                        {entries.data.map((entry) => (
+                            <TableRow key={entry.id} className="align-top">
+                                <TableCell className="text-muted-foreground tabular-nums">
+                                    <time dateTime={entry.created_at}>
+                                        {new Date(entry.created_at).toLocaleString()}
+                                    </time>
+                                </TableCell>
+                                <TableCell>{entry.user?.name ?? 'ColdFront'}</TableCell>
+                                <TableCell>
+                                    {pages[entry.subject_type] && entry.action !== 'deleted' ? (
+                                        <Link
+                                            href={`${pages[entry.subject_type]}/${entry.subject_id}`}
+                                            className="text-primary hover:underline"
+                                        >
+                                            {sentence(entry.subject_type)} {entry.subject_id}
+                                        </Link>
+                                    ) : (
+                                        `${sentence(entry.subject_type)} ${entry.subject_id}`
+                                    )}
+                                </TableCell>
+                                <TableCell className="min-w-64 break-words whitespace-normal">
+                                    {Object.keys(entry.changes).length === 0
+                                        ? sentence(entry.action)
+                                        : Object.entries(entry.changes).map(([column, [before, after]]) => (
+                                              <p key={column}>
+                                                  {sentence(column)} from{' '}
+                                                  <span className="text-muted-foreground">{show(before)}</span> to{' '}
+                                                  <span className="font-medium">{show(after)}</span>
+                                              </p>
+                                          ))}
+                                </TableCell>
                             </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                            {entries.data.map((entry) => (
-                                <TableRow key={entry.id} className="align-top">
-                                    <TableCell className="text-muted-foreground px-4 tabular-nums">
-                                        <time dateTime={entry.created_at}>
-                                            {new Date(entry.created_at).toLocaleString()}
-                                        </time>
-                                    </TableCell>
-                                    <TableCell>{entry.user?.name ?? 'ColdFront'}</TableCell>
-                                    <TableCell>
-                                        {pages[entry.subject_type] && entry.action !== 'deleted' ? (
-                                            <Link
-                                                href={`${pages[entry.subject_type]}/${entry.subject_id}`}
-                                                className="text-primary hover:underline"
-                                            >
-                                                {sentence(entry.subject_type)} {entry.subject_id}
-                                            </Link>
-                                        ) : (
-                                            `${sentence(entry.subject_type)} ${entry.subject_id}`
-                                        )}
-                                    </TableCell>
-                                    <TableCell className="min-w-64 pr-4 break-words whitespace-normal">
-                                        {Object.keys(entry.changes).length === 0
-                                            ? sentence(entry.action)
-                                            : Object.entries(entry.changes).map(([column, [before, after]]) => (
-                                                  <p key={column}>
-                                                      {sentence(column)} from{' '}
-                                                      <span className="text-muted-foreground">{show(before)}</span> to{' '}
-                                                      <span className="font-medium">{show(after)}</span>
-                                                  </p>
-                                              ))}
-                                    </TableCell>
-                                </TableRow>
-                            ))}
-                        </TableBody>
-                    </Table>
-                )}
-            </Panel>
+                        ))}
+                    </TableBody>
+                </Table>
+            )}
             <Pagination links={entries.links} />
         </>
     );

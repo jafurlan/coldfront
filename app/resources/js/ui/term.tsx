@@ -85,7 +85,7 @@ export default function Term(props: Props) {
     const all = stages(props);
 
     return (
-        <ol className="mb-6 flex flex-col sm:flex-row" aria-label="Allocation term">
+        <ol className="mb-10 flex flex-col sm:flex-row" aria-label="Allocation term">
             {all.map((stage, index) => {
                 const last = index === all.length - 1;
                 const fill = stage.endingSoon ? 'bg-warning' : 'bg-primary';
@@ -102,6 +102,7 @@ export default function Term(props: Props) {
                         {!last && (
                             <span
                                 aria-hidden
+                                style={{ '--done': `${stage.progress * 100}%` } as CSSProperties}
                                 className="bg-border absolute top-2 bottom-[-0.5rem] left-[0.3125rem] w-0.5 sm:inset-x-0 sm:top-[0.3125rem] sm:bottom-auto sm:h-0.5 sm:w-auto"
                             >
                                 <span
@@ -109,8 +110,10 @@ export default function Term(props: Props) {
                                         'absolute top-0 left-0 h-(--done) w-full sm:h-full sm:w-(--done)',
                                         fill,
                                     )}
-                                    style={{ '--done': `${stage.progress * 100}%` } as CSSProperties}
                                 />
+                                {stage.progress > 0 && stage.progress < 1 && (
+                                    <span className="front absolute -top-2.5 left-(--done) hidden h-5 sm:block" />
+                                )}
                             </span>
                         )}
                         <span

@@ -6,8 +6,10 @@ import {
     Button,
     ConfirmButton,
     Field,
+    FormDialog,
     Input,
     NativeSelect,
+    Nothing,
     PageHeader,
     Panel,
     Table,
@@ -18,7 +20,7 @@ import {
     TableRow,
     type FieldOption,
 } from '@coldfront/ui';
-import { Form, router } from '@inertiajs/react';
+import { router } from '@inertiajs/react';
 
 interface Reduction {
     id: number;
@@ -42,83 +44,89 @@ export default function Reductions({ allowances, discounts, resources, projects 
                 title="Allowances and discounts"
                 context="Changes apply to drafts that you recalculate and to later invoices, not to sent ones."
             />
-            <section className="mb-4 grid items-start gap-4 *:min-w-0 lg:grid-cols-[1fr_20rem]">
-                <Panel title="Free each month" flush>
-                    <List rows={allowances} path="/billing/allowances" empty="Nothing is free." />
-                </Panel>
-                <Panel title="New allowance">
-                    <Form action="/billing/allowances" method="post" resetOnSuccess className="grid gap-3">
-                        {({ processing }) => (
-                            <>
-                                <Field name="resource" label="Resource" required>
-                                    {(control) => (
-                                        <NativeSelect {...control} placeholder="Choose one" options={resources} />
-                                    )}
-                                </Field>
-                                <Field
-                                    name="quantity"
-                                    label="Free each month"
-                                    help="A size such as 1 TB, or a number of CPU hours."
-                                    required
-                                >
-                                    {(control) => <Input {...control} />}
-                                </Field>
-                                <Field name="project_id" label="Project">
-                                    {(control) => (
-                                        <NativeSelect {...control} placeholder="Every project" options={projects} />
-                                    )}
-                                </Field>
-                                <Button type="submit" disabled={processing}>
-                                    Add allowance
-                                </Button>
-                            </>
-                        )}
-                    </Form>
-                </Panel>
-            </section>
-            <section className="grid items-start gap-4 *:min-w-0 lg:grid-cols-[1fr_20rem]">
-                <div className="min-w-0">
-                    <Panel title="Discounts" flush>
-                        <List rows={discounts} path="/billing/discounts" empty="There are no discounts." showReason />
-                    </Panel>
-                    <p className="text-muted-foreground max-w-prose px-4">
-                        Each charge gets one discount, after its allowance. One for both the resource and the project
-                        wins, then one for the resource, then one for the project, then one for everything.
-                    </p>
-                </div>
-                <Panel title="New discount">
-                    <Form action="/billing/discounts" method="post" resetOnSuccess className="grid gap-3">
-                        {({ processing }) => (
-                            <>
-                                <Field name="reason" label="Reason" help="Shown on the invoice." required>
-                                    {(control) => <Input {...control} />}
-                                </Field>
-                                <div className="grid grid-cols-2 gap-3">
-                                    <Field name="percent" label="Percent">
-                                        {(control) => <Input {...control} inputMode="numeric" />}
-                                    </Field>
-                                    <Field name="amount.dollars" label="Or dollars">
-                                        {(control) => <Input {...control} inputMode="decimal" />}
-                                    </Field>
-                                </div>
-                                <Field name="resource" id="discount-resource" label="Resource">
-                                    {(control) => (
-                                        <NativeSelect {...control} placeholder="Every resource" options={resources} />
-                                    )}
-                                </Field>
-                                <Field name="project_id" id="discount-project" label="Project">
-                                    {(control) => (
-                                        <NativeSelect {...control} placeholder="Every project" options={projects} />
-                                    )}
-                                </Field>
-                                <Button type="submit" disabled={processing}>
-                                    Add discount
-                                </Button>
-                            </>
-                        )}
-                    </Form>
-                </Panel>
-            </section>
+            <Panel
+                title="Free each month"
+                action={
+                    <FormDialog
+                        trigger={
+                            <Button size="sm" variant="outline">
+                                New allowance
+                            </Button>
+                        }
+                        title="New allowance"
+                        submit="Add allowance"
+                        description="Allowances for the same resource add up."
+                        action="/billing/allowances"
+                        method="post"
+                    >
+                        <Field name="resource" label="Resource" required>
+                            {(control) => <NativeSelect {...control} placeholder="Choose one" options={resources} />}
+                        </Field>
+                        <Field
+                            name="quantity"
+                            label="Free each month"
+                            help="A size such as 1 TB, or a number of CPU hours."
+                            required
+                        >
+                            {(control) => <Input {...control} />}
+                        </Field>
+                        <Field name="project_id" label="Project">
+                            {(control) => <NativeSelect {...control} placeholder="Every project" options={projects} />}
+                        </Field>
+                    </FormDialog>
+                }
+            >
+                <List rows={allowances} path="/billing/allowances" kind="allowance" empty="Nothing is free." />
+            </Panel>
+            <Panel
+                title="Discounts"
+                action={
+                    <FormDialog
+                        trigger={
+                            <Button size="sm" variant="outline">
+                                New discount
+                            </Button>
+                        }
+                        title="New discount"
+                        submit="Add discount"
+                        description="Each charge gets one discount, after its allowance."
+                        action="/billing/discounts"
+                        method="post"
+                    >
+                        <Field name="reason" label="Reason" help="Shown on the invoice." required>
+                            {(control) => <Input {...control} />}
+                        </Field>
+                        <div className="grid grid-cols-2 gap-3">
+                            <Field name="percent" label="Percent">
+                                {(control) => <Input {...control} inputMode="numeric" />}
+                            </Field>
+                            <Field name="amount.dollars" label="Or dollars">
+                                {(control) => <Input {...control} inputMode="decimal" />}
+                            </Field>
+                        </div>
+                        <Field name="resource" id="discount-resource" label="Resource">
+                            {(control) => (
+                                <NativeSelect {...control} placeholder="Every resource" options={resources} />
+                            )}
+                        </Field>
+                        <Field name="project_id" id="discount-project" label="Project">
+                            {(control) => <NativeSelect {...control} placeholder="Every project" options={projects} />}
+                        </Field>
+                    </FormDialog>
+                }
+            >
+                <List
+                    rows={discounts}
+                    path="/billing/discounts"
+                    kind="discount"
+                    empty="There are no discounts."
+                    showReason
+                />
+                <p className="text-muted-foreground mt-3 max-w-prose">
+                    The most specific discount wins: first one for both the resource and the project, then one for the
+                    resource, then one for the project, then one for everything.
+                </p>
+            </Panel>
         </>
     );
 }
@@ -126,23 +134,25 @@ export default function Reductions({ allowances, discounts, resources, projects 
 function List({
     rows,
     path,
+    kind,
     empty,
     showReason,
 }: {
     rows: Reduction[];
     path: string;
+    kind: string;
     empty: string;
     showReason?: boolean;
 }) {
     if (rows.length === 0) {
-        return <p className="text-muted-foreground px-4 py-6 text-center">{empty}</p>;
+        return <Nothing>{empty}</Nothing>;
     }
 
     return (
         <Table>
             <TableHeader>
                 <TableRow>
-                    <TableHead className="px-4">Amount</TableHead>
+                    <TableHead>Amount</TableHead>
                     {showReason && <TableHead>Reason</TableHead>}
                     <TableHead>Resource</TableHead>
                     <TableHead>Project</TableHead>
@@ -154,15 +164,17 @@ function List({
             <TableBody>
                 {rows.map((row) => (
                     <TableRow key={row.id}>
-                        <TableCell className="px-4 font-medium tabular-nums">{row.amount}</TableCell>
+                        <TableCell className="font-medium tabular-nums">{row.amount}</TableCell>
                         {showReason && <TableCell className="whitespace-normal">{row.reason}</TableCell>}
                         <TableCell>{row.resource || 'Every resource'}</TableCell>
                         <TableCell>{row.project || 'Every project'}</TableCell>
-                        <TableCell className="pr-4 text-right">
+                        <TableCell className="text-right">
                             <ConfirmButton
                                 size="sm"
+                                variant="ghost"
                                 label="Delete"
-                                confirm="Confirm delete"
+                                question={`Delete the ${kind} of ${row.amount}?`}
+                                consequence="Invoices that were sent keep it. Drafts lose it when you recalculate them."
                                 onConfirm={() => router.delete(`${path}/${row.id}`, { preserveScroll: true })}
                             />
                         </TableCell>

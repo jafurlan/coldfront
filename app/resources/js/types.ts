@@ -86,6 +86,7 @@ export interface AllocationRow {
     resource_type: string;
     available: boolean;
     status: string;
+    starts_on: string | null;
     ends_on: string | null;
     tags?: Tag[];
 }

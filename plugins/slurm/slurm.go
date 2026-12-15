@@ -51,7 +51,6 @@ func (s slurm) Manifest() plugin.Manifest {
 
 	return plugin.Manifest{
 		Name:     "slurm",
-		Label:    "Slurm",
 		Frontend: files,
 		Resources: []plugin.ResourceType{
 			{Model: Cluster{}, Label: "Slurm cluster", Offers: clusters, Extension: extension, Meter: meter},

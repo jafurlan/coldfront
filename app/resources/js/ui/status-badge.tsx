@@ -22,7 +22,7 @@ const colors: Record<string, string> = {
 
 export default function StatusBadge({ status }: { status: string }) {
     return (
-        <Badge variant="outline" className={cn('rounded-sm px-1.5 py-0 font-medium capitalize', colors[status])}>
+        <Badge variant="outline" className={cn('capitalize', colors[status])}>
             {status}
         </Badge>
     );

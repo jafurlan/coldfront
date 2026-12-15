@@ -113,38 +113,39 @@ func navigation(ctx context.Context, user *models.User, registry *plugin.Registr
 	if user == nil {
 		return nil, nil
 	}
-	groups := []plugin.Manifest{
-		{Nav: []plugin.NavItem{
-			{Label: "Dashboard", Route: "home"},
-			{Label: "Projects", Route: "projects.index"},
-			{Label: "Allocations", Route: "allocations.index"},
-			{Label: "Change requests", Route: "change-requests.index"},
-			{Label: "Resources", Route: "resources.index"},
-		}},
-		{Label: "Administration", Nav: []plugin.NavItem{
-			{Label: "Tenants", Route: "tenants.index", AdminOnly: true},
-			{Label: "Tags", Route: "tags.index", AdminOnly: true},
-			{Label: "Custom fields", Route: "custom-fields.index", AdminOnly: true},
-			{Label: "Change log", Route: "change-log.index", AdminOnly: true},
-		}},
+	items := []plugin.NavItem{
+		{Label: "Dashboard", Route: "home"},
+		{Label: "Projects", Route: "projects.index"},
+		{Label: "Allocations", Route: "allocations.index"},
+		{Label: "Change requests", Route: "change-requests.index"},
+		{Label: "Resources", Route: "resources.index"},
+		{Label: "Tenants", Route: "tenants.index", AdminOnly: true},
+		{Label: "Tags", Route: "tags.index", AdminOnly: true},
+		{Label: "Custom fields", Route: "custom-fields.index", AdminOnly: true},
+		{Label: "Change log", Route: "change-log.index", AdminOnly: true},
+	}
+	for _, manifest := range registry.Manifests() {
+		items = append(items, manifest.Nav...)
 	}
 
-	var nav []navGroup
-	for _, group := range append(groups, registry.Manifests()...) {
-		visible := navGroup{Label: group.Label}
-		for _, item := range group.Nav {
-			if item.AdminOnly && !user.IsAdmin {
-				continue
-			}
-			url, err := urls.Route(ctx, item.Route)
-			if err != nil {
-				return nil, err
-			}
-			visible.Items = append(visible.Items, navItem{item.Label, url})
+	everyone, administrators := navGroup{}, navGroup{Label: "Administration"}
+	for _, item := range items {
+		if item.AdminOnly && !user.IsAdmin {
+			continue
 		}
-		if len(visible.Items) > 0 {
-			nav = append(nav, visible)
+		url, err := urls.Route(ctx, item.Route)
+		if err != nil {
+			return nil, err
 		}
+		group := &everyone
+		if item.AdminOnly {
+			group = &administrators
+		}
+		group.Items = append(group.Items, navItem{item.Label, url})
+	}
+	nav := []navGroup{everyone}
+	if len(administrators.Items) > 0 {
+		nav = append(nav, administrators)
 	}
 
 	return nav, nil

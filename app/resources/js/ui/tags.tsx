@@ -6,14 +6,16 @@ import { Form } from '@inertiajs/react';
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import type { Discussion, Tag } from '@/types';
+import { Badge } from '@/ui/shadcn/badge';
 import { Button } from '@/ui/shadcn/button';
 import { Checkbox } from '@/ui/shadcn/checkbox';
-import { Label } from '@/ui/shadcn/label';
+import { Field, FieldGroup, FieldLabel } from '@/ui/shadcn/field';
+import { Popover, PopoverContent, PopoverTrigger } from '@/ui/shadcn/popover';
 
 const colors: Record<string, string> = {
     gray: 'bg-muted-foreground',
     blue: 'bg-primary',
-    teal: 'bg-info',
+    teal: 'bg-[oklch(0.65_0.1_200)]',
     green: 'bg-success',
     orange: 'bg-warning',
     red: 'bg-destructive',
@@ -21,10 +23,10 @@ const colors: Record<string, string> = {
 
 export function TagLabel({ tag }: { tag: Omit<Tag, 'id'> }) {
     return (
-        <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+        <Badge variant="outline" className="font-normal">
             <span aria-hidden className={cn('size-2 shrink-0 rounded-full', colors[tag.color])} />
             {tag.name}
-        </span>
+        </Badge>
     );
 }
 
@@ -34,7 +36,7 @@ export function TagList({ tags }: { tags?: Tag[] }) {
     }
 
     return (
-        <span className="text-muted-foreground flex flex-wrap gap-x-3 gap-y-0.5 text-xs">
+        <span className="flex flex-wrap gap-1">
             {tags.map((tag) => (
                 <TagLabel key={tag.id} tag={tag} />
             ))}
@@ -47,52 +49,47 @@ export default function Tags({ discussion }: { discussion: Discussion }) {
     const [editing, setEditing] = useState(false);
     const { tags, choices } = discussion;
 
-    if (!editing || !choices) {
-        return (
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <TagList tags={tags} />
-                {choices !== null && choices.length > 0 && (
-                    <Button variant="link" size="sm" className="h-auto p-0 text-xs" onClick={() => setEditing(true)}>
-                        {tags.length > 0 ? 'Edit tags' : 'Add tags'}
-                    </Button>
-                )}
-            </div>
-        );
-    }
-
     return (
-        <Form
-            action={`/records/${discussion.type}/${discussion.id}/tags`}
-            method="put"
-            options={{ preserveScroll: true }}
-            onSuccess={() => setEditing(false)}
-            className="text-foreground flex flex-wrap items-center gap-x-4 gap-y-2"
-        >
-            {({ processing }) => (
-                <>
-                    {choices.map((tag) => (
-                        <span key={tag.id} className="flex items-center gap-1.5">
-                            <Checkbox
-                                id={`tag-${tag.id}`}
-                                name="tag_ids[]"
-                                value={String(tag.id)}
-                                defaultChecked={tags.some((current) => current.id === tag.id)}
-                            />
-                            <Label htmlFor={`tag-${tag.id}`} className="font-normal">
-                                <TagLabel tag={tag} />
-                            </Label>
-                        </span>
-                    ))}
-                    <span className="flex gap-2">
-                        <Button type="submit" size="sm" disabled={processing}>
-                            Save tags
+        <div className="text-foreground flex flex-wrap items-center gap-1">
+            <TagList tags={tags} />
+            {choices !== null && choices.length > 0 && (
+                <Popover open={editing} onOpenChange={setEditing}>
+                    <PopoverTrigger asChild>
+                        <Button variant="ghost" size="xs" className="text-muted-foreground print:hidden">
+                            {tags.length > 0 ? 'Edit tags' : 'Add tags'}
                         </Button>
-                        <Button type="button" size="sm" variant="outline" onClick={() => setEditing(false)}>
-                            Cancel
-                        </Button>
-                    </span>
-                </>
+                    </PopoverTrigger>
+                    <PopoverContent align="start" className="w-64">
+                        <Form
+                            action={`/records/${discussion.type}/${discussion.id}/tags`}
+                            method="put"
+                            options={{ preserveScroll: true }}
+                            onSuccess={() => setEditing(false)}
+                        >
+                            {({ processing }) => (
+                                <FieldGroup className="gap-3">
+                                    {choices.map((tag) => (
+                                        <Field key={tag.id} orientation="horizontal" className="gap-2">
+                                            <Checkbox
+                                                id={`tag-${tag.id}`}
+                                                name="tag_ids[]"
+                                                value={String(tag.id)}
+                                                defaultChecked={tags.some((current) => current.id === tag.id)}
+                                            />
+                                            <FieldLabel htmlFor={`tag-${tag.id}`}>
+                                                <TagLabel tag={tag} />
+                                            </FieldLabel>
+                                        </Field>
+                                    ))}
+                                    <Button type="submit" size="sm" disabled={processing}>
+                                        Save tags
+                                    </Button>
+                                </FieldGroup>
+                            )}
+                        </Form>
+                    </PopoverContent>
+                </Popover>
             )}
-        </Form>
+        </div>
     );
 }

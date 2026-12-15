@@ -5,6 +5,7 @@
 import { Link } from '@inertiajs/react';
 import {
     Button,
+    Nothing,
     PageHeader,
     Panel,
     Table,
@@ -25,14 +26,11 @@ export default function Clusters({ clusters }: { clusters: Cluster[] }) {
     return (
         <>
             <PageHeader title="Clusters" context="Slurm clusters and their partitions." />
-            {clusters.length === 0 && (
-                <p className="text-muted-foreground">No cluster has been added to ColdFront.</p>
-            )}
+            {clusters.length === 0 && <Nothing>No cluster has been added to ColdFront.</Nothing>}
             {clusters.map((cluster) => (
                 <Panel
                     key={cluster.id}
                     title={cluster.name}
-                    flush
                     action={
                         <Button size="sm" variant="outline" asChild>
                             <Link href={`/allocations/create?type=slurm.cluster&resource=${cluster.id}`}>
@@ -44,19 +42,21 @@ export default function Clusters({ clusters }: { clusters: Cluster[] }) {
                     <Table>
                         <TableHeader>
                             <TableRow>
-                                <TableHead className="px-4">Partition</TableHead>
+                                <TableHead>Partition</TableHead>
                                 <TableHead className="text-right">Nodes</TableHead>
                                 <TableHead className="text-right">Longest job</TableHead>
-                                <TableHead className="pr-4 text-right">State</TableHead>
+                                <TableHead className="text-right">State</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
                             {cluster.partitions.map((partition) => (
                                 <TableRow key={partition.id}>
-                                    <TableCell className="px-4 font-mono">{partition.name}</TableCell>
+                                    <TableCell className="font-mono">{partition.name}</TableCell>
                                     <TableCell className="text-right tabular-nums">{partition.nodes}</TableCell>
-                                    <TableCell className="text-right tabular-nums">{partition.max_hours} hours</TableCell>
-                                    <TableCell className="pr-4 text-right">
+                                    <TableCell className="text-right tabular-nums">
+                                        {partition.max_hours} hours
+                                    </TableCell>
+                                    <TableCell className="text-right">
                                         {partition.up ? (
                                             'Up'
                                         ) : (

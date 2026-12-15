@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { Checkbox } from '@/ui/shadcn/checkbox';
-import { Label } from '@/ui/shadcn/label';
+import { Field, FieldLabel } from '@/ui/shadcn/field';
 
 export default function CheckField({
     name,
@@ -15,9 +15,9 @@ export default function CheckField({
     defaultChecked?: boolean;
 }) {
     return (
-        <div className="flex items-center gap-2">
+        <Field orientation="horizontal" className="gap-2">
             <Checkbox id={name} name={name} value="true" defaultChecked={defaultChecked} />
-            <Label htmlFor={name}>{label}</Label>
-        </div>
+            <FieldLabel htmlFor={name}>{label}</FieldLabel>
+        </Field>
     );
 }

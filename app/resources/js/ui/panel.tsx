@@ -2,33 +2,48 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import type { ReactNode } from 'react';
+import { useContext, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
-import { Card, CardContent, CardHeader, CardTitle } from '@/ui/shadcn/card';
+import { InRail } from '@/ui/columns';
+import { Card, CardAction, CardContent, CardHeader, CardTitle } from '@/ui/shadcn/card';
 
+/** A titled part of a page. It is a card in the side column, and sits directly on the page everywhere else. */
 export default function Panel({
     title,
     action,
-    flush,
     className,
     children,
 }: {
     title?: ReactNode;
     action?: ReactNode;
-    /** Drops the padding, for a table that fills the panel. */
-    flush?: boolean;
     className?: string;
     children: ReactNode;
 }) {
+    const inRail = useContext(InRail);
+
+    if (inRail) {
+        return (
+            <Card className={cn('gap-3 rounded-lg py-4 shadow-none', className)}>
+                {title && (
+                    <CardHeader className="grid-rows-1 items-center px-4">
+                        <CardTitle>{title}</CardTitle>
+                        {action && <CardAction className="row-span-1 self-center">{action}</CardAction>}
+                    </CardHeader>
+                )}
+                <CardContent className="px-4">{children}</CardContent>
+            </Card>
+        );
+    }
+
     return (
-        <Card className={cn('mb-4 gap-0 rounded-lg py-0 shadow-none', className)}>
-            {title && (
-                <CardHeader className="flex items-center justify-between gap-3 border-b px-4 py-3 [.border-b]:pb-3">
-                    <CardTitle className="text-[0.9375rem]">{title}</CardTitle>
+        <section className={cn('mb-10', className)}>
+            {(title || action) && (
+                <div className="mb-3 flex min-h-8 flex-wrap items-center justify-between gap-3">
+                    <h2 className="text-lg font-semibold font-stretch-90%">{title}</h2>
                     {action}
-                </CardHeader>
+                </div>
             )}
-            <CardContent className={cn(flush ? 'px-0' : 'px-4 py-3')}>{children}</CardContent>
-        </Card>
+            {children}
+        </section>
     );
 }

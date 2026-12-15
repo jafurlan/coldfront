@@ -2,28 +2,28 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { Form, Head, usePage } from '@inertiajs/react';
-import { Snowflake } from 'lucide-react';
+import { Form, usePage } from '@inertiajs/react';
 import type { ReactNode } from 'react';
 import type { SharedProps } from '@/types';
 import CheckField from '@/ui/check-field';
 import Field from '@/ui/field';
+import GuestLayout from '@/ui/guest-layout';
 import { Button } from '@/ui/shadcn/button';
+import { FieldGroup } from '@/ui/shadcn/field';
 import { Input } from '@/ui/shadcn/input';
 
 export default function Login() {
     const { name } = usePage<SharedProps>().props;
 
     return (
-        <main className="mx-auto grid min-h-screen max-w-sm content-center gap-6 px-4">
-            <Head title="Log in" />
-            <h1 className="flex items-center gap-2 text-xl font-semibold">
-                <Snowflake className="text-brand size-6" aria-hidden />
-                Log in to {name}
-            </h1>
-            <Form action="/login" method="post" resetOnError={['password']} className="grid gap-4">
+        <GuestLayout title="Log in">
+            <div className="grid gap-1.5">
+                <h1 className="text-3xl leading-tight font-semibold font-stretch-85%">Log in to {name}</h1>
+                <p className="text-muted-foreground">Request storage and compute time, and see how long you have it.</p>
+            </div>
+            <Form action="/login" method="post" resetOnError={['password']}>
                 {({ processing }) => (
-                    <>
+                    <FieldGroup className="gap-5">
                         <Field name="email" label="Email" required>
                             {(control) => <Input {...control} type="email" autoComplete="username" autoFocus />}
                         </Field>
@@ -34,10 +34,10 @@ export default function Login() {
                         <Button type="submit" disabled={processing}>
                             Log in
                         </Button>
-                    </>
+                    </FieldGroup>
                 )}
             </Form>
-        </main>
+        </GuestLayout>
     );
 }
 

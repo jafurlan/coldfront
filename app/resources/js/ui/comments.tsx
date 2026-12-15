@@ -13,29 +13,37 @@ import { Textarea } from '@/ui/shadcn/textarea';
 export default function Comments({ discussion }: { discussion: Discussion }) {
     return (
         <Panel title="Comments" className="print:hidden">
+            <CommentList discussion={discussion} />
+        </Panel>
+    );
+}
+
+export function CommentList({ discussion }: { discussion: Discussion }) {
+    return (
+        <>
             {discussion.comments.length > 0 && (
-                <ol className="mb-5 grid gap-4">
+                <ol className="mb-6 grid max-w-prose gap-5">
                     {discussion.comments.map((comment) => (
                         <li key={comment.id}>
-                            <div className="flex min-h-8 flex-wrap items-center justify-between gap-x-4">
-                                <p>
-                                    <span className="font-medium">{comment.author}</span>{' '}
-                                    <time dateTime={comment.created_at} className="text-muted-foreground">
-                                        {new Date(comment.created_at).toLocaleString()}
-                                    </time>
-                                </p>
+                            <div className="flex min-h-6 flex-wrap items-center gap-x-2">
+                                <span className="font-medium">{comment.author}</span>
+                                <time dateTime={comment.created_at} className="text-muted-foreground">
+                                    {new Date(comment.created_at).toLocaleString()}
+                                </time>
                                 {comment.can_delete && (
                                     <ConfirmButton
-                                        size="sm"
+                                        size="xs"
+                                        variant="ghost"
                                         label="Delete"
-                                        confirm="Confirm delete"
+                                        question={`Delete the comment by ${comment.author}?`}
+                                        consequence="It disappears for everyone. You can't get it back."
                                         onConfirm={() =>
                                             router.delete(`/comments/${comment.id}`, { preserveScroll: true })
                                         }
                                     />
                                 )}
                             </div>
-                            <p className="max-w-prose break-words whitespace-pre-line">{comment.body}</p>
+                            <p className="break-words whitespace-pre-line">{comment.body}</p>
                         </li>
                     ))}
                 </ol>
@@ -45,7 +53,7 @@ export default function Comments({ discussion }: { discussion: Discussion }) {
                 method="post"
                 options={{ preserveScroll: true }}
                 resetOnSuccess
-                className="grid gap-2"
+                className="grid max-w-prose gap-2"
             >
                 {({ processing }) => (
                     <>
@@ -58,6 +66,6 @@ export default function Comments({ discussion }: { discussion: Discussion }) {
                     </>
                 )}
             </Form>
-        </Panel>
+        </>
     );
 }

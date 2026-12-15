@@ -2,11 +2,11 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { Form, Head, Link, usePage } from '@inertiajs/react';
-import { Snowflake } from 'lucide-react';
+import { Form, Link, usePage } from '@inertiajs/react';
 import type { ReactNode } from 'react';
 import type { SharedProps } from '@/types';
 import Field from '@/ui/field';
+import GuestLayout from '@/ui/guest-layout';
 import Notice from '@/ui/notice';
 import { Button } from '@/ui/shadcn/button';
 import { Input } from '@/ui/shadcn/input';
@@ -22,15 +22,10 @@ export default function Invitation({ invitation, project, inviter, state }: Prop
     const { props, url } = usePage<SharedProps>();
 
     return (
-        <main className="mx-auto grid min-h-screen max-w-sm content-center gap-5 px-4 py-8">
-            <Head title={`Join ${project}`} />
-            <p className="flex items-center gap-2 font-semibold">
-                <Snowflake className="text-brand size-5" aria-hidden />
-                {props.name}
-            </p>
+        <GuestLayout title={`Join ${project}`}>
             <div>
-                <h1 className="text-xl font-semibold text-balance">Join {project}</h1>
-                <p className="text-muted-foreground mt-1">
+                <h1 className="text-3xl leading-tight font-semibold font-stretch-85% text-balance">Join {project}</h1>
+                <p className="text-muted-foreground mt-1.5">
                     {inviter} invited {invitation.email} to this project.
                 </p>
             </div>
@@ -89,7 +84,7 @@ export default function Invitation({ invitation, project, inviter, state }: Prop
                     )}
                 </Form>
             )}
-        </main>
+        </GuestLayout>
     );
 }
 

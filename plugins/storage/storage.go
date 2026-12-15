@@ -49,7 +49,6 @@ func (s storage) Register(app *laravel.Registrar) error {
 func (s storage) Manifest() plugin.Manifest {
 	return plugin.Manifest{
 		Name:     "storage",
-		Label:    "Storage",
 		Frontend: files,
 		Resources: []plugin.ResourceType{{
 			Model:     Resource{},

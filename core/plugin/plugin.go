@@ -25,8 +25,7 @@ type Plugin interface {
 
 type Manifest struct {
 	// Name is the plugin's namespace for assets, component names, and URLs.
-	Name  string
-	Label string
+	Name string
 
 	Resources []ResourceType
 	Guards    []Guard

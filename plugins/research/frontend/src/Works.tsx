@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { Button, ConfirmButton, Panel } from '@coldfront/ui';
+import { Button, ConfirmButton, ItemGroup, Nothing, Panel } from '@coldfront/ui';
 import { Link, router } from '@inertiajs/react';
 import Work, { type WorkData } from './Work';
 
@@ -27,23 +27,24 @@ export default function Works({ title, empty, works, canEdit, path }: Props) {
             }
         >
             {works.length === 0 ? (
-                <p className="text-muted-foreground">{empty}</p>
+                <Nothing>{empty}</Nothing>
             ) : (
-                <ul className="grid gap-3">
+                <ItemGroup className="border-t">
                     {works.map((work) => (
-                        <li key={work.id} className="flex items-start justify-between gap-4">
-                            <Work work={work} />
+                        <Work key={work.id} work={work}>
                             {canEdit && (
                                 <ConfirmButton
                                     size="sm"
+                                    variant="ghost"
                                     label="Remove"
-                                    confirm="Confirm removal"
+                                    question="Remove it from this project?"
+                                    consequence={`“${work.title}” stays on the other projects that list it.`}
                                     onConfirm={() => router.delete(`${path}/${work.id}`, { preserveScroll: true })}
                                 />
                             )}
-                        </li>
+                        </Work>
                     ))}
-                </ul>
+                </ItemGroup>
             )}
         </Panel>
     );

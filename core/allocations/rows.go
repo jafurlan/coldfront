@@ -22,6 +22,7 @@ type Row struct {
 	// Available is false when the plugin for the resource isn't installed or the resource was deleted.
 	Available bool          `json:"available"`
 	Status    models.Status `json:"status"`
+	StartsOn  *date.Date    `json:"starts_on"`
 	EndsOn    *date.Date    `json:"ends_on"`
 	Tags      []models.Tag  `json:"tags,omitzero"`
 }
@@ -33,6 +34,7 @@ func NewRow(ctx context.Context, allocation models.Allocation) Row {
 		Resource:     "Unavailable resource",
 		ResourceType: allocation.ResourceType,
 		Status:       allocation.Status,
+		StartsOn:     allocation.StartsOn,
 		EndsOn:       allocation.EndsOn,
 		Tags:         allocation.Tags,
 	}

@@ -5,6 +5,7 @@
 import { Link, router, usePage } from '@inertiajs/react';
 import type { SharedProps, Tenant } from '@/types';
 import Notice from '@/ui/notice';
+import Nothing from '@/ui/nothing';
 import PageHeader from '@/ui/page-header';
 import Panel from '@/ui/panel';
 import { Button } from '@/ui/shadcn/button';
@@ -33,9 +34,9 @@ export default function Index({ groups, tenants }: { groups: Group[]; tenants: T
                 <Notice title="There is nothing to request" message="No installed plugin offers resources." />
             )}
             {groups.map((group) => (
-                <Panel key={group.type} title={group.label} flush>
+                <Panel key={group.type} title={group.label}>
                     {group.resources.length === 0 ? (
-                        <p className="text-muted-foreground px-4 py-6 text-center">None are available right now.</p>
+                        <Nothing>None are available right now.</Nothing>
                     ) : (
                         <Table className="table-fixed">
                             <TableHeader className="sr-only">
@@ -48,7 +49,7 @@ export default function Index({ groups, tenants }: { groups: Group[]; tenants: T
                             <TableBody>
                                 {group.resources.map((resource) => (
                                     <TableRow key={resource.id}>
-                                        <TableCell className="px-4 whitespace-normal">
+                                        <TableCell className="whitespace-normal">
                                             <p className="font-medium">{resource.name}</p>
                                             <p className="text-muted-foreground">{resource.details}</p>
                                             <Reservation type={group.type} resource={resource} tenants={tenants} />
@@ -56,7 +57,7 @@ export default function Index({ groups, tenants }: { groups: Group[]; tenants: T
                                         <TableCell className="text-muted-foreground w-24 text-right tabular-nums sm:w-40">
                                             {resource.active > 0 && `${resource.active} active`}
                                         </TableCell>
-                                        <TableCell className="w-28 pr-4 text-right">
+                                        <TableCell className="w-28 text-right">
                                             <Button size="sm" variant="outline" asChild>
                                                 <Link
                                                     href={`/allocations/create?type=${group.type}&resource=${resource.id}`}
@@ -83,20 +84,23 @@ function Reservation({ type, resource, tenants }: { type: string; resource: Reso
 
     if (user?.is_admin && tenants.length > 0) {
         return (
-            <TenantSelect
-                aria-label={`Who may request ${resource.name}`}
-                className="mt-1.5 h-8 max-w-72"
-                placeholder="Any project may request this"
-                tenants={tenants}
-                value={String(resource.tenant_id ?? '')}
-                onChange={(event) =>
-                    router.put(
-                        `/resources/${type}/${resource.id}/tenant`,
-                        { tenant_id: event.target.value },
-                        { preserveScroll: true },
-                    )
-                }
-            />
+            <div className="mt-2">
+                <TenantSelect
+                    aria-label={`Who may request ${resource.name}`}
+                    size="sm"
+                    className="max-w-64"
+                    placeholder="Any project may request this"
+                    tenants={tenants}
+                    value={String(resource.tenant_id ?? '')}
+                    onChange={(event) =>
+                        router.put(
+                            `/resources/${type}/${resource.id}/tenant`,
+                            { tenant_id: event.target.value },
+                            { preserveScroll: true },
+                        )
+                    }
+                />
+            </div>
         );
     }
     const tenant = tenants.find((candidate) => candidate.id === resource.tenant_id);

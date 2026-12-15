@@ -71,7 +71,7 @@ type Plugin interface {
 |---|---|
 | `Resources` | Allocatable models, with optional fields and provisioning |
 | `Guards` | Rules that can refuse a status change, such as "not enough space". They return `plugin.Reject(reason)`, and the user sees the reason |
-| `Nav` | Sidebar links |
+| `Nav` | Sidebar links. Those marked `AdminOnly` go under Administration |
 | `Slots` | Components on the dashboard and on project and allocation pages |
 | `Subjects` | Models that people can comment on and tag. See [Comments and tags](#comments-and-tags) |
 | `Frontend` | The plugin's embedded `dist/plugin.js` and `dist/plugin.css` |
@@ -115,6 +115,17 @@ A plugin can go as far as it needs:
 3. **Its own pages.** Render `plugins/<name>/<Component>` with `inertia.Render` from any route.
 
 Plugin scripts import `react`, `@inertiajs/react` and `@coldfront/ui` without bundling them. The page's import map points those names at the host's files, so there is one copy of React. This works both with the Vite development server and in a production build.
+
+`@coldfront/ui` (`app/resources/js/shared/ui.ts`) has the host's shadcn/ui parts and the pieces built from them. The main ones are:
+
+| Component | Use |
+|---|---|
+| `PageHeader` | Title, breadcrumbs, status and the page's actions |
+| `Columns` | Main content with a side column |
+| `Panel` | A titled section. It becomes a card in the side column, so a plugin's component suits either slot |
+| `FormDialog` | A button that opens a form, and closes it once the server accepts |
+| `ConfirmButton` | A button that asks first |
+| `Nothing` | What an empty list shows |
 
 Each plugin that writes Tailwind classes compiles its own stylesheet, because the host's contains only the classes the host uses. Importing `theme.css` gives it the host's colors, including dark mode.
 

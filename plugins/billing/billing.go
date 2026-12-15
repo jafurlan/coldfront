@@ -73,7 +73,6 @@ func (b billing) Register(app *laravel.Registrar) error {
 func (billing) Manifest() plugin.Manifest {
 	return plugin.Manifest{
 		Name:     "billing",
-		Label:    "Billing",
 		Frontend: files,
 		Nav: []plugin.NavItem{
 			{Label: "Invoices", Route: "billing.index"},

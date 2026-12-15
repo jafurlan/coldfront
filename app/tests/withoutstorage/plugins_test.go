@@ -32,7 +32,7 @@ type broken struct{}
 func (broken) Register(*laravel.Registrar) error { return nil }
 
 func (broken) Manifest() plugin.Manifest {
-	return plugin.Manifest{Name: "broken", Label: "Broken", Slots: []plugin.Slot{
+	return plugin.Manifest{Name: "broken", Slots: []plugin.Slot{
 		plugin.OnProject(plugin.Aside, func(context.Context, *models.Project) (*plugin.Component, error) { return nil, errBroken }),
 		plugin.OnProject(plugin.Aside, func(context.Context, *models.Project) (*plugin.Component, error) { panic("broken") }),
 	}}

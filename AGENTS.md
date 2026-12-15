@@ -21,6 +21,7 @@ A proof of concept. Read [ARCHITECTURE.md](ARCHITECTURE.md) first, and [README.m
 - Refuse a user's action with `plugin.Reject(reason)`. `web.Fail` shows the reason.
 - Share data between plugins through a contract in `core`, such as `plugin.Meter`. Plugins never import each other.
 - Wrap the props of a page that shows allocations in `live.Props`.
+- Use a shadcn/ui component from `app/resources/js/ui/shadcn/` before writing one. Plugins get them from `@coldfront/ui`.
 - Build forms with Inertia's `Form` and `ui/field.tsx`, which fills in errors and ids.
 - Commit `plugins/*/dist` after you change a plugin's frontend. Go embeds it.
 - Start each new source file with the SPDX header that the others have.

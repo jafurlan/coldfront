@@ -45,9 +45,8 @@ func (summary) Register(app *laravel.Registrar) error {
 func (summary) Manifest() plugin.Manifest {
 	return plugin.Manifest{
 		Name:     "allocation-summary",
-		Label:    "Allocation summary",
 		Frontend: files,
-		Nav:      []plugin.NavItem{{Label: "Settings", Route: "allocation-summary.settings.edit", AdminOnly: true}},
+		Nav:      []plugin.NavItem{{Label: "Allocation summary", Route: "allocation-summary.settings.edit", AdminOnly: true}},
 		Slots: []plugin.Slot{
 			plugin.OnProject(plugin.Aside, card),
 			plugin.OnProject(plugin.Alerts, alert),

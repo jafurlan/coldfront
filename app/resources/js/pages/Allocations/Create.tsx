@@ -10,7 +10,6 @@ import Field from '@/ui/field';
 import NativeSelect from '@/ui/native-select';
 import Notice from '@/ui/notice';
 import PageHeader from '@/ui/page-header';
-import Panel from '@/ui/panel';
 import { Button } from '@/ui/shadcn/button';
 import { Input } from '@/ui/shadcn/input';
 import { Textarea } from '@/ui/shadcn/textarea';
@@ -51,64 +50,66 @@ export default function Create({ projects, resources, customFields }: Props) {
 
     return (
         <>
-            <PageHeader title="Request an allocation" />
-            <Panel className="max-w-2xl">
-                <Form action="/allocations" method="post" className="grid gap-4 py-1">
-                    {({ processing }) => (
-                        <>
-                            <Field name="project_id" label="Project" required>
+            <PageHeader
+                title="Request an allocation"
+                trail={[{ label: 'Allocations', href: '/allocations' }]}
+                context="An administrator reviews it. You get access once it is set up."
+            />
+            <Form action="/allocations" method="post" className="grid max-w-xl gap-5">
+                {({ processing }) => (
+                    <>
+                        <Field name="project_id" label="Project" required>
+                            {(control) => (
+                                <NativeSelect
+                                    {...control}
+                                    placeholder="Choose a project"
+                                    options={choices(projects)}
+                                    value={project}
+                                    onChange={(event) => setProject(event.target.value)}
+                                />
+                            )}
+                        </Field>
+                        <Field name="resource_type" label="Kind" required>
+                            {(control) => (
+                                <NativeSelect
+                                    {...control}
+                                    options={resources.map((choice) => ({
+                                        value: choice.type,
+                                        label: choice.label,
+                                    }))}
+                                    value={resource.type}
+                                    onChange={(event) => setType(event.target.value)}
+                                />
+                            )}
+                        </Field>
+                        <Fragment key={resource.type}>
+                            <Field name="resource_id" label={resource.label} required>
                                 {(control) => (
                                     <NativeSelect
                                         {...control}
-                                        placeholder="Choose a project"
-                                        options={choices(projects)}
-                                        value={project}
-                                        onChange={(event) => setProject(event.target.value)}
+                                        placeholder="Choose one"
+                                        options={choices(offers)}
+                                        defaultValue={
+                                            query.get('type') === resource.type ? (query.get('resource') ?? '') : ''
+                                        }
                                     />
                                 )}
                             </Field>
-                            <Field name="resource_type" label="Kind" required>
-                                {(control) => (
-                                    <NativeSelect
-                                        {...control}
-                                        options={resources.map((choice) => ({
-                                            value: choice.type,
-                                            label: choice.label,
-                                        }))}
-                                        value={resource.type}
-                                        onChange={(event) => setType(event.target.value)}
-                                    />
-                                )}
-                            </Field>
-                            <Fragment key={resource.type}>
-                                <Field name="resource_id" label={resource.label} required>
-                                    {(control) => (
-                                        <NativeSelect
-                                            {...control}
-                                            placeholder="Choose one"
-                                            options={choices(offers)}
-                                            defaultValue={
-                                                query.get('type') === resource.type ? (query.get('resource') ?? '') : ''
-                                            }
-                                        />
-                                    )}
-                                </Field>
-                                <DynamicFields prefix="extension" fields={resource.fields} />
-                            </Fragment>
-                            <Field name="justification" label="Justification" required>
-                                {(control) => <Textarea {...control} />}
-                            </Field>
-                            <Field name="ends_on" label="End date">
-                                {(control) => <Input {...control} type="date" />}
-                            </Field>
-                            <DynamicFields prefix="custom_fields" fields={customFields} />
-                            <Button type="submit" className="justify-self-start" disabled={processing}>
-                                Send request
-                            </Button>
-                        </>
-                    )}
-                </Form>
-            </Panel>
+                            <DynamicFields prefix="extension" fields={resource.fields} />
+                        </Fragment>
+                        <Field name="justification" label="Justification" required>
+                            {(control) => <Textarea {...control} />}
+                        </Field>
+                        <Field name="ends_on" label="End date">
+                            {(control) => <Input {...control} type="date" />}
+                        </Field>
+                        <DynamicFields prefix="custom_fields" fields={customFields} />
+                        <Button type="submit" className="justify-self-start" disabled={processing}>
+                            Send request
+                        </Button>
+                    </>
+                )}
+            </Form>
         </>
     );
 }

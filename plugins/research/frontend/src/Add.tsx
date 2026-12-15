@@ -2,8 +2,25 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { Button, DynamicFields, Input, Notice, PageHeader, Panel, type FieldDefinition } from '@coldfront/ui';
-import { Form, Link, router } from '@inertiajs/react';
+import {
+    Button,
+    DynamicFields,
+    FieldGroup,
+    InputGroup,
+    InputGroupAddon,
+    InputGroupButton,
+    InputGroupInput,
+    ItemGroup,
+    Nothing,
+    Notice,
+    PageHeader,
+    Tabs,
+    TabsContent,
+    TabsList,
+    TabsTrigger,
+    type FieldDefinition,
+} from '@coldfront/ui';
+import { Form, router } from '@inertiajs/react';
 import { useState } from 'react';
 import Work, { type WorkData } from './Work';
 
@@ -25,50 +42,58 @@ export default function Add({ title, project, path, source, q, results, failed, 
         <div className="max-w-2xl">
             <PageHeader
                 title={title}
-                context={
-                    <Link href={`/projects/${project.id}`} className="text-primary hover:underline">
-                        {project.name}
-                    </Link>
-                }
+                trail={[
+                    { label: 'Projects', href: '/projects' },
+                    { label: project.name, href: `/projects/${project.id}` },
+                ]}
             />
-            <Panel title={`Search ${source}`}>
-                <Form action={`${path}/create`} method="get" className="flex gap-2">
-                    {({ processing }) => (
-                        <>
-                            <Input
-                                type="search"
-                                name="q"
-                                aria-label={`Search ${source}`}
-                                placeholder={source === 'Crossref' ? 'Title, author or DOI' : 'Keywords or award number'}
-                                defaultValue={q}
+            <Tabs defaultValue="search">
+                <TabsList>
+                    <TabsTrigger value="search">Search {source}</TabsTrigger>
+                    <TabsTrigger value="manual">Enter by hand</TabsTrigger>
+                </TabsList>
+                <TabsContent value="search" className="pt-4">
+                    <Form action={`${path}/create`} method="get">
+                        {({ processing }) => (
+                            <InputGroup>
+                                <InputGroupInput
+                                    type="search"
+                                    name="q"
+                                    aria-label={`Search ${source}`}
+                                    placeholder={
+                                        source === 'Crossref' ? 'Title, author or DOI' : 'Keywords or award number'
+                                    }
+                                    defaultValue={q}
+                                />
+                                <InputGroupAddon align="inline-end">
+                                    <InputGroupButton type="submit" variant="secondary" disabled={processing}>
+                                        {processing ? 'Searching' : 'Search'}
+                                    </InputGroupButton>
+                                </InputGroupAddon>
+                            </InputGroup>
+                        )}
+                    </Form>
+                    {failed && (
+                        <div className="mt-4">
+                            <Notice
+                                tone="warning"
+                                title={`${source} didn't answer`}
+                                message="Try again in a moment, or enter the details by hand."
                             />
-                            <Button type="submit" variant="outline" disabled={processing}>
-                                {processing ? 'Searching' : 'Search'}
-                            </Button>
-                        </>
+                        </div>
                     )}
-                </Form>
-                {failed && (
-                    <div className="mt-4">
-                        <Notice
-                            tone="warning"
-                            title={`${source} didn't answer`}
-                            message="Try again in a moment, or enter the details below."
-                        />
-                    </div>
-                )}
-                {q && !failed && results.length === 0 && (
-                    <p className="text-muted-foreground mt-4">{source} has nothing that matches.</p>
-                )}
-                {results.length > 0 && (
-                    <ul className="mt-4 grid gap-3">
+                    {q && !failed && results.length === 0 && (
+                        <div className="mt-4">
+                            <Nothing>{source} has nothing that matches. Try fewer words, or enter it by hand.</Nothing>
+                        </div>
+                    )}
+                    <ItemGroup className="mt-2">
                         {results.map((work) => (
-                            <li key={work.key} className="flex items-start justify-between gap-4">
-                                <Work work={work} />
+                            <Work key={work.key} work={work}>
                                 <Button
                                     size="sm"
                                     variant="outline"
-                                    aria-label={`Add ${work.title}`}
+                                    aria-label={`${work.added ? 'Added' : 'Add'} ${work.title}`}
                                     disabled={work.added || adding !== undefined}
                                     onClick={() =>
                                         router.post(
@@ -85,23 +110,23 @@ export default function Add({ title, project, path, source, q, results, failed, 
                                 >
                                     {work.added ? 'Added' : adding === work.key ? 'Adding' : 'Add'}
                                 </Button>
-                            </li>
+                            </Work>
                         ))}
-                    </ul>
-                )}
-            </Panel>
-            <Panel title="Enter it by hand">
-                <Form action={path} method="post" className="grid gap-4">
-                    {({ processing }) => (
-                        <>
-                            <DynamicFields prefix="values" fields={fields} />
-                            <Button type="submit" className="justify-self-start" disabled={processing}>
-                                {title}
-                            </Button>
-                        </>
-                    )}
-                </Form>
-            </Panel>
+                    </ItemGroup>
+                </TabsContent>
+                <TabsContent value="manual" className="pt-4">
+                    <Form action={path} method="post">
+                        {({ processing }) => (
+                            <FieldGroup className="gap-5">
+                                <DynamicFields prefix="values" fields={fields} />
+                                <Button type="submit" className="self-start" disabled={processing}>
+                                    {title}
+                                </Button>
+                            </FieldGroup>
+                        )}
+                    </Form>
+                </TabsContent>
+            </Tabs>
         </div>
     );
 }

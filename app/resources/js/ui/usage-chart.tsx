@@ -2,10 +2,14 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { Area, CartesianGrid, ComposedChart, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { Area, CartesianGrid, ComposedChart, Line, XAxis, YAxis } from 'recharts';
 import { formatAmount } from '@/lib/amounts';
 import { formatDate } from '@/lib/dates';
 import type { Usage, UsageRecord } from '@/types';
+import { Button } from '@/ui/shadcn/button';
+import { ChartContainer, ChartTooltip } from '@/ui/shadcn/chart';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/ui/shadcn/dialog';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/ui/shadcn/table';
 
 const axis = { fill: 'var(--muted-foreground)', fontSize: 12 };
 
@@ -40,81 +44,96 @@ export default function UsageChart({ usage }: { usage: Usage }) {
                     Allowance, {formatAmount(last.allowance, unit)}
                 </li>
             </ul>
-            <div className="h-56" role="img" aria-label={`${label} over time. The table below has the values.`}>
-                <ResponsiveContainer>
-                    <ComposedChart data={records} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
-                        <CartesianGrid vertical={false} stroke="var(--border)" />
-                        <XAxis
-                            dataKey="recorded_on"
-                            tickFormatter={shortDate}
-                            tick={axis}
-                            tickLine={false}
-                            axisLine={false}
-                            minTickGap={48}
-                        />
-                        <YAxis
-                            width={64}
-                            ticks={scale}
-                            domain={[0, scale[scale.length - 1]]}
-                            tickFormatter={(value: number) => formatAmount(value, unit)}
-                            tick={axis}
-                            tickLine={false}
-                            axisLine={false}
-                        />
-                        <Tooltip
-                            cursor={{ stroke: 'var(--muted-foreground)', strokeWidth: 1 }}
-                            isAnimationActive={false}
-                            content={({ payload }) => {
-                                const record = payload[0]?.payload as UsageRecord | undefined;
+            <ChartContainer
+                config={{ used: { label, color: 'var(--primary)' } }}
+                className="aspect-auto h-56 w-full"
+                role="img"
+                aria-label={`${label} over time. The readings are also in a table.`}
+            >
+                <ComposedChart data={records} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
+                    <CartesianGrid vertical={false} stroke="var(--border)" />
+                    <XAxis
+                        dataKey="recorded_on"
+                        tickFormatter={shortDate}
+                        tick={axis}
+                        tickLine={false}
+                        axisLine={false}
+                        minTickGap={48}
+                    />
+                    <YAxis
+                        width={64}
+                        ticks={scale}
+                        domain={[0, scale[scale.length - 1]]}
+                        tickFormatter={(value: number) => formatAmount(value, unit)}
+                        tick={axis}
+                        tickLine={false}
+                        axisLine={false}
+                    />
+                    <ChartTooltip
+                        cursor={{ stroke: 'var(--muted-foreground)', strokeWidth: 1 }}
+                        isAnimationActive={false}
+                        content={({ payload }) => {
+                            const record = payload[0]?.payload as UsageRecord | undefined;
 
-                                return record ? <Reading record={record} unit={unit} /> : null;
-                            }}
-                        />
-                        <Area
-                            dataKey="used"
-                            stroke="var(--primary)"
-                            strokeWidth={2}
-                            fill="var(--primary)"
-                            fillOpacity={0.1}
-                            activeDot={{ r: 4, stroke: 'var(--card)', strokeWidth: 2 }}
-                            isAnimationActive={false}
-                        />
-                        <Line
-                            dataKey="allowance"
-                            type="stepAfter"
-                            stroke="var(--muted-foreground)"
-                            strokeWidth={1.5}
-                            strokeDasharray="6 4"
-                            dot={false}
-                            activeDot={false}
-                            isAnimationActive={false}
-                        />
-                    </ComposedChart>
-                </ResponsiveContainer>
-            </div>
-            <details className="mt-3">
-                <summary className="text-primary cursor-pointer">Show as a table</summary>
-                <div className="mt-2 max-h-56 overflow-y-auto">
-                    <table className="w-full text-left tabular-nums">
-                        <thead className="text-muted-foreground">
-                            <tr>
-                                <th className="py-1 font-medium">Day</th>
-                                <th className="py-1 text-right font-medium">Used</th>
-                                <th className="py-1 pr-2 text-right font-medium">Allowance</th>
-                            </tr>
-                        </thead>
-                        <tbody className="divide-y">
-                            {records.toReversed().map((record) => (
-                                <tr key={record.recorded_on}>
-                                    <td className="py-1">{formatDate(record.recorded_on)}</td>
-                                    <td className="py-1 text-right">{formatAmount(record.used, unit)}</td>
-                                    <td className="py-1 pr-2 text-right">{formatAmount(record.allowance, unit)}</td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                </div>
-            </details>
+                            return record ? <Reading record={record} unit={unit} /> : null;
+                        }}
+                    />
+                    <Area
+                        dataKey="used"
+                        stroke="var(--primary)"
+                        strokeWidth={2}
+                        fill="var(--primary)"
+                        fillOpacity={0.1}
+                        activeDot={{ r: 4, stroke: 'var(--card)', strokeWidth: 2 }}
+                        isAnimationActive={false}
+                    />
+                    <Line
+                        dataKey="allowance"
+                        type="stepAfter"
+                        stroke="var(--muted-foreground)"
+                        strokeWidth={1.5}
+                        strokeDasharray="6 4"
+                        dot={false}
+                        activeDot={false}
+                        isAnimationActive={false}
+                    />
+                </ComposedChart>
+            </ChartContainer>
+            <Dialog>
+                <DialogTrigger asChild>
+                    <Button variant="outline" size="sm" className="mt-3">
+                        Show readings
+                    </Button>
+                </DialogTrigger>
+                <DialogContent className="max-h-[80svh] grid-rows-[auto_minmax(0,1fr)]">
+                    <DialogHeader>
+                        <DialogTitle>{label}</DialogTitle>
+                        <DialogDescription>One reading a day, newest first.</DialogDescription>
+                    </DialogHeader>
+                    <div className="overflow-y-auto">
+                        <Table className="tabular-nums">
+                            <TableHeader>
+                                <TableRow>
+                                    <TableHead>Day</TableHead>
+                                    <TableHead className="text-right">Used</TableHead>
+                                    <TableHead className="text-right">Allowance</TableHead>
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                {records.toReversed().map((record) => (
+                                    <TableRow key={record.recorded_on}>
+                                        <TableCell>{formatDate(record.recorded_on)}</TableCell>
+                                        <TableCell className="text-right">{formatAmount(record.used, unit)}</TableCell>
+                                        <TableCell className="text-right">
+                                            {formatAmount(record.allowance, unit)}
+                                        </TableCell>
+                                    </TableRow>
+                                ))}
+                            </TableBody>
+                        </Table>
+                    </div>
+                </DialogContent>
+            </Dialog>
         </>
     );
 }

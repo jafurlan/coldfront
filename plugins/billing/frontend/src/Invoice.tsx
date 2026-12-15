@@ -5,9 +5,12 @@
 import {
     Button,
     Comments,
+    ConfirmButton,
     Field,
+    FormDialog,
     Input,
     NativeSelect,
+    Nothing,
     Notice,
     PageHeader,
     Panel,
@@ -19,11 +22,10 @@ import {
     TableHeader,
     TableRow,
     Tags,
-    cn,
     formatDate,
     type Discussion,
 } from '@coldfront/ui';
-import { Form, Link, router } from '@inertiajs/react';
+import { Link, router } from '@inertiajs/react';
 import type { InvoiceData } from './Invoices';
 
 interface Line {
@@ -58,65 +60,55 @@ export default function Invoice(props: Props) {
     const open = ['draft', 'sent', 'overdue'].includes(invoice.status);
 
     return (
-        <>
+        <div className="max-w-4xl">
             <PageHeader
                 title={`Invoice ${invoice.number}`}
+                trail={[{ label: 'Invoices', href: '/billing/invoices' }]}
+                status={<StatusBadge status={invoice.status} />}
                 context={
-                    <div className="grid gap-1.5">
-                        <span className="flex flex-wrap items-center gap-2">
-                            <StatusBadge status={invoice.status} />
-                            <Link href={`/projects/${props.projectId}`} className="text-primary hover:underline">
-                                {invoice.project}
-                            </Link>
-                        </span>
-                        <div className="print:hidden">
-                            <Tags discussion={discussion} />
-                        </div>
+                    <div className="print:hidden">
+                        <Tags discussion={discussion} />
                     </div>
                 }
             >
-                <Button variant="outline" className="print:hidden" onClick={() => window.print()}>
+                <Button variant="ghost" onClick={() => window.print()}>
                     Print or save as PDF
                 </Button>
+                {canManage && open && <VoidInvoice invoice={invoice} />}
+                {canManage && (invoice.status === 'draft' ? <Review {...props} /> : open && <Payment {...props} />)}
             </PageHeader>
             {voidReason && <Notice title="This invoice is void" message={voidReason} />}
-            <div
-                className={cn(canManage && open && 'grid items-start gap-4 lg:grid-cols-[1fr_20rem] print:grid-cols-1')}
-            >
-                <div className="min-w-0">
-                    <Facts {...props} />
-                    {costCenters.length === 0 && (
-                        <Panel>
-                            <p className="text-muted-foreground">Nothing is charged for this month.</p>
-                        </Panel>
-                    )}
-                    {costCenters.map((center) => (
-                        <Panel
-                            key={center.name}
-                            title={center.name ? `Cost center ${center.name}` : 'No cost center'}
-                            flush
-                        >
-                            <Lines lines={center.lines} total={center.total} />
-                        </Panel>
-                    ))}
-                    <p className="mb-6 flex justify-between px-4 text-base font-semibold">
-                        Total <span className="tabular-nums">{invoice.total}</span>
-                    </p>
-                    <Comments discussion={discussion} />
-                </div>
-                {canManage && open && (
-                    <div className="min-w-0 print:hidden">
-                        {invoice.status === 'draft' ? <Review {...props} /> : <Payment {...props} />}
-                        <VoidInvoice id={invoice.id} />
-                    </div>
-                )}
-            </div>
-        </>
+            {canManage && invoice.status === 'draft' && (
+                <Notice
+                    title="Only administrators see this draft"
+                    message="Recalculate it after you change rates, allowances or discounts. Sending it fixes the amounts."
+                />
+            )}
+            <Facts {...props} />
+            {costCenters.length === 0 && <Nothing>Nothing is charged for this month.</Nothing>}
+            {costCenters.map((center) => (
+                <Panel key={center.name} title={center.name ? `Cost center ${center.name}` : 'No cost center'}>
+                    <Lines lines={center.lines} total={center.total} />
+                </Panel>
+            ))}
+            <p className="border-foreground mb-12 flex justify-between border-t-2 pt-3 text-xl font-semibold">
+                Total <span className="tabular-nums">{invoice.total}</span>
+            </p>
+            <Comments discussion={discussion} />
+        </div>
     );
 }
 
-function Facts({ invoice, owner, issuedOn, paidOn, method, reference }: Props) {
+function Facts({ invoice, projectId, owner, issuedOn, paidOn, method, reference }: Props) {
     const facts = [
+        {
+            label: 'Project',
+            value: (
+                <Link href={`/projects/${projectId}`} className="text-primary hover:underline">
+                    {invoice.project}
+                </Link>
+            ),
+        },
         { label: 'For', value: invoice.month },
         { label: 'Billed to', value: owner },
         { label: 'Sent', value: issuedOn && formatDate(issuedOn) },
@@ -126,7 +118,7 @@ function Facts({ invoice, owner, issuedOn, paidOn, method, reference }: Props) {
     ].filter((fact) => fact.value);
 
     return (
-        <dl className="mb-5 flex flex-wrap gap-x-10 gap-y-3 px-4">
+        <dl className="mb-10 flex flex-wrap gap-x-10 gap-y-4">
             {facts.map((fact) => (
                 <div key={fact.label}>
                     <dt className="text-muted-foreground text-xs">{fact.label}</dt>
@@ -142,17 +134,17 @@ function Lines({ lines, total }: { lines: Line[]; total: string }) {
         <Table className="sm:table-fixed">
             <TableHeader>
                 <TableRow>
-                    <TableHead className="px-4">Resource</TableHead>
+                    <TableHead>Resource</TableHead>
                     <TableHead>Used</TableHead>
                     <TableHead>Rate</TableHead>
-                    <TableHead className="px-4 text-right">Amount</TableHead>
+                    <TableHead className="text-right">Amount</TableHead>
                 </TableRow>
             </TableHeader>
             <TableBody>
                 {lines.map((line) => (
                     <TableRow key={line.id}>
                         {line.kind === 'charge' ? (
-                            <TableCell className="px-4">
+                            <TableCell>
                                 <Link
                                     href={`/allocations/${line.allocation_id}`}
                                     className="text-primary font-medium hover:underline"
@@ -163,7 +155,7 @@ function Lines({ lines, total }: { lines: Line[]; total: string }) {
                         ) : (
                             <TableCell
                                 colSpan={line.kind === 'discount' ? 3 : undefined}
-                                className="px-4 pl-8 whitespace-normal"
+                                className="pl-5! whitespace-normal"
                             >
                                 {line.kind === 'allowance' ? 'Free allowance' : `Discount: ${line.description}`}
                             </TableCell>
@@ -174,14 +166,12 @@ function Lines({ lines, total }: { lines: Line[]; total: string }) {
                                 <TableCell className="tabular-nums">{line.kind === 'charge' && line.price}</TableCell>
                             </>
                         )}
-                        <TableCell className="px-4 text-right tabular-nums">{line.amount}</TableCell>
+                        <TableCell className="text-right tabular-nums">{line.amount}</TableCell>
                     </TableRow>
                 ))}
                 <TableRow>
-                    <TableCell colSpan={3} className="px-4">
-                        Subtotal
-                    </TableCell>
-                    <TableCell className="px-4 text-right font-medium tabular-nums">{total}</TableCell>
+                    <TableCell colSpan={3}>Subtotal</TableCell>
+                    <TableCell className="text-right font-medium tabular-nums">{total}</TableCell>
                 </TableRow>
             </TableBody>
         </Table>
@@ -192,80 +182,61 @@ function Review({ invoice, owner }: Props) {
     const path = `/billing/invoices/${invoice.id}`;
 
     return (
-        <Panel title="Review">
-            <p className="mb-3">Only administrators see a draft. Sending it emails {owner} and fixes the amounts.</p>
-            <div className="flex flex-wrap gap-2">
-                <Button onClick={() => router.put(`${path}/status`, { status: 'sent' }, { preserveScroll: true })}>
-                    Send invoice
-                </Button>
-                <Button
-                    variant="outline"
-                    onClick={() => router.put(`${path}/lines`, undefined, { preserveScroll: true })}
-                >
-                    Recalculate
-                </Button>
-            </div>
-        </Panel>
+        <>
+            <Button variant="outline" onClick={() => router.put(`${path}/lines`, undefined, { preserveScroll: true })}>
+                Recalculate
+            </Button>
+            <ConfirmButton
+                variant="default"
+                label="Send invoice"
+                question={`Send ${invoice.number} to ${owner}?`}
+                consequence={`They get an email about ${invoice.total} for ${invoice.month}. The amounts can't change after that.`}
+                onConfirm={() => router.put(`${path}/status`, { status: 'sent' }, { preserveScroll: true })}
+            />
+        </>
     );
 }
 
 function Payment({ invoice, methods, today }: Props) {
     return (
-        <Panel title="Record payment">
-            <Form
-                action={`/billing/invoices/${invoice.id}/status`}
-                method="put"
-                transform={(data) => ({ ...data, status: 'paid' })}
-                options={{ preserveScroll: true }}
-                className="grid gap-3"
-            >
-                {({ processing }) => (
-                    <>
-                        <Field name="paid_on" label="Payment date" required>
-                            {(control) => <Input {...control} type="date" max={today} defaultValue={today} />}
-                        </Field>
-                        <Field name="method" label="Method" required>
-                            {(control) => (
-                                <NativeSelect
-                                    {...control}
-                                    options={methods.map((method) => ({ value: method, label: method }))}
-                                />
-                            )}
-                        </Field>
-                        <Field name="reference" label="Reference">
-                            {(control) => <Input {...control} />}
-                        </Field>
-                        <Button type="submit" disabled={processing}>
-                            Record {invoice.total} as paid
-                        </Button>
-                    </>
+        <FormDialog
+            trigger={<Button>Record payment</Button>}
+            title="Record payment"
+            description={`Marks ${invoice.number} as paid in full, ${invoice.total}.`}
+            action={`/billing/invoices/${invoice.id}/status`}
+            method="put"
+            transform={(data) => ({ ...data, status: 'paid' })}
+        >
+            <Field name="paid_on" label="Payment date" required>
+                {(control) => <Input {...control} type="date" max={today} defaultValue={today} />}
+            </Field>
+            <Field name="method" label="Method" required>
+                {(control) => (
+                    <NativeSelect {...control} options={methods.map((method) => ({ value: method, label: method }))} />
                 )}
-            </Form>
-        </Panel>
+            </Field>
+            <Field name="reference" label="Reference">
+                {(control) => <Input {...control} />}
+            </Field>
+        </FormDialog>
     );
 }
 
-function VoidInvoice({ id }: { id: number }) {
+function VoidInvoice({ invoice }: Pick<Props, 'invoice'>) {
     return (
-        <Panel title="Void invoice">
-            <Form
-                action={`/billing/invoices/${id}/status`}
-                method="put"
-                transform={(data) => ({ ...data, status: 'void' })}
-                options={{ preserveScroll: true }}
-                className="grid gap-3"
-            >
-                {({ processing }) => (
-                    <>
-                        <Field name="reason" label="Reason" help="You can draft the month again afterward." required>
-                            {(control) => <Input {...control} />}
-                        </Field>
-                        <Button type="submit" variant="outline" disabled={processing}>
-                            Void invoice
-                        </Button>
-                    </>
-                )}
-            </Form>
-        </Panel>
+        <FormDialog
+            trigger={<Button variant="outline">Void</Button>}
+            title={`Void ${invoice.number}`}
+            submit="Void invoice"
+            destructive
+            description="No one has to pay it. You can draft the month again afterward."
+            action={`/billing/invoices/${invoice.id}/status`}
+            method="put"
+            transform={(data) => ({ ...data, status: 'void' })}
+        >
+            <Field name="reason" label="Reason" help="The owner sees this if the invoice was sent." required>
+                {(control) => <Input {...control} />}
+            </Field>
+        </FormDialog>
     );
 }

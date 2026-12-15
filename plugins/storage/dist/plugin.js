@@ -27,44 +27,38 @@ function f({ systems: t }) {
 	});
 }
 // src/Systems.tsx
-function p({ systems: f }) {
+function p({ systems: n }) {
 	return /* @__PURE__ */ d(l, { children: [/* @__PURE__ */ u(t, {
 		title: "Storage systems",
 		context: "Space promised to approved and active allocations."
-	}), /* @__PURE__ */ u(n, {
-		flush: !0,
-		children: /* @__PURE__ */ d(r, { children: [/* @__PURE__ */ u(s, { children: /* @__PURE__ */ d(c, { children: [
-			/* @__PURE__ */ u(o, {
-				className: "px-4",
-				children: "Name"
-			}),
-			/* @__PURE__ */ u(o, { children: "Path" }),
-			/* @__PURE__ */ u(o, { children: "Promised" })
-		] }) }), /* @__PURE__ */ u(i, { children: f.map((t) => /* @__PURE__ */ d(c, { children: [
-			/* @__PURE__ */ u(a, {
-				className: "px-4 font-medium",
-				children: t.name
-			}),
-			/* @__PURE__ */ u(a, {
-				className: "font-mono",
-				children: t.root_path
-			}),
-			/* @__PURE__ */ d(a, {
-				className: "pr-4",
-				children: [/* @__PURE__ */ d("p", {
-					className: "mb-1 tabular-nums",
-					children: [
-						t.promised,
-						" of ",
-						t.capacity
-					]
-				}), /* @__PURE__ */ u(e, {
-					label: `Space promised on ${t.name}`,
-					percent: t.percent
-				})]
-			})
-		] }, t.id)) })] })
-	})] });
+	}), /* @__PURE__ */ d(r, { children: [/* @__PURE__ */ u(s, { children: /* @__PURE__ */ d(c, { children: [
+		/* @__PURE__ */ u(o, { children: "Name" }),
+		/* @__PURE__ */ u(o, { children: "Path" }),
+		/* @__PURE__ */ u(o, { children: "Promised" })
+	] }) }), /* @__PURE__ */ u(i, { children: n.map((t) => /* @__PURE__ */ d(c, { children: [
+		/* @__PURE__ */ u(a, {
+			className: "font-medium",
+			children: t.name
+		}),
+		/* @__PURE__ */ u(a, {
+			className: "font-mono",
+			children: t.root_path
+		}),
+		/* @__PURE__ */ d(a, {
+			className: "w-2/5",
+			children: [/* @__PURE__ */ d("p", {
+				className: "mb-1 tabular-nums",
+				children: [
+					t.promised,
+					" of ",
+					t.capacity
+				]
+			}), /* @__PURE__ */ u(e, {
+				label: `Space promised on ${t.name}`,
+				percent: t.percent
+			})]
+		})
+	] }, t.id)) })] })] });
 }
 // src/UsageCard.tsx
 function m({ path: t, used: r, limit: i, percent: a }) {

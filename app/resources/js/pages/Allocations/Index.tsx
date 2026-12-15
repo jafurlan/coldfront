@@ -2,14 +2,14 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { Form, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import { sentence } from '@/lib/utils';
 import type { AllocationRow, FieldDefinition, Paginated, Tag } from '@/types';
 import AllocationTable from '@/ui/allocation-table';
+import Filters from '@/ui/filters';
 import NativeSelect from '@/ui/native-select';
 import PageHeader from '@/ui/page-header';
 import Pagination from '@/ui/pagination';
-import Panel from '@/ui/panel';
 import { Button } from '@/ui/shadcn/button';
 import { Input } from '@/ui/shadcn/input';
 
@@ -39,11 +39,10 @@ export default function Index({ allocations, filters, statuses, customFields, ta
                     <Link href="/allocations/create">Request allocation</Link>
                 </Button>
             </PageHeader>
-            <Form action="/allocations" method="get" className="mb-4 flex flex-wrap items-center gap-2">
+            <Filters action="/allocations">
                 <NativeSelect
                     name="status"
                     aria-label="Status"
-                    className="w-40"
                     placeholder="Any status"
                     options={statuses.map((status) => ({ value: status, label: sentence(status) }))}
                     defaultValue={filters.status}
@@ -52,7 +51,6 @@ export default function Index({ allocations, filters, statuses, customFields, ta
                     <NativeSelect
                         name="tag"
                         aria-label="Tag"
-                        className="w-40"
                         placeholder="Any tag"
                         options={tags.map((tag) => ({ value: String(tag.id), label: tag.name }))}
                         defaultValue={String(filters.tag || '')}
@@ -63,7 +61,6 @@ export default function Index({ allocations, filters, statuses, customFields, ta
                         <NativeSelect
                             name="field"
                             aria-label="Custom field"
-                            className="w-44"
                             placeholder="Any custom field"
                             options={customFields.map((field) => ({ value: field.name, label: field.label }))}
                             defaultValue={filters.field}
@@ -71,20 +68,22 @@ export default function Index({ allocations, filters, statuses, customFields, ta
                         <Input
                             name="value"
                             aria-label="Custom field value"
-                            className="w-44"
                             placeholder="Value"
+                            className="w-40"
                             defaultValue={filters.value}
                         />
+                        <Button type="submit" variant="outline">
+                            Apply
+                        </Button>
                     </>
                 )}
-                <Button type="submit" variant="outline">
-                    Filter
-                </Button>
                 {error && <p className="text-destructive text-xs">{error}</p>}
-            </Form>
-            <Panel flush>
-                <AllocationTable allocations={allocations.data} showProject empty="No allocations match." />
-            </Panel>
+            </Filters>
+            <AllocationTable
+                allocations={allocations.data}
+                showProject
+                empty="No allocations match. Change the filters, or request an allocation."
+            />
             <Pagination links={allocations.links} />
         </>
     );

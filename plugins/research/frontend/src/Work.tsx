@@ -2,6 +2,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
+import { Item, ItemActions, ItemContent, ItemDescription, ItemTitle } from '@coldfront/ui';
+import type { ReactNode } from 'react';
+
 export interface WorkData {
     id: number;
     title: string;
@@ -9,19 +12,23 @@ export interface WorkData {
     url: string;
 }
 
-export default function Work({ work }: { work: WorkData }) {
+/** A publication or an award. Children go at its end. */
+export default function Work({ work, children }: { work: WorkData; children?: ReactNode }) {
     return (
-        <div className="min-w-0">
-            <p className="font-medium text-pretty">
-                {work.url ? (
-                    <a href={work.url} target="_blank" rel="noreferrer" className="text-primary hover:underline">
-                        {work.title}
-                    </a>
-                ) : (
-                    work.title
-                )}
-            </p>
-            <p className="text-muted-foreground">{work.details}</p>
-        </div>
+        <Item role="listitem" size="sm" className="items-start rounded-none border-0 border-b-border border-b px-0">
+            <ItemContent className="min-w-0 basis-64">
+                <ItemTitle className="text-pretty">
+                    {work.url ? (
+                        <a href={work.url} target="_blank" rel="noreferrer" className="text-primary hover:underline">
+                            {work.title}
+                        </a>
+                    ) : (
+                        work.title
+                    )}
+                </ItemTitle>
+                <ItemDescription>{work.details}</ItemDescription>
+            </ItemContent>
+            {children && <ItemActions>{children}</ItemActions>}
+        </Item>
     );
 }

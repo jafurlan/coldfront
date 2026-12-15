@@ -19,7 +19,8 @@ import type {
 } from '@/types';
 import ChangeDecision from '@/ui/change-decision';
 import Changes from '@/ui/changes';
-import Comments from '@/ui/comments';
+import Columns from '@/ui/columns';
+import { CommentList } from '@/ui/comments';
 import ConfirmButton from '@/ui/confirm-button';
 import Entries from '@/ui/entries';
 import Notice from '@/ui/notice';
@@ -27,6 +28,9 @@ import PageHeader from '@/ui/page-header';
 import Panel from '@/ui/panel';
 import PluginSlot from '@/ui/plugin-slot';
 import { Button } from '@/ui/shadcn/button';
+import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from '@/ui/shadcn/card';
+import { Skeleton } from '@/ui/shadcn/skeleton';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/ui/shadcn/tabs';
 import StatusBadge from '@/ui/status-badge';
 import Tags from '@/ui/tags';
 import Term from '@/ui/term';
@@ -65,17 +69,12 @@ export default function Show({ allocation, summary, details, history, openChange
             {waiting && !live && <Poll />}
             <PageHeader
                 title={summary.resource}
-                context={
-                    <div className="grid gap-1.5">
-                        <span className="flex flex-wrap items-center gap-2">
-                            <StatusBadge status={allocation.status} />
-                            <Link href={`/projects/${allocation.project.id}`} className="text-primary hover:underline">
-                                {allocation.project.name}
-                            </Link>
-                        </span>
-                        <Tags discussion={discussion} />
-                    </div>
-                }
+                trail={[
+                    { label: 'Projects', href: '/projects' },
+                    { label: allocation.project.name, href: `/projects/${allocation.project.id}` },
+                ]}
+                status={<StatusBadge status={allocation.status} />}
+                context={<Tags discussion={discussion} />}
             >
                 {canRenew && (
                     <Button asChild>
@@ -120,38 +119,57 @@ export default function Show({ allocation, summary, details, history, openChange
                 endsOn={allocation.ends_on}
             />
             {openChange && (
-                <Panel
-                    title={openChange.status === 'approved' ? 'Change being applied' : 'Change waiting for a decision'}
-                    action={user?.is_admin && <ChangeDecision id={openChange.id} status={openChange.status} />}
-                >
-                    <Changes changes={openChange.changes} />
-                    <p className="text-muted-foreground mt-2 max-w-prose break-words">
-                        {openChange.requester.name}: {openChange.reason}
-                    </p>
-                </Panel>
+                <Card className="mb-10 gap-4 rounded-lg py-5 shadow-none">
+                    <CardHeader className="px-5">
+                        <CardTitle>
+                            {openChange.status === 'approved'
+                                ? 'Change being applied'
+                                : 'Change waiting for a decision'}
+                        </CardTitle>
+                        <CardDescription className="max-w-prose break-words">
+                            {openChange.requester.name}: {openChange.reason}
+                        </CardDescription>
+                        {user?.is_admin && (
+                            <CardAction>
+                                <ChangeDecision id={openChange.id} status={openChange.status} />
+                            </CardAction>
+                        )}
+                    </CardHeader>
+                    <CardContent className="px-5">
+                        <Changes changes={openChange.changes} />
+                    </CardContent>
+                </Card>
             )}
-            <div className="grid items-start gap-4 lg:grid-cols-[1fr_20rem]">
-                <div className="min-w-0">
-                    <Panel title="Details">
-                        <Entries
-                            entries={[
-                                { label: 'Requested by', value: allocation.requester.name },
-                                ...details,
-                                { label: 'Justification', value: allocation.justification },
-                            ]}
-                        />
+            <Columns aside={slots.aside && <PluginSlot components={slots.aside} />}>
+                <Panel title="Details">
+                    <Entries
+                        entries={[
+                            { label: 'Requested by', value: allocation.requester.name },
+                            ...details,
+                            { label: 'Justification', value: allocation.justification },
+                        ]}
+                    />
+                </Panel>
+                {usage && (
+                    <Panel title="Use over time">
+                        <Suspense fallback={<Skeleton className="h-72" />}>
+                            <UsageChart usage={usage} />
+                        </Suspense>
                     </Panel>
-                    {usage && (
-                        <Panel title="Use over time">
-                            <Suspense fallback={<div className="h-64" />}>
-                                <UsageChart usage={usage} />
-                            </Suspense>
-                        </Panel>
-                    )}
-                    <PluginSlot components={slots.main} />
-                    <Comments discussion={discussion} />
-                    <Panel title="History">
-                        <ol className="grid gap-2">
+                )}
+                <PluginSlot components={slots.main} />
+                <Tabs defaultValue="comments">
+                    <TabsList>
+                        <TabsTrigger value="comments">
+                            Comments{discussion.comments.length > 0 && ` (${discussion.comments.length})`}
+                        </TabsTrigger>
+                        <TabsTrigger value="history">History</TabsTrigger>
+                    </TabsList>
+                    <TabsContent value="comments" className="pt-4">
+                        <CommentList discussion={discussion} />
+                    </TabsContent>
+                    <TabsContent value="history" className="pt-4">
+                        <ol className="grid gap-2.5">
                             {history.map((entry) => (
                                 <li key={entry.id} className="flex flex-wrap justify-between gap-x-4">
                                     <span>{describe(entry)}</span>
@@ -161,12 +179,9 @@ export default function Show({ allocation, summary, details, history, openChange
                                 </li>
                             ))}
                         </ol>
-                    </Panel>
-                </div>
-                <div className="min-w-0">
-                    <PluginSlot components={slots.aside} />
-                </div>
-            </div>
+                    </TabsContent>
+                </Tabs>
+            </Columns>
         </>
     );
 }
@@ -202,7 +217,12 @@ function Actions({ allocation }: Pick<Props, 'allocation'>) {
         case 'requested':
             return (
                 <>
-                    <ConfirmButton label="Deny" confirm="Confirm denial" onConfirm={() => change('denied')} />
+                    <ConfirmButton
+                        label="Deny"
+                        question="Deny this request?"
+                        consequence="The requester can see that it was denied, and has to send a new request."
+                        onConfirm={() => change('denied')}
+                    />
                     <Button onClick={() => change('approved')}>Approve</Button>
                 </>
             );
@@ -213,7 +233,14 @@ function Actions({ allocation }: Pick<Props, 'allocation'>) {
                 </Button>
             );
         case 'active':
-            return <ConfirmButton label="Revoke" confirm="Confirm revocation" onConfirm={() => change('revoked')} />;
+            return (
+                <ConfirmButton
+                    label="Revoke"
+                    question="Revoke this allocation?"
+                    consequence="The project loses access to the resource. You can't undo this."
+                    onConfirm={() => change('revoked')}
+                />
+            );
         default:
             return null;
     }

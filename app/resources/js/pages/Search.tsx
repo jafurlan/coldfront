@@ -30,10 +30,10 @@ export default function Search({ q, projects, allocations, resources, people }: 
                 context={!found && 'Nothing matches. Try part of a name, such as a project or a partition.'}
             />
             {projects.length > 0 && (
-                <Panel title="Projects" flush>
+                <Panel title="Projects">
                     <Rows>
                         {projects.map((project) => (
-                            <li key={project.id} className="px-4 py-2.5">
+                            <li key={project.id} className="py-2.5">
                                 <Link
                                     href={`/projects/${project.id}`}
                                     className="text-primary font-medium hover:underline"
@@ -49,7 +49,7 @@ export default function Search({ q, projects, allocations, resources, people }: 
                 </Panel>
             )}
             {allocations.length > 0 && (
-                <Panel title="Allocations" flush>
+                <Panel title="Allocations">
                     <AllocationTable allocations={allocations} showProject empty="" />
                 </Panel>
             )}
@@ -61,11 +61,10 @@ export default function Search({ q, projects, allocations, resources, people }: 
                             All resources
                         </Link>
                     }
-                    flush
                 >
                     <Rows>
                         {resources.map((resource) => (
-                            <li key={`${resource.type}-${resource.id}`} className="px-4 py-2.5">
+                            <li key={`${resource.type}-${resource.id}`} className="py-2.5">
                                 <p>
                                     <span className="font-medium">{resource.name}</span>
                                     <span className="text-muted-foreground ml-2">{resource.label}</span>
@@ -77,10 +76,10 @@ export default function Search({ q, projects, allocations, resources, people }: 
                 </Panel>
             )}
             {people.length > 0 && (
-                <Panel title="People" flush>
+                <Panel title="People">
                     <Rows>
                         {people.map((person) => (
-                            <li key={person.id} className="flex flex-wrap justify-between gap-x-4 px-4 py-2.5">
+                            <li key={person.id} className="flex flex-wrap justify-between gap-x-4 py-2.5">
                                 <span className="font-medium">{person.name}</span>
                                 <span className="text-muted-foreground">{person.email}</span>
                             </li>

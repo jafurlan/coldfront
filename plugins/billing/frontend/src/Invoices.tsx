@@ -4,8 +4,12 @@
 
 import {
     Button,
+    Columns,
     Field,
+    Filters,
+    FormDialog,
     NativeSelect,
+    Nothing,
     PageHeader,
     Pagination,
     Panel,
@@ -20,7 +24,7 @@ import {
     type FieldOption,
     type Paginated,
 } from '@coldfront/ui';
-import { Form, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 
 export interface InvoiceData {
     id: number;
@@ -48,112 +52,93 @@ export default function Invoices({ month, current, invoices, filters, statuses, 
             <PageHeader
                 title="Invoices"
                 context="Drafts for a month are made on the first day of the next one, and sent after a review."
-            />
-            <div className={months ? 'grid items-start gap-4 lg:grid-cols-[1fr_20rem]' : undefined}>
-                <div className="min-w-0">
-                    <Form action="/billing/invoices" method="get" className="mb-4 flex items-center gap-2">
-                        <NativeSelect
-                            name="status"
-                            aria-label="Status"
-                            className="w-40"
-                            placeholder="Any status"
-                            options={statuses.map((status) => ({
-                                value: status,
-                                label: status.charAt(0).toUpperCase() + status.slice(1),
-                            }))}
-                            defaultValue={filters.status}
-                        />
-                        <Button type="submit" variant="outline">
-                            Filter
-                        </Button>
-                    </Form>
-                    <Panel flush>
-                        {invoices.data.length === 0 ? (
-                            <p className="text-muted-foreground px-4 py-6 text-center">
-                                {filters.status ? 'No invoices match.' : 'There are no invoices for projects you own.'}
-                            </p>
-                        ) : (
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead className="px-4">Month</TableHead>
-                                        <TableHead>Project</TableHead>
-                                        <TableHead>Status</TableHead>
-                                        <TableHead>Due</TableHead>
-                                        <TableHead className="px-4 text-right">Total</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {invoices.data.map((invoice) => (
-                                        <TableRow key={invoice.id}>
-                                            <TableCell className="px-4">
-                                                <Link
-                                                    href={`/billing/invoices/${invoice.id}`}
-                                                    className="text-primary font-medium hover:underline"
-                                                >
-                                                    {invoice.month}
-                                                </Link>
-                                            </TableCell>
-                                            <TableCell>{invoice.project}</TableCell>
-                                            <TableCell>
-                                                <StatusBadge status={invoice.status} />
-                                            </TableCell>
-                                            <TableCell className="tabular-nums">
-                                                {invoice.due_on && formatDate(invoice.due_on)}
-                                            </TableCell>
-                                            <TableCell className="px-4 text-right tabular-nums">
-                                                {invoice.total}
-                                            </TableCell>
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                        )}
-                    </Panel>
-                    <Pagination links={invoices.links} />
-                </div>
-                <div className="min-w-0">
-                    {months && (
-                        <Panel title="Draft invoices">
-                            <Form action="/billing/invoices" method="post" className="grid gap-3">
-                                {({ processing, recentlySuccessful }) => (
-                                    <>
-                                        <Field
-                                            name="month"
-                                            label="Month"
-                                            help="Projects that already have an invoice for the month are skipped."
-                                            required
-                                        >
-                                            {(control) => <NativeSelect {...control} options={months} />}
-                                        </Field>
-                                        <Button type="submit" variant="outline" disabled={processing}>
-                                            Make drafts
-                                        </Button>
-                                        {recentlySuccessful && <p role="status">The drafts are in the list.</p>}
-                                    </>
-                                )}
-                            </Form>
-                        </Panel>
-                    )}
-                    {current.length > 0 && (
-                        <Panel title={`${month} so far`} flush>
-                            <ul className="divide-y">
-                                {current.map((project) => (
-                                    <li key={project.id} className="flex justify-between gap-4 px-4 py-2.5">
+            >
+                {months && (
+                    <FormDialog
+                        trigger={<Button variant="outline">Draft invoices</Button>}
+                        title="Draft invoices"
+                        submit="Make drafts"
+                        description="Projects that already have an invoice for the month are skipped."
+                        action="/billing/invoices"
+                        method="post"
+                    >
+                        <Field name="month" label="Month" required>
+                            {(control) => <NativeSelect {...control} options={months} />}
+                        </Field>
+                    </FormDialog>
+                )}
+            </PageHeader>
+            <Columns aside={current.length > 0 && <SoFar month={month} projects={current} />}>
+                <Filters action="/billing/invoices">
+                    <NativeSelect
+                        name="status"
+                        aria-label="Status"
+                        placeholder="Any status"
+                        options={statuses.map((status) => ({
+                            value: status,
+                            label: status.charAt(0).toUpperCase() + status.slice(1),
+                        }))}
+                        defaultValue={filters.status}
+                    />
+                </Filters>
+                {invoices.data.length === 0 ? (
+                    <Nothing>
+                        {filters.status ? 'No invoices match.' : 'There are no invoices for projects you own.'}
+                    </Nothing>
+                ) : (
+                    <Table>
+                        <TableHeader>
+                            <TableRow>
+                                <TableHead>Month</TableHead>
+                                <TableHead>Project</TableHead>
+                                <TableHead>Status</TableHead>
+                                <TableHead>Due</TableHead>
+                                <TableHead className="text-right">Total</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {invoices.data.map((invoice) => (
+                                <TableRow key={invoice.id}>
+                                    <TableCell>
                                         <Link
-                                            href={`/projects/${project.id}`}
-                                            className="text-primary min-w-0 hover:underline"
+                                            href={`/billing/invoices/${invoice.id}`}
+                                            className="text-primary font-medium hover:underline"
                                         >
-                                            {project.name}
+                                            {invoice.month}
                                         </Link>
-                                        <span className="tabular-nums">{project.amount}</span>
-                                    </li>
-                                ))}
-                            </ul>
-                        </Panel>
-                    )}
-                </div>
-            </div>
+                                    </TableCell>
+                                    <TableCell>{invoice.project}</TableCell>
+                                    <TableCell>
+                                        <StatusBadge status={invoice.status} />
+                                    </TableCell>
+                                    <TableCell className="tabular-nums">
+                                        {invoice.due_on && formatDate(invoice.due_on)}
+                                    </TableCell>
+                                    <TableCell className="text-right tabular-nums">{invoice.total}</TableCell>
+                                </TableRow>
+                            ))}
+                        </TableBody>
+                    </Table>
+                )}
+                <Pagination links={invoices.links} />
+            </Columns>
         </>
+    );
+}
+
+function SoFar({ month, projects }: { month: string; projects: Props['current'] }) {
+    return (
+        <Panel title={`${month} so far`}>
+            <ul className="grid gap-2">
+                {projects.map((project) => (
+                    <li key={project.id} className="flex justify-between gap-4">
+                        <Link href={`/projects/${project.id}`} className="text-primary min-w-0 hover:underline">
+                            {project.name}
+                        </Link>
+                        <span className="tabular-nums">{project.amount}</span>
+                    </li>
+                ))}
+            </ul>
+        </Panel>
     );
 }

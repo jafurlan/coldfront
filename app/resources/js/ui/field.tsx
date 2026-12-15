@@ -4,7 +4,7 @@
 
 import { useFormContext } from '@inertiajs/react';
 import type { ReactNode } from 'react';
-import { Label } from '@/ui/shadcn/label';
+import { FieldDescription, FieldError, FieldLabel, Field as FieldRoot } from '@/ui/shadcn/field';
 
 interface Control {
     id: string;
@@ -34,11 +34,11 @@ export default function Field({
     const described = [help && `${id}-help`, error && `${id}-error`].filter(Boolean).join(' ');
 
     return (
-        <div className="grid gap-1.5">
-            <Label htmlFor={id}>
+        <FieldRoot data-invalid={error !== undefined} className="gap-1.5">
+            <FieldLabel htmlFor={id}>
                 {label}
                 {!required && <span className="text-muted-foreground font-normal">(optional)</span>}
-            </Label>
+            </FieldLabel>
             {children({
                 id,
                 name,
@@ -46,15 +46,15 @@ export default function Field({
                 'aria-describedby': described || undefined,
             })}
             {help && (
-                <p id={`${id}-help`} className="text-muted-foreground text-xs">
+                <FieldDescription id={`${id}-help`} className="text-xs">
                     {help}
-                </p>
+                </FieldDescription>
             )}
             {error && (
-                <p id={`${id}-error`} className="text-destructive text-xs">
+                <FieldError id={`${id}-error`} className="text-xs">
                     {error}
-                </p>
+                </FieldError>
             )}
-        </div>
+        </FieldRoot>
     );
 }
