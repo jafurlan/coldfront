@@ -1,9 +1,11 @@
 tmp_dir = "storage/framework/air"
 
 [build]
-include_ext = ["go"]
+include_dir = [".", "../core", "../plugins"]
+# Go embeds the plugins' built scripts and styles, so a plugin's frontend build has to rebuild the binary too.
+include_ext = ["go", "js", "css"]
 include_file = ["go.mod", "go.sum", ".env"]
-exclude_dir = ["bootstrap/ssr", "node_modules", "public", "resources", "storage"]
+exclude_dir = ["bootstrap/ssr", "node_modules", "public", "resources", "storage", "../plugins/storage/frontend", "../plugins/allocationsummary/frontend"]
 delay = 300
 send_interrupt = true
 kill_delay = "20s"
