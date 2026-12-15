@@ -8,6 +8,7 @@ package billing
 import (
 	"context"
 	"embed"
+	"fmt"
 
 	laravel "go.laravel.com"
 	"go.laravel.com/auth"
@@ -22,6 +23,7 @@ import (
 	"coldfront.dev/core/audit"
 	"coldfront.dev/core/models"
 	"coldfront.dev/core/plugin"
+	"coldfront.dev/plugins/billing/views"
 )
 
 //go:embed dist
@@ -39,15 +41,27 @@ func New(costCenterField string) plugin.Plugin {
 func (b billing) Register(app *laravel.Registrar) error {
 	app.Migrations(migrations...)
 	app.Listeners(audit.Listeners[Rate]()...)
+	app.Listeners(audit.Listeners[Allowance]()...)
+	app.Listeners(audit.Listeners[Discount]()...)
+	app.Listeners(audit.Listeners[Invoice]()...)
+	app.Views("billing", views.Files)
 	app.Services(b)
-	app.Commands(&issueStatements{})
+	app.Commands(&draftInvoices{})
 	app.Schedule(func(_ context.Context, s *schedule.Schedule) {
-		s.Command((&issueStatements{}).Name()).MonthlyOn(1, "07:00").OnOneRunner()
+		s.Command((&draftInvoices{}).Name()).MonthlyOn(1, "07:00").OnOneRunner()
 	})
 	app.Web(func(route *routing.Router, _ *config.Config) {
 		route.Middleware(auth.Authenticate{}).Group(func(route *routing.Router) {
-			route.Get("/billing/statements", index).Name("billing.index")
-			route.Get("/billing/statements/{statement}", show).Name("billing.statements.show")
+			route.Get("/billing/invoices", index).Name("billing.index")
+			route.Post("/billing/invoices", draft).Name("billing.invoices.store")
+			route.Get("/billing/invoices/{invoice}", show).Name("billing.invoices.show")
+			route.Put("/billing/invoices/{invoice}/lines", recalculate).Name("billing.invoices.lines.update")
+			route.Put("/billing/invoices/{invoice}/status", updateStatus).Name("billing.invoices.status.update")
+			route.Get("/billing/reductions", reductionsPage).Name("billing.reductions.index")
+			route.Post("/billing/allowances", storeAllowance).Name("billing.allowances.store")
+			route.Delete("/billing/allowances/{allowance}", destroyAllowance).Name("billing.allowances.destroy")
+			route.Post("/billing/discounts", storeDiscount).Name("billing.discounts.store")
+			route.Delete("/billing/discounts/{discount}", destroyDiscount).Name("billing.discounts.destroy")
 			route.Get("/billing/rates", editRates).Name("billing.rates.edit")
 			route.Put("/billing/rates", updateRates).Name("billing.rates.update")
 		})
@@ -62,14 +76,16 @@ func (billing) Manifest() plugin.Manifest {
 		Label:    "Billing",
 		Frontend: files,
 		Nav: []plugin.NavItem{
-			{Label: "Statements", Route: "billing.index"},
+			{Label: "Invoices", Route: "billing.index"},
 			{Label: "Rates", Route: "billing.rates.edit", AdminOnly: true},
+			{Label: "Allowances and discounts", Route: "billing.reductions.index", AdminOnly: true},
 		},
-		Slots: []plugin.Slot{plugin.OnProject(plugin.Aside, card)},
+		Slots:    []plugin.Slot{plugin.OnProject(plugin.Aside, card), plugin.OnDashboard(plugin.Alerts, attention)},
+		Subjects: []models.Subject{Invoice{}},
 	}
 }
 
-// card shows charges only to the people who may see the project's statements.
+// card shows charges only to the people who may see the project's invoices.
 func card(ctx context.Context, project *models.Project) (*plugin.Component, error) {
 	allowed, err := auth.Can(ctx, models.UpdateProject(project))
 	if err != nil || !allowed {
@@ -80,19 +96,58 @@ func card(ctx context.Context, project *models.Project) (*plugin.Component, erro
 		return nil, err
 	}
 	props := map[string]any{"soFar": number.Cents(total(charges[project.ID]), currency), "last": nil}
-	statements, err := model.Query[Statement]().WhereEq("project_id", project.ID).OrderByDesc("month").Limit(1).Get(ctx)
+	invoices, err := model.Query[Invoice]().
+		WhereEq("project_id", project.ID).
+		WhereIn("status", []Status{Sent, Paid}).
+		OrderByDesc("month").
+		Limit(1).
+		Get(ctx)
 	if err != nil {
 		return nil, err
 	}
-	for _, statement := range statements {
-		url, err := urls.Route(ctx, "billing.statements.show", "statement", &statement)
+	for _, invoice := range invoices {
+		url, err := urls.Route(ctx, "billing.invoices.show", "invoice", &invoice)
 		if err != nil {
 			return nil, err
 		}
 		props["last"] = map[string]string{
-			"month": statement.Month.Format(monthLayout), "total": number.Cents(statement.TotalCents, currency), "url": url,
+			"month": invoice.Month.Format(monthLayout), "total": number.Cents(invoice.TotalCents, currency), "url": url,
 		}
 	}
 
 	return &plugin.Component{Name: "plugins/billing/ChargesCard", Props: props}, nil
+}
+
+// attention tells administrators about drafts to review, and everyone about their overdue invoices.
+func attention(ctx context.Context, user *models.User) (*plugin.Component, error) {
+	url, err := urls.Route(ctx, "billing.index")
+	if err != nil {
+		return nil, err
+	}
+	notice := func(tone, title string) *plugin.Component {
+		return &plugin.Component{Name: "ui/Notice", Props: map[string]any{
+			"tone": tone, "title": title, "link": map[string]string{"label": "Open invoices", "url": url},
+		}}
+	}
+	overdue, err := model.Query[Invoice]().Scope(invoicesVisibleTo(user)).WhereEq("status", Sent).Where("due_on", "<", date.Today(ctx)).Count(ctx)
+	if err != nil {
+		return nil, err
+	}
+	if overdue > 0 {
+		return notice("warning", fmt.Sprintf("%d %s overdue", overdue, plural(overdue, "invoice is", "invoices are"))), nil
+	}
+	drafts, err := model.Query[Invoice]().Scope(invoicesVisibleTo(user)).WhereEq("status", Draft).Count(ctx)
+	if err != nil || drafts == 0 {
+		return nil, err
+	}
+
+	return notice("info", fmt.Sprintf("%d %s for review", drafts, plural(drafts, "draft invoice waits", "draft invoices wait"))), nil
+}
+
+func plural(count int, one, many string) string {
+	if count == 1 {
+		return one
+	}
+
+	return many
 }

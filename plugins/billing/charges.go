@@ -6,16 +6,12 @@ package billing
 
 import (
 	"context"
-	"errors"
-	"flag"
 	"fmt"
 	"math"
 	"time"
 
 	laravel "go.laravel.com"
-	"go.laravel.com/console"
 	"go.laravel.com/date"
-	"go.laravel.com/db"
 	"go.laravel.com/model"
 	"go.laravel.com/number"
 
@@ -60,9 +56,97 @@ func rates(ctx context.Context) (map[key]Rate, error) {
 	return byResource, nil
 }
 
-// chargesFor returns the charges of each project for the month that day is in, at today's rates. It knows resources only by their meters, so it works for any plugin's.
+// reductions holds what is left of a project's allowances and fixed discounts while its lines are made.
+type reductions struct {
+	projectID int64
+	free      map[key]float64
+	discounts []Discount
+	left      map[int64]int64
+}
+
+func reductionsFor(projectID int64, allowances []Allowance, discounts []Discount) *reductions {
+	r := &reductions{projectID: projectID, free: map[key]float64{}, discounts: discounts, left: map[int64]int64{}}
+	for _, allowance := range allowances {
+		if allowance.ProjectID == nil || *allowance.ProjectID == projectID {
+			r.free[key{allowance.ResourceType, allowance.ResourceID}] += float64(allowance.Quantity)
+		}
+	}
+	for _, discount := range discounts {
+		if discount.AmountCents != nil {
+			r.left[discount.ID] = *discount.AmountCents
+		}
+	}
+
+	return r
+}
+
+// allowance takes as much of the charge as is still free.
+func (r *reductions) allowance(resource key, charge Line, per unit) *Line {
+	free := min(r.free[resource], charge.Quantity)
+	if free <= 0 {
+		return nil
+	}
+	r.free[resource] -= free
+	charge.Kind, charge.Quantity = AllowanceLine, free
+	charge.AmountCents = -min(cost(free, per, charge.PriceCents), charge.AmountCents)
+
+	return &charge
+}
+
+// discount lowers net, which is the charge after its allowance.
+func (r *reductions) discount(resource key, charge Line, net int64) *Line {
+	best, rank := -1, -1
+	for i, discount := range r.discounts {
+		forProject := discount.ProjectID != nil
+		forResource := discount.ResourceType != nil && discount.ResourceID != nil
+		if forProject && *discount.ProjectID != r.projectID || forResource && resource != (key{*discount.ResourceType, *discount.ResourceID}) {
+			continue
+		}
+		specificity := 0
+		if forProject {
+			specificity++
+		}
+		if forResource {
+			specificity += 2
+		}
+		if specificity > rank {
+			best, rank = i, specificity
+		}
+	}
+	if best < 0 || net <= 0 {
+		return nil
+	}
+	discount, off := r.discounts[best], int64(0)
+	if discount.Percent != nil {
+		off = int64(math.Round(float64(net) * float64(*discount.Percent) / 100))
+	} else {
+		off = min(net, r.left[discount.ID])
+		r.left[discount.ID] -= off
+	}
+	if off == 0 {
+		return nil
+	}
+	charge.Kind, charge.Quantity, charge.AmountCents, charge.Description = DiscountLine, 0, -off, discount.Reason
+
+	return &charge
+}
+
+func cost(quantity float64, per unit, priceCents int64) int64 {
+	return int64(math.Round(quantity / per.size * float64(priceCents)))
+}
+
+// chargesFor returns the lines of each project for the month that day is in, at today's rates, allowances, and discounts. It knows resources only by their meters, so it works for any plugin's.
 func chargesFor(ctx context.Context, day date.Date, projectIDs ...int64) (map[int64][]Line, error) {
 	prices, err := rates(ctx)
+	if err != nil {
+		return nil, err
+	}
+	allowances, err := model.Query[Allowance]().Get(ctx)
+	if err != nil {
+		return nil, err
+	}
+	// Of two equally specific discounts, the newest wins.
+	discounts, err := model.Query[Discount]().OrderByDesc("id").Get(ctx)
 	if err != nil {
 		return nil, err
 	}
@@ -80,30 +164,44 @@ func chargesFor(ctx context.Context, day date.Date, projectIDs ...int64) (map[in
 	}
 
 	registry, costCenterField := plugin.From(ctx), laravel.ServicesOf[billing](ctx).costCenterField
-	charges := map[int64][]Line{}
+	lines, reduced := map[int64][]Line{}, map[int64]*reductions{}
 	for _, allocation := range billed {
-		quantity, price := used[allocation.ID], prices[key{allocation.ResourceType, allocation.ResourceID}].PriceCents
+		resource := key{allocation.ResourceType, allocation.ResourceID}
+		quantity, price := used[allocation.ID], prices[resource].PriceCents
 		if quantity == 0 || price == 0 {
 			continue
 		}
-		resource, _ := registry.Resource(allocation.ResourceType)
-		per, known := units[resource.Meter.Unit]
+		kind, _ := registry.Resource(allocation.ResourceType)
+		per, known := units[kind.Meter.Unit]
 		if !known {
-			return nil, fmt.Errorf("billing: there is no billing unit for %q", resource.Meter.Unit)
+			return nil, fmt.Errorf("billing: there is no billing unit for %q", kind.Meter.Unit)
 		}
 		costCenter, _ := allocation.CustomFields.V[costCenterField].(string)
-		charges[allocation.ProjectID] = append(charges[allocation.ProjectID], Line{
+		charge := Line{
 			AllocationID: allocation.ID,
+			Kind:         ChargeLine,
 			Resource:     allocations.NewRow(ctx, allocation).Resource,
 			CostCenter:   costCenter,
 			Quantity:     quantity,
-			Unit:         resource.Meter.Unit,
+			Unit:         kind.Meter.Unit,
 			PriceCents:   price,
-			AmountCents:  int64(math.Round(quantity / per.size * float64(price))),
-		})
+			AmountCents:  cost(quantity, per, price),
+		}
+		id := allocation.ProjectID
+		if reduced[id] == nil {
+			reduced[id] = reductionsFor(id, allowances, discounts)
+		}
+		lines[id] = append(lines[id], charge)
+		net := charge.AmountCents
+		if line := reduced[id].allowance(resource, charge, per); line != nil {
+			lines[id], net = append(lines[id], *line), net+line.AmountCents
+		}
+		if line := reduced[id].discount(resource, charge, net); line != nil {
+			lines[id] = append(lines[id], *line)
+		}
 	}
 
-	return charges, nil
+	return lines, nil
 }
 
 func total(lines []Line) int64 {
@@ -117,70 +215,4 @@ func total(lines []Line) int64 {
 
 func firstOf(day date.Date) date.Date {
 	return date.Of(date.FirstOfMonth(day.In(time.UTC)))
-}
-
-// Issue creates the statements for the month that day is in and returns how many it created. Projects that already have one, or owe nothing, are skipped.
-func Issue(ctx context.Context, day date.Date) (int, error) {
-	month := firstOf(day)
-	if !month.AddMonths(1).AddDays(-1).Before(date.Today(ctx)) {
-		return 0, errors.New("the month isn't over yet")
-	}
-	ids, err := model.Query[models.Project]().OrderBy("id").Pluck[int64](ctx, "id")
-	if err != nil {
-		return 0, err
-	}
-	charges, err := chargesFor(ctx, month, ids...)
-	if err != nil {
-		return 0, err
-	}
-	issued := 0
-	for _, id := range ids {
-		lines := charges[id]
-		if len(lines) == 0 {
-			continue
-		}
-		err := db.Transaction(ctx, func(ctx context.Context) error {
-			statement, created, err := model.FirstOrCreate[Statement](ctx, db.Values{"project_id": id, "month": month}, db.Values{"total_cents": total(lines)})
-			if err != nil || !created {
-				return err
-			}
-			issued++
-
-			return model.CreateManyRelated(ctx, &statement, "lines", lines)
-		})
-		if err != nil {
-			return issued, fmt.Errorf("billing project %d: %w", id, err)
-		}
-	}
-
-	return issued, nil
-}
-
-type issueStatements struct {
-	month string
-}
-
-func (*issueStatements) Name() string        { return "billing:issue" }
-func (*issueStatements) Description() string { return "Issue the billing statements for a month" }
-
-func (i *issueStatements) Flags(flags *flag.FlagSet) {
-	flags.StringVar(&i.month, "month", "", "The `month` to bill, such as 2026-11, instead of last month")
-}
-
-func (i *issueStatements) Run(ctx context.Context, c *console.Console) error {
-	day := firstOf(date.Today(ctx)).AddDays(-1)
-	if i.month != "" {
-		parsed, err := date.Parse(i.month + "-01")
-		if err != nil {
-			return fmt.Errorf("%q is not a month, such as 2026-11", i.month)
-		}
-		day = parsed
-	}
-	issued, err := Issue(ctx, day)
-	if err != nil {
-		return err
-	}
-	c.Successf("Issued %d statements for %s.", issued, day.Format(monthLayout))
-
-	return nil
 }

@@ -20,6 +20,7 @@ import (
 	"coldfront.dev/core/fields"
 	"coldfront.dev/core/models"
 	"coldfront.dev/core/plugin"
+	"coldfront.dev/plugins/billing"
 )
 
 // story seeds events in the order they happened. After the first error it does nothing, and err holds that error.
@@ -144,4 +145,77 @@ func (s *story) allowed(allocation *models.Allocation, until int, allowance int6
 		WhereEq("allocation_id", allocation.ID).
 		Where("recorded_on", "<", s.day(-until)).
 		Update(s.ctx, db.Values{"allowance": allowance})
+}
+
+func (s *story) tenant(daysAgo int, admin *models.User, parent *models.Tenant, name string) *models.Tenant {
+	tenant := &models.Tenant{Name: name}
+	if parent != nil {
+		tenant.ParentID = &parent.ID
+	}
+	s.on(daysAgo, admin, func(ctx context.Context) error { return model.Create(ctx, tenant) })
+
+	return tenant
+}
+
+func (s *story) assign(daysAgo int, admin *models.User, project *models.Project, tenant *models.Tenant) {
+	s.on(daysAgo, admin, func(ctx context.Context) error { return model.Update(ctx, project, db.Values{"tenant_id": tenant.ID}) })
+}
+
+func (s *story) comment(daysAgo int, user *models.User, subject models.Subject, body string) {
+	comment := &models.Comment{UserID: user.ID, Body: body, CreatedAt: s.past(daysAgo)}
+	model.Associate(comment, "commentable", subject)
+	s.on(daysAgo, user, func(ctx context.Context) error { return model.Create(ctx, comment) })
+}
+
+func (s *story) tag(daysAgo int, admin *models.User, name, color string) *models.Tag {
+	tag := &models.Tag{Name: name, Color: color}
+	s.on(daysAgo, admin, func(ctx context.Context) error { return model.Create(ctx, tag) })
+
+	return tag
+}
+
+func label[T any](s *story, subject *T, tags ...*models.Tag) {
+	for _, tag := range tags {
+		s.on(0, nil, func(ctx context.Context) error { return model.Attach(ctx, subject, "tags", tag.ID) })
+	}
+}
+
+// publish lists the newest T on a project.
+func publish[T any](s *story, project *models.Project) {
+	s.on(0, nil, func(ctx context.Context) error {
+		work, err := model.Query[T]().OrderByDesc("id").First(ctx)
+		if err != nil {
+			return err
+		}
+
+		return model.Attach(ctx, &work, "projects", project.ID)
+	})
+}
+
+// invoices bills the months before this one. Last month waits for review, late has one that is overdue, and the others are paid.
+func (s *story) invoices(months int, late *models.Project) {
+	for ago := months; ago > 0; ago-- {
+		s.on(0, nil, func(ctx context.Context) error {
+			if _, err := billing.DraftAll(ctx, date.Today(ctx).AddMonths(-ago)); err != nil || ago == 1 {
+				return err
+			}
+			drafts, err := model.Query[billing.Invoice]().WhereEq("status", billing.Draft).Get(ctx)
+			if err != nil {
+				return err
+			}
+			for _, invoice := range drafts {
+				issued := invoice.Month.AddMonths(1).AddDays(1)
+				values := db.Values{"status": billing.Sent, "issued_on": issued, "due_on": issued.AddDays(30)}
+				if ago > 2 || invoice.ProjectID != late.ID {
+					values["status"], values["paid_on"] = billing.Paid, issued.AddDays(10)
+					values["payment_method"], values["payment_reference"] = "Internal transfer", fmt.Sprintf("JV-%04d", 1000+invoice.ID)
+				}
+				if err := model.Update(ctx, &invoice, values); err != nil {
+					return err
+				}
+			}
+
+			return nil
+		})
+	}
 }

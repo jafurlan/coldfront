@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // Everything exported here is API for plugins, so removing an export breaks them.
+export { formatDate } from '@/lib/dates';
 export { cn } from '@/lib/utils';
 export { default as AppShell } from '@/ui/app-shell';
 export { default as CheckField } from '@/ui/check-field';

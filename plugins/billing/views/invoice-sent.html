@@ -1,0 +1,14 @@
+{{/*
+SPDX-FileCopyrightText: (C) University at Buffalo
+
+SPDX-License-Identifier: Apache-2.0
+*/}}
+{{template "mail::layout" .}}
+
+{{define "content"}}
+<h1>Invoice {{.Number}}</h1>
+<p>
+    The project {{.Project}} owes {{.Total}} for {{.Month}}. It is due on {{.DueOn}}.
+</p>
+{{template "mail::button" (dict "Label" "View invoice" "URL" (route "billing.invoices.show" "invoice" .InvoiceID))}}
+{{end}}

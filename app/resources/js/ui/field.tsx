@@ -16,39 +16,42 @@ interface Control {
 /** A labelled control inside Inertia's Form, which supplies the error for name. Spread the argument of children on the control. */
 export default function Field({
     name,
+    id = name,
     label,
     help,
     required,
     children,
 }: {
     name: string;
+    /** Set it when two forms on one page have a field with the same name. */
+    id?: string;
     label: string;
     help?: string;
     required?: boolean;
     children: (control: Control) => ReactNode;
 }) {
     const error = useFormContext()?.errors[name];
-    const described = [help && `${name}-help`, error && `${name}-error`].filter(Boolean).join(' ');
+    const described = [help && `${id}-help`, error && `${id}-error`].filter(Boolean).join(' ');
 
     return (
         <div className="grid gap-1.5">
-            <Label htmlFor={name}>
+            <Label htmlFor={id}>
                 {label}
                 {!required && <span className="text-muted-foreground font-normal">(optional)</span>}
             </Label>
             {children({
-                id: name,
+                id,
                 name,
                 'aria-invalid': error !== undefined,
                 'aria-describedby': described || undefined,
             })}
             {help && (
-                <p id={`${name}-help`} className="text-muted-foreground text-xs">
+                <p id={`${id}-help`} className="text-muted-foreground text-xs">
                     {help}
                 </p>
             )}
             {error && (
-                <p id={`${name}-error`} className="text-destructive text-xs">
+                <p id={`${id}-error`} className="text-destructive text-xs">
                     {error}
                 </p>
             )}

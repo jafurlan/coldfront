@@ -13,10 +13,12 @@ import (
 	"go.laravel.com/model"
 
 	"coldfront.dev/core/allocations"
+	"coldfront.dev/core/audit"
 	"coldfront.dev/core/factories"
 	"coldfront.dev/core/fields"
 	"coldfront.dev/core/models"
 	"coldfront.dev/plugins/billing"
+	"coldfront.dev/plugins/research"
 	"coldfront.dev/plugins/slurm"
 	"coldfront.dev/plugins/storage"
 )
@@ -34,6 +36,7 @@ func demo(ctx context.Context) error {
 	pat := s.user("Pat Investigator", "pi@example.com")
 	sam := s.user("Sam Student", "student@example.com")
 	morgan := s.user("Morgan Glaciologist", "climate@example.com")
+	dana := s.user("Dana Dean", "dean@example.com")
 	robin := s.user("Robin Outsider", "outsider@example.com")
 
 	s.on(200, ada, func(ctx context.Context) error { return model.CreateMany(ctx, customFields) })
@@ -47,11 +50,39 @@ func demo(ctx context.Context) error {
 		})
 	})
 
+	s.on(194, ada, func(ctx context.Context) error {
+		return model.Create(ctx, &billing.Allowance{
+			ResourceType: "storage.resource", ResourceID: idOf[storage.Resource](s, "Research storage"), Quantity: 1 << 40,
+		})
+	})
+
+	college := s.tenant(199, ada, nil, "Arts and Sciences")
+	biology := s.tenant(199, ada, college, "Biology")
+	earth := s.tenant(199, ada, college, "Earth Sciences")
+	s.tenant(199, ada, nil, "Engineering")
+	s.on(199, ada, func(ctx context.Context) error {
+		if err := model.Attach(ctx, college, "managers", dana.ID); err != nil {
+			return err
+		}
+
+		return audit.Record(ctx, *college, "updated", []model.Change{{Column: "manager", New: dana.Email}})
+	})
+	s.on(198, ada, func(ctx context.Context) error {
+		return model.Create(ctx, &models.ResourceTenant{
+			ResourceType: "slurm.cluster", ResourceID: idOf[slurm.Cluster](s, "moraine"), TenantID: earth.ID,
+		})
+	})
+
 	folding := s.project(190, pat, "Protein folding at scale", "Predicts how proteins fold, with models trained on GPUs.", map[string]any{
 		"field_of_science": "Biology", "grant_number": "BIO-0042", "grant_ends": s.day(400).String(), "group_size": 6, "human_subjects": true,
 	})
 	ice := s.project(180, morgan, "Arctic ice models", "Simulates sea ice through the next century.", map[string]any{
 		"field_of_science": "Earth science", "grant_number": "GEO-1234", "grant_ends": s.day(800).String(), "group_size": 14, "human_subjects": false,
+	})
+	s.assign(179, ada, folding, biology)
+	s.assign(179, ada, ice, earth)
+	s.on(179, ada, func(ctx context.Context) error {
+		return model.Create(ctx, &billing.Discount{Reason: "Startup funds", ProjectID: &folding.ID, Percent: new(int64(25))})
 	})
 	s.join(178, folding, pat, sam)
 
@@ -139,16 +170,10 @@ func demo(ctx context.Context) error {
 	s.use(workshop, 94, 5, 1)
 	s.use(course, 49, 0, 1)
 	s.allowed(structures, 88, 10<<40)
-	for months := 6; months > 0; months-- {
-		s.on(0, nil, func(ctx context.Context) error {
-			_, err := billing.Issue(ctx, date.Today(ctx).AddMonths(-months))
-
-			return err
-		})
-	}
+	s.invoices(6, ice)
 
 	s.change(3, morgan, simulations, s.day(525), hours(300_000, nil), "Reviewers asked for a second scenario")
-	s.request(2, pat, folding, space(10), models.Allocation{
+	scratch := s.request(2, pat, folding, space(10), models.Allocation{
 		ResourceType: "storage.resource", ResourceID: idOf[storage.Resource](s, "Scratch"), EndsOn: s.day(60),
 		Justification: "Intermediate results. This is more than Scratch holds, so the storage plugin refuses an approval.", CustomFields: costCenter("BIO-7"),
 	})
@@ -156,6 +181,37 @@ func demo(ctx context.Context) error {
 		ResourceType: "slurm.partition", ResourceID: idOf[slurm.Partition](s, "general"), EndsOn: s.day(180),
 		Justification: "Analysis for my thesis", CustomFields: costCenter("BIO-9"),
 	})
+
+	s.comment(1, ada, scratch, "Scratch has 5 TB in total. Could the results go to Research storage instead?")
+	s.comment(0, pat, scratch, "They are only needed for a few weeks, so we would rather not pay for that space. Would 4 TB work?")
+	s.comment(20, morgan, ice, "The next ensemble starts in February, so expect more output from then on.")
+	deadline := s.tag(150, ada, "Deadline", "red")
+	s.tag(150, ada, "New group", "blue")
+	sensitive := s.tag(150, ada, "Sensitive data", "orange")
+	label(s, folding, sensitive)
+	label(s, training, deadline, sensitive)
+	label(s, simulations, deadline)
+
+	s.on(1, pat, func(ctx context.Context) error {
+		return model.Create(ctx, &models.ProjectInvitation{
+			ProjectID: folding.ID, InviterID: pat.ID, Email: "newcomer@example.com", ExpiresAt: s.past(-13),
+		})
+	})
+
+	s.on(70, pat, func(ctx context.Context) error {
+		return model.Create(ctx, &research.Publication{
+			Title: "Folding large complexes with few templates", Authors: db.NewJSON([]string{"Pat Investigator", "Sam Student"}),
+			Journal: new("Demo Journal of Biology"), Year: new(int64(2026)), Source: "manual",
+		})
+	})
+	publish[research.Publication](s, folding)
+	s.on(170, morgan, func(ctx context.Context) error {
+		return model.Create(ctx, &research.Award{
+			Number: "DEMO-1234", Agency: "Example Science Foundation", Title: "Sea ice through the next century",
+			AmountCents: new(int64(450_000_00)), StartsOn: s.day(-200), EndsOn: s.day(800), Source: "manual",
+		})
+	})
+	publish[research.Award](s, ice)
 
 	return s.err
 }

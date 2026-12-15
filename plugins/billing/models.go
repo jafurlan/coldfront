@@ -6,11 +6,12 @@ package billing
 
 import (
 	"context"
+	"fmt"
 	"time"
 
+	"go.laravel.com/auth"
 	"go.laravel.com/date"
-	"go.laravel.com/db"
-	"go.laravel.com/schema"
+	"go.laravel.com/model"
 
 	"coldfront.dev/core/models"
 	"coldfront.dev/core/plugin"
@@ -30,30 +31,141 @@ func (Rate) TableName() string { return "billing_rates" }
 
 func (Rate) MorphName() string { return "billing.rate" }
 
-// Statement is what a project owes for one month. It never changes after it is issued.
-type Statement struct {
+// Allowance is use of a resource that costs nothing, every month. A project's allowances for one resource add up.
+type Allowance struct {
+	ID           int64
+	ResourceType string
+	ResourceID   int64
+	// ProjectID is nil when every project gets it.
+	ProjectID *int64
+	// Quantity is in the meter's unit.
+	Quantity  int64
+	CreatedAt time.Time
+	UpdatedAt time.Time
+
+	Project *models.Project `model:"belongs_to"`
+}
+
+func (Allowance) TableName() string { return "billing_allowances" }
+
+func (Allowance) MorphName() string { return "billing.allowance" }
+
+// Discount lowers what is left after allowances. Only the most specific discount applies to a charge.
+type Discount struct {
+	ID     int64
+	Reason string
+	// ResourceType and ResourceID are nil when the discount is for every resource, and ProjectID is nil when it is for every project.
+	ResourceType *string
+	ResourceID   *int64
+	ProjectID    *int64
+	// Exactly one of Percent and AmountCents is set. An amount is taken off once on each invoice.
+	Percent     *int64
+	AmountCents *int64
+	CreatedAt   time.Time
+	UpdatedAt   time.Time
+
+	Project *models.Project `model:"belongs_to"`
+}
+
+func (Discount) TableName() string { return "billing_discounts" }
+
+func (Discount) MorphName() string { return "billing.discount" }
+
+type Status string
+
+const (
+	Draft Status = "draft"
+	Sent  Status = "sent"
+	Paid  Status = "paid"
+	Void  Status = "void"
+)
+
+// Invoice is what a project owes for one month. Its lines change only while it is a draft.
+type Invoice struct {
 	ID        int64
 	ProjectID int64
 	// Month is the first day of the month.
 	Month      date.Date
+	Status     Status
 	TotalCents int64
-	CreatedAt  time.Time
-	UpdatedAt  time.Time
+	// IssuedOn is nil until the invoice is sent. Only administrators see it before that.
+	IssuedOn         *date.Date
+	DueOn            *date.Date
+	PaidOn           *date.Date
+	PaymentMethod    *string
+	PaymentReference *string
+	VoidReason       *string
+	CreatedAt        time.Time
+	UpdatedAt        time.Time
 
 	Project *models.Project `model:"belongs_to"`
-	Lines   []Line          `model:"has_many,foreign_key=statement_id"`
+	Lines   []Line          `model:"has_many"`
+	Tags    []models.Tag    `model:"morph_to_many,name=taggable"`
 }
 
-func (Statement) TableName() string { return "billing_statements" }
+func (Invoice) TableName() string { return "billing_invoices" }
 
-// Line copies the name, price, and cost center, so later edits don't change issued statements.
+func (Invoice) MorphName() string { return "billing.invoice" }
+
+func (i Invoice) Number() string { return fmt.Sprintf("INV-%05d", i.ID) }
+
+func (i Invoice) overdue(today date.Date) bool {
+	return i.Status == Sent && i.DueOn != nil && i.DueOn.Before(today)
+}
+
+func (i Invoice) AuthorizeView(ctx context.Context, user *models.User) error {
+	if user.IsAdmin {
+		return nil
+	}
+	project, err := model.Find[models.Project](ctx, i.ProjectID)
+	if err != nil {
+		return err
+	}
+	if i.IssuedOn == nil || project.OwnerID != user.ID {
+		return auth.DenyAsNotFound()
+	}
+
+	return nil
+}
+
+func (Invoice) AuthorizeTag(ctx context.Context, user *models.User) error {
+	return models.Administer()(ctx, user)
+}
+
+func (i Invoice) SyncTags(ctx context.Context, ids []int64) (model.Changes[int64], error) {
+	return model.Sync(ctx, &i, "tags", ids)
+}
+
+// invoicesVisibleTo matches AuthorizeView.
+func invoicesVisibleTo(user *models.User) func(*model.Builder[Invoice]) *model.Builder[Invoice] {
+	return func(q *model.Builder[Invoice]) *model.Builder[Invoice] {
+		if user.IsAdmin {
+			return q
+		}
+
+		return q.WhereNotNull("issued_on").WhereRelationEq("project", "owner_id", user.ID)
+	}
+}
+
+type LineKind string
+
+const (
+	ChargeLine    LineKind = "charge"
+	AllowanceLine LineKind = "allowance"
+	DiscountLine  LineKind = "discount"
+)
+
+// Line copies the name, price, and cost center, so later edits don't change sent invoices. Allowances and discounts are lines with a negative amount, under the cost center of the charge that they lower.
 type Line struct {
 	ID           int64
-	StatementID  int64
+	InvoiceID    int64
 	AllocationID int64
+	Kind         LineKind
 	Resource     string
-	CostCenter   string
-	// Quantity is in the meter's unit.
+	// Description is the reason for a discount, and is empty on the other kinds.
+	Description string
+	CostCenter  string
+	// Quantity is in the meter's unit, and zero for a discount.
 	Quantity    float64
 	Unit        plugin.Unit
 	PriceCents  int64
@@ -63,48 +175,3 @@ type Line struct {
 }
 
 func (Line) TableName() string { return "billing_lines" }
-
-var migrations = []db.Migration{
-	{Name: "2026_12_17_100000_create_billing_rates_table", Run: createRatesTable},
-	{Name: "2026_12_17_100100_create_billing_statements_table", Run: createStatementsTable},
-	{Name: "2026_12_17_100200_create_billing_lines_table", Run: createLinesTable},
-}
-
-func createRatesTable(ctx context.Context) error {
-	return schema.Create(ctx, "billing_rates", func(table *schema.Blueprint) {
-		table.ID()
-		table.String("resource_type")
-		table.BigInteger("resource_id")
-		table.BigInteger("price_cents")
-		table.Timestamps()
-
-		table.Unique("resource_type", "resource_id")
-	})
-}
-
-func createStatementsTable(ctx context.Context) error {
-	return schema.Create(ctx, "billing_statements", func(table *schema.Blueprint) {
-		table.ID()
-		table.ForeignID("project_id").Constrained().RestrictOnDelete()
-		table.Date("month")
-		table.BigInteger("total_cents")
-		table.Timestamps()
-
-		table.Unique("project_id", "month")
-	})
-}
-
-func createLinesTable(ctx context.Context) error {
-	return schema.Create(ctx, "billing_lines", func(table *schema.Blueprint) {
-		table.ID()
-		table.ForeignID("statement_id").References("billing_statements").CascadeOnDelete()
-		table.ForeignID("allocation_id").Constrained().RestrictOnDelete()
-		table.String("resource")
-		table.String("cost_center")
-		table.Double("quantity")
-		table.String("unit")
-		table.BigInteger("price_cents")
-		table.BigInteger("amount_cents")
-		table.Timestamps()
-	})
-}

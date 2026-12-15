@@ -4,7 +4,8 @@
 
 import './styles.css';
 import ChargesCard from './ChargesCard';
-import Statement from './Statement';
-import Statements from './Statements';
+import Invoice from './Invoice';
+import Invoices from './Invoices';
+import Reductions from './Reductions';
 
-export default { ChargesCard, Statement, Statements };
+export default { ChargesCard, Invoice, Invoices, Reductions };

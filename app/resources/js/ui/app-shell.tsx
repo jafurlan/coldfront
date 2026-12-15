@@ -16,7 +16,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
 
     return (
         <div className="min-h-screen md:grid md:grid-cols-[14rem_1fr]">
-            <aside className="bg-sidebar text-sidebar-foreground border-sidebar-border flex flex-col gap-5 border-b p-4 md:sticky md:top-0 md:h-screen md:border-r md:border-b-0">
+            <aside className="bg-sidebar text-sidebar-foreground border-sidebar-border flex flex-col print:hidden gap-5 border-b p-4 md:sticky md:top-0 md:h-screen md:border-r md:border-b-0">
                 <Link href="/" className="flex items-center gap-2 px-2 text-base font-semibold">
                     <Snowflake className="text-brand size-5" aria-hidden />
                     {props.name}
