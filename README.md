@@ -33,7 +33,7 @@ After pulling new code, run `go run . migrate`.
 
 To start over with fresh demo data, run `go run . migrate:fresh --seed`. It deletes everything in the database.
 
-For development, `npm run dev` replaces the last two commands and reloads on changes.
+To work on the code, see [Development](#development).
 
 ## The demo data
 
@@ -68,15 +68,66 @@ Keep `queue:work` running, because approvals finish in the background.
 5. As Ada, add a custom field, then open the request form.
 6. Remove `storage.New(...)` and its import from `app/bootstrap/plugins.go`, then restart. The storage allocations are still listed.
 
-## Test it
+## Development
 
-The tests need the database from `docker compose` and a built frontend.
+Set up the project as in [Run it](#run-it). Then, instead of `serve` and `queue:work`, run:
+
+```bash
+cd app
+npm run dev    # http://localhost:8000
+```
+
+This starts the server, the queue worker and Vite together. What happens after a change depends on what you edit:
+
+| You edit | What happens |
+|---|---|
+| Go code in `app/`, `core/` or `plugins/` | The server and the worker rebuild and restart. Refresh the page |
+| The host's frontend, `app/resources/js/` | The browser updates by itself |
+| A plugin's frontend, `plugins/*/frontend/` | Nothing, until you build it as below |
+| A migration | Nothing, until you run `go run . migrate` in `app/` |
+
+### Work on a plugin's frontend
+
+Each plugin has its own build. Leave this running next to `npm run dev`, then refresh the page after each change:
+
+```bash
+cd plugins/slurm/frontend
+npm install
+npx vite build --watch
+```
+
+Before you commit, run `npm run build`, which also checks the types. It needs the packages in `app/node_modules`. Commit the plugin's `dist/` folder too, because Go embeds it in the binary.
+
+### Add a plugin
+
+`plugins/storage` is a good one to copy. [ARCHITECTURE.md](ARCHITECTURE.md#writing-a-plugin) explains the parts. To install it:
+
+1. Add its folder to `go.work`.
+2. Add it to `app/go.mod`, with both a `require` and a `replace` line.
+3. Add it to the list in `app/bootstrap/plugins.go`.
+4. If it has a frontend, add that folder to `exclude_dir` in `app/.air.toml`.
+
+### Check your changes
+
+The tests need the database from `docker compose` and a built frontend (`npm run build` in `app/`). They use databases of their own, so your data is safe. From the top folder:
 
 ```bash
 go vet ./app/... ./core/... ./plugins/storage/... ./plugins/slurm/... ./plugins/allocationsummary/...
 go test ./app/... ./core/... ./plugins/storage/... ./plugins/slurm/... ./plugins/allocationsummary/...
-npm --prefix app run check
+npm --prefix app run check        # format, lint and types
+npm --prefix app run check:fix    # fixes what it can
 ```
+
+### Useful commands
+
+| Command | What it does |
+|---|---|
+| `go run . route:list` in `app/` | Lists every route, including the plugins' |
+| `go run . migrate:status` in `app/` | Shows which migrations have run |
+| `go run . list` in `app/` | Lists every command |
+| `docker compose exec db psql -U postgres coldfront` | Opens the database |
+
+[AGENTS.md](AGENTS.md) lists the project's coding rules, for people as well as agents.
 
 ## License
 
