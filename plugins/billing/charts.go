@@ -37,5 +37,5 @@ func billedByMonth(ctx context.Context, user *models.User) (*plugin.Chart, error
 		bars = bars[:len(bars)-1]
 	}
 
-	return &plugin.Chart{Title: "Charges billed", Caption: "By month of use, without drafts", Currency: currency, Bars: bars}, nil
+	return &plugin.Chart{Title: "Charges billed", Caption: "By month of use, without drafts", Kind: plugin.Columns, Currency: currency, Bars: bars}, nil
 }

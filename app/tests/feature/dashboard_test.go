@@ -41,7 +41,7 @@ func TestStatisticsCountOnlyWhatTheUserMaySee(t *testing.T) {
 
 	client.ActingAs(&s.owner).Get("/").AssertDeferred("charts").LoadDeferredProps().
 		AssertProp("charts.0.title", "Allocations requested").AssertProp("charts.0.bars.5.value", 2).AssertProp("charts.0.bars.5.partial", true).
-		AssertProp("charts.1.bars.0.label", "Requested").AssertProp("charts.1.bars.1.label", "Active").
+		AssertProp("charts.1.bars.0.label", "requested").AssertProp("charts.1.bars.1.label", "active").
 		AssertProp("charts.2.bars.0.label", "Storage").AssertProp("charts.2.bars.0.value", 1).
 		AssertPropMissing("charts.3")
 	client.ActingAs(&s.outsider).Get("/").LoadDeferredProps().AssertPropMissing("charts.0")

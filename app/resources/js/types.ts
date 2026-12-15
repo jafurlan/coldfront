@@ -147,7 +147,7 @@ export interface Bar {
 export interface Chart {
     title: string;
     caption: string;
-    horizontal: boolean;
+    kind: 'columns' | 'area' | 'steps' | 'rows' | 'ring' | 'statuses';
     currency: string;
     bars: Bar[];
 }

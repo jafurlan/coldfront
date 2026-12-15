@@ -2,7 +2,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { Bar, BarChart, CartesianGrid, LabelList, XAxis, YAxis } from 'recharts';
+import type { ComponentProps, ReactNode } from 'react';
+import { Area, Bar, BarChart, CartesianGrid, ComposedChart, LabelList, Pie, PieChart, XAxis, YAxis } from 'recharts';
+import { sentence } from '@/lib/utils';
 import type { Chart, Bar as ChartBar } from '@/types';
 import Panel from '@/ui/panel';
 import { ChartContainer, ChartTooltip } from '@/ui/shadcn/chart';
@@ -51,7 +53,7 @@ export default function Statistics({ charts }: { charts: Chart[] }) {
                     {charts.map((chart) => (
                         <figure key={chart.title}>
                             <Caption chart={chart} />
-                            {chart.horizontal ? <Rows chart={chart} /> : <Columns chart={chart} />}
+                            <Plot chart={chart} />
                         </figure>
                     ))}
                 </TabsContent>
@@ -77,13 +79,52 @@ function Caption({ chart }: { chart: Chart }) {
     );
 }
 
-/** Bars over time. The period that isn't over yet is paler. */
-function Columns({ chart }: { chart: Chart }) {
-    const ticks = new Map(chart.bars.map((bar) => [bar.label, bar.tick || bar.label]));
-    const bars = chart.bars.map((bar) => ({
+function Plot({ chart }: { chart: Chart }) {
+    switch (chart.kind) {
+        case 'rows':
+            return <Rows chart={chart} />;
+        case 'ring':
+            return <Ring chart={chart} />;
+        case 'statuses':
+            return <Statuses chart={chart} />;
+        default:
+            return <OverTime chart={chart} />;
+    }
+}
+
+const pale = 'color-mix(in oklab, var(--primary) 45%, var(--background))';
+
+/** Columns, an area or steps. The period that isn't over yet is paler, or dashed on a line. */
+function OverTime({ chart }: { chart: Chart }) {
+    const { bars } = chart;
+    // A line needs two points.
+    const kind = bars.length > 1 ? chart.kind : 'columns';
+    const ticks = new Map(bars.map((bar) => [bar.label, bar.tick || bar.label]));
+    const open = bars.findIndex((bar) => bar.partial);
+    const points = bars.map((bar, index) => ({
         ...bar,
-        fill: bar.partial ? 'color-mix(in oklab, var(--primary) 45%, var(--background))' : 'var(--primary)',
+        fill: bar.partial ? pale : 'var(--primary)',
+        done: open < 0 || index < open ? bar.value : null,
+        // Both lines share the last finished point, so they meet there.
+        rest: open >= 0 && index >= open - 1 ? bar.value : null,
     }));
+    const line = {
+        type: kind === 'steps' ? ('stepAfter' as const) : ('linear' as const),
+        stroke: 'var(--primary)',
+        strokeWidth: 2,
+        fill: 'var(--primary)',
+        fillOpacity: 0.1,
+        dot: {
+            r: 4,
+            fill: 'var(--primary)',
+            fillOpacity: 1,
+            stroke: 'var(--background)',
+            strokeWidth: 2,
+            strokeDasharray: '0',
+        },
+        activeDot: { r: 5, stroke: 'var(--background)', strokeWidth: 2 },
+        isAnimationActive: false,
+    };
 
     return (
         <ChartContainer
@@ -92,7 +133,7 @@ function Columns({ chart }: { chart: Chart }) {
             role="img"
             aria-label={`${chart.title}. The Tables tab has the numbers.`}
         >
-            <BarChart data={bars} margin={{ top: 8, right: 0, bottom: 0, left: 0 }}>
+            <ComposedChart data={points} margin={{ top: 8, right: kind === 'columns' ? 0 : 12, bottom: 0, left: 0 }}>
                 <CartesianGrid vertical={false} stroke="var(--border)" />
                 <XAxis
                     dataKey="label"
@@ -100,6 +141,8 @@ function Columns({ chart }: { chart: Chart }) {
                     tick={axis}
                     tickLine={false}
                     axisLine={false}
+                    scale={kind === 'columns' ? 'band' : 'point'}
+                    padding={kind === 'columns' ? undefined : { left: 12, right: 12 }}
                 />
                 <YAxis
                     width={48}
@@ -110,10 +153,120 @@ function Columns({ chart }: { chart: Chart }) {
                     tickLine={false}
                     axisLine={false}
                 />
-                <Hover currency={chart.currency} />
-                <Bar dataKey="value" maxBarSize={24} radius={[4, 4, 0, 0]} isAnimationActive={false} />
-            </BarChart>
+                <Hover
+                    chart={chart}
+                    cursor={
+                        kind === 'columns'
+                            ? { fill: 'var(--muted)', stroke: 'none' }
+                            : { stroke: 'var(--muted-foreground)', strokeWidth: 1 }
+                    }
+                />
+                {kind === 'columns' ? (
+                    <Bar dataKey="value" maxBarSize={24} radius={[4, 4, 0, 0]} isAnimationActive={false} />
+                ) : (
+                    [
+                        <Area key="rest" dataKey="rest" {...line} strokeDasharray="4 4" />,
+                        <Area key="done" dataKey="done" {...line} />,
+                    ]
+                )}
+            </ComposedChart>
         </ChartContainer>
+    );
+}
+
+/** Shares of a whole, with the whole in the middle. */
+function Ring({ chart }: { chart: Chart }) {
+    const shares = chart.bars.map((bar, index) => ({ ...bar, fill: `var(--chart-${index + 1})` }));
+    const total = chart.bars.reduce((sum, bar) => sum + bar.value, 0);
+
+    return (
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+            <div className="relative size-44 shrink-0">
+                <ChartContainer
+                    config={{ value: { label: chart.title } }}
+                    className="size-full"
+                    role="img"
+                    aria-label={`${chart.title}. The numbers are in the list next to it.`}
+                >
+                    <PieChart>
+                        <Hover chart={chart} />
+                        <Pie
+                            data={shares}
+                            dataKey="value"
+                            nameKey="label"
+                            innerRadius="66%"
+                            outerRadius="100%"
+                            startAngle={90}
+                            endAngle={-270}
+                            stroke={shares.filter((share) => share.value > 0).length > 1 ? 'var(--background)' : 'none'}
+                            strokeWidth={2}
+                            isAnimationActive={false}
+                        />
+                    </PieChart>
+                </ChartContainer>
+                <p className="pointer-events-none absolute inset-0 grid place-content-center text-center">
+                    <span className="text-2xl font-semibold">{format(total, chart.currency)}</span>
+                    <span className="text-muted-foreground text-xs">in total</span>
+                </p>
+            </div>
+            <Key>
+                {shares
+                    .filter((share) => share.value > 0)
+                    .map((share) => (
+                        <KeyRow key={share.label} color={share.fill} label={share.label}>
+                            {format(share.value, chart.currency)}
+                        </KeyRow>
+                    ))}
+            </Key>
+        </div>
+    );
+}
+
+const statusColors: Record<string, string> = {
+    requested: 'var(--info)',
+    approved: 'var(--primary)',
+    active: 'var(--success)',
+    denied: 'var(--destructive)',
+    revoked: 'var(--muted-foreground)',
+    expired: 'color-mix(in oklab, var(--muted-foreground) 50%, var(--background))',
+};
+
+/** One bar that splits by status, above a list of the numbers. */
+function Statuses({ chart }: { chart: Chart }) {
+    return (
+        <>
+            <div aria-hidden className="mb-4 flex h-7 gap-0.5">
+                {chart.bars.map((bar) => (
+                    <span
+                        key={bar.label}
+                        title={`${sentence(bar.label)}: ${format(bar.value, chart.currency)}`}
+                        className="min-w-1 rounded-sm"
+                        style={{ flex: `${bar.value} 0 0`, background: statusColors[bar.label] }}
+                    />
+                ))}
+            </div>
+            <Key>
+                {chart.bars.map((bar) => (
+                    <KeyRow key={bar.label} color={statusColors[bar.label]} label={sentence(bar.label)}>
+                        {format(bar.value, chart.currency)}
+                    </KeyRow>
+                ))}
+            </Key>
+        </>
+    );
+}
+
+function Key({ children }: { children: ReactNode }) {
+    return <ul className="grid min-w-40 flex-1 gap-1.5">{children}</ul>;
+}
+
+function KeyRow({ color, label, children }: { color: string; label: string; children: ReactNode }) {
+    return (
+        <li className="flex items-center gap-2">
+            <span aria-hidden className="size-2.5 shrink-0 rounded-sm" style={{ background: color }} />
+            {label}
+            <span className="ml-auto tabular-nums">{children}</span>
+        </li>
     );
 }
 
@@ -137,7 +290,7 @@ function Rows({ chart }: { chart: Chart }) {
                     tickLine={false}
                     axisLine={false}
                 />
-                <Hover currency={chart.currency} />
+                <Hover chart={chart} cursor={{ fill: 'var(--muted)', stroke: 'none' }} />
                 <Bar
                     dataKey="value"
                     fill="var(--primary)"
@@ -157,18 +310,18 @@ function Rows({ chart }: { chart: Chart }) {
     );
 }
 
-function Hover({ currency }: { currency: string }) {
+function Hover({ chart, cursor }: { chart: Chart; cursor?: ComponentProps<typeof ChartTooltip>['cursor'] }) {
     return (
         <ChartTooltip
-            cursor={{ fill: 'var(--muted)', stroke: 'none' }}
+            cursor={cursor}
             isAnimationActive={false}
             content={({ payload }) => {
                 const bar = payload[0]?.payload as ChartBar | undefined;
 
                 return bar ? (
                     <div className="bg-popover text-popover-foreground rounded-md border px-3 py-2 shadow-sm">
-                        <p className="font-semibold">{format(bar.value, currency)}</p>
-                        <p className="text-muted-foreground text-xs">{name(bar)}</p>
+                        <p className="font-semibold">{format(bar.value, chart.currency)}</p>
+                        <p className="text-muted-foreground text-xs">{name(chart, bar)}</p>
                     </div>
                 ) : null;
             }}
@@ -176,8 +329,10 @@ function Hover({ currency }: { currency: string }) {
     );
 }
 
-function name(bar: ChartBar): string {
-    return bar.partial ? `${bar.label} so far` : bar.label;
+function name(chart: Chart, bar: ChartBar): string {
+    const label = chart.kind === 'statuses' ? sentence(bar.label) : bar.label;
+
+    return bar.partial ? `${label} so far` : label;
 }
 
 function Numbers({ chart }: { chart: Chart }) {
@@ -192,7 +347,7 @@ function Numbers({ chart }: { chart: Chart }) {
             <TableBody>
                 {chart.bars.map((bar) => (
                     <TableRow key={bar.label}>
-                        <TableCell className="py-1.5">{name(bar)}</TableCell>
+                        <TableCell className="py-1.5">{name(chart, bar)}</TableCell>
                         <TableCell className="py-1.5 text-right tabular-nums">
                             {format(bar.value, chart.currency)}
                         </TableCell>

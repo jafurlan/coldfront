@@ -18,16 +18,35 @@ import (
 	"coldfront.dev/core/models"
 )
 
-// Chart is a bar chart among the dashboard's statistics. The host draws it, so a plugin needs no JavaScript.
+// Chart is one of the dashboard's statistics. The host draws it, so a plugin needs no JavaScript.
 type Chart struct {
-	Title   string `json:"title"`
-	Caption string `json:"caption"`
-	// Horizontal suits names. Leave it false for months and years, which read from left to right.
-	Horizontal bool `json:"horizontal"`
+	Title   string    `json:"title"`
+	Caption string    `json:"caption"`
+	Kind    ChartKind `json:"kind"`
 	// Currency is a code such as USD when the values are money.
 	Currency string `json:"currency"`
 	Bars     []Bar  `json:"bars"`
 }
+
+type ChartKind string
+
+const (
+	// Columns compares amounts over time.
+	Columns ChartKind = "columns"
+	// Area shows how something that never stops, such as use, rises and falls over time.
+	Area ChartKind = "area"
+	// Steps shows a running total over time. See RunningTotal.
+	Steps ChartKind = "steps"
+	// Rows compares named amounts with each other.
+	Rows ChartKind = "rows"
+	// Ring shows the shares of a whole. It has colors for five, so use Rows when there can be more.
+	Ring ChartKind = "ring"
+	// Statuses shows how a whole splits by status, in the colors of the status badges. Label must be the status.
+	Statuses ChartKind = "statuses"
+)
+
+// MostShares is how many colors a Ring has.
+const MostShares = 5
 
 type Bar struct {
 	Label string `json:"label"`
@@ -123,4 +142,14 @@ func RankedBars(bars []Bar) []Bar {
 	}
 
 	return append(bars[:most:most], other)
+}
+
+// RunningTotal replaces each value with the sum of it and all the ones before. Earlier is what came before the first bar.
+func RunningTotal(bars []Bar, earlier float64) []Bar {
+	for i := range bars {
+		earlier += bars[i].Value
+		bars[i].Value = earlier
+	}
+
+	return bars
 }

@@ -34,5 +34,5 @@ func hoursByMonth(ctx context.Context, user *models.User) (*plugin.Chart, error)
 		}
 	}
 
-	return &plugin.Chart{Title: "CPU hours used", Caption: "By month", Bars: plugin.MonthBars(months, hours)}, nil
+	return &plugin.Chart{Title: "CPU hours used", Caption: "By month", Kind: plugin.Area, Bars: plugin.MonthBars(months, hours)}, nil
 }

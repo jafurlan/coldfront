@@ -73,7 +73,7 @@ type Plugin interface {
 | `Guards` | Rules that can refuse a status change, such as "not enough space". They return `plugin.Reject(reason)`, and the user sees the reason |
 | `Nav` | Sidebar links. Those marked `AdminOnly` go under Administration |
 | `Slots` | Components on the dashboard and on project and allocation pages |
-| `Charts` | Bar charts among the dashboard's statistics. A plugin returns the numbers as a `plugin.Chart`, and the host draws them |
+| `Charts` | Charts among the dashboard's statistics. A plugin returns the numbers and a `plugin.ChartKind`, such as `Area` or `Ring`, and the host draws them |
 | `Subjects` | Models that people can comment on and tag. See [Comments and tags](#comments-and-tags) |
 | `Frontend` | The plugin's embedded `dist/plugin.js` and `dist/plugin.css` |
 

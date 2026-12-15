@@ -26,7 +26,7 @@ func publicationsByYear(ctx context.Context, user *models.User) (*plugin.Chart, 
 		counts[year]++
 	}
 
-	return &plugin.Chart{Title: "Publications", Caption: "By year of publication", Bars: plugin.YearBars(ctx, counts)}, nil
+	return &plugin.Chart{Title: "Publications", Caption: "By year of publication", Kind: plugin.Columns, Bars: plugin.YearBars(ctx, counts)}, nil
 }
 
 func fundingByYear(ctx context.Context, user *models.User) (*plugin.Chart, error) {
@@ -38,10 +38,19 @@ func fundingByYear(ctx context.Context, user *models.User) (*plugin.Chart, error
 	if err != nil {
 		return nil, err
 	}
-	amounts := map[int]float64{}
+	amounts, sum := map[int]float64{}, 0.0
 	for _, award := range awards {
-		amounts[award.StartsOn.Year] += float64(*award.AmountCents) / 100
+		amount := float64(*award.AmountCents) / 100
+		amounts[award.StartsOn.Year] += amount
+		sum += amount
 	}
 
-	return &plugin.Chart{Title: "Funding awarded", Caption: "The full amount, in the year an award starts", Currency: "USD", Bars: plugin.YearBars(ctx, amounts)}, nil
+	bars := plugin.YearBars(ctx, amounts)
+	for _, bar := range bars {
+		sum -= bar.Value
+	}
+
+	return &plugin.Chart{
+		Title: "Funding awarded", Caption: "Running total, by the year an award starts", Kind: plugin.Steps, Currency: "USD", Bars: plugin.RunningTotal(bars, sum),
+	}, nil
 }

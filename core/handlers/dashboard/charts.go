@@ -48,7 +48,7 @@ func requestsByMonth(ctx context.Context, user *models.User) (*plugin.Chart, err
 		counts[plugin.FirstOfMonth(date.Of(at))]++
 	}
 
-	return &plugin.Chart{Title: "Allocations requested", Caption: "By month", Bars: plugin.MonthBars(months, counts)}, nil
+	return &plugin.Chart{Title: "Allocations requested", Caption: "By month", Kind: plugin.Columns, Bars: plugin.MonthBars(months, counts)}, nil
 }
 
 type group struct {
@@ -74,11 +74,11 @@ func allocationsByStatus(ctx context.Context, user *models.User) (*plugin.Chart,
 	var bars []plugin.Bar
 	for _, status := range models.Statuses {
 		if count := counts[status]; count > 0 {
-			bars = append(bars, plugin.Bar{Label: str.UpperFirst(string(status)), Value: count})
+			bars = append(bars, plugin.Bar{Label: string(status), Value: count})
 		}
 	}
 
-	return &plugin.Chart{Title: "Allocations by status", Caption: "Every allocation so far", Horizontal: true, Bars: bars}, nil
+	return &plugin.Chart{Title: "Allocations by status", Caption: "Every allocation so far", Kind: plugin.Statuses, Bars: bars}, nil
 }
 
 func activeByType(ctx context.Context, user *models.User) (*plugin.Chart, error) {
@@ -100,7 +100,7 @@ func activeByType(ctx context.Context, user *models.User) (*plugin.Chart, error)
 		}
 	}
 
-	return &plugin.Chart{Title: "Active allocations by resource", Caption: "Right now", Horizontal: true, Bars: plugin.RankedBars(bars)}, nil
+	return &plugin.Chart{Title: "Active allocations by resource", Caption: "Right now", Kind: plugin.Rows, Bars: plugin.RankedBars(bars)}, nil
 }
 
 // projectsBy counts the answers to a custom field that has a list of options.
@@ -118,6 +118,11 @@ func projectsBy(question fields.Field) plugin.ChartSource {
 			bars[i] = plugin.Bar{Label: option.Label, Value: float64(count)}
 		}
 
-		return &plugin.Chart{Title: "Projects by " + str.LowerFirst(question.Label), Caption: "Every project so far", Horizontal: true, Bars: plugin.RankedBars(bars)}, nil
+		chart := &plugin.Chart{Title: "Projects by " + str.LowerFirst(question.Label), Caption: "Every project so far", Kind: plugin.Ring, Bars: bars}
+		if len(bars) > plugin.MostShares {
+			chart.Kind, chart.Bars = plugin.Rows, plugin.RankedBars(bars)
+		}
+
+		return chart, nil
 	}
 }

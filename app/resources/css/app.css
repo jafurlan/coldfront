@@ -39,6 +39,12 @@
     --warning-foreground: oklch(0.24 0.03 60);
     --info: oklch(0.5 0.17 305);
     --info-foreground: oklch(0.99 0 0);
+    /* Neighbors in this order stay apart for color-blind people, also where a ring closes. */
+    --chart-1: #1a4fc4;
+    --chart-2: #00b894;
+    --chart-3: #f47230;
+    --chart-4: #8a5fe0;
+    --chart-5: #f2a600;
     --border: oklch(0.89 0.018 240);
     --input: oklch(0.85 0.022 240);
     --ring: oklch(0.47 0.19 262);
@@ -74,6 +80,11 @@
         --warning-foreground: oklch(0.2 0.03 60);
         --info: oklch(0.76 0.13 305);
         --info-foreground: oklch(0.18 0.02 262);
+        --chart-1: #338ced;
+        --chart-2: #00a888;
+        --chart-3: #e76624;
+        --chart-4: #9887ef;
+        --chart-5: #d28e05;
         --border: oklch(0.99 0 0 / 12%);
         --input: oklch(0.99 0 0 / 16%);
         --ring: oklch(0.72 0.15 255);
