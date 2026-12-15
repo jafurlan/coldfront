@@ -1,0 +1,77 @@
+// SPDX-FileCopyrightText: (C) University at Buffalo
+//
+// SPDX-License-Identifier: Apache-2.0
+
+export interface User {
+    id: number;
+    name: string;
+    email: string;
+    is_admin: boolean;
+}
+
+export interface FieldOption {
+    value: string;
+    label: string;
+}
+
+export interface FieldDefinition {
+    name: string;
+    label: string;
+    help?: string;
+    type: 'text' | 'integer' | 'boolean' | 'date' | 'select' | 'bytes';
+    required: boolean;
+    options?: FieldOption[];
+}
+
+export type FieldValues = Record<string, string | number | boolean | null>;
+
+export interface Entry {
+    label: string;
+    value: string;
+}
+
+export interface SlotComponent {
+    component: string;
+    props: Record<string, unknown>;
+}
+
+export type Slots = Partial<Record<'alerts' | 'main' | 'aside', SlotComponent[]>>;
+
+export interface PluginScript {
+    plugin: string;
+    url: string;
+}
+
+export interface NavGroup {
+    label: string;
+    items: { label: string; url: string }[];
+}
+
+export interface SharedProps {
+    name: string;
+    user: User | null;
+    nav: NavGroup[];
+    plugins: PluginScript[];
+    [key: string]: unknown;
+}
+
+export interface AllocationRow {
+    id: number;
+    project: string;
+    resource: string;
+    resource_type: string;
+    available: boolean;
+    status: string;
+    ends_on: string | null;
+}
+
+export interface PageLink {
+    url: string | null;
+    label: string;
+    active: boolean;
+}
+
+export interface Paginated<T> {
+    data: T[];
+    links: PageLink[];
+}

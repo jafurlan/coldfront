@@ -1,0 +1,19 @@
+{
+    "compilerOptions": {
+        "target": "ESNext",
+        "module": "ESNext",
+        "moduleResolution": "bundler",
+        "jsx": "react-jsx",
+        "strict": true,
+        "noEmit": true,
+        "skipLibCheck": true,
+        "types": ["vite/client"],
+        "paths": {
+            "@coldfront/ui": ["../../../app/resources/js/shared/ui.ts"],
+            "@/*": ["../../../app/resources/js/*"],
+            "react": ["../../../app/node_modules/@types/react"],
+            "react/jsx-runtime": ["../../../app/node_modules/@types/react/jsx-runtime"]
+        }
+    },
+    "include": ["src"]
+}

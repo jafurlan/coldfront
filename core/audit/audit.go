@@ -1,0 +1,64 @@
+// SPDX-FileCopyrightText: (C) University at Buffalo
+//
+// SPDX-License-Identifier: Apache-2.0
+
+// Package audit records who changed what.
+package audit
+
+import (
+	"context"
+
+	laravel "go.laravel.com"
+	"go.laravel.com/date"
+	"go.laravel.com/db"
+	"go.laravel.com/model"
+
+	"coldfront.dev/core/models"
+)
+
+type Subject interface {
+	AuditSubject() (kind string, id int64)
+}
+
+// Listeners record every create, update, and delete of T. Changes made with a query's Update or Delete, or with model.InsertMany, dispatch no model events and aren't recorded.
+func Listeners[T Subject]() []laravel.Listener {
+	return []laravel.Listener{
+		laravel.ListenAtDispatch(func(ctx context.Context, e model.Created[T]) error {
+			return record(ctx, e.Model, "created", nil)
+		}),
+		laravel.ListenAtDispatch(func(ctx context.Context, e model.Updated[T]) error {
+			return record(ctx, e.Model, "updated", e.Changes)
+		}),
+		laravel.ListenAtDispatch(func(ctx context.Context, e model.Deleted[T]) error {
+			return record(ctx, e.Model, "deleted", nil)
+		}),
+	}
+}
+
+func record(ctx context.Context, subject Subject, action string, changes []model.Change) error {
+	kind, id := subject.AuditSubject()
+	entry := models.AuditEntry{SubjectType: kind, SubjectID: id, Action: action, CreatedAt: date.Now(ctx)}
+	if user := actor(ctx); user != nil {
+		entry.UserID = &user.ID
+	}
+
+	entry.Changes = db.NewJSON(map[string][2]any{})
+	for _, change := range changes {
+		if change.Column != "updated_at" {
+			entry.Changes.V[change.Column] = [2]any{change.Old, change.New}
+		}
+	}
+
+	return model.Create(ctx, &entry)
+}
+
+// actor returns nil outside requests. It recovers because auth.User panics in jobs and commands, and the framework has no way to ask first.
+func actor(ctx context.Context) (user *models.User) {
+	defer func() {
+		if recover() != nil {
+			user = nil
+		}
+	}()
+
+	return models.CurrentUser(ctx)
+}

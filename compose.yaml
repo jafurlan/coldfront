@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: (C) University at Buffalo
+#
+# SPDX-License-Identifier: Apache-2.0
+
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: coldfront
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - "127.0.0.1:54329:5432"
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 2s
+      retries: 30
+
+volumes:
+  db:

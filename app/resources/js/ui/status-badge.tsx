@@ -1,0 +1,22 @@
+// SPDX-FileCopyrightText: (C) University at Buffalo
+//
+// SPDX-License-Identifier: Apache-2.0
+
+import { cn } from '@/lib/utils';
+import { Badge } from '@/ui/shadcn/badge';
+
+const colors: Record<string, string> = {
+    requested: 'border-info/25 bg-info/10 text-info',
+    approved: 'border-primary/25 bg-primary/10 text-primary',
+    active: 'border-success/25 bg-success/10 text-success',
+    denied: 'border-destructive/25 bg-destructive/10 text-destructive',
+    revoked: 'border-border bg-muted text-muted-foreground',
+};
+
+export default function StatusBadge({ status }: { status: string }) {
+    return (
+        <Badge variant="outline" className={cn('rounded-sm px-1.5 py-0 font-medium capitalize', colors[status])}>
+            {status}
+        </Badge>
+    );
+}

@@ -1,0 +1,110 @@
+// SPDX-FileCopyrightText: (C) University at Buffalo
+//
+// SPDX-License-Identifier: Apache-2.0
+
+package migrations
+
+import (
+	"context"
+
+	"go.laravel.com/db"
+	"go.laravel.com/schema"
+	"go.laravel.com/session"
+	"go.laravel.com/workflow"
+)
+
+var All = []db.Migration{
+	{Name: "0001_01_01_000000_create_users_table", Run: createUsersTable},
+	{Name: "0001_01_01_000003_create_workflow_tables", Run: createWorkflowTables},
+	{Name: "2026_12_14_100000_create_projects_table", Run: createProjectsTable},
+	{Name: "2026_12_14_100100_create_project_users_table", Run: createProjectUsersTable},
+	{Name: "2026_12_14_100200_create_allocations_table", Run: createAllocationsTable},
+	{Name: "2026_12_14_100300_create_custom_fields_table", Run: createCustomFieldsTable},
+	{Name: "2026_12_14_100400_create_audit_entries_table", Run: createAuditEntriesTable},
+}
+
+func createUsersTable(ctx context.Context) error {
+	err := schema.Create(ctx, "users", func(table *schema.Blueprint) {
+		table.ID()
+		table.String("name")
+		table.String("email").Unique()
+		table.Boolean("is_admin").Default(false)
+		table.Timestamp("email_verified_at").Nullable()
+		table.String("password")
+		table.RememberToken()
+		table.Timestamps()
+	})
+	if err != nil {
+		return err
+	}
+
+	return session.CreateTable(ctx)
+}
+
+func createWorkflowTables(ctx context.Context) error {
+	return workflow.CreateTables(ctx)
+}
+
+func createProjectsTable(ctx context.Context) error {
+	return schema.Create(ctx, "projects", func(table *schema.Blueprint) {
+		table.ID()
+		table.ForeignID("owner_id").References("users").RestrictOnDelete()
+		table.String("name")
+		table.Text("description").Nullable()
+		table.JSONB("custom_fields")
+		table.Timestamps()
+	})
+}
+
+func createProjectUsersTable(ctx context.Context) error {
+	return schema.Create(ctx, "project_users", func(table *schema.Blueprint) {
+		table.ForeignID("project_id").Constrained().CascadeOnDelete()
+		table.ForeignID("user_id").Constrained().CascadeOnDelete()
+
+		table.Unique("project_id", "user_id")
+	})
+}
+
+func createAllocationsTable(ctx context.Context) error {
+	return schema.Create(ctx, "allocations", func(table *schema.Blueprint) {
+		table.ID()
+		table.ForeignID("project_id").Constrained().RestrictOnDelete()
+		table.ForeignID("requester_id").References("users").RestrictOnDelete()
+		table.Morphs("resource")
+		table.String("status").Index()
+		table.Text("justification")
+		table.Date("starts_on").Nullable()
+		table.Date("ends_on").Nullable()
+		table.JSONB("custom_fields")
+		table.Timestamps()
+	})
+}
+
+func createCustomFieldsTable(ctx context.Context) error {
+	return schema.Create(ctx, "custom_fields", func(table *schema.Blueprint) {
+		table.ID()
+		table.String("subject")
+		table.String("name")
+		table.String("label")
+		table.String("type")
+		table.Boolean("required").Default(false)
+		table.JSONB("options")
+		table.Timestamps()
+
+		table.Unique("subject", "name")
+	})
+}
+
+func createAuditEntriesTable(ctx context.Context) error {
+	return schema.Create(ctx, "audit_entries", func(table *schema.Blueprint) {
+		table.ID()
+		table.ForeignID("user_id").Nullable().Constrained().NullOnDelete()
+		table.String("subject_type")
+		table.BigInteger("subject_id")
+		table.String("action")
+		table.JSONB("changes")
+		table.Timestamp("created_at")
+
+		table.Index("subject_type", "subject_id")
+	})
+}
