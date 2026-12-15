@@ -8,6 +8,7 @@ import (
 	"coldfront.dev/core/plugin"
 	"coldfront.dev/plugins/allocationsummary"
 	"coldfront.dev/plugins/billing"
+	"coldfront.dev/plugins/research"
 	"coldfront.dev/plugins/slurm"
 	"coldfront.dev/plugins/storage"
 )
@@ -19,5 +20,6 @@ func Plugins() []plugin.Plugin {
 		slurm.New(slurm.DemoClient{}),
 		allocationsummary.New(),
 		billing.New("cost_center"),
+		research.New(research.Crossref{}, research.NSF{}),
 	}
 }
