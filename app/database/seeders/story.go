@@ -192,7 +192,7 @@ func publish[T any](s *story, project *models.Project) {
 	})
 }
 
-// invoices bills the months before this one. Last month waits for review, late has one that is overdue, and the others are paid.
+// invoices bills the months before this one. Last month waits for review, late owes the one from three months ago, and the others are paid.
 func (s *story) invoices(months int, late *models.Project) {
 	for ago := months; ago > 0; ago-- {
 		s.on(0, nil, func(ctx context.Context) error {
@@ -206,7 +206,7 @@ func (s *story) invoices(months int, late *models.Project) {
 			for _, invoice := range drafts {
 				issued := invoice.Month.AddMonths(1).AddDays(1)
 				values := db.Values{"status": billing.Sent, "issued_on": issued, "due_on": issued.AddDays(30)}
-				if ago > 2 || invoice.ProjectID != late.ID {
+				if ago != 3 || invoice.ProjectID != late.ID {
 					values["status"], values["paid_on"] = billing.Paid, issued.AddDays(10)
 					values["payment_method"], values["payment_reference"] = "Internal transfer", fmt.Sprintf("JV-%04d", 1000+invoice.ID)
 				}

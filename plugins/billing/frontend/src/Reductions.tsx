@@ -42,7 +42,7 @@ export default function Reductions({ allowances, discounts, resources, projects 
                 title="Allowances and discounts"
                 context="Changes apply to drafts that you recalculate and to later invoices, not to sent ones."
             />
-            <section className="mb-4 grid items-start gap-4 lg:grid-cols-[1fr_20rem]">
+            <section className="mb-4 grid items-start gap-4 *:min-w-0 lg:grid-cols-[1fr_20rem]">
                 <Panel title="Free each month" flush>
                     <List rows={allowances} path="/billing/allowances" empty="Nothing is free." />
                 </Panel>
@@ -76,7 +76,7 @@ export default function Reductions({ allowances, discounts, resources, projects 
                     </Form>
                 </Panel>
             </section>
-            <section className="grid items-start gap-4 lg:grid-cols-[1fr_20rem]">
+            <section className="grid items-start gap-4 *:min-w-0 lg:grid-cols-[1fr_20rem]">
                 <div className="min-w-0">
                     <Panel title="Discounts" flush>
                         <List rows={discounts} path="/billing/discounts" empty="There are no discounts." showReason />

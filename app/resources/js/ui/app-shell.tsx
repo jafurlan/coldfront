@@ -15,7 +15,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
     const path = url.split('?')[0];
 
     return (
-        <div className="min-h-screen md:grid md:grid-cols-[14rem_1fr]">
+        <div className="min-h-screen print:block md:grid md:grid-cols-[14rem_1fr]">
             <aside className="bg-sidebar text-sidebar-foreground border-sidebar-border flex flex-col print:hidden gap-5 border-b p-4 md:sticky md:top-0 md:h-screen md:border-r md:border-b-0">
                 <Link href="/" className="flex items-center gap-2 px-2 text-base font-semibold">
                     <Snowflake className="text-brand size-5" aria-hidden />
@@ -40,7 +40,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
                         />
                     </Form>
                 )}
-                <nav className="flex flex-1 flex-wrap gap-x-6 gap-y-4 md:flex-col md:flex-nowrap">
+                <nav className="flex flex-1 flex-wrap gap-x-6 gap-y-4 md:min-h-0 md:flex-col md:flex-nowrap md:overflow-y-auto">
                     {props.nav.map((group) => (
                         <div key={group.label}>
                             {group.label && <p className="text-muted-foreground mb-1 px-2 text-xs">{group.label}</p>}

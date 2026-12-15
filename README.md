@@ -46,6 +46,7 @@ The seeder (`app/database/seeders/demo.go`) tells the story of two research grou
 | `pi@example.com` | Pat, who owns "Protein folding at scale" |
 | `student@example.com` | Sam, a member of Pat's project |
 | `climate@example.com` | Morgan, who owns "Arctic ice models" |
+| `dean@example.com` | Dana, who manages the tenant "Arts and Sciences" and sees both projects in it |
 | `outsider@example.com` | Robin, who was removed from Pat's project and sees none |
 
 | To see | Look at |
@@ -57,8 +58,15 @@ The seeder (`app/database/seeders/demo.go`) tells the story of two research grou
 | Use over time, and a warning that it runs out | Pat's `gpu` allocation |
 | An allowance that a change request raised | The chart on Pat's `Research storage` allocation |
 | Everything that needs attention | The dashboard |
-| Monthly charges by cost center | **Statements**, as Ada, Pat or Morgan |
-| Prices | **Rates**, as Ada |
+| Monthly charges by cost center | **Invoices**, as Ada, Pat or Morgan. Morgan has an overdue one |
+| Drafts that wait for a review | **Invoices**, as Ada |
+| Prices, free use and discounts | **Rates** and **Allowances and discounts**, as Ada |
+| Projects grouped by department | **Tenants**, as Ada, and **Projects**, as Dana |
+| A resource that one department may request | The `moraine` cluster in **Resources** |
+| Comments on a request | Pat's waiting request for `Scratch` |
+| Tags | **Projects**, which can filter by them, and **Tags**, as Ada |
+| Papers and grants | **Publications** and **Funding** |
+| An invitation that waits for an answer | The members of Pat's project |
 | Denied and revoked allocations | Pat's two `Scratch` allocations that aren't waiting |
 | What is left when a plugin is removed | Morgan's "Unavailable resource" |
 | Applied, denied and waiting change requests | **Change requests** |
@@ -76,7 +84,10 @@ Keep `queue:work` and `reverb:start` running, because approvals finish in the ba
 6. Run `go run . allocations:end` in `app/`, which the scheduler does every night. Sam's `teaching` allocation closes, and `queue:work` logs the emails to Pat and Sam.
 7. As Pat, renew the `gpu` allocation from the dashboard.
 8. Search for `gpu`.
-9. Remove `storage.New(...)` and its import from `app/bootstrap/plugins.go`, then restart. The storage allocations are still listed.
+9. As Ada, open a draft in **Invoices**. Add a discount, recalculate the draft, send it and record the payment. Then print it.
+10. As Pat, add `someone@example.com` to the project. Open the link that `queue:work` logs in a private window, and create the account.
+11. As Pat, add a paper by its DOI, such as `10.1038/s41586-021-03819-2`. This asks api.crossref.org, and funding asks api.nsf.gov.
+12. Remove `storage.New(...)` and its import from `app/bootstrap/plugins.go`, then restart. The storage allocations are still listed.
 
 ## Development
 
@@ -122,8 +133,8 @@ Before you commit, run `npm run build`, which also checks the types. It needs th
 The tests need the database from `docker compose` and a built frontend (`npm run build` in `app/`). They use databases of their own, so your data is safe. From the top folder:
 
 ```bash
-go vet ./app/... ./core/... ./plugins/storage/... ./plugins/slurm/... ./plugins/allocationsummary/... ./plugins/billing/...
-go test ./app/... ./core/... ./plugins/storage/... ./plugins/slurm/... ./plugins/allocationsummary/... ./plugins/billing/...
+go vet ./app/... ./core/... ./plugins/storage/... ./plugins/slurm/... ./plugins/allocationsummary/... ./plugins/billing/... ./plugins/research/...
+go test ./app/... ./core/... ./plugins/storage/... ./plugins/slurm/... ./plugins/allocationsummary/... ./plugins/billing/... ./plugins/research/...
 npm --prefix app run check        # format, lint and types
 npm --prefix app run check:fix    # fixes what it can
 ```
@@ -136,7 +147,7 @@ npm --prefix app run check:fix    # fixes what it can
 | `go run . migrate:status` in `app/` | Shows which migrations have run |
 | `go run . schedule:list` in `app/` | Shows what runs every night, and when |
 | `go run . usage:record` in `app/` | Records today's use of every allocation |
-| `go run . billing:issue --month 2026-11` in `app/` | Issues the statements for a month |
+| `go run . billing:draft --month 2026-11` in `app/` | Drafts the invoices for a month |
 | `go run . list` in `app/` | Lists every command |
 | `docker compose exec db psql -U postgres coldfront` | Opens the database |
 

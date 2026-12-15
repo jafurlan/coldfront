@@ -154,17 +154,17 @@ function k({ lines: e, total: t }) {
 					children: e.resource
 				})
 			}) : /* @__PURE__ */ w(p, {
+				colSpan: e.kind === "discount" ? 3 : void 0,
 				className: "px-4 pl-8 whitespace-normal",
 				children: e.kind === "allowance" ? "Free allowance" : `Discount: ${e.description}`
 			}),
-			/* @__PURE__ */ w(p, {
+			e.kind !== "discount" && /* @__PURE__ */ T(C, { children: [/* @__PURE__ */ w(p, {
 				className: "tabular-nums",
 				children: e.quantity
-			}),
-			/* @__PURE__ */ w(p, {
+			}), /* @__PURE__ */ w(p, {
 				className: "tabular-nums",
 				children: e.kind === "charge" && e.price
-			}),
+			})] }),
 			/* @__PURE__ */ w(p, {
 				className: "px-4 text-right tabular-nums",
 				children: e.amount
@@ -414,7 +414,7 @@ function P({ allowances: t, discounts: n, resources: o, projects: c }) {
 			context: "Changes apply to drafts that you recalculate and to later invoices, not to sent ones."
 		}),
 		/* @__PURE__ */ T("section", {
-			className: "mb-4 grid items-start gap-4 lg:grid-cols-[1fr_20rem]",
+			className: "mb-4 grid items-start gap-4 *:min-w-0 lg:grid-cols-[1fr_20rem]",
 			children: [/* @__PURE__ */ w(l, {
 				title: "Free each month",
 				flush: !0,
@@ -467,7 +467,7 @@ function P({ allowances: t, discounts: n, resources: o, projects: c }) {
 			})]
 		}),
 		/* @__PURE__ */ T("section", {
-			className: "grid items-start gap-4 lg:grid-cols-[1fr_20rem]",
+			className: "grid items-start gap-4 *:min-w-0 lg:grid-cols-[1fr_20rem]",
 			children: [/* @__PURE__ */ T("div", {
 				className: "min-w-0",
 				children: [/* @__PURE__ */ w(l, {

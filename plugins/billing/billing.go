@@ -80,7 +80,7 @@ func (billing) Manifest() plugin.Manifest {
 			{Label: "Rates", Route: "billing.rates.edit", AdminOnly: true},
 			{Label: "Allowances and discounts", Route: "billing.reductions.index", AdminOnly: true},
 		},
-		Slots:    []plugin.Slot{plugin.OnProject(plugin.Aside, card), plugin.OnDashboard(plugin.Alerts, attention)},
+		Slots:    []plugin.Slot{plugin.OnProject(plugin.Aside, card), plugin.OnDashboard(plugin.Alerts, overdue), plugin.OnDashboard(plugin.Alerts, drafts)},
 		Subjects: []models.Subject{Invoice{}},
 	}
 }
@@ -118,30 +118,34 @@ func card(ctx context.Context, project *models.Project) (*plugin.Component, erro
 	return &plugin.Component{Name: "plugins/billing/ChargesCard", Props: props}, nil
 }
 
-// attention tells administrators about drafts to review, and everyone about their overdue invoices.
-func attention(ctx context.Context, user *models.User) (*plugin.Component, error) {
-	url, err := urls.Route(ctx, "billing.index")
-	if err != nil {
-		return nil, err
-	}
-	notice := func(tone, title string) *plugin.Component {
-		return &plugin.Component{Name: "ui/Notice", Props: map[string]any{
-			"tone": tone, "title": title, "link": map[string]string{"label": "Open invoices", "url": url},
-		}}
-	}
-	overdue, err := model.Query[Invoice]().Scope(invoicesVisibleTo(user)).WhereEq("status", Sent).Where("due_on", "<", date.Today(ctx)).Count(ctx)
-	if err != nil {
-		return nil, err
-	}
-	if overdue > 0 {
-		return notice("warning", fmt.Sprintf("%d %s overdue", overdue, plural(overdue, "invoice is", "invoices are"))), nil
-	}
-	drafts, err := model.Query[Invoice]().Scope(invoicesVisibleTo(user)).WhereEq("status", Draft).Count(ctx)
-	if err != nil || drafts == 0 {
+// overdue tells owners about their late invoices, and administrators about all of them.
+func overdue(ctx context.Context, user *models.User) (*plugin.Component, error) {
+	count, err := model.Query[Invoice]().Scope(invoicesVisibleTo(user)).WhereEq("status", Sent).Where("due_on", "<", date.Today(ctx)).Count(ctx)
+	if err != nil || count == 0 {
 		return nil, err
 	}
 
-	return notice("info", fmt.Sprintf("%d %s for review", drafts, plural(drafts, "draft invoice waits", "draft invoices wait"))), nil
+	return notice(ctx, "warning", fmt.Sprintf("%d %s overdue", count, plural(count, "invoice is", "invoices are")), Sent)
+}
+
+func drafts(ctx context.Context, user *models.User) (*plugin.Component, error) {
+	count, err := model.Query[Invoice]().Scope(invoicesVisibleTo(user)).WhereEq("status", Draft).Count(ctx)
+	if err != nil || count == 0 {
+		return nil, err
+	}
+
+	return notice(ctx, "info", fmt.Sprintf("%d %s for review", count, plural(count, "draft invoice waits", "draft invoices wait")), Draft)
+}
+
+func notice(ctx context.Context, tone, title string, status Status) (*plugin.Component, error) {
+	url, err := urls.Route(ctx, "billing.index", "status", status)
+	if err != nil {
+		return nil, err
+	}
+
+	return &plugin.Component{Name: "ui/Notice", Props: map[string]any{
+		"tone": tone, "title": title, "link": map[string]string{"label": "Open invoices", "url": url},
+	}}, nil
 }
 
 func plural(count int, one, many string) string {

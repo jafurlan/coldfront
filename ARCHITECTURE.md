@@ -25,7 +25,8 @@ Three costs come with it:
 | `plugins/storage/` | Adds a resource type, per-allocation data, an approval rule, provisioning, a page and a card |
 | `plugins/slurm/` | Adds two resource types, form choices from its own tables, provisioning, a page and a card |
 | `plugins/allocationsummary/` | Adds a card and an alert to project pages, and a settings page with no JavaScript |
-| `plugins/billing/` | Adds rates, monthly statements and a card, for whatever the other plugins measure |
+| `plugins/billing/` | Adds rates, discounts, monthly invoices and a card, for whatever the other plugins measure |
+| `plugins/research/` | Adds publications and funding to projects, found through Crossref and NSF. It has no resource type |
 
 `core` is separate from `app` because plugins have to import it, and an application module isn't meant to be imported.
 
@@ -72,6 +73,7 @@ type Plugin interface {
 | `Guards` | Rules that can refuse a status change, such as "not enough space". They return `plugin.Reject(reason)`, and the user sees the reason |
 | `Nav` | Sidebar links |
 | `Slots` | Components on the dashboard and on project and allocation pages |
+| `Subjects` | Models that people can comment on and tag. See [Comments and tags](#comments-and-tags) |
 | `Frontend` | The plugin's embedded `dist/plugin.js` and `dist/plugin.css` |
 
 An `Extension` carries a resource type's own data:
@@ -91,6 +93,10 @@ To install one, add it to `app/bootstrap/plugins.go` and to `app/go.mod`, then r
 Plugins don't import each other. When one needs another's data, the data goes through a contract in core.
 
 Use is the example. A resource type can have a `Meter`, which reads how much of an allocation is used. Core reads every meter once a night and keeps the results in `usage_records`. The charts and forecasts come from those records, and so do the billing plugin's charges. Billing has never heard of storage or Slurm, so a new plugin with a meter can be billed without a change to either, as long as it measures in a unit that core and billing know.
+
+### Comments and tags
+
+Projects and allocations have comments and tags, and a plugin's model can too. It implements `models.Subject`, which says who may see and tag a record, and is listed in the manifest's `Subjects`. The page passes `discussions.Of(ctx, &record)` to the `Comments` and `Tags` components of `@coldfront/ui`. Core has the tables and the routes. The billing plugin does this for its invoices.
 
 ### Interface
 
@@ -144,9 +150,29 @@ Every night, `allocations:end` closes the active allocations whose last day has 
 
 A renewal is a change request with a later end date. An allocation with an open request doesn't expire until someone decides, so a slow administrator can't cut off a project.
 
+## Tenants
+
+Tenants are the parts of an organization, such as a college and its departments. They form a tree. A project belongs to at most one tenant, which administrators choose. A tenant's managers can see, but not change, every project in it and below it.
+
+A resource can be reserved for one tenant. Then only projects in that tenant, or below it, can request it. The reservation is a core table that points at any resource type, so plugins don't have to know about tenants. Reserving a resource doesn't end the allocations that already exist.
+
+## Invitations
+
+Adding a member by email works for people with and without an account. Those without one get an email with a signed link that lasts 14 days and works once. The account it creates always has the invited address, so a forwarded link can't join someone under another one.
+
+## Invoices
+
+`draft → sent → paid`. A draft or a sent invoice can also become `void`.
+
+On the first day of each month, `billing:draft` makes one draft for each project with charges in the last month. An administrator reviews it, and only then does the owner see it. A draft can be recalculated after a change to the rates. A sent invoice never changes, because its lines hold copies of names, prices and cost centers. To correct one, void it and draft the month again.
+
+For each allocation, the free allowance comes off first. Then one discount applies to the rest: the most specific one, never a combination. Both are lines of their own, so the invoice shows how the total came about.
+
+There is no PDF library. The invoice page has a print layout, and the browser saves it as a PDF.
+
 ## Live updates
 
-When an allocation or a change request changes, core broadcasts an event without data. The pages that show it listen through Inertia's live props and load their props again, so each user still gets only what the policies allow. Without Reverb's settings in the build, a page that waits for an approval asks the server every two seconds instead, and the others don't refresh.
+When an allocation or a change request changes, core broadcasts an event without data. The pages that show it listen through Inertia's live props and load their props again, so each user still gets only what the policies allow. Comments on projects and allocations arrive the same way. Without Reverb's settings in the build, a page that waits for an approval asks the server every two seconds instead, and the others don't refresh.
 
 ## What the framework covered
 
@@ -188,11 +214,11 @@ These work, but each needs more code or care than it looks like it should. They 
 
 | Not in this PoC | How it would fit |
 |---|---|
-| Invoices, payments and discounts | More of the billing plugin. It stops at a statement, in US dollars |
+| Partial payments, credit notes and other currencies | More of the billing plugin. A payment covers the whole invoice, in US dollars |
+| Publications from an ORCID profile | Another `research.Source`. ORCID's API needs credentials |
 | REST API and tokens | The framework has API routes and tokens, but we found no OpenAPI generation |
 | LDAP and SAML | We found no framework support. They need a Go library behind `auth` |
 | Permissions that administrators edit | Policies are code here. Editable rules need their own tables and query scopes |
-| Tenancy | A core model and scope |
 | Types for `@coldfront/ui` | Plugins read them from `app/` by relative path. A plugin in another repository needs a published npm package |
 | Moving data from Django | A separate import command |
 

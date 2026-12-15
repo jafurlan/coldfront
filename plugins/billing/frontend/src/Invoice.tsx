@@ -161,12 +161,19 @@ function Lines({ lines, total }: { lines: Line[]; total: string }) {
                                 </Link>
                             </TableCell>
                         ) : (
-                            <TableCell className="px-4 pl-8 whitespace-normal">
+                            <TableCell
+                                colSpan={line.kind === 'discount' ? 3 : undefined}
+                                className="px-4 pl-8 whitespace-normal"
+                            >
                                 {line.kind === 'allowance' ? 'Free allowance' : `Discount: ${line.description}`}
                             </TableCell>
                         )}
-                        <TableCell className="tabular-nums">{line.quantity}</TableCell>
-                        <TableCell className="tabular-nums">{line.kind === 'charge' && line.price}</TableCell>
+                        {line.kind !== 'discount' && (
+                            <>
+                                <TableCell className="tabular-nums">{line.quantity}</TableCell>
+                                <TableCell className="tabular-nums">{line.kind === 'charge' && line.price}</TableCell>
+                            </>
+                        )}
                         <TableCell className="px-4 text-right tabular-nums">{line.amount}</TableCell>
                     </TableRow>
                 ))}
