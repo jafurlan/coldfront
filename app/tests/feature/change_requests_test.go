@@ -15,10 +15,7 @@ import (
 	"go.laravel.com/webtest"
 
 	"coldfront.dev/core/models"
-	"coldfront.dev/core/plugin"
-	"coldfront.dev/plugins/allocationsummary"
 	"coldfront.dev/plugins/slurm"
-	"coldfront.dev/plugins/storage"
 
 	"app/tests"
 )
@@ -40,7 +37,7 @@ func (s site) askForChange(t *testing.T, client *laraveltest.Client, id int64, f
 
 func TestAnApprovedChangeIsAppliedToTheBackend(t *testing.T) {
 	backend := &recorder{}
-	client := tests.NewWith(t, []plugin.Plugin{storage.New(backend), slurm.New(slurm.DemoClient{}), allocationsummary.New()})
+	client := tests.NewWith(t, pluginsWith(backend, slurm.DemoClient{}))
 	s := populate(t, client)
 	id := s.activate(t, client, "10 TB")
 	end := date.Today(client.Context()).AddDays(90)

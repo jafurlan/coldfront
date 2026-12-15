@@ -25,6 +25,7 @@ Three costs come with it:
 | `plugins/storage/` | Adds a resource type, per-allocation data, an approval rule, provisioning, a page and a card |
 | `plugins/slurm/` | Adds two resource types, form choices from its own tables, provisioning, a page and a card |
 | `plugins/allocationsummary/` | Adds a card and an alert to project pages, and a settings page with no JavaScript |
+| `plugins/billing/` | Adds rates, monthly statements and a card, for whatever the other plugins measure |
 
 `core` is separate from `app` because plugins have to import it, and an application module isn't meant to be imported.
 
@@ -44,6 +45,7 @@ Resources: []plugin.ResourceType{{
 	Label:     "Storage",
 	Offers:    offers,                // what users may request
 	Extension: extension{s.client},   // extra fields, storage and provisioning
+	Meter:     &plugin.Meter{...},    // how to read its use
 }},
 ```
 
@@ -69,7 +71,7 @@ type Plugin interface {
 | `Resources` | Allocatable models, with optional fields and provisioning |
 | `Guards` | Rules that can refuse a status change, such as "not enough space". They return `plugin.Reject(reason)`, and the user sees the reason |
 | `Nav` | Sidebar links |
-| `Slots` | Components on project and allocation pages |
+| `Slots` | Components on the dashboard and on project and allocation pages |
 | `Frontend` | The plugin's embedded `dist/plugin.js` and `dist/plugin.css` |
 
 An `Extension` carries a resource type's own data:
@@ -83,6 +85,12 @@ An `Extension` carries a resource type's own data:
 | `Deprovision` | After a revocation |
 
 To install one, add it to `app/bootstrap/plugins.go` and to `app/go.mod`, then rebuild.
+
+### Sharing data between plugins
+
+Plugins don't import each other. When one needs another's data, the data goes through a contract in core.
+
+Use is the example. A resource type can have a `Meter`, which reads how much of an allocation is used. Core reads every meter once a night and keeps the results in `usage_records`. The charts and forecasts come from those records, and so do the billing plugin's charges. Billing has never heard of storage or Slurm, so a new plugin with a meter can be billed without a change to either, as long as it measures in a unit that core and billing know.
 
 ### Interface
 
@@ -118,7 +126,7 @@ Plugins run inside the site's process with full access to it. They are trusted c
 
 ## Approval
 
-`requested → approved → active → revoked`, or `requested → denied`.
+`requested → approved → active → revoked` or `expired`, or `requested → denied`.
 
 `core/allocations` changes the status in one transaction: lock the row, check the transition, run the plugins' guards, save, write the audit entry, and start the workflow. The workflow starts only if the transaction commits. The storage guard also locks the storage system's row, so two approvals can't both claim the last space.
 
@@ -130,9 +138,19 @@ A member asks for other values or another end date on an active allocation. `req
 
 The request stores the old and new values as text, so it stays readable after its plugin changes or is removed. Approving it calls the extension's `Update`, saves the end date, and starts a workflow that provisions the allocation again.
 
+## Expiry and renewals
+
+Every night, `allocations:end` closes the active allocations whose last day has passed. It also emails the project's owner and the requester 30 days, 7 days and 1 day before the end. Each reminder is a row in `end_reminders`, so running the command twice sends nothing twice, and a missed night is caught up by the next one.
+
+A renewal is a change request with a later end date. An allocation with an open request doesn't expire until someone decides, so a slow administrator can't cut off a project.
+
+## Live updates
+
+When an allocation or a change request changes, core broadcasts an event without data. The pages that show it listen through Inertia's live props and load their props again, so each user still gets only what the policies allow. Without Reverb's settings in the build, a page that waits for an approval asks the server every two seconds instead, and the others don't refresh.
+
 ## What the framework covered
 
-Login, sessions, CSRF protection, login throttling, policies, models, relationships, migrations, seeders, factories, validation, pagination, model events, transactions, queues, durable workflows, Inertia, embedded assets, packages and testing.
+Login, sessions, CSRF protection, login throttling, policies, models, relationships, migrations, seeders, factories, validation, pagination, model events, transactions, queues, durable workflows, scheduling, notifications, broadcasting, search, Inertia, embedded assets, packages and testing.
 
 ## What needed custom code
 
@@ -141,6 +159,7 @@ Login, sessions, CSRF protection, login throttling, policies, models, relationsh
 | `core/plugin` | `laravel.Registrar` has no way to register morph types, and the framework has no concept of slots or guards |
 | `core/fields` | Validation works on struct fields known when the code is compiled |
 | `core/allocations` | There is no state machine |
+| `core/usage` | The framework has nothing that keeps measurements over time |
 | `core/handlers/forms` | Reports the errors of struct fields and runtime fields together |
 | `core/frontend.go`, `app/resources/js/plugins.ts` | The framework serves a package's assets but doesn't share React with them |
 
@@ -149,6 +168,7 @@ Login, sessions, CSRF protection, login throttling, policies, models, relationsh
 - **`auth.User` panics outside a request.** There is no way to ask first, so the audit log recovers from the panic to record changes made by jobs.
 - **Inertia's default asset version ignores packages.** It hashes only the host's build, so `coldfront.Version` adds the plugins' files. Otherwise open pages would keep old plugin code.
 - **`AssertInertia` looks for pages only in the host.** Tests of a plugin's page have to check its props instead.
+- **Packages can't register searchable models.** `laravel.Registrar` has no method for them, so `coldfront.Install` sets the option, as it does for morph types.
 - **`RefreshDatabase` migrates once per test binary.** Tests with a different set of plugins need their own package, as in `app/tests/withoutstorage`.
 
 ## Design choices that cost more than we'd like
@@ -159,14 +179,16 @@ These work, but each needs more code or care than it looks like it should. They 
 - **Runtime fields repeat part of the framework's validation.** `core/fields` is the largest custom piece. It pays off only because custom fields and plugin fields share it.
 - **The import map has two lists to keep in step**, in `core/frontend.go` and `app/vite.config.ts`, plus a hand-written list of React's exports. It is the price of plugins that don't rebuild the host. If every site builds its own frontend anyway, importing plugins in the host's build would remove all of it.
 - **Provisioning holds a row lock during a call to another system.** It prevents a revoked allocation from coming back, but a slow backend makes a revocation wait.
-- **A failed cleanup isn't visible.** When `Deprovision` gives up, the page shows only "Revoked". Sending the status again retries it, but there is no button.
+- **A failed cleanup isn't visible.** When `Deprovision` gives up, the page shows only "Revoked" or "Expired". Sending the status again retries a revocation, but there is no button, and nothing retries an expiry.
+- **Live pages reload for changes that don't concern them.** Every list listens on one channel, so each change makes every open list load again, at most once a second. A large site would need narrower channels.
+- **A missed night is missing from the records.** Space is charged by the day, so a night without a reading isn't charged. CPU hours catch up at the next reading.
 - **Resources load through a wrapper.** The framework treats an uninstalled plugin's resource type as an error, so every list has to call `LoadResources` instead of eager loading.
 
 ## What is missing
 
 | Not in this PoC | How it would fit |
 |---|---|
-| Billing, renewals | More plugins, or more core models in the same pattern |
+| Invoices, payments and discounts | More of the billing plugin. It stops at a statement, in US dollars |
 | REST API and tokens | The framework has API routes and tokens, but we found no OpenAPI generation |
 | LDAP and SAML | We found no framework support. They need a Go library behind `auth` |
 | Permissions that administrators edit | Policies are code here. Editable rules need their own tables and query scopes |

@@ -13,6 +13,7 @@ exclude_dir = [
     "storage",
     "../plugins/slurm/frontend",
     "../plugins/storage/frontend",
+    "../plugins/billing/frontend",
     "../plugins/allocationsummary/frontend",
 ]
 delay = 300

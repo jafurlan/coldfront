@@ -8,6 +8,7 @@ require (
 	coldfront.dev/core v0.0.0
 	coldfront.dev/plugins/allocationsummary v0.0.0
 	coldfront.dev/plugins/slurm v0.0.0
+	coldfront.dev/plugins/billing v0.0.0
 	coldfront.dev/plugins/storage v0.0.0
 	go.laravel.com v0.3.0
 )
@@ -16,6 +17,7 @@ replace (
 	coldfront.dev/core => ../core
 	coldfront.dev/plugins/allocationsummary => ../plugins/allocationsummary
 	coldfront.dev/plugins/slurm => ../plugins/slurm
+	coldfront.dev/plugins/billing => ../plugins/billing
 	coldfront.dev/plugins/storage => ../plugins/storage
 )
 

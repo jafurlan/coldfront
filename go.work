@@ -4,6 +4,7 @@ use (
 	./app
 	./core
 	./plugins/allocationsummary
+	./plugins/billing
 	./plugins/slurm
 	./plugins/storage
 )

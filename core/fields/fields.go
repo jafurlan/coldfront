@@ -33,6 +33,8 @@ const (
 	Select  Type = "select"
 	// Bytes takes sizes such as "10 TB" and stores a number of bytes.
 	Bytes Type = "bytes"
+	// Money takes amounts such as "12.50" and stores a number of cents.
+	Money Type = "money"
 )
 
 type Option struct {
@@ -97,6 +99,17 @@ func (f Field) validate(ctx context.Context, raw any) (any, []string, error) {
 		}
 
 		return check(ctx, f.Label, size, f.minimum()...)
+	case Money:
+		match := money.FindStringSubmatch(text)
+		if match == nil {
+			return nil, []string{fmt.Sprintf("The %s field must be an amount, such as 12.50.", strings.ToLower(f.Label))}, nil
+		}
+		cents, err := strconv.ParseInt(match[1]+(match[2] + "00")[:2], 10, 64)
+		if err != nil {
+			return nil, nil, err
+		}
+
+		return check(ctx, f.Label, cents, f.minimum()...)
 	case Boolean:
 		checked := raw == true || text == "true" || text == "1" || text == "on"
 
@@ -151,6 +164,9 @@ func asText(raw any) string {
 	}
 }
 
+// The limit on digits keeps the number of cents within an int64.
+var money = regexp.MustCompile(`^\$?([0-9]{1,12})(?:\.([0-9]{1,2}))?$`)
+
 var size = regexp.MustCompile(`(?i)^([0-9]+(?:\.[0-9]+)?)\s*([KMGTP]?)I?B?$`)
 
 // ParseBytes reads a size in powers of 1024, so "1 TB" and "1 TiB" are equal.
@@ -179,6 +195,9 @@ func Input(fields []Field, values Values) map[string]any {
 		value := values[field.Name]
 		if size, ok := value.(int64); ok && field.Type == Bytes {
 			value = exactBytes(size)
+		}
+		if cents, ok := value.(int64); ok && field.Type == Money {
+			value = fmt.Sprintf("%d.%02d", cents/100, cents%100)
 		}
 		input[field.Name] = value
 	}
@@ -248,6 +267,13 @@ func (f Field) format(value any) string {
 		}
 
 		return number.FileSize(bytes)
+	case f.Type == Money:
+		cents, err := strconv.ParseInt(text, 10, 64)
+		if err != nil {
+			return text
+		}
+
+		return number.Cents(cents, "USD")
 	case f.Type == Date:
 		if day, err := date.Parse(text); err == nil {
 			return day.Format("Jan 2, 2006")

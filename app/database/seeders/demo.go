@@ -16,6 +16,7 @@ import (
 	"coldfront.dev/core/factories"
 	"coldfront.dev/core/fields"
 	"coldfront.dev/core/models"
+	"coldfront.dev/plugins/billing"
 	"coldfront.dev/plugins/slurm"
 	"coldfront.dev/plugins/storage"
 )
@@ -36,6 +37,15 @@ func demo(ctx context.Context) error {
 	robin := s.user("Robin Outsider", "outsider@example.com")
 
 	s.on(200, ada, func(ctx context.Context) error { return model.CreateMany(ctx, customFields) })
+
+	s.on(195, ada, func(ctx context.Context) error {
+		return model.CreateMany(ctx, []billing.Rate{
+			{ResourceType: "storage.resource", ResourceID: idOf[storage.Resource](s, "Research storage"), PriceCents: 5_00},
+			{ResourceType: "storage.resource", ResourceID: idOf[storage.Resource](s, "Scratch"), PriceCents: 2_00},
+			{ResourceType: "slurm.cluster", ResourceID: idOf[slurm.Cluster](s, "glacier"), PriceCents: 15_00},
+			{ResourceType: "slurm.partition", ResourceID: idOf[slurm.Partition](s, "gpu"), PriceCents: 40_00},
+		})
+	})
 
 	folding := s.project(190, pat, "Protein folding at scale", "Predicts how proteins fold, with models trained on GPUs.", map[string]any{
 		"field_of_science": "Biology", "grant_number": "BIO-0042", "grant_ends": s.day(400).String(), "group_size": 6, "human_subjects": true,
@@ -129,6 +139,13 @@ func demo(ctx context.Context) error {
 	s.use(workshop, 94, 5, 1)
 	s.use(course, 49, 0, 1)
 	s.allowed(structures, 88, 10<<40)
+	for months := 6; months > 0; months-- {
+		s.on(0, nil, func(ctx context.Context) error {
+			_, err := billing.Issue(ctx, date.Today(ctx).AddMonths(-months))
+
+			return err
+		})
+	}
 
 	s.change(3, morgan, simulations, s.day(525), hours(300_000, nil), "Reviewers asked for a second scenario")
 	s.request(2, pat, folding, space(10), models.Allocation{

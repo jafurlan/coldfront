@@ -17,6 +17,10 @@ import (
 
 	"coldfront.dev/core/factories"
 	"coldfront.dev/core/models"
+	"coldfront.dev/core/plugin"
+	"coldfront.dev/plugins/allocationsummary"
+	"coldfront.dev/plugins/billing"
+	"coldfront.dev/plugins/slurm"
 	"coldfront.dev/plugins/storage"
 )
 
@@ -49,6 +53,11 @@ func (c *recorder) RemoveQuota(context.Context, string) error {
 }
 
 func (c *recorder) Usage(context.Context, string, int64) (int64, error) { return terabyte, nil }
+
+// pluginsWith lists the plugins that the site ships, with other backends. A shorter list would leave tables out of the shared test database.
+func pluginsWith(space storage.Client, jobs slurm.Client) []plugin.Plugin {
+	return []plugin.Plugin{storage.New(space), slurm.New(jobs), allocationsummary.New(), billing.New("cost_center")}
+}
 
 type site struct {
 	admin, owner, outsider models.User

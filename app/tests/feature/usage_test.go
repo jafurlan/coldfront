@@ -10,8 +10,6 @@ import (
 
 	"go.laravel.com/db"
 
-	"coldfront.dev/core/plugin"
-	"coldfront.dev/plugins/allocationsummary"
 	"coldfront.dev/plugins/slurm"
 	"coldfront.dev/plugins/storage"
 
@@ -30,7 +28,7 @@ func (c *filling) Usage(context.Context, string, int64) (int64, error) {
 
 func TestUsageIsRecordedOnceADayAndForecast(t *testing.T) {
 	backend := &filling{used: terabyte}
-	client := tests.NewWith(t, []plugin.Plugin{storage.New(backend), slurm.New(slurm.DemoClient{}), allocationsummary.New()})
+	client := tests.NewWith(t, pluginsWith(backend, slurm.DemoClient{}))
 	s := populate(t, client)
 	id := s.activate(t, client, "20 TB")
 

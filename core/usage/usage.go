@@ -132,3 +132,66 @@ func ChartOf(ctx context.Context, allocation models.Allocation) (*Chart, error) 
 
 	return &chart, nil
 }
+
+// Over returns how much each allocation used from one day up to, but not including, another, in its meter's unit. For a cumulative meter that is the increase. For others it is the average over every day of the period, so a day without a record counts as zero.
+func Over(ctx context.Context, allocations []models.Allocation, from, until date.Date) (map[int64]float64, error) {
+	ids := make([]int64, len(allocations))
+	for i, allocation := range allocations {
+		ids[i] = allocation.ID
+	}
+	records, err := model.Query[models.UsageRecord]().
+		WhereIn("allocation_id", ids).
+		Where("recorded_on", ">=", from).
+		Where("recorded_on", "<", until).
+		OrderBy("recorded_on").
+		Get(ctx)
+	if err != nil {
+		return nil, err
+	}
+	period := map[int64][]models.UsageRecord{}
+	for _, record := range records {
+		period[record.AllocationID] = append(period[record.AllocationID], record)
+	}
+	earlier, err := model.Query[models.UsageRecord]().
+		WhereIn("allocation_id", ids).
+		Where("recorded_on", "<", from).
+		GroupBy("allocation_id").
+		Select("allocation_id").
+		SelectRaw("max(used) as used").
+		Get[total](ctx)
+	if err != nil {
+		return nil, err
+	}
+	before := map[int64]int64{}
+	for _, row := range earlier {
+		before[row.AllocationID] = row.Used
+	}
+
+	registry, used := plugin.From(ctx), map[int64]float64{}
+	for _, allocation := range allocations {
+		days := period[allocation.ID]
+		resource, installed := registry.Resource(allocation.ResourceType)
+		if !installed || resource.Meter == nil || len(days) == 0 {
+			continue
+		}
+		if !resource.Meter.Cumulative {
+			for _, record := range days {
+				used[allocation.ID] += float64(record.Used) / float64(from.DaysUntil(until))
+			}
+			continue
+		}
+		start, known := before[allocation.ID]
+		if !known && allocation.StartsOn != nil && allocation.StartsOn.Before(from) {
+			// The allocation is older than its records, so the first reading includes use from before the period.
+			start = days[0].Used
+		}
+		used[allocation.ID] = float64(max(days[len(days)-1].Used-start, 0))
+	}
+
+	return used, nil
+}
+
+type total struct {
+	AllocationID int64 `json:"allocation_id"`
+	Used         int64 `json:"used"`
+}

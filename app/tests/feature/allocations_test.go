@@ -13,17 +13,14 @@ import (
 
 	"coldfront.dev/core/allocations"
 	"coldfront.dev/core/models"
-	"coldfront.dev/core/plugin"
-	"coldfront.dev/plugins/allocationsummary"
 	"coldfront.dev/plugins/slurm"
-	"coldfront.dev/plugins/storage"
 
 	"app/tests"
 )
 
 func TestAnApprovedRequestIsProvisionedAndActivated(t *testing.T) {
 	backend := &recorder{}
-	client := tests.NewWith(t, []plugin.Plugin{storage.New(backend), slurm.New(slurm.DemoClient{}), allocationsummary.New()})
+	client := tests.NewWith(t, pluginsWith(backend, slurm.DemoClient{}))
 	s := populate(t, client)
 
 	id := s.submit(t, client, s.request("10 TB"))
@@ -74,7 +71,7 @@ func TestApprovalOverCapacityIsRejected(t *testing.T) {
 
 func TestAFailedProvisioningStepIsRetriedOnce(t *testing.T) {
 	backend := &recorder{failures: 1}
-	client := tests.NewWith(t, []plugin.Plugin{storage.New(backend), slurm.New(slurm.DemoClient{}), allocationsummary.New()})
+	client := tests.NewWith(t, pluginsWith(backend, slurm.DemoClient{}))
 	s := populate(t, client)
 	id := s.submit(t, client, s.request("1 TB"))
 	_, err := db.Table("allocations").WhereEq("id", id).Update(client.Context(), db.Values{"status": models.Approved})
@@ -97,7 +94,7 @@ func TestAFailedProvisioningStepIsRetriedOnce(t *testing.T) {
 
 func TestRepeatingAStatusRunsItsWorkflowAgain(t *testing.T) {
 	backend := &recorder{}
-	client := tests.NewWith(t, []plugin.Plugin{storage.New(backend), slurm.New(slurm.DemoClient{}), allocationsummary.New()})
+	client := tests.NewWith(t, pluginsWith(backend, slurm.DemoClient{}))
 	s := populate(t, client)
 	id := s.submit(t, client, s.request("1 TB"))
 	if _, err := db.Table("allocations").WhereEq("id", id).Update(client.Context(), db.Values{"status": models.Approved}); err != nil {

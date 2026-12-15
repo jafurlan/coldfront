@@ -1,0 +1,10 @@
+/* SPDX-FileCopyrightText: (C) University at Buffalo
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/* No Preflight here: the host already loads it, and a second copy would reset the host's styles. */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@import '../../../../app/resources/css/theme.css';

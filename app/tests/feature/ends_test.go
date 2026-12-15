@@ -13,10 +13,7 @@ import (
 	"go.laravel.com/notificationtest"
 
 	"coldfront.dev/core/notifications"
-	"coldfront.dev/core/plugin"
-	"coldfront.dev/plugins/allocationsummary"
 	"coldfront.dev/plugins/slurm"
-	"coldfront.dev/plugins/storage"
 
 	"app/tests"
 )
@@ -35,7 +32,7 @@ func (s site) activateUntil(t *testing.T, client *laraveltest.Client, days int) 
 
 func TestAnAllocationExpiresAfterItsLastDay(t *testing.T) {
 	backend := &recorder{}
-	client := tests.NewWith(t, []plugin.Plugin{storage.New(backend), slurm.New(slurm.DemoClient{}), allocationsummary.New()})
+	client := tests.NewWith(t, pluginsWith(backend, slurm.DemoClient{}))
 	sent := notificationtest.New(client)
 	s := populate(t, client)
 	id := s.activateUntil(t, client, 2)

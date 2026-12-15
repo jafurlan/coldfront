@@ -12,8 +12,6 @@ import (
 
 	"go.laravel.com/db"
 
-	"coldfront.dev/core/plugin"
-	"coldfront.dev/plugins/allocationsummary"
 	"coldfront.dev/plugins/slurm"
 	"coldfront.dev/plugins/storage"
 
@@ -41,7 +39,7 @@ func (c *scheduler) UsedCPUMinutes(context.Context, slurm.Account) (int64, error
 
 func TestASlurmAccountFollowsItsAllocation(t *testing.T) {
 	backend := &scheduler{accounts: map[string]slurm.Account{}}
-	client := tests.NewWith(t, []plugin.Plugin{storage.New(storage.DemoClient{}), slurm.New(backend), allocationsummary.New()})
+	client := tests.NewWith(t, pluginsWith(storage.DemoClient{}, backend))
 	s := populate(t, client)
 	cluster := slurm.Cluster{Name: "glacier"}
 	save(t, client, &cluster)

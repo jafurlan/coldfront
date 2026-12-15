@@ -27,6 +27,7 @@ go run . key:generate
 go run . migrate --seed
 go run . serve          # http://localhost:8000
 go run . queue:work     # in a second terminal: approved allocations wait for this
+go run . reverb:start   # in a third: open pages update by themselves
 ```
 
 After pulling new code, run `go run . migrate`.
@@ -51,7 +52,13 @@ The seeder (`app/database/seeders/demo.go`) tells the story of two research grou
 |---|---|
 | Custom fields of every type | The details of either project |
 | An allocation that ends soon, and the alert about it | Pat's `gpu` allocation and project page |
-| An allocation past its end date | Morgan's `teaching` allocation |
+| An expired allocation | Morgan's `teaching` allocation |
+| An allocation that closes tonight | Sam's `teaching` allocation |
+| Use over time, and a warning that it runs out | Pat's `gpu` allocation |
+| An allowance that a change request raised | The chart on Pat's `Research storage` allocation |
+| Everything that needs attention | The dashboard |
+| Monthly charges by cost center | **Statements**, as Ada, Pat or Morgan |
+| Prices | **Rates**, as Ada |
 | Denied and revoked allocations | Pat's two `Scratch` allocations that aren't waiting |
 | What is left when a plugin is removed | Morgan's "Unavailable resource" |
 | Applied, denied and waiting change requests | **Change requests** |
@@ -59,29 +66,32 @@ The seeder (`app/database/seeders/demo.go`) tells the story of two research grou
 
 ## Try it
 
-Keep `queue:work` running, because approvals finish in the background.
+Keep `queue:work` and `reverb:start` running, because approvals finish in the background and then update open pages.
 
-1. As Ada, approve Sam's request for the `general` partition. The page updates once the account is set up.
+1. Open Sam's request for the `general` partition in two browsers, as Ada and as Sam. Approve it as Ada, and watch Sam's page change.
 2. Approve Pat's request for 10 TB of `Scratch`. The storage plugin refuses, because only 5 TB exist.
 3. Approve Morgan's waiting change request. The CPU hours and the end date change together.
 4. As Pat, add `outsider@example.com` to the project. `queue:work` logs the updated Slurm account.
 5. As Ada, add a custom field, then open the request form.
-6. Remove `storage.New(...)` and its import from `app/bootstrap/plugins.go`, then restart. The storage allocations are still listed.
+6. Run `go run . allocations:end` in `app/`, which the scheduler does every night. Sam's `teaching` allocation closes, and `queue:work` logs the emails to Pat and Sam.
+7. As Pat, renew the `gpu` allocation from the dashboard.
+8. Search for `gpu`.
+9. Remove `storage.New(...)` and its import from `app/bootstrap/plugins.go`, then restart. The storage allocations are still listed.
 
 ## Development
 
-Set up the project as in [Run it](#run-it). Then, instead of `serve` and `queue:work`, run:
+Set up the project as in [Run it](#run-it). Then, instead of `serve`, `queue:work` and `reverb:start`, run:
 
 ```bash
 cd app
 npm run dev    # http://localhost:8000
 ```
 
-This starts the server, the queue worker and Vite together. What happens after a change depends on what you edit:
+This starts the server, the queue worker, the scheduler, Reverb and Vite together. They stop together too, so it fails if `.env` has no `REVERB_` settings. Copy those from `.env.example`. What happens after a change depends on what you edit:
 
 | You edit | What happens |
 |---|---|
-| Go code in `app/`, `core/` or `plugins/` | The server and the worker rebuild and restart. Refresh the page |
+| Go code in `app/`, `core/` or `plugins/` | The server, the worker and the scheduler rebuild and restart. Refresh the page |
 | The host's frontend, `app/resources/js/` | The browser updates by itself |
 | A plugin's frontend, `plugins/*/frontend/` | Nothing, until you build it as below |
 | A migration | Nothing, until you run `go run . migrate` in `app/` |
@@ -112,8 +122,8 @@ Before you commit, run `npm run build`, which also checks the types. It needs th
 The tests need the database from `docker compose` and a built frontend (`npm run build` in `app/`). They use databases of their own, so your data is safe. From the top folder:
 
 ```bash
-go vet ./app/... ./core/... ./plugins/storage/... ./plugins/slurm/... ./plugins/allocationsummary/...
-go test ./app/... ./core/... ./plugins/storage/... ./plugins/slurm/... ./plugins/allocationsummary/...
+go vet ./app/... ./core/... ./plugins/storage/... ./plugins/slurm/... ./plugins/allocationsummary/... ./plugins/billing/...
+go test ./app/... ./core/... ./plugins/storage/... ./plugins/slurm/... ./plugins/allocationsummary/... ./plugins/billing/...
 npm --prefix app run check        # format, lint and types
 npm --prefix app run check:fix    # fixes what it can
 ```
@@ -124,6 +134,9 @@ npm --prefix app run check:fix    # fixes what it can
 |---|---|
 | `go run . route:list` in `app/` | Lists every route, including the plugins' |
 | `go run . migrate:status` in `app/` | Shows which migrations have run |
+| `go run . schedule:list` in `app/` | Shows what runs every night, and when |
+| `go run . usage:record` in `app/` | Records today's use of every allocation |
+| `go run . billing:issue --month 2026-11` in `app/` | Issues the statements for a month |
 | `go run . list` in `app/` | Lists every command |
 | `docker compose exec db psql -U postgres coldfront` | Opens the database |
 

@@ -18,7 +18,7 @@ export interface FieldDefinition {
     name: string;
     label: string;
     help?: string;
-    type: 'text' | 'integer' | 'boolean' | 'date' | 'select' | 'bytes';
+    type: 'text' | 'integer' | 'boolean' | 'date' | 'select' | 'bytes' | 'money';
     required: boolean;
     options?: FieldOption[];
 }

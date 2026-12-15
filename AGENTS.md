@@ -19,6 +19,8 @@ A proof of concept. Read [ARCHITECTURE.md](ARCHITECTURE.md) first, and [README.m
 - Name migrations with a timestamp later than the tables they refer to. All modules' migrations run together in name order.
 - Change audited models (those passed to `audit.Listeners`) through `model.Create`, `model.Update` and `model.Delete`, inside `db.Transaction`. A query's `Update` skips the audit log.
 - Refuse a user's action with `plugin.Reject(reason)`. `web.Fail` shows the reason.
+- Share data between plugins through a contract in `core`, such as `plugin.Meter`. Plugins never import each other.
+- Wrap the props of a page that shows allocations in `live.Props`.
 - Build forms with Inertia's `Form` and `ui/field.tsx`, which fills in errors and ids.
 - Commit `plugins/*/dist` after you change a plugin's frontend. Go embeds it.
 - Start each new source file with the SPDX header that the others have.
